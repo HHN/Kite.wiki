@@ -182,7 +182,7 @@
 	    - [Einrichtung im Projekt StandAloneKITE2](#einrichtung-im-projekt-standalonekite2)
 	    - [Einbindung der generierten Feedbacks in die Unity-App](#einbindung-der-generierten-feedbacks-in-die-unity-app)
 	    - [Zusammenfassung](#zusammenfassung)
-            - [Validierung der generierten Pfade und Feedbacks](#validierung-der-generierten-pfade-und-feedbacks)
+        - [Validierung der generierten Pfade und Feedbacks](#validierung-der-generierten-pfade-und-feedbacks)
     - [A.7 Glossar](#a7-glossar)
     - [A.8 Alle URLs im Überblick](#a8-alle-urls-im-%C3%BCberblick)
     - [A.9 Literatur](#a9-literatur)
