@@ -1,0 +1,5078 @@
+[[_TOC_]]
+
+---
+
+# 1. Einleitung & Überblick
+
+## 1.1 Zweck der Dokumentation
+
+Die vorliegende Dokumentation stellt die zentrale Wissensbasis für die Nutzung, Weiterentwicklung und Administration der KITE-Anwendung dar. Sie bündelt technische, organisatorische und inhaltliche Informationen und verfolgt drei Hauptziele:
+
+- **Nutzer\*innen unterstützen** bei der Anwendung im Alltag durch leicht verständliche Anleitungen und Erklärungen.
+- **Entwickler\*innen und Administrator\*innen befähigen**, die Software zu warten, anzupassen und weiterzuentwickeln.
+- **Transparenz sicherstellen** gegenüber Fördergebern, Partnern und der Öffentlichkeit durch nachvollziehbare Angaben zu Zielen, Architektur, Lizenzen und rechtlichen Rahmenbedingungen.
+
+Damit dient die Dokumentation zugleich als Handbuch, Projektnachweis und Grundlage für den nachhaltigen Einsatz der entwickelten Lösung.
+
+> **Hinweis zur Systemumgebung:**\
+> Diese Dokumentation wurde überwiegend auf **Windows 10 / 11** erstellt und getestet.\
+> Pfadangaben, Befehle und Screenshots beziehen sich daher auf die **Windows-Umgebung**.\
+> Nutzer\*innen anderer Betriebssysteme (z. B. **macOS** oder **Linux**) können die beschriebenen Schritte in der Regel sinngemäß ausführen; einzelne Befehle und Dateipfade können jedoch abweichen.
+
+---
+
+## 1.2 Zielgruppen
+
+Die Dokumentation richtet sich an mehrere Zielgruppen mit unterschiedlichen Interessen:
+
+- **Gründerinnen und gründungsinteressierte Frauen** – primäre Nutzerinnengruppe, die von der Anwendung in ihrer Auseinandersetzung mit diskriminierenden Situationen profitiert.
+- **Berater\*innen und Multiplikator\*innen** – z. B. aus der Gründungsberatung oder aus Netzwerken für Frauen in der Wirtschaft, die KITE in ihre Arbeit integrieren möchten.
+- **Ansprechpersonen für Gründerinnen und Interessierte** – Personen, die z. B. als Investor\*innen, Vermieter\*innen oder Kreditgebende mit Gründerinnen zu tun haben und das eigene Verhalten überprüfen möchten.
+- **Systembetreuer\*innen und Administrator\*innen** – Personen, die die bestehende Anwendung betreiben, warten und an veränderte Rahmenbedingungen (z. B. Serverumgebung, Updates) anpassen.
+- **Entwickler\*innen und Weiterentwickler\*innen** – Personen oder Organisationen, die den Quellcode und die bereitgestellten Assets (unter MIT- bzw. CC BY-SA-Lizenz) herunterladen, die Anwendung eigenständig installieren und für eigene Kontexte oder Themenfelder anpassen oder weiterentwickeln möchten.
+- **Fördergeber und wissenschaftliche Community** – Akteur\*innen, die die Nachvollziehbarkeit, methodische Fundierung und Übertragbarkeit der entwickelten Lösung nachvollziehen möchten.
+
+---
+
+## 1.3 Stakeholder
+
+Die Entwicklung von KITE erfolgte in enger Zusammenarbeit unterschiedlicher Partnerinstitutionen und Expert\*innen:
+
+- **Hochschule Heilbronn** – Projektleitung und wissenschaftliche Federführung (Prof. Dr. Nicola Marsden, Sozioinformatik).
+- **Bundesweite Gründerinnenagentur (bga)** – Praxispartnerin für Transfer, Sichtbarkeit und Anbindung an die Zielgruppe.
+- **Bundesministerium für Bildung, Familie, Senioren, Frauen und Jugend (BMFSFJ)** – Fördergeber im Rahmen des Programms _KI für Gemeinwohl_.
+- **KITE-Beirat** – Expert\*innen aus den Bereichen Entrepreneurship, Gender Equality und digitale Kommunikation, die beratend eingebunden wurden.
+
+---
+
+## 1.4 Förderkontext „KI für Gemeinwohl“
+
+Das Projekt KITE ist Teil der Förderlinie _KI für Gemeinwohl_, mit der das BMFSFJ Anwendungen der Künstlichen Intelligenz unterstützt, die einen gesellschaftlichen Mehrwert schaffen. Ziel dieser Linie ist es, KI-Technologien so einzusetzen, dass sie insbesondere marginalisierte Gruppen stärken, Teilhabe fördern und ethisch verantwortungsvoll gestaltet werden.
+
+KITE trägt hierzu bei, indem die Anwendung Gründerinnen in diskriminierenden Situationen durch **spielerische Szenarien und KI-gestützte Rückmeldungen** Handlungsspielräume aufzeigt und ihre Resilienz stärkt.
+
+---
+
+## 1.5 Lizenzierung
+
+Um Nachhaltigkeit, Transparenz und Nachnutzung sicherzustellen, wird KITE nach anerkannten Open-Source- und Open-Content-Prinzipien bereitgestellt:
+
+- **Software** – veröffentlicht unter der [MIT-Lizenz](https://opensource.org/licenses/MIT). Dies ermöglicht freie Nutzung, Veränderung und Weitergabe des Quellcodes bei Beibehaltung des Copyright-Hinweises.
+- **Inhalte** (Texte, Prompts, Assets, Bilder) – veröffentlicht unter der [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/). Dies erlaubt die freie Nutzung und Bearbeitung, solange die Urheber\*innen genannt und abgeleitete Werke unter derselben Lizenz weitergegeben werden.
+
+Damit wird sowohl eine technische als auch inhaltliche Weiterentwicklung durch Dritte ermöglicht, während gleichzeitig Urheber\*innenschaft und Verantwortlichkeiten gewahrt bleiben.
+
+---
+
+# 2. Produktüberblick
+
+## 2.1 Grundidee und Mehrwert
+
+**KITE** ist eine KI-gestützte, gamifizierte Anwendung, die Gründerinnen beim Umgang mit Diskriminierungserfahrungen unterstützt. Ziel ist es, Resilienz zu fördern, Handlungsoptionen aufzuzeigen und Strukturen sichtbar zu machen, die zu Benachteiligungen im Gründungsprozess führen können.
+
+Der Mehrwert von KITE besteht darin, reale Herausforderungen im Gründungskontext erfahrbar zu machen und zugleich in einem geschützten Raum zu üben, wie Gründerinnen in diskriminierenden Situationen reagieren können. Durch das spielerische Setting werden Lernprozesse gefördert, die sowohl emotionale Betroffenheit adressieren als auch analytische Reflexion ermöglichen.
+
+---
+
+## 2.2 Nutzungsfluss
+
+Der typische Ablauf für Nutzer\*innen ist folgendermaßen gegliedert:
+
+### a. Start der Anwendung
+
+Beim ersten Aufruf erscheinen die **Nutzungsbedingungen** (siehe Anlage „[Nutzungsbedingungen](#a12-nutzungsbedingungen)“) und die **Datenschutzerklärung** (siehe Anlage „[Datenschutzerklärung](#a11-datenschutzerkl%C3%A4rung)“). Eine Zustimmung ist Voraussetzung für die Nutzung.
+
+---
+
+### b. Einstiegsnovel
+
+- Nutzer\*innen begegnen einer virtuellen Gesprächspartnerin, die in die Anwendung einführt.
+- Sie erläutert die Zielsetzung und die verschiedenen Nutzungsmöglichkeiten:
+    - als Gründerin mit eigenen Erfahrungen,
+    - als Multiplikatorin oder Beraterin von Gründerinnen,
+    - als interessierte Person, die sich über Biases informieren möchte.
+- Die Einstiegsnovel verdeutlicht die spielerische Herangehensweise (Lernen durch interaktive Dialoge, begleitet von Reflexion und Feedback) und führt in das Prinzip der Perspektivenübernahme ein.
+
+---
+
+### c. Visual Novels zu Gründungsgesprächen
+
+- Nach der Einstiegsnovel stehen thematische Visual Novels zur Auswahl, die typische Situationen im Gründungskontext abbilden.
+- Nutzer\*innen führen Dialoge entlang von vordefinierten Gesprächsgraphen. Diskriminierende Aussagen sind markiert und werden im Anschluss analysiert.
+- Jede Novel behandelt spezifische Biases oder strukturelle Hürden (z. B. Investorengespräche, Banktermine, Beratungssituationen).
+
+---
+
+### d. Feedback und Reflexion
+
+- Nach dem Durchspielen erhalten die Nutzer\*innen ein Feedback, wie der von ihnen geführte Dialog interpretiert werden kann.
+- Dieses enthält Hinweise zu erlebten Diskriminierungsmustern, eine Analyse der Reaktionen der Spielerin sowie eine Einordnung in genderspezifische Kontexte.
+
+---
+
+```mermaid
+flowchart TD
+    A["Start der Anwendung\n(Nutzungsbedingungen & Datenschutz)"] --> 
+    B["Einstiegsnovel\n(Einführung & Zielsetzung)"] -->
+    C["Visual Novels zu Gründungsgesprächen\n(Biases, Dialoge, Szenen)"] -->
+    D["Feedback & Reflexion\n(Analyse & Einordnung)"]
+    D --> E["Ende / Neustart möglich"]
+```
+
+_Abb. 2.2.1: Ablauf des typischen Nutzungsszenarios_
+
+---
+
+## 2.3 Anwendungsfelder
+
+KITE kann in unterschiedlichen Kontexten eingesetzt werden:
+
+- **Gründerinnen und gründungsinteressierte Frauen**, die ihre Handlungsoptionen in diskriminierenden Situationen erweitern möchten.
+- **Multiplikator\*innen und Beratende** (z. B. Coaches, Gründer\*innenzentren, bga-Partner\*innen), die die Anwendung in Training und Beratung integrieren.
+- **Interessierte Personen**, die sich allgemein mit Gender Biases im Unternehmertum auseinandersetzen möchten.
+
+KITE bietet neben der Einstiegsnovel Dialoge an, mit denen die Spielerinnen folgende Situationen durchspielen können:
+
+- Büro anmieten
+- Eltern informieren
+- Honorar verhandeln
+- Interview abklären
+- Investor überzeugen
+- Kredit beantragen
+- Mit Notarin telefonieren
+
+---
+
+## 2.4 Abgrenzung und ethische Hinweise
+
+KITE ist kein psychologisches Beratungstool. Es dient dem **Erkennen, Einordnen und spielerischen Erproben** von Strategien, ersetzt jedoch nicht professionelle Beratung oder rechtliche Unterstützung.
+
+Für die Auswertung der Dialoge wird ein Large Language Model verwendet. Die dafür entwickelten Prompts sind wissenschaftlich dokumentiert und darauf ausgelegt, Halluzinationen zu minimieren und wertschätzendes, auf das tatsächliche Gespräch bezogenes Feedback zu geben (Reichert, Miftari, Herling & Marsden, 2024 [\[NM1\]](#a9-literatur); Marsden, Rothe-Wulf, Tang, Herling & Reichert, 2025 [\[NM2\]](#a9-literatur)).
+
+Die Anwendung speichert nur in sehr begrenztem Umfang Daten lokal im Browser (siehe Anlage „[Datenschutzerklärung](#a11-datenschutzerkl%C3%A4rung)“).
+
+- Eine externe Speicherung von Nutzungsdaten findet nicht statt, um die Privatsphäre der Nutzer\*innen bestmöglich zu schützen.
+
+---
+
+## 2.5 Systemvoraussetzungen
+
+- **Browser**: keine speziellen Anforderungen
+    - Hinweis: Für die Nutzung der **Vorlesefunktion** empfiehlt sich **Microsoft Edge** (bessere Sprachqualität).
+    - Von der Nutzung mit **Mozilla Firefox** wird abgeraten, da die Qualität der Vorlesestimme stark schwanken kann.
+- **Betriebssystem**: keine
+- **Hardware**: keine
+- **Netzwerk**: stabile Internetverbindung; Einschränkungen in restriktiven Netzwerken (z. B. Unternehmensfirewalls) möglich
+
+---
+
+## 2.6 Bezug zum Pilotprojekt
+
+KITE baut auf den Erfahrungen eines Vorgängerprojekts auf, das erste Prototypen interaktiver Dialoge zur Reflexion von Biases entwickelte. In der KITE-Anwendung wird dieser Ansatz technisch umgesetzt, inhaltlich erweitert und mit einer Analyse der kuratierten Dialoge per Large Language Model umgesetzt.
+
+---
+
+## 2.7 Barrierefreiheit
+
+KITE wurde so gestaltet, dass die Nutzung auch für Personen mit unterschiedlichen Bedürfnissen möglichst zugänglich ist. Neben einer klar strukturierten Benutzeroberfläche stehen verschiedene Einstellungsoptionen zur Verfügung:
+
+- **Vorlesefunktion** – Alle Dialoge können per Text-to-Speech automatisch vorgelesen werden.
+- **Audio-Einstellungen** – In-App-Sounds können aktiviert oder deaktiviert werden, um Störungen zu vermeiden oder eine stille Nutzung zu ermöglichen.
+- **Schriftgrößenanpassung** – Die Textgröße in den Dialogen kann individuell angepasst werden, um eine bessere Lesbarkeit zu gewährleisten.
+
+Diese Funktionen tragen dazu bei, die Zugänglichkeit für eine breitere Nutzer\*innengruppe sicherzustellen.
+
+---
+
+# 3. Nutzer\*innen-Dokumentation
+
+## 3.1 Erste Schritte
+
+Ziel der interaktiven App **KITE** ist es, Gründerinnen dabei zu unterstützen, resilienter mit diskriminierenden Erfahrungen im Gründungsprozess umzugehen.
+
+Dazu bietet die Anwendung verschiedene Szenarien in Form von **Visual Novels (VNs)**, die zentrale Stationen des Gründungsprozesses simulieren. Sie können frei entscheiden, welche **Novels** Sie in welcher Reihenfolge erkunden.
+
+Die Visual Novels bestehen aus animierten Dialogen, in denen Sie aus verschiedenen Antwortmöglichkeiten wählen können, um den Gesprächsverlauf aktiv zu beeinflussen.
+
+![Notarin](uploads/ce3761a11da8bb2caecc98d58e94af80/Notarin.png){width="45%"}
+
+---
+
+Nach jedem Dialog **wertet** eine **KI** Ihren Spielverlauf **aus**. Sie erhalten Feedback, das Ihr Gespräch reflektiert und aufzeigt, welche **Biases und Stereotypen** Gründerinnen häufig begegnen.
+
+![Feedback](uploads/8a0290d5fc636d8fa3da0f7caa607d41/Feedback_2.png){width="45%"}
+
+---
+
+Um mehr über diese Biases zu erfahren, können Sie die integrierte **Wissensbasis** nutzen.\
+Dort finden Sie weiterführende Informationen zu allen in der Anwendung auftretenden Biases – so lernen Sie, sie künftig schneller zu erkennen und angemessen darauf zu reagieren.
+
+![FoundersBubble_Wissensbasis](uploads/8d4078f20a54549fd84b028fa9351c3b/FoundersBubble_Wissensbasis.png){width="45%"}
+
+---
+
+### 3.1.1 Installation und Zugriff
+
+Für die Nutzung von **KITE** ist keine Installation notwendig, da die Anwendung **browserbasiert** ist.
+
+Sie benötigen lediglich ein **Endgerät (PC, Laptop, Tablet)** sowie eine **stabile Internetverbindung** (siehe [Systemvoraussetzungen](#25-systemvoraussetzungen)).
+
+Zugriff erfolgt direkt über den folgenden Link: **kite-app.de**
+
+Beim ersten Aufruf erscheint die **Startseite** mit den [Nutzungsbedingungen](#a12-nutzungsbedingungen) und der [Datenschutzerklärung](#a11-datenschutzerkl%C3%A4rung).
+
+Erst nach Ihrer Zustimmung können Sie die Anwendung verwenden.
+
+![MainMenu](uploads/7deb860fca85b9fe135e2e339e0c5b89/MainMenu.png){width="45%"}
+
+---
+
+### 3.1.2 Einstiegsnovel
+
+Beim ersten Start öffnet sich automatisch die **Einstiegsnovel**:
+
+![Einstiegsnovel](uploads/5280a8a887d186f08c5582bd62ce6bae/Einstiegsnovel.png){width="45%"}
+
+In dieser Einführung …
+
+- lernen Sie eine virtuelle Gesprächspartnerin kennen, die die Grundidee von KITE erklärt,
+- erfahren Sie, wie die Anwendung genutzt werden kann –
+    - als Gründerin mit eigenen Erfahrungen,
+    - als Multiplikatorin oder Beraterin,
+    - oder als interessierte Person, die Biases kennenlernen möchte.
+- und bekommen das Spielprinzip erklärt: Lernen durch kuratierte Dialoge mit anschließender Reflexion und Feedback.
+
+Die **Einstiegsnovel** vermittelt damit den inhaltlichen und methodischen Rahmen, bevor Sie zu den thematischen **Visual Novels** gelangen.
+
+---
+
+## 3.2 Navigation in der Anwendung
+
+Die Benutzeroberfläche ist übersichtlich aufgebaut und bietet:
+
+- eine klare Menüführung,
+- Zugriff auf alle **Novels**,
+- **Einstellungen** (z. B. Barrierefreiheit, Daten löschen),
+- sowie **Navigationsleisten** innerhalb der Szenen.
+
+:arrow_right: Eine detaillierte Beschreibung der Hauptfunktionen finden Sie in Abschnitt [3.3 Kernfunktionen](#33-kernfunktionen).
+
+---
+
+## 3.3 Kernfunktionen
+
+### 3.3.1 Novel auswählen
+
+Sie können verschiedene Wege nutzen, um eine **Visual Novel** zu finden, zu merken oder direkt zu starten.
+
+Innerhalb der **Founders Bubble** können Sie durch Wischen nach rechts oder links zwischen den verfügbaren **Novels** wechseln.
+
+![FoundersBubble](uploads/669aab87a2ff4e0d6448b79351f61f57/FoundersBubble.png){width="45%"}
+
+---
+
+Tippen Sie auf eine **Novel**, um eine kurze Inhaltsbeschreibung zu sehen.
+
+Von dort aus können Sie sie **direkt starten** oder **für später merken**.
+
+**Gemerkte Novels** erhalten ein Lesezeichen und sind im Menü unter **„Gemerkt“** abrufbar.
+
+![FoundersBubble_NovelAuswaehlen](uploads/2672a88c3ee85f30c8f097efdf9d1f29/FoundersBubble_NovelAuswaehlen.png){width="45%"}
+
+---
+
+Alternativ können Sie über das **Burgermenü** (oben links) eine vollständige Liste aller **Novels** anzeigen lassen.
+
+![BurgerMenu](uploads/69592988fb300fb1ab3934cb37f91e5e/BurgerMenu.png){width="45%"}
+
+---
+
+Unter dem Menüpunkt **„Gemerkt“** finden Sie alle gespeicherten **Novels** und können sie direkt starten.
+
+![GemerkteNovels_alleNovels](uploads/fb6dfc4b4da9811ba8dae35f0088a1e4/GemerkteNovels_alleNovels.png){width="45%"}
+
+---
+
+### 3.3.2 Novel spielen
+
+Nach Auswahl startet die **Novel** in der **PlayNovelScene**.
+
+Die Dialoge erscheinen im oberen Bildschirmbereich, während Hintergrundbilder und Charaktere die Szene visualisieren.
+
+![ElternNovel](uploads/883a82333edbfc7e9c2bdba602fd0732/ElternNovel.png){width="45%"}
+
+In einigen Szenen können Sie mit **interaktiven Elementen** spielen – etwa das Licht ein- oder ausschalten oder Animationen wie Dampf, Blasen oder sich bewegende Pflanzen aktivieren. Diese Details erhöhen die Immersion und unterstützen das erzählerische Erlebnis.
+
+| Licht | Kanne |
+|-------|-------|
+| ![ElternNovel_Licht](uploads/70ab3b5655ea936c840d3a3ecc464c7a/ElternNovel_Licht.png) | ![ElternNovel_Kanne](uploads/1f75923479eaa5227e71182886dde7a3/ElternNovel_Kanne.png) |
+
+An Entscheidungspunkten können Sie zwischen Antwortmöglichkeiten wählen, die den weiteren Verlauf der Geschichte beeinflussen.
+
+| Zu treffende Auswahl | Getroffene Auswahl |
+|----------------------|--------------------|
+| ![ElternNovel_Auswahl](uploads/c6c5c1d0d1757e49276dccfacb34545f/ElternNovel_Auswahl.png) | ![Eltern_Novel_GetroffeneAuswahl](uploads/bf04f9cf7753085ba05f55aa59ad6771/Eltern_Novel_GetroffeneAuswahl.png) |
+
+Beim Klick auf **„Zurück“** erscheint ein Menü mit folgenden Optionen:
+
+- **Weiterspielen**: Die **Novel** wird an derselben Stelle fortgesetzt.
+- **Pausieren**: Der Fortschritt wird gespeichert, um später fortzusetzen.
+- **Abbrechen**: Beendet die **Novel** ohne Feedback und kehrt zur **Founders Bubble** zurück.
+- **Abschließen**: Die **Novel** endet mit Feedback (nur in der Online-Version).
+
+| Zurück-Button | Gespeicherte Novel |
+|---------------|--------------------|
+| ![ZurueckButton](uploads/4739ed3f1aa6957e461a7afd06f39f38/ZurueckButton.png) | ![NovelFortsetzen](uploads/72fe103f67e72aa2fd3b39fc6709a9bc/NovelFortsetzen.png) |
+
+Nach Abschluss oder vorzeitigem Beenden mit Feedback öffnet sich automatisch die **FeedbackScene**.
+
+---
+
+### 3.3.3 Feedback erhalten
+
+Nach jeder abgeschlossenen **Novel** erhalten Sie ein **individuelles Feedback** zu Ihrem Gesprächsverlauf.
+
+Es hebt besondere Situationen hervor, bewertet Ihre Entscheidungen und zeigt alternative Handlungsoptionen auf.
+
+![Feedback_1](uploads/06e35286484f980ee0aa1975f2d4402a/Feedback_1.png){width="45%"}
+
+Feedback-Varianten
+
+1. **Online-Version (mit LLM-Anbindung)** In der Online-Version werden nach Abschluss der **Novel** die relevanten Spieldaten an ein **Language Model (LLM)** übermittelt. Dieses wertet die Daten anhand eines vordefinierten Prompts aus und generiert darauf basierend ein individuelles Feedback. Das Ergebnis wird an die Anwendung zurückgesendet und in der **FeedbackScene** angezeigt.
+2. **Standalone-Version (ohne LLM)** In der Standalone-Variante ist kein externer Server notwendig. Stattdessen wurde für jede existierende **Novel** und für alle möglichen Handlungsverläufe bereits im Vorfeld ein passendes Feedback erstellt – ebenfalls auf Grundlage des definierten Prompts. Nach Abschluss der **Novel** wird das entsprechende Feedback direkt aus den gespeicherten Daten abgerufen und angezeigt.
+
+![Feedback_2](uploads/50ff36a1fa459c17b2e78d4a9fdf3cab/Feedback_2.png){width="45%"}
+
+Nach der Feedbackanzeige gelangen Sie zurück zur **Founders Bubble**, um neue **Novels** auszuwählen.
+
+Alle erhaltenen Rückmeldungen **sind** zusätzlich im **Archiv** gespeichert.
+
+![ArchivFeedback](uploads/3d1cde0623191cc9022c807a0c97a627/ArchivFeedback.png){width="45%"}
+
+---
+
+### 3.3.4 Wissensbasis nutzen
+
+Um Erklärungen zu Biases einzusehen, klicken Sie in der **Founders Bubble** unten rechts den Button **„Wissen“**.
+
+![FoundersBubble_Wissensbasis](uploads/8d4078f20a54549fd84b028fa9351c3b/FoundersBubble_Wissensbasis.png){width="45%"}
+
+Dort finden Sie eine Übersicht aller Biases.
+
+![Wissensbasis_1](uploads/5302db40952f476745e6d4e8f7419fdb/Wissensbasis_1.png){width="45%"}
+
+Zu jedem Eintrag gibt es eine Vorschau und eine detaillierte Erklärung.
+
+| Vorschau | Detaillierte Erklärung |
+|----------|------------------------|
+| ![Wissensbasi_2](uploads/c08623e709d44a3662e47ecb3e2edd5d/Wissensbasi_2.png){width="85%"} | ![Wissensbasi_3](uploads/794b1ac5230cece1c0b68d7633b0bcb2/Wissensbasi_3.png) |
+
+---
+
+### 3.3.5 Anwendung zurücksetzen / Daten löschen
+
+KITE ist datensparsam konzipiert und speichert keine personenbezogenen Daten auf Servern.
+
+Alle Daten – Spielstände, Feedbacks, Favoriten – werden ausschließlich lokal im Browser gespeichert.
+
+Sie können sie jederzeit über den Button **„App zurücksetzen“** löschen.
+
+Löschvorgang:
+
+1. Öffnen Sie die **rechtlichen Informationen**.
+
+![FoundersBubble_Rechtliches](uploads/c236ef652d72da7b3fff30e7b12319ec/FoundersBubble_Rechtliches.png){width="45%"}
+
+2. Wählen Sie den Bereich **Datenschutz**.
+
+![Rechtliches_Datenschutz](uploads/c884557093e94967a104ad328ba30ad7/Rechtliches_Datenschutz.png){width="45%"}
+
+3. Klicken Sie auf **App zurücksetzen**.
+
+![Datenschutz_Zuruecksetzen](uploads/a233cc639237264e71ce4179fa5b81fd/Datenschutz_Zuruecksetzen.png){width="45%"}
+
+**Hinweis:** Gelöschte Daten können nicht wiederhergestellt werden.
+
+---
+
+### 3.3.6 Rechtliche Informationen
+
+Das **Paragrafensymbol** oben rechts führt zu den **Rechtlichen Informationen**.
+
+![FoundersBubble_Rechtliches](uploads/c236ef652d72da7b3fff30e7b12319ec/FoundersBubble_Rechtliches.png){width="45%"}
+
+Hier finden Sie die statischen Dokumente zur Anwendung:
+
+- **Impressum**
+- **Datenschutzerklärung**
+- **Nutzungsbedingungen**
+
+![Rechtliches](uploads/ac3b4888a3378c490be3c357f2d8c3ff/Rechtliches.png){width="45%"}
+
+> **Hinweis zur Datenlöschung:** Die Funktion **„App zurücksetzen“** zur vollständigen Löschung aller lokal gespeicherten Daten finden Sie im Bereich **Datenschutz**. Eine genaue Anleitung dazu finden Sie im vorherigen Abschnitt **3.3.5**.
+
+---
+
+## 3.4 Barrierefreiheit
+
+KITE wurde barrierearm gestaltet und bietet Funktionen zur individuellen Anpassung:
+
+- **Vorlesefunktion** (Text-to-Speech)
+- **Audioeinstellungen** (In-App-Sounds aktivieren/deaktivieren)
+- **Schriftgrößenanpassung**
+
+|  |  |
+|--|--|
+| ![Einstellungen_1](uploads/b2209699ddd2ea0559e455bda5d5168b/Einstellungen_1.png){width="95%"} | ![Einstellungen_2](uploads/414123a4117bcd8eb797294f984ad784/Einstellungen_2.png){width="95%"} |
+
+Diese Optionen finden Sie im [**Einstellungsmenü**](#37-einstellungen-anpassen).
+
+---
+
+## 3.5 Datenspeicherung
+
+- KITE speichert Daten ausschließlich lokal im **Browser-Cache**.
+- Es erfolgt **keine externe Speicherung oder Weitergabe**.
+- Nutzer\*innen können die App jederzeit **zurücksetzen**, um alle Daten zu löschen.
+
+---
+
+## 3.6 Häufige Probleme & Lösungen
+
+- **Keine In-App-Töne hörbar** → Überprüfen Sie, ob die App oder das Gerät stummgeschaltet ist.
+- **Dialoge werden nicht vorgelesen** → Aktivieren Sie die **Vorlesefunktion** in den **Einstellungen**.
+- TODO … _(weitere Probleme können ergänzt werden)_
+
+---
+
+## 3.7 Einstellungen anpassen
+
+![FoundersBubble_Einstellungen](uploads/69d768dc5fcf2633b93e21c46a9e0780/FoundersBubble_Einstellungen.png){width="45%"}
+
+Das Einstellungsmenü kann von fast allen Szenen aus geöffnet werden, indem oben rechts auf das **Zahnradsymbol** geklickt wird.
+
+---
+
+### 3.7.1 Audiooptionen
+
+![](uploads/60a1abf4ba2f4a3307f94b3c6994b341/grafik.png){width="25%"}
+
+In den Audiooptionen können Sie folgende Einstellungen vornehmen:
+
+- **Vorlesefunktion (Text-to-Speech)**\
+  Aktiviert oder deaktiviert die automatische Sprachausgabe der Texte.\
+  Diese Funktion nutzt die Sprachausgabe Ihres **Browsers** – die Qualität kann daher je nach Browser variieren.\
+  Für die beste Qualität empfehlen wir **Microsoft Edge**, von **Mozilla Firefox** wird abgeraten.
+
+  > **Hinweis:**\
+  > Da die Vorlesefunktion über den Browser läuft, kann ihre Lautstärke **nur über die Systemlautstärke** angepasst werden.
+- **Soundeffekte**\
+  Steuern die Lautstärke aller App-eigenen Sounds.\
+  Ziehe den Regler auf die gewünschte Position – beim Verstellen wird ein kurzer **Referenzton** abgespielt.
+
+---
+
+### 3.7.2 Schriftgröße anpassen
+
+![](uploads/9a340229cf32b3aa0cd5e2ae3a05b641/grafik.png){width="25%"}
+
+Unterhalb der Audiooptionen befindet sich der Bereich **„Schriftgröße“**.\
+Hier können Sie die Textgröße aller Texte (außer mancher Buttons oder Menüpunkte) verändern.
+
+1. Ziehe den **Regler** auf die gewünschte Position.
+2. Der **Beispieltext** darunter zeigt dir direkt, wie groß die Schrift angezeigt wird.
+3. Wenn Sie zufrieden sind, bestätigen Sie mit dem Button **„SCHRIFTGRÖSSE FESTLEGEN“**.
+
+> Diese Einstellung wirkt sich **sofort** auf alle Texte in der App aus.
+
+---
+
+# 4. Systemdokumentation (Betrieb & Wartung)
+
+## 4.0 Voraussetzungen & Installationen
+
+Bevor das Projekt geklont und in **Unity** geöffnet werden kann, müssen einige grundlegende Programme installiert sein. Dies betrifft insbesondere **Git** (für die Versionsverwaltung) und **Unity** (für die Ausführung und Weiterentwicklung der Anwendung).
+
+---
+
+### 4.0.1 Git installieren
+
+**Git** ist notwendig, um das **Repository** lokal zu klonen und Änderungen zu verwalten. Überprüfen Sie, ob Git bereits installiert ist:
+
+```bash
+git --version
+```
+
+Falls **Git** nicht installiert ist, [Git herunterladen und installieren](https://git-scm.com/downloads).\
+Eine detaillierte Installationsanleitung für verschiedene Betriebssysteme finden Sie in [**Anhang A.2**](#a2-entwicklungsumgebung-und-verwendete-tools).
+
+---
+
+### 4.0.2 Unity installieren
+
+Die Anwendung basiert auf **Unity**. Für den Betrieb und die Weiterentwicklung wird die Version `6000.2.7f2` empfohlen.
+
+**Vorgehen:**
+
+1. **Unity Hub herunterladen und installieren:**\
+   [Unity Hub Download](https://unity.com/download)
+2. **Unity Editor installieren:**\
+   Fügen Sie im **Unity Hub** die benötigte Version (`6000.2.7f2`) hinzu.
+3. **Module prüfen:**\
+   **WebGL Build Support** ist für das Deployment über den Browser erforderlich.
+
+---
+
+### 4.0.3 Weitere Tools (optional)
+
+Je nach Einsatzzweck können weitere Tools sinnvoll sein (z. B. **JetBrains Rider**, **Twinery** oder **PuTTY**).\
+Eine Übersicht sowie Installationshinweise finden Sie in [**Anhang A.2**](#a2-entwicklungsumgebung-und-verwendete-tools).
+
+---
+
+## 4.1 Systemkontext & Architektur
+
+### Level 1: System Context Diagram
+
+<table>
+<tr>
+<td>
+
+<h4>Default Version</h4>
+
+```plantuml
+
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title C4 Context Diagram – Kite
+
+Person(user, "User", "Plays interactive novels in a web browser")
+System(kite, "Kite", "Web application for playing novels and displaying feedback")
+System_Ext(llm, "LLM", "AI system for analyzing gameplay data and generating feedback")
+
+Rel(user, kite, " Plays novels")
+Rel(kite, llm, " Sends gameplay data")
+Rel(llm, kite, " Returns feedback")
+Rel(kite, user, " Displays feedback")
+
+@enduml
+```
+</td>
+<td>
+
+<h4>Standalone Version</h4>
+
+```plantuml
+
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title C4 Context Diagram – Kite
+
+Person(user, "User", "Plays interactive novels in a web browser")
+System(kite, "Kite", "Web application for playing novels and displaying feedback")
+
+Rel(user, kite, " Plays novels")
+Rel(kite, user, " Displays feedback")
+
+@enduml
+```
+</td>
+</tr>
+</table>
+
+---
+
+### Level 2: Container Diagram
+
+<table>
+<tr>
+<td>
+
+<h4>Default Version</h4>
+
+```plantuml
+
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title C4 Container Diagram – Kite
+
+Person(user, "User", "Plays interactive novels in a web browser")
+
+System_Boundary(kite, "Kite – Online (Unity WebGL via GitLab Pages)") {
+    Container(frontend, "Frontend", "Unity WebGL", "Runs in the browser via GitLab Pages. Provides the UI for playing and showing feedback.")
+    Container(backend, "Backend", "Server (API)", "Receives gameplay data from the frontend, communicates with the LLM, and returns feedback.")
+}
+
+Container_Ext(llm, "LLM", "LLM", "Analyzes gameplay data and generates dynamic feedback.")
+
+Rel_Down(user, frontend, "Uses web browser", "HTTPS")
+Rel_Up(frontend, user, "Displays feedback", "HTTPS")
+
+Rel_Down(frontend, backend, "Sends gameplay data", "HTTPS")
+Rel_Up(backend, frontend, "Returns feedback", "HTTPS")
+
+Rel_Down(backend, llm, "Requests feedback", "HTTPS")
+Rel_Up(llm, backend, "Returns feedback", "HTTPS")
+
+@enduml
+```
+</td>
+<td>
+
+<h4>Standalone Version</h4>
+
+```plantuml
+
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title C4 Container Diagram – Kite (with static feedback)
+
+Person(user, "User", "Plays interactive novels in a web browser")
+
+System_Boundary(kite, "Kite – Online (Unity WebGL via GitLab Pages)") {
+    Container(frontend, "Frontend", "Unity WebGL", "Runs in the browser via GitLab Pages. Provides the UI for playing and showing feedback.")
+    Container(backend, "Backend", "Server (API)", "Receives gameplay data from the frontend and searches for coresponding feedback in the Feedback File.")
+    Container(localFiles, "Feedback File", "Text / JSON", "Static feedback data stored in the WebGL build.")
+}
+
+' Beziehungen
+Rel_Down(user, frontend, "Uses web browser", "HTTPS")
+Rel_Up(frontend, user, "Displays feedback", "HTTPS")
+
+Rel_Down(frontend, backend, "Sends gameplay data", "HTTPS")
+Rel_Up(backend, frontend, "Returns feedback", "HTTPS")
+
+Rel_Down(backend, localFiles, "Loads static feedback from file")
+Rel_Up(localFiles, backend, "Provides pre-generated feedback")
+
+@enduml
+```
+</td>
+</tr>
+</table>
+
+---
+
+### Level 3: Component Diagram
+
+<h4>Core-Spielablauf</h4>
+
+```plantuml
+
+@startuml Core-GameFlow
+scale 0.75
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+Container(webApp, "WebApp", "Unity WebGL", "For playing interactive novels")
+
+Component(mainMenuScene, "MainMenuScene", "Unity Scene", "Start with acceptance of Privacy Policy & Terms")
+Component(playNovelIntro, "PlayNovelScene", "Unity Scene", "Intro novel only")
+Component(foundersBubbleScene, "FoundersBubbleScene", "Unity Scene", "Central navigation hub")
+Component(playInstructionScene, "PlayInstructionScene", "Unity Scene", "Provides basic information about the app and the gameplay; only gets displayed when 'Mehr zu KITE' is clicked")
+Component(playNovelRegular, "PlayNovelScene", "Unity Scene", "Regular novels")
+Component(feedbackScene, "FeedbackScene", "Unity Scene", "Sends gameplay/playthrough to an LLM and provides its feedback, or delivers its own feedback (standalone version)")
+Component(knowledgeScene, "KnowledgeScene", "Unity Scene", "Bias list & explanations")
+
+Rel(webApp, mainMenuScene, "Starts")
+Rel(mainMenuScene, playNovelIntro, "Intro Novel")
+Rel_R(playNovelIntro, foundersBubbleScene, "Go to Navigation")
+
+Rel(foundersBubbleScene, playInstructionScene, "Play Introduction")
+Rel(playInstructionScene, playNovelIntro, "Intro Novel")
+Rel(playInstructionScene, foundersBubbleScene, "Return to Novel Selection")
+Rel(playInstructionScene, knowledgeScene, "Open Knowledge Base")
+
+Rel_R(foundersBubbleScene, playNovelRegular, "Start Regular Novel")
+Rel(playNovelRegular, feedbackScene, "Shows Feedback")
+Rel(feedbackScene, foundersBubbleScene, "Back to Navigation")
+
+@enduml
+```
+
+---
+
+<h4>Header-bezogene Komponenten und Beziehungen</h4>
+
+```plantuml
+
+@startuml
+scale 0.75
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+' --- Horizontale Anordnung ---
+left to right direction
+
+' --- Gameplay Scenes Layer ---
+package "Gameplay Scenes" {
+    Component(playNovelScene, "PlayNovelScene", "Unity Scene", "Used for Intro & Regular Novels")
+    Component(playInstructionScene, "PlayInstructionScene", "Unity Scene", "Introduction to Visual Novels")
+    Component(feedbackScene, "FeedbackScene", "Unity Scene", "Shows feedback after regular novels")
+    Component(foundersBubbleScene, "FoundersBubbleScene", "Unity Scene", "Central navigation to Novels, Archive, Bookmarked Novels, Important Links & Knowledge")
+    Component(novelHistoryScene, "NovelHistoryScene", "Unity Scene", "Archive of past novels and feedback")
+    Component(bookmarkedNovelsScene, "BookmarkedNovelsScene", "Unity Scene", "Bookmarked Novels")
+    Component(resourcesScene, "ResourcesScene", "Unity Scene", "Important external links")
+    Component(knowledgeScene, "KnowledgeScene", "Unity Scene", "Bias list & explanations")
+}
+
+' --- Header Layer ---
+package "Header Navigation" {
+    Component(headerAccess, "Header Navigation", "UI Access", "Access to Settings & Legal Information")
+
+    Component(settingsScene, "SettingsScene", "Unity Scene", "Audio & Text options")
+
+    package "Legal" {
+        Component(legalInformationScene, "LegalInformationScene", "Unity Scene", "Imprint, Privacy Policy, Terms of Use")
+        Component(legalNoticeScene, "LegalNoticeScene", "Unity Scene", "Imprint")
+        Component(privacyPolicyScene, "PrivacyPolicyScene", "Unity Scene", "Privacy Policy")
+        Component(termsOfUseScene, "TermsOfUseScene", "Unity Scene", "Terms of Use")
+    }
+}
+
+' --- Relationships: Gameplay -> Header ---
+playNovelScene --> headerAccess : "Opens Header"
+playInstructionScene --> headerAccess : "Opens Header"
+feedbackScene --> headerAccess : "Opens Header"
+foundersBubbleScene --> headerAccess : "Opens Header"
+novelHistoryScene --> headerAccess : "Opens Header"
+bookmarkedNovelsScene --> headerAccess : "Opens Header"
+resourcesScene --> headerAccess : "Opens Header"
+knowledgeScene --> headerAccess : "Opens Header"
+
+' --- Relationships: Header -> Header Pages ---
+headerAccess --> settingsScene : "Access"
+headerAccess --> legalInformationScene : "Access"
+legalInformationScene --> legalNoticeScene : "Links to"
+legalInformationScene --> privacyPolicyScene : "Links to"
+legalInformationScene --> termsOfUseScene : "Links to"
+
+@enduml
+```
+
+---
+
+<h4>Footer-bezogene Komponenten und Beziehungen</h4>
+
+```plantuml
+
+@startuml Footer-related Components and Relationships
+scale 0.75
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+' Entry scene with access to Footer
+Component(foundersBubbleScene, "FoundersBubbleScene", "Unity Scene")
+
+' Footer access point
+Component(footerAccess, "Footer Navigation", "UI Access", "Access to Archive, Knowledge, Links, Bookmarked Novels")
+
+' Footer components
+package "Footer" {
+  Component(novelHistoryScene, "NovelHistoryScene", "Unity Scene", "Archieve of past novel playthroughs")
+  Component(bookmarkedNovelsScene, "BookmarkedNovelsScene", "Unity Scene", "Bookmarked Novels")
+  Component(resourcesScene, "ResourcesScene", "Unity Scene", "Important external links")
+  Component(knowledgeScene, "KnowledgeScene", "Unity Scene", "Bias list & explanations")
+}
+
+' Relationships
+Rel(foundersBubbleScene, footerAccess, "Opens Footer")
+
+Rel(footerAccess, novelHistoryScene, "Access")
+Rel(footerAccess, bookmarkedNovelsScene, "Access")
+Rel(footerAccess, resourcesScene, "Access")
+Rel(footerAccess, knowledgeScene, "Access")
+
+@enduml
+```
+
+---
+
+## 4.2 Repositories klonen
+
+### 4.2.1 Übersicht der Repositories
+
+Im Rahmen des Projekts werden drei zentrale Git-Repositories verwendet.\
+Sie trennen die Bereiche **Frontend (Unity-Anwendung)**, **Backend (Server)** und **Web-Deployment (GitLab Pages)**, um eine klare Verantwortungsstruktur und einfaches Deployment zu gewährleisten.
+
+| Repository | Zweck | Hauptinhalt | Sprache / Framework | Hinweise |
+|------------|-------|-------------|---------------------|----------|
+| **Kite2** | Hauptprojekt der Anwendung (Unity-App) | Unity-Szenen, C#-Skripte, Assets | Unity / C# | Wird lokal in Unity Hub geöffnet und im WebGL-Modus ausgeführt. Siehe [Kapitel 4.3 In Unity öffnen](#43-in-unity-%C3%B6ffnen). |
+| **Kite2Server** | Backend-Server für die Anwendung | Spring Boot-Projekt, API-Endpunkte, Datenbankanbindung (PostgreSQL) | Java / Spring Boot | Enthält Logik zur Verarbeitung der Anfragen aus der App. Siehe [Kapitel 4.4 Herunterladen und in Betrieb nehmen des Backends](#44-herunterladen-und-in-betrieb-nehmen-des-backends). |
+| **Kite2Web** | Statische Website für Deployment über GitLab Pages | HTML, CSS, `index.html`, Konfigurationsdateien | HTML / JavaScript | Dient zur Veröffentlichung der WebGL-Builds. Siehe [Kapitel 4.6 Kite Webanwendung Deployment via GitLab Pages](#46-deployment-der-kite-webanwendung). |
+
+> **Hinweis:**\
+> Alle Repositories können mit den jeweiligen Zugriffsrechten über HTTPS oder SSH geklont werden.\
+> Details zum Klonen siehe [Anlage A.1 Repository klonen](#a1-repository-klonen).
+
+---
+
+## 4.3 In Unity öffnen
+
+![Unity Hub](uploads/49c33cbeb203c87bcc9681497945deaa/Unity_Hub.png){width="50%"}
+
+Um das geklonte **Repository** als **Unity**-Projekt starten zu können, gehen Sie wie folgt vor:
+
+### 4.3.1 Unity Hub starten
+
+1. **Öffnen Sie** den **Unity Hub** auf Ihrem Computer.
+2. **Stellen Sie** sicher, dass die richtige **Unity-Version** installiert ist (für **Kite**: `6000.2.7f2`). _Falls diese Version fehlt, können Sie sie über den Unity Hub unter **„Installs“** nachinstallieren._
+
+---
+
+### 4.3.2 Projekt hinzufügen
+
+1. Klicken Sie im **Unity Hub** auf **„Add“**.
+2. **Navigieren Sie** zu dem Ordner, in den Sie das Repository geklont haben. → Dort sollte sich der Unterordner `ProjectSettings` befinden – daran erkennt **Unity**, dass es sich um ein gültiges Projekt handelt.
+3. **Wählen Sie** den Projektordner aus und **bestätigen Sie**.
+
+---
+
+### 4.3.3 Projekt öffnen
+
+1. Das Projekt erscheint nun in Ihrer Projektliste im **Unity Hub**.
+2. **Klicken Sie** auf den Projektnamen, um es zu öffnen.
+3. **Unity** importiert beim ersten Start alle **Assets**. Dieser Vorgang kann je nach Rechnerleistung einige Minuten dauern.
+
+---
+
+### 4.3.4 Erste Überprüfung
+
+![Unity](uploads/3f8b1d0dbed84e332861a1f2c10a13d0/Unity.png){width="50%"}
+
+Nach dem Öffnen sollten Sie einige Grundeinstellungen überprüfen, um sicherzustellen, dass das Projekt korrekt geladen wurde und lauffähig ist:
+
+1. **Szene prüfen:**
+    - Öffnen Sie im **Project-Fenster** den Ordner `Assets/_Scenes/MainMenu/` und doppelklicken Sie auf die **MainMenuScene**.
+
+      > Nur in dieser Szene funktioniert der **Play Mode** korrekt.\
+      > Wird eine andere Szene geöffnet, startet die Anwendung nicht richtig.
+2. **Target Platform kontrollieren:**
+    - Menü: `File > Build Profiles > WebDeployment` auswählen
+    - Falls nötig, auf **„Switch Platform“** klicken, um WebGL zu aktivieren.
+3. **Konsolenmeldungen prüfen:**
+    - Öffnen Sie das **Console-Fenster** (`Window > General > Console`).
+    - Es dürfen **keine roten Fehlermeldungen** angezeigt werden.
+4. **Game View konfigurieren:**
+    - Öffnen Sie das **Game-Fenster** (`Window > General > Game`).
+    - Oben in der Leiste von „Game“ auf **Simulator** umstellen.
+    - Als **Device** z. B. _Samsung Galaxy Note20 Ultra 5G_ auswählen.
+
+      > Damit wird die Darstellung an gängige Smartphone-Auflösungen angepasst.
+5. **Testlauf durchführen:**
+    - Starten Sie das Projekt über den **Play-Button** in der oberen Menüleiste.
+    - Prüfen Sie, ob das Hauptmenü korrekt geladen und bedienbar ist.
+
+---
+
+**Ergebnis:**\
+Das Projekt ist nun erfolgreich in **Unity** geöffnet, richtig konfiguriert und kann im **Play Mode** getestet oder für den **WebGL-Build** vorbereitet werden.
+
+---
+
+## 4.4 Herunterladen und in Betrieb nehmen des Backends
+
+Dieses Kapitel beschreibt den **Betrieb des Backends auf einem Linux-Server**, inkl. Download des **Repositories**, **IDE**-Empfehlungen (**IntelliJ** + **Maven**), **Server**-Vorbereitung, **Build** (**JAR**), Konfiguration, **Deployment**, Betrieb (**systemd**) sowie den Einsatz von **PuTTY** und **FileZilla** zur Verwaltung.
+
+---
+
+### 4.4.1 Überblick
+
+- **Technologien**: Java 17, **Spring Boot**, **Maven** (Wrapper vorhanden), **PostgreSQL**
+- **Artefakt**: `Kite2Server.jar` (unter `target/`)
+- **Konfiguration**: per `application.yml` und/oder Umgebungsvariablen / `.env`
+- **Zielsystem**: Linux-Server mit **systemd**
+
+---
+
+### 4.4.2 Voraussetzungen
+
+- Linux-Server mit **Shell**-Zugriff
+- **OpenJDK 17** (oder kompatibel)
+- **PostgreSQL**-Datenbank (lokal oder extern)
+- (Optional) **Maven** lokal – **oder Maven Wrapper** `./mvnw`
+- **OpenAI-API-Schlüssel** (`OPENAI_API_KEY`) und ggf. weitere Parameter (`OPENAI_MODEL`, `OPENAI_TEMPERATURE`, `OPENAI_MAX_TOKENS`)
+- (Optional) **Basic-Auth** via `API_USERNAME` / `API_PASSWORD`
+- **Empfohlen: SSH-Schlüsselbasierte Anmeldung** – erzeugen mit **PuTTYgen**, siehe [**4.4.9**](#449-ssh-zugriff--dateiverwaltung-putty--filezilla)
+
+---
+
+### 4.4.3 Repository herunterladen
+
+Das benötigte **Repository** wird heruntergeladen (geklont), um lokal mit dem Projekt arbeiten zu können. Die detaillierte Anleitung zum Klonen (URL kopieren, **HTTPS / SSH**, **Terminalbefehle**) finden Sie in der [Anlage A.1 Repository klonen](#a1-repository-klonen).
+
+Nach dem erfolgreichen Klonen steht das **Repository** lokal zur Verfügung und kann für die folgenden Konfigurations- und **Deployment**-Schritte verwendet werden.
+
+---
+
+### 4.4.4 IDE-Empfehlung: IntelliJ IDEA mit Maven
+
+**IntelliJ IDEA** bietet eine sehr gute Integration für **Spring Boot** und **Maven**:
+- Automatische Erkennung von Maven-Projekten und dem Maven-Wrapper
+- Komfortable **Run/Debug-Konfigurationen** für Spring Boot
+- Umfangreiche Unterstützung für **Refactoring**, **Code-Analyse** und **Debugging** in Java
+- Eingebautes Spring-Tooling (z. B. Anzeige von Bean-Beziehungen, Konfigurationen etc.)
+
+Diese Dokumentation zeigt:
+1. wie ein neues Spring-Boot-Projekt mit Maven in IntelliJ angelegt wird
+2. wie ein bestehendes Spring-Boot-Maven-Projekt das erste Mal in IntelliJ geöffnet wird
+
+<h4>Teil A: Neues Spring-Boot-Projekt mit Maven in IntelliJ anlegen</h4>
+
+**Voraussetzungen:**
+- Installierte **Java Development Kit (JDK)** Version **17**
+- Installiertes **IntelliJ IDEA** (Community Edition reicht: https://www.jetbrains.com/idea/)
+- **Internetzugang** (für das erste Laden der Maven-Dependencies)
+
+**1. Neues Projekt mit Spring Initializr in IntelliJ erstellen**
+
+> Hinweis: Wir gehen hier von der **kostenlosen Community-Edition** von IntelliJ aus.  
+> Dort ist der eingebaute Spring-Initializr-Wizard eingeschränkt, daher wird der **Web-Generator** unter https://start.spring.io/ verwendet.
+
+1. Browser öffnen und **https://start.spring.io/** aufrufen.
+2. Basis-Einstellungen setzen:
+    - **Project**: `Maven`
+    - **Language**: `Java`
+    - **Spring Boot**: eine aktuelle, stabile Version (z. B. `3.x.x`)
+    - **Project Metadata**:
+        - **Group**: z. B. `com.example`
+        - **Artifact**: z. B. `demo`
+        - **Name**: z. B. `demo`
+    - **Packaging**: `Jar`
+    - **Java**: `17`
+3. Benötigte Spring-Boot-Dependencies auswählen (Button **ADD DEPENDENCIES**):
+    - `spring-boot-starter-actuator` für Monitoring und Metriken.
+    - `spring-boot-starter-data-jpa` für JPA-/Hibernate-Integration.
+    - `spring-boot-starter-security` für Sicherheits- und Authentifizierungsfunktionen.
+    - `spring-boot-starter-web` für REST-/Web-Anwendungen (Spring MVC und eingebetteter Server).
+4. Auf **GENERATE** klicken. Es wird ein ZIP-Archiv heruntergeladen.
+5. Das ZIP-Archiv lokal entpacken:
+    - z. B. nach `C:\dev\demo` (Windows) oder `~/dev/demo` (Linux/macOS).
+    - Im entpackten Ordner liegt u. a. eine `pom.xml`.
+6. In IntelliJ IDEA **Open** auswählen und den entpackten Projektordner öffnen.
+7. IntelliJ erkennt das Projekt als **Maven-Projekt** und importiert es. Gfs. auf **Import** klicken.
+
+**2. Projektstruktur verstehen**
+
+Nach dem Erstellen des Projekts sollte ungefähr folgende Struktur vorhanden sein:
+- `pom.xml`
+- `mvnw` / `mvnw.cmd`
+- `src/main/java`
+- `src/main/resources`
+- `src/test/java`
+
+Wichtige Dateien:
+- **`pom.xml`**: zentrale Maven-Konfiguration
+- **`src/main/java`**: Java-Code, inkl. der Main-Klasse mit `@SpringBootApplication`
+- **`src/main/resources/application.properties`** oder `application.yml`: Konfiguration von Spring Boot (z. B. Port, DB-URL usw.)
+
+**3. Einmalige Projekteinstellungen vornehmen**
+
+1. **Project SDK setzen**:
+    - Menü: `File → Project Structure → Project`
+    - „Project SDK“ und „Project language level“ auf **17** setzen.
+2. **Maven-Integration prüfen**:
+    - Im „**Maven**“-Tool-Window (rechts) sollte das Projekt sichtbar sein.
+    - **Maven Wrapper verwenden (empfohlen)**: IntelliJ sollte den im Projekt vorhandenen Wrapper (`mvnw`) automatisch nutzen.
+    - Optional: Maven-Import manuell über das „Refresh“-Symbol anstoßen.
+
+**4. Projekt das erste Mal bauen (Maven-Build)**
+
+Um sicherzustellen, dass alles korrekt eingerichtet ist:
+1.  Im Maven-Tool-Window unter **Lifecycle** die Goals `clean` und danach `package` ausführen.
+2.  Maven löscht alte Artefakte, kompiliert den Code, führt Tests aus und erstellt das JAR-File im `target`-Verzeichnis.
+
+**5. Spring-Boot-Run-Konfiguration anlegen**
+
+1. Eine Main-Klasse mit der Annotation `@SpringBootApplication` muss vorhanden sein.
+2. Menü: `Run → Edit Configurations`
+3. Auf das **„+“**-Symbol klicken und **„Spring Boot“** auswählen.
+4. Konfiguration benennen und die Main-Klasse auswählen.
+5. Oben rechts die neue Konfiguration auswählen und auf den **Run-Button** (grüner Pfeil) klicken.
+
+Wenn alles korrekt ist, sollte im Run-Console-Output zu sehen sein, wie Spring Boot startet und z. B. auf Port `8080` lauscht.  
+Die Anwendung kann dann z. B. unter `http://localhost:8080` im Browser getestet werden (sofern ein Web-Endpoint definiert ist).
+
+<h4>Teil B: Bestehendes Spring-Boot-Projekt mit Maven erstmals in IntelliJ öffnen</h4>
+
+**1. Projektquellcode bereitstellen**
+
+Klonen Sie das Projekt wie oben beschrieben. Im Root-Ordner muss eine **`pom.xml`** liegen.
+
+**2. Projekt in IntelliJ öffnen**
+
+1. IntelliJ starten und „**Open**“ auswählen.
+3. Den Projektordner auswählen.
+3.  IntelliJ sollte das Projekt als Maven-Projekt erkennen und importieren. Falls nicht, rechtsklicken Sie auf die `pom.xml` → „**Add as Maven Project**“.
+
+**3. JDK-Version und Maven-Konfiguration prüfen**
+
+1.  **Project SDK einstellen**: Unter `File → Project Structure → Project` das SDK und Language Level auf **17** setzen.
+2.  **Maven-Konfiguration prüfen**: Im Maven-Tool-Window auf „**Reload All Maven Projects**“ klicken, um sicherzugehen, dass alle Abhängigkeiten korrekt geladen sind.
+
+**4. Spring-Boot-Run-Konfiguration für ein bestehendes Projekt anlegen**
+
+1.  Im Project-View die Hauptklasse suchen (in diesem Projekt: `Kite2ServerApplication` unter `src/main/java/com/hhn/kite2server`).
+2.  Eine neue **Spring Boot** Run-Konfiguration erstellen (`Run → Edit Configurations → +`).
+3.  Einen Namen vergeben und die gefundene Main-Klasse sowie das zugehörige Modul auswählen.
+4.  Die Konfiguration starten.
+
+Wenn die Anwendung fehlerfrei startet, erscheint im Log u. a. eine Zeile, die anzeigt, dass der Tomcat-Server auf einem bestimmten Port lauscht, z. B. `8080`.  
+Über diesen Port kann die Anwendung im Browser oder per API-Client aufgerufen werden.
+
+<h4>Teil C: Typische Probleme und Lösungen</h4>
+
+- **Falsches JDK / kein JDK gesetzt**
+  - **Symptome:**
+    - Rote Fehler in fast allen Klassen
+    - Build schlägt fehl
+    - Meldungen wie „No JDK specified“
+  -   **Lösung**: Unter `File → Project Structure → Project` das SDK und Language Level auf **17** setzen.
+- **Maven-Dependencies werden nicht gefunden**
+  - **Symptome:**
+    - Klassen aus Dependencies (z. B. `org.springframework.*`) sind rot markiert.
+  - **Lösung**: Im Maven-Tool-Window auf „**Reload All Maven Projects**“ klicken oder `mvn clean package` im Terminal ausführen.
+- **Spring-Boot-Run-Konfiguration startet nicht**
+  - **Symptome:**
+    - „No main class specified“
+    - „Main class not found“
+  - **Lösung**: Sicherstellen, dass in der Run-Konfiguration die korrekte Main-Klasse und das korrekte Modul ausgewählt sind.
+- **Port bereits belegt**
+  - **Symptom:**
+    - Beim Starten Fehlermeldung, dass der Port (z. B. `8080`) bereits in Verwendung ist.
+  - **Lösung**: Den anderen Service auf diesem Port stoppen oder den Port in `application.yml` ändern (z.B. `server.port=8081`).
+
+---
+
+### 4.4.5 Linux-Server vorbereiten (Spring Boot + PostgreSQL)
+
+> Beispielhaft für **Debian/Ubuntu**. Für andere Distributionen die passenden Paketnamen/Kommandos verwenden.  
+> Alle Befehle werden mit einem Benutzer ausgeführt, der `sudo`-Rechte hat.
+
+---
+
+**1. System aktualisieren & Grundpakete installieren**
+
+Bevor Java, PostgreSQL und die Anwendung installiert werden, sollte das System auf einem aktuellen Stand sein und einige Basis-Werkzeuge installiert werden.
+
+```bash
+sudo apt update
+sudo apt upgrade -y
+sudo apt install -y curl unzip
+```
+
+Erläuterung der Befehle:
+
+- `sudo apt update`: Lädt die aktuelle Paketliste von den Paketquellen.  
+- `sudo apt upgrade -y`: Installiert alle verfügbaren Updates für bereits installierte Pakete. / 
+  Die Option `-y` bestätigt alle Rückfragen automatisch mit „Ja“, damit der Befehl ohne Nachfragen durchläuft.
+- `sudo apt install -y curl unzip`: Installiert **curl** (für Downloads/API-Tests) und **unzip** (zum Entpacken von ZIP-Archiven).
+
+---
+
+**2. Java 17 installieren**
+
+Die Spring-Boot-Anwendung wird mit **Java 17** betrieben, daher muss ein passendes JDK installiert sein.
+
+```bash
+sudo apt install -y openjdk-17-jdk
+java -version
+```
+
+Erläuterung der Befehle:
+
+- `sudo apt install -y openjdk-17-jdk`: Installiert das OpenJDK 17 (Java Development Kit).
+- `java -version`: Prüft, ob die Installation korrekt war. Die Ausgabe sollte `openjdk version "17..."` anzeigen.  
+
+---
+
+**3. PostgreSQL installieren und einrichten**
+
+Als Datenbank kommt **PostgreSQL** zum Einsatz. 
+
+**Installation des Datenbankservers:**
+```bash
+sudo apt install -y postgresql postgresql-contrib
+sudo systemctl enable --now postgresql
+```
+
+Erläuterung der Befehle:
+
+- `sudo apt install -y postgresql postgresql-contrib`: Installiert den PostgreSQL-Server und zusätzliche Erweiterungen (`contrib`).
+- `sudo systemctl enable --now postgresql`: Startet den Dienst sofort und sorgt dafür, dass er bei jedem Systemstart automatisch gestartet wird.
+
+**Datenbank & Benutzer anlegen:**
+Als Nächstes wird ein eigener Datenbankbenutzer und eine Datenbank für die Anwendung angelegt. Wechseln Sie dazu in die PostgreSQL-Konsole:
+```bash
+sudo -u postgres psql
+```
+
+- `sudo -u postgres psql`: Startet die interaktive PostgreSQL-Konsole (`psql`) als Benutzer **postgres** (Standard-Admin-Benutzer von PostgreSQL).
+
+Führen Sie in der `psql`-Konsole die folgenden SQL-Befehle aus. **Ersetzen Sie `GEHEIMES_PASSWORT` durch ein sicheres, starkes Passwort.**
+
+```sql
+CREATE USER kite WITH PASSWORD 'GEHEIMES_PASSWORT' LOGIN;
+CREATE DATABASE kite OWNER kite ENCODING 'UTF8';
+GRANT ALL PRIVILEGES ON DATABASE kite TO kite;
+\q
+```
+
+Erläuterung der SQL-Befehle:
+
+- `CREATE USER kite WITH PASSWORD 'GEHEIMES_PASSWORT' LOGIN;`: Legt einen neuen PostgreSQL-Benutzer mit dem Namen `kite` an und einem Passwort an.
+- `CREATE DATABASE kite OWNER kite ENCODING 'UTF8';`: Erstellt eine neue Datenbank namens `kite`, weist sie dem Benutzer `kite` als Eigentümer zu und legt die Zeichenkodierung auf UTF-8 fest, was für internationale Anwendungen empfohlen wird.
+- `GRANT ALL PRIVILEGES ON DATABASE kite TO kite;`: Stellt sicher, dass der Benutzer `kite` alle Rechte auf der Datenbank `kite` besitzt.
+- `\q`: Beendet die `psql`-Konsole und kehrt zur Shell zurück.
+
+**Verbindung aus der Anwendung**
+
+Die Spring-Boot-Anwendung verbindet sich später typischerweise mit der URL `jdbc:postgresql://localhost:5432/kite`.
+- `localhost`: Verbindung von derselben Maschine (dem Server) aus.
+- `5432`: Standard-Port von PostgreSQL.
+- `kite`: Name der Datenbank, die oben angelegt wurde.
+
+Die passenden Zugangsdaten in `application.yml` könnten z. B. so aussehen (Beispiel):
+
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/kite
+spring.datasource.username=kite
+spring.datasource.password=GEHEIMES_PASSWORT
+```
+
+---
+
+### 4.4.6 Build (JAR) mittels IntelliJ erstellen
+
+1. **Maven Tool Window** → _Lifecycle_ → **clean** → **package**
+2. Das **Artefakt** entsteht unter: `target/Kite2Server.jar`
+
+Die .jar muss jedes Mal neu gebuildet werden, wenn sich etwas am Code geändert hat.
+
+---
+
+### 4.4.7 Konfigurationsdateien erstellen (Server)
+
+> **Ziel:** Konfiguration (insbesondere Passwörter / API-Keys) von der Anwendung trennen und **nicht** ins JAR packen. Stattdessen liegen Konfigurationsdateien neben dem JAR und Werte können per **Umgebungsvariablen** überschrieben werden.
+
+---
+
+**1. Anwendungskonfiguration: <code>/opt/kite2server/application.yml</code>**
+
+**Datei erstellen**
+
+1. Erstellen Sie das Verzeichnis (falls noch nicht vorhanden):
+
+```bash
+sudo mkdir -p /opt/kite2server
+```
+
+2. Erstellen Sie die Datei `application.yml` mit einem Editor (z. B. `nano`):
+
+```bash
+sudo nano /opt/kite2server/application.yml
+```
+
+3. Fügen Sie folgenden Inhalt ein:
+
+```yaml
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/kite}
+    username: ${SPRING_DATASOURCE_USERNAME:kite}
+    password: ${SPRING_DATASOURCE_PASSWORD:changeme}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+# OpenAI / App-spezifisch
+openai:
+  model: ${OPENAI_MODEL:gpt-4o}
+  temperature: ${OPENAI_TEMPERATURE:0.5}
+  max-tokens: ${OPENAI_MAX_TOKENS:2000}
+```
+
+4. Datei speichern und Editor schließen (in `nano`: `Strg+O`, Enter, `Strg+X`).
+
+**Erklärung der Inhalte von <code>application.yml</code>**
+
+- `server.port`:
+  - Die Anwendung läuft auf **Port 8080**.
+  - Wenn auf demselben Server etwas anderes Port 8080 nutzt (oder ein Reverse-Proxy eingesetzt wird), kann dieser Wert angepasst werden, z. B. `8081`.
+- `spring.datasource.*`: Definiert die Datenbankverbindung. Die Syntax `${ENV_NAME:default}` bedeutet: Wenn die Umgebungsvariable `ENV_NAME` gesetzt ist, wird dieser Wert verwendet, ansonsten der `default`-Wert.
+- `jpa.hibernate.*`: Konfiguriert Hibernate, das Werkzeug für die Datenbank-Interaktion. `ddl-auto: update` sorgt dafür, dass die Tabellenstruktur automatisch an das Datenmodell angepasst wird.
+- `openai.*`: Einstellungen für den Zugriff auf OpenAI-API. Die eigentlichen Secrets (wie der API-Key) werden nicht hier, sondern in der .env-Datei hinterlegt.
+
+---
+
+**2. Umgebungsvariablen-Datei: <code>/opt/kite2server/kite2server.env</code>**
+
+Diese Datei enthält alle **sensiblen Werte** (Datenbank-Passwort, API-Key, etc.) und wird später vom `systemd`-Dienst eingelesen.
+
+**Datei erstellen**
+
+1. Datei mit einem Editor anlegen:
+
+```bash
+sudo nano /opt/kite2server/kite2server.env
+```
+
+2. Folgenden Inhalt einfügen und die **Platzhalter anpassen**:
+
+```bash
+# --- Datenbank ---
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/kite
+SPRING_DATASOURCE_USERNAME=kite
+SPRING_DATASOURCE_PASSWORD=GEHEIMES_PASSWORT
+
+# --- OpenAI ---
+OPENAI_API_KEY=Ihr_key_beginnend_mit_sk
+OPENAI_MODEL=gpt-4o
+OPENAI_TEMPERATURE=0.5
+OPENAI_MAX_TOKENS=2000
+
+# --- Security Layer ---
+API_USERNAME=admin
+API_PASSWORD=sehrGeheim
+```
+
+3. Datei speichern und Editor schließen.
+
+**Erklärung der Inhalte:**
+- `SPRING_DATASOURCE_PASSWORD`: Muss das **geheime Passwort** sein, das Sie bei der PostgreSQL-Einrichtung vergeben haben.
+- `OPENAI_API_KEY`: Ihr persönlicher API-Key von OpenAI. **Niemals** in Git oder öffentliche Dokumentationen einchecken!
+
+---
+
+**3. Dateirechte einschränken**
+
+Zum Schutz der Secrets (API-Keys, Passwörter) sollten die Konfigurationsdateien nur für den technischen Benutzer lesbar sein, unter dem der Dienst läuft (hier beispielhaft `kite`).
+
+```bash
+sudo chown kite:kite /opt/kite2server/kite2server.env /opt/kite2server/application.yml
+sudo chmod 640 /opt/kite2server/kite2server.env
+```
+
+- `sudo chown kite:kite ...`
+    - Setzt den Besitzer der Dateien auf Benutzer `kite` und Gruppe `kite`.
+    - Damit hat der Service-Benutzer volle Kontrolle über seine Konfiguration.
+- `sudo chmod 640 /opt/kite2server/kite2server.env`
+    - Rechte `640` bedeuten:
+        - Besitzer (`kite`): lesen + schreiben
+        - Gruppe: lesen
+        - andere Benutzer: **keine** Rechte
+    - Dadurch ist die Datei nicht für „alle“ sichtbar.  
+      → Sehr wichtig, weil hierin Passwörter und API-Keys stehen.
+
+---
+
+### 4.4.8 Artefakte auf den Server übertragen
+
+> Das lokal erzeugte JAR-File (z. B. `Kite2Server.jar`) muss auf den Linux-Server kopiert werden, damit es dort ausgeführt werden kann.  
+> Bisher existiert das Artefakt nur auf dem Entwicklerrechner (im `target/`-Ordner).  
+> Mit [**SCP**](#4481-%C3%BCber-scp-cli) oder [**SFTP (z. B. FileZilla)**](#4482-mit-filezilla-gui) wird diese Datei sicher über **SSH** auf den Server übertragen.
+
+---
+
+<h4>4.4.8.1 Über `scp` (CLI)</h4>
+
+
+- `scp` (secure copy) ist ein Kommandozeilen-Tool, um Dateien **verschlüsselt** über das Netzwerk zu kopieren.
+- Es nutzt denselben Kanal wie `ssh` (SSH-Protokoll), d. h.:
+    - gleiche Zugangsdaten (Benutzer/Passwort oder SSH-Key),
+    - gleiche Sicherheit (verschlüsselte Verbindung).
+- Das ist der einfachste Weg, um ein Build-Artefakt aus `target/` direkt in das Installationsverzeichnis auf dem Server zu befördern (z. B. `/opt/kite2server/`).
+
+**Voraussetzungen:**
+
+- Sie haben bereits eine SSH-Verbindung zum Server. (Siehe [4.4.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-zugriff--dateiverwaltung-putty--filezilla) für eine entsprechende Anleitung)
+
+
+**Kommando:**
+
+```bash
+# lokal ausführen (auf Ihrem Entwicklungsrechner, im Projektordner):
+scp target/Kite2Server.jar user@server:/opt/kite2server/
+```
+
+**Erklärung des Kommandos im Detail:**
+
+- `scp`  
+  Das Programm „secure copy“.  
+  Syntax grob:  
+  `scp [OPTIONEN] QUELLE ZIEL`
+
+- `target/Kite2Server.jar`
+    - **Quelle (local)**:
+        - Dies ist der Pfad zur Datei, die kopiert werden soll.
+        - `target/` ist der Standard-Build-Ordner von Maven.
+        - `Kite2Server.jar` ist das erzeugte JAR.
+    - Dieser Pfad ist **relativ** zum aktuellen Arbeitsverzeichnis.  
+      → Typischerweise führen Sie den Befehl im Projekt-Root aus, wo auch der `target/`-Ordner liegt.
+
+- `user@server:/opt/kite2server/`
+    - **Ziel (remote)**:
+        - `user@server`:
+            - `user`: SSH-Benutzername auf dem Server (z. B. `kite`, `ubuntu`, `deploy`, … Alternativ root user).
+            - `server`: Hostname oder IP-Adresse des Servers (z. B. `server.example.com` oder `192.168.1.10`).
+        - `:/opt/kite2server/`:
+            - Pfad auf dem Server, **in den die Datei kopiert wird**.
+            - Der abschließende Slash `/` bedeutet: „In dieses Verzeichnis kopieren“.
+    - Zusammen bedeutet das:  
+      → „Kopiere die Datei in das Verzeichnis `/opt/kite2server/` auf dem Server, verbunden als Benutzer `user`.“
+
+**Was passiert beim Ausführen?**
+
+- Die Shell versucht, eine SSH-Verbindung zu `server` mit dem Benutzer `user` aufzubauen.
+- Wenn ein Passwort notwendig ist, werden Sie nach dem Passwort des Benutzers `user` auf dem Server gefragt (oder es wird ein SSH-Key verwendet).
+- Nach erfolgreicher Authentifizierung wird:
+    - die Datei `target/Kite2Server.jar` gelesen,
+    - verschlüsselt übertragen,
+    - im Verzeichnis `/opt/kite2server/` abgelegt.
+- Auf dem Server gehört die Datei dann dem Benutzer `user` (sofern nicht nachträglich mit `chown` geändert).
+
+**Varianten:**
+
+- Mit explizitem SSH-Key:
+
+  ```bash
+  scp -i ~/.ssh/id_ed25519 target/Kite2Server.jar user@server:/opt/kite2server/
+  ```
+
+    - `-i ~/.ssh/id_ed25519`  
+      Gibt den Pfad zu einer bestimmten SSH-Schlüsseldatei an, falls nicht der Standard verwendet werden soll.
+
+- Mit anderem Port (falls SSH nicht auf Port 22, sondern z. B. 2222 läuft):
+
+  ```bash
+  scp -P 2222 target/Kite2Server.jar user@server:/opt/kite2server/
+  ```
+
+    - `-P 2222`  
+      (Großes P) gibt den SSH-Port an, hier `2222`.
+
+---
+
+<h4>4.4.8.2 Mit FileZilla (GUI)</h4>
+
+- Nicht jede:r arbeitet gerne auf der Kommandozeile.
+- **FileZilla** bietet eine grafische Oberfläche, um Dateien komfortabel per Drag-&-Drop zu übertragen.
+- Statt `scp` auf der CLI nutzt FileZilla **SFTP** (SSH File Transfer Protocol), also ebenso eine **verschlüsselte** Verbindung über SSH.
+
+**Wichtig:**  
+Es wird **SFTP** verwendet, **nicht** „normales“ FTP.  
+SFTP läuft über **Port 22** und verwendet dieselben Zugangsdaten wie `ssh`.
+
+**Schritte in FileZilla:**
+
+1. **Protokoll**: `SFTP – SSH File Transfer Protocol`
+
+    - SFTP (nicht zu verwechseln mit FTPS) ist direkt an SSH gekoppelt.
+    - Das bedeutet:
+        - gleiche Sicherheit wie SSH,
+        - gleiche Benutzerkonten,
+        - gleiche Schlüsseldateien.
+
+2. **Host**: `server.example.com` oder IP
+
+    - Hier wird entweder:
+        - der **Hostname** des Servers eingetragen (z. B. `myserver.company.local` oder `server.example.com`),
+        - oder die **IP-Adresse** (z. B. `203.0.113.42`).
+    - Entspricht dem `server` aus dem `scp`-Beispiel.
+
+3. **Port**: `22`
+
+    - Standardport für SSH/SFTP.
+    - Falls der Server auf einem anderen Port lauscht (z. B. `2222`), diesen hier eintragen.
+
+4. **Benutzer**: SSH-User
+
+    - Das ist genau derselbe Benutzer, den Sie auch beim SSH-Login verwenden, z. B.:
+        - `kite`
+        - `ubuntu`
+        - `deploy`
+    - Entspricht dem `user` aus dem `scp`-Beispiel (`user@server`).
+
+5. **Passwort** oder **Schlüsseldatei**
+
+    - **Passwort**:
+        - Wenn Ihr SSH-Zugang über ein Passwort gesichert ist, tragen Sie dieses hier ein.
+    - **Schlüsseldatei**:
+        - Wenn Sie sich mit SSH-Key authentifizierst, können Sie in FileZilla unter:
+            - `Bearbeiten → Einstellungen → SFTP`
+            - Ihren privaten Schlüssel (z. B. `~/.ssh/id_ed25519`) hinzufügen.
+        - Dann wird der Key bei der Verbindung verwendet, ähnlich wie bei `ssh`/`scp`.
+
+6. **Ziel: `/opt/kite2server/`**
+
+    - Nach dem Verbinden zeigt FileZilla:
+        - links: Ihre **lokalen Dateien**,
+        - rechts: die **Dateien auf dem Server**.
+    - Rechts im Server-Fenster:
+        - Wechsle in das Verzeichnis `/opt/kite2server/`.
+            - Falls es nicht existiert, muss es z. B. über ein Terminal mit `sudo mkdir -p /root` angelegt werden. Alternativ kann dies auch über die FileZilla-GUI gemacht werden.
+    - Links:
+        - Navigiere zum lokalen Projektordner,
+        - öffne den `target/`-Ordner,
+        - suche `Kite2Server.jar`.
+    - Kopieren:
+        - Ziehe `Kite2Server.jar` per Drag-&-Drop von links (lokal) nach rechts (`/opt/kite2server/` auf dem Server).
+    - FileZilla zeigt den Fortschritt der Übertragung an; nach Abschluss liegt die Datei auf dem Server.
+
+**Was passiert dabei technisch?**
+
+- FileZilla baut im Hintergrund eine **SFTP-Verbindung** zum Server auf:
+    - über SSH,
+    - mit den angegebenen Zugangsdaten.
+- Die Datei wird verschlüsselt übertragen,
+- im Zielverzeichnis `/opt/kite2server/` abgelegt (mit den Rechten des verbundenen Benutzers).
+
+---
+
+<h4>4.4.8.3 Zusammenfassung</h4>
+
+- **Warum diese Schritte?**
+    - Um das lokal gebaute JAR (`Kite2Server.jar`) sicher auf den Linux-Server zu kopieren, damit es dort **gestartet** werden kann.
+    - Ohne diesen Schritt würde der Server weiterhin alte Versionen verwenden oder gar keine Anwendung haben.
+
+- **`scp` (CLI)**:
+    - Direktes Kommandozeilenwerkzeug.
+    - Befehl:
+
+      ```bash
+      scp target/Kite2Server.jar user@server:/opt/kite2server/
+      ```
+
+    - Kopiert die JAR-Datei via SSH verschlüsselt in das Verzeichnis `/opt/kite2server/` auf dem Server.
+
+- **FileZilla (GUI)**:
+    - Grafische Alternative zu `scp`.
+    - Verbindung per **SFTP** (über SSH) mit den gleichen Zugangsdaten wie `ssh`.
+    - JAR per Drag-&-Drop vom lokalen `target/`-Ordner ins Server-Verzeichnis `/opt/kite2server/` kopieren.
+
+In beiden Fällen ist das Ergebnis identisch:  
+Die neue Version der Anwendung liegt als JAR auf dem Server im vorgesehenen Installationsverzeichnis und kann dort im nächsten Schritt (z. B. per `systemd`-Service) gestartet werden.
+
+
+---
+
+### 4.4.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla
+
+> **Ziel:** Sichere Anmeldung per **SSH-Schlüssel** statt Passwort  
+> – weniger tippen, besser automatisierbar und deutlich schwerer zu knacken.
+
+---
+
+<h4>4.4.9.1 SSH-Schlüsselpaar mit PuTTYgen erzeugen und auf dem Server hinterlegen</h4>
+
+Hier geht es darum, ein **Schlüsselpaar** zu erzeugen:
+
+- **Privater Schlüssel** → bleibt **auf Ihrem Windows-Rechner**, wird nicht verteilt
+- **Öffentlicher Schlüssel** → landet **auf dem Server** in `~/.ssh/authorized_keys`
+
+Danach meldet sich Ihr SSH-Client (PuTTY, FileZilla) mit dem **privaten** Schlüssel beim Server an,  
+der Server vergleicht mit dem **öffentlichen** Schlüssel – passt es, ist die Anmeldung erlaubt.
+
+---
+
+<h5>Schritt 1: PuTTYgen starten</h5>
+
+1. Unter **Windows** das **PuTTY-Paket** installieren: https://putty.org/index.html
+2. **PuTTYgen** öffnen
+
+- PuTTYgen ist das Tool aus dem PuTTY-Paket, das **SSH-Schlüsselpaare** erzeugt.
+- Das Ergebnis ist:
+    - ein privater Schlüssel im **.ppk-Format** (PuTTY Private Key),
+    - ein öffentlicher Schlüssel im Textformat für den Server.
+
+---
+
+<h5>Schritt 2: Key-Typ wählen</h5>
+
+- **Empfohlen:** *Ed25519* (EdDSA)
+- **Alternativ (Legacy):** *RSA* mit **3072/4096 Bit**
+
+Warum Ed25519?
+- Moderner Algorithmus, kürzere Schlüssel, schneller, bei gleicher Sicherheit.
+- Wird von aktuellen Linux-Distributionen in der Regel unterstützt.
+
+Warum RSA 3072/4096?
+- Falls der Server oder alte Tools **Ed25519** nicht unterstützen.
+- Längere Schlüssel (z. B. 4096 Bit) bieten ausreichend Sicherheit, sind aber etwas „schwergewichtiger“.
+
+---
+
+<h5>Schritt 3: Schlüssel erzeugen</h5>
+
+In PuTTYgen:
+
+1. Key-Typ auswählen (z. B. `Ed25519`)
+2. Auf **Generate** klicken
+3. Maus wild im Fenster bewegen, bis der Fortschrittsbalken voll ist
+
+Was passiert hier?
+- PuTTYgen sammelt **Entropie** (Zufälligkeit), indem Sie die Maus bewegen.
+- Daraus wird ein **kryptographisch sicherer Schlüssel** erzeugt, der nicht erraten werden kann.
+
+---
+
+<h5>Schritt 4: Kommentar & Passphrase setzen (empfohlen)</h5>
+
+In PuTTYgen:
+
+- `Key comment`: z. B. `alice@laptop`
+- `Key passphrase` + `Confirm passphrase`: ein sicheres Passwort für den **privaten Schlüssel**
+
+Warum?
+
+- **Key comment** hilft dir später zu erkennen, von welchem Rechner der Schlüssel stammt.
+- Die **Passphrase** verschlüsselt den privaten Schlüssel auf der Festplatte:
+    - Wenn jemand Ihre `.ppk`-Datei stiehlt, kann er sie **ohne Passphrase** nicht verwenden.
+    - Damit haben Sie eine **zweite Schutzschicht**:
+        1. Dateizugriff auf Ihren Rechner
+        2. Kenntnis der Passphrase
+
+Ohne Passphrase ist es bequemer, aber deutlich unsicherer – gerade auf Laptops nicht zu empfehlen.
+
+---
+
+<h5>Schritt 5: Privaten Schlüssel speichern</h5>
+
+In PuTTYgen:
+
+- **Save private key**
+- z. B. unter: `C:\Users\<IhrUser>\.ssh\id_ed25519.ppk`
+
+Wichtig:
+
+- Die Datei `*.ppk` ist Ihr **privater Schlüssel**
+- Sie bleibt **auf Ihrem Windows-Rechner**
+- **Nie per Mail oder Messenger verschicken**, nicht in Git, nicht auf Netzlaufwerke legen, die alle lesen können.
+
+---
+
+<h5>Schritt 6: Öffentlichen Schlüssel kopieren/speichern</h5>
+
+In PuTTYgen sehen Sie oben ein großes Textfeld:
+
+> „Public key for pasting into OpenSSH authorized_keys file“
+
+- Inhalt beginnt mit `ssh-ed25519 AAAA...` oder `ssh-rsa AAAA...`
+- Diesen **kompletten Text** markieren und kopieren (Strg+C)
+- Optional: Zusätzlich mit **Save public key** als Datei (z. B. `id_ed25519.pub`) speichern.
+
+
+- Genau dieser Text muss später in die Datei `~/.ssh/authorized_keys` des Ziel-Users auf dem Server.
+- Nur dieser **öffentliche** Teil wird verteilt – er ist **nicht geheim**.
+
+---
+
+<h5>Schritt 7: Public Key auf dem Server hinterlegen</h5>
+
+Angenommen, Sie melden dich als Benutzer `user` auf dem Server an (mit Passwort oder bereits existierendem Key):
+
+```bash
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+nano ~/.ssh/authorized_keys
+# -> kopierten Public Key in eine neue Zeile einfügen, speichern
+chmod 600 ~/.ssh/authorized_keys
+chown -R "$USER":"$USER" ~/.ssh
+```
+
+- `mkdir -p ~/.ssh`
+    - Legt das Verzeichnis `~/.ssh` an (falls es noch nicht existiert).
+    - `~` ist das Home-Verzeichnis des aktuellen Users (z. B. `/home/user`).
+    - `-p` sorgt dafür, dass kein Fehler kommt, wenn das Verzeichnis schon existiert.
+
+- `chmod 700 ~/.ssh`
+    - Setzt die Rechte des Verzeichnisses `~/.ssh` auf:
+        - Besitzer: lesen, schreiben, ausführen
+        - Gruppe: keine Rechte
+        - Andere: keine Rechte
+    - Wichtig, weil SSH sehr strikt ist: `~/.ssh` darf **nicht** für andere lesbar sein.
+
+- `nano ~/.ssh/authorized_keys`
+    - Öffnet die Datei `authorized_keys` im Editor **nano**.
+    - Wenn die Datei noch nicht existiert, wird sie neu angelegt.
+    - In diese Datei fügen Sie (per Rechtsklick/Strg+Shift+V) den **öffentlichen Schlüssel** ein, den Sie in PuTTYgen kopiert haben.
+    - **Jeder Schlüssel kommt in eine eigene Zeile.**
+
+- `chmod 600 ~/.ssh/authorized_keys`
+    - Setzt die Rechte der Datei auf:
+        - Besitzer: lesen, schreiben
+        - Gruppe: keine Rechte
+        - Andere: keine Rechte
+    - Ohne diese restriktiven Rechte verweigert der SSH-Daemon oft die Verwendung des Keys.
+
+- `chown -R "$USER":"$USER" ~/.ssh`
+    - Setzt Besitzer und Gruppe der kompletten `~/.ssh`-Hierarchie auf den aktuellen Benutzer.
+    - Wichtig, wenn Sie z. B. per `sudo` für einen anderen User die Dateien angelegt haben.
+    - `$USER` ist eine Shell-Variable, die den aktuellen Benutzernamen enthält.
+
+Nach diesen Schritten:
+
+- kennt der Server Ihren **öffentlichen Schlüssel**
+- und akzeptiert Verbindungen, die mit dem passenden **privaten Schlüssel** signiert sind.
+
+---
+
+<h5>Schritt 8: SSH-Daemon optional härten</h5>
+
+In `/etc/ssh/sshd_config` (als `root`):
+
+```text
+PubkeyAuthentication yes
+PasswordAuthentication no        # optional: nur noch Schlüssel zulassen
+ChallengeResponseAuthentication no
+```
+
+Was bewirken diese Einstellungen?
+
+- `PubkeyAuthentication yes`
+    - Aktiviert die Anmeldung per **öffentlichem Schlüssel** (Key-Auth).
+
+- `PasswordAuthentication no` (optional)
+    - Verbietet Anmeldung mit Passwort.
+    - Danach können sich nur noch Benutzer mit einem gültigen Schlüssel anmelden.
+    - Sehr sicher, aber Sie sollten vorher sicherstellen, dass Ihr Key-Setup funktioniert,  
+      sonst können Sie sich selbst aussperren.
+
+- `ChallengeResponseAuthentication no`
+    - Deaktiviert alternative (passwortähnliche) Anmeldeverfahren, die nicht benötigt werden.
+
+Änderungen übernehmen:
+
+```bash
+sudo systemctl reload sshd
+```
+
+- Lädt die Konfiguration neu, ohne laufende Verbindungen hart zu trennen.
+- Bei Fehlern in der Konfiguration kann der Dienst evtl. nicht neu starten – daher mit Vorsicht ändern.
+
+---
+
+<h5>Troubleshooting</h5>
+
+- **„Server refused our key“**
+    - Rechte/Owner von `~/.ssh` und `authorized_keys` prüfen (`700` und `600`, Besitzer = Benutzer selbst).
+    - Prüfen, ob der Key **vollständig** und in **einer Zeile** in `authorized_keys` steht.
+    - Sicherstellen, dass Sie sich auch wirklich mit **dem Benutzer** verbinden, für den Sie den Key hinterlegt haben.
+
+- **Key-Typ inkompatibel**
+    - Sehr alte Server können evtl. kein Ed25519.
+    - Dann einen neuen Schlüssel mit **RSA 3072/4096** erzeugen.
+
+- **FileZilla akzeptiert Key nicht**
+    - Unter Windows wollen viele Programme (inkl. FileZilla) das **PPK-Format** von PuTTY.
+    - Wenn Sie einen OpenSSH-Key haben, können Sie ihn in PuTTYgen importieren und als `.ppk` speichern.
+
+---
+
+<h4>4.4.9.2 PuTTY (SSH)</h4>
+
+PuTTY ist der eigentliche **SSH-Client** unter Windows – damit bekommt man ein Terminal auf dem Server.
+
+Wichtige Felder in der Sitzungskonfiguration:
+
+1. **Host Name (or IP address)**
+    - Der Name oder die IP des Servers (z. B. `server.example.com` oder `203.0.113.42`).
+
+2. **Port** und **Connection type**
+    - `Port`: in der Regel `22` (oder ein anderer, falls der SSH-Dienst umkonfiguriert wurde).
+    - `Connection type`: **SSH**.
+
+3. (Empfohlen) **Key-Auth aktivieren**
+
+    - Unter **Connection → SSH → Auth → Credentials**:
+        - bei **„Private key file for authentication“** Ihre `.ppk`-Datei auswählen  
+          (z. B. `C:\Users\<you>\.ssh\id_ed25519.ppk`).
+    - Optional:
+        - Unter **Connection → Data** den Benutzernamen vorkonfigurieren (`Auto-login username`).
+
+   Was passiert dabei?
+
+    - Wenn Sie **Open** klicken:
+        - PuTTY baut eine SSH-Verbindung zum Server auf,
+        - sendet keine Passwort-Eingabe, sondern nutzt den **privaten Schlüssel**, um sich zu authentifizieren.
+    - Falls Sie in PuTTYgen eine **Passphrase** gesetzt haben:
+        - PuTTY fragt dich zunächst nach dieser Passphrase (Schutz des privaten Schlüssels),
+        - erst danach findet die eigentliche Anmeldung am Server statt.
+
+   Vorteil:
+
+    - Sie müssen sich kein langes Server-Passwort merken.
+    - Der Schlüssel kann nicht durch simples „Brute-Forcing“ des Passwortfeldes erraten werden –  
+      der Server akzeptiert sowieso nur Anfragen mit bekanntem Schlüssel.
+
+4. **Session speichern**
+
+    - Im linken Baum ganz oben auf **Session** klicken:
+        - `Host Name`, `Port`, `Connection type`, ggf. `Saved Sessions`-Name eintragen (z. B. `kite-prod`).
+        - **Save** klicken.
+    - Beim nächsten Mal:
+        - Einfach auf den gespeicherten Eintrag doppelklicken → alle Einstellungen (Host, Benutzer, Key) werden wiederverwendet.
+
+---
+
+<h4>4.4.9.3 FileZilla (SFTP) mit Schlüssel</h4>
+
+FileZilla nutzt für SFTP denselben SSH-Mechanismus – nur eben für **Dateiübertragungen** statt interaktiver Shell.
+
+Wichtig ist hier vor allem die **Einbindung des Schlüssels**, nicht die eigentliche Übertragung (die wurde weiter oben bereits beschrieben).
+
+1. **Site Manager öffnen**
+
+    - `File → Site Manager → New Site`
+    - Vorteil: Sie können Verbindungsprofile speichern (ähnlich wie Sessions in PuTTY).
+
+2. **Protokoll und Host**
+
+    - **Protocol**: `SFTP` (SSH File Transfer Protocol – also verschlüsselt über SSH)
+    - **Host**: Name oder IP des Servers
+    - **Port**: `22` (oder der konfigurierte SSH-Port)
+
+3. **Login Type: „Key file“**
+
+    - `Login Type`: `Key file` (oder in manchen Setups `Normal` + SSH-Agent)
+    - **User**: derselbe Benutzer wie für SSH (z. B. `user`)
+
+4. **Key file auswählen**
+
+    - Als **Key file** entweder:
+        - direkt eine **PPK-Datei** (unter Windows häufig unterstützt),
+        - oder (je nach FileZilla-Version/Plattform) eine **OpenSSH-Keydatei** im `PEM`-Format.
+    - Wenn Sie bereits einen Schlüssel mit PuTTYgen erzeugt haben:
+        - meist ist die `.ppk`-Datei der richtige Kandidat.
+    - Wenn FileZilla Ihr Format nicht akzeptiert:
+        - In **PuTTYgen** → `Conversions` →  
+          entweder **„Import key“** (OpenSSH → PPK)  
+          oder **„Export OpenSSH key“** (PPK → OpenSSH)  
+          nutzen, um das passende Format für FileZilla zu erzeugen.
+
+5. **Verbindung testen**
+
+    - Im Site Manager **Connect** klicken.
+    - Beim ersten Kontakt fragt FileZilla wie PuTTY nach dem Server-Fingerprint (Vertrauensfrage).
+    - Wenn Ihr Schlüssel mit Passphrase geschützt ist:
+        - fragt FileZilla dich nach der **Key-Passphrase**, nicht nach dem Server-Passwort.
+
+Ergebnis:
+
+- Sie haben einen durchgängigen, schlüsselbasierten Zugang:
+    - **PuTTY** für Terminal/SSH,
+    - **FileZilla** für Dateiübertragungen via SFTP,
+- beide nutzen denselben **privaten Schlüssel**, den Sie **PuTTYgen** erzeugt haben.
+
+
+---
+
+### 4.4.10 Deployment & Inbetriebnahme (systemd)
+
+
+> Das bereits gebaute JAR (inkl. eingebundener `application.yml`) soll auf dem Server als **Linux-Dienst** laufen.  
+> systemd startet den Dienst beim Booten, lädt die Variablen aus der `.env` und überwacht den Prozess.
+
+---
+
+<h4>4.4.10.1 Dateien in Arbeitsverzeichnis kopieren</h4>
+
+```bash
+sudo cp /pfad/zu/Kite2Server.jar /opt/kite2server/
+# (optional, falls nicht bereits vorhanden)
+sudo cp /pfad/zu/application.yml /opt/kite2server/
+sudo chown -R kite:kite /opt/kite2server
+```
+
+**Was wird hier gemacht – und warum?**
+
+1. **JAR nach `/root` kopieren**
+
+   ```bash
+   sudo cp /pfad/zu/Kite2Server.jar /opt/kite2server/
+   ```
+
+    - `cp` = „copy“ – kopiert eine Datei.
+    - Syntax: `cp QUELLE ZIEL`
+        - **Quelle**: `/pfad/zu/Kite2Server.jar`  
+          → Das ist das Build-Artefakt von Ihrem Entwicklungsrechner oder Build-System.
+        - **Ziel**: `/opt/kite2server/`  
+          → Das Verzeichnis, in dem das JAR auf dem Server liegen soll.
+
+   Ergebnis:  
+   Die Datei `Kite2Server.jar` liegt **auf dem Server** unter `/opt/kite2server/Kite2Server.jar`.
+
+2. **(Optional) externe `application.yml` nach `/opt/kite2server` kopieren**
+
+   ```bash
+   sudo cp /pfad/zu/application.yml /opt/kite2server/
+   ```
+
+   **Wichtiges Detail zur Konfiguration:**
+
+    - Die `application.yml` liegt bereits im JAR (aus `src/main/resources`), d. h. Spring Boot hat **immer** eine Konfiguration.
+    - Wenn Sie **zusätzlich** eine `application.yml` **neben dem JAR** (also im selben Verzeichnis) ablegen, hat diese **höhere Priorität** als die im JAR eingebundene.
+    - Sie können damit:
+        - Standardwerte im JAR behalten,
+        - aber produktive Einstellungen in einer **externen** Datei überschreiben.
+
+   In diesem Schritt wird genau die Grundlage dafür gelegt:  
+   Wenn `WorkingDirectory=/root` ist und `ExecStart=... -jar Kite2Server.jar`, dann liest Spring Boot die `application.yml` aus `/root` **zusätzlich** zur im JAR eingebauten – und bevorzugt die externe.
+
+   **Hinweis zur `.env`:**
+    - Die `.env` selbst wird **nicht vom JAR gelesen**, sondern vom **systemd-Service** (siehe unten).
+    - Spring Boot bekommt die Werte, weil systemd die Variablen ins **Umgebungs-Environment** des Java-Prozesses legt.  
+      → In Ihrer (internen oder externen) `application.yml` müssen Sie dafür Platzhalter wie `${VARIABLENNAME:default}` verwenden.  
+      → Spring liest dann ENV-Werte, die systemd gesetzt hat.
+
+3. **Besitzrechte auf `/root` anpassen**
+
+   ```bash
+   sudo chown -R kite:kite /root
+   ```
+
+    - `chown` = „change owner“ – ändert Besitzer und Gruppe.
+    - Syntax: `chown [OPTIONEN] BENUTZER:GRUPPE PFAD`
+    - `-R` = „rekursiv“ – alle Unterordner und Dateien unter `/root` werden mit geändert.
+    - `kite:kite`:
+        - neuer **Besitzer**: Benutzer `kite`
+        - neue **Gruppe**: `kite`
+    - `/root` = Zielpfad.
+
+   Hintergrund:
+
+    - Der systemd-Dienst wird als Benutzer `kite` ausgeführt (`User=kite`).
+    - Wenn das JAR unter `/root` liegt, braucht Benutzer `kite` dort **Leserechte**, sonst kann er die Datei nicht starten.
+    - Mit `chown -R kite:kite /root` wird sichergestellt, dass `kite` auf alle Dateien in `/root` zugreifen darf.
+
+   **Hinweis:**  
+   In vielen Umgebungen ist `/root` nur für `root` gedacht.  
+   Sauberer (aber dann mit angepasster Doku) wäre, ein eigenes Verzeichnis (z. B. `/opt/kite2server`) zu verwenden und dort nur die notwendigen Dateien `kite` zu übergeben.  
+   Für die hier gezeigte Variante ist wichtig:
+    - Entweder `WorkingDirectory=/root` und `ExecStart=... -jar Kite2Server.jar`,
+    - oder es wird im `ExecStart` der **absoluten Pfad** `/opt/kite2server/Kite2Server.jar` angegeben (siehe nächster Abschnitt).
+
+---
+
+<h4>4.4.10.2 systemd-Service anlegen: `/etc/systemd/system/kite2server.service`</h4>
+
+```bash
+sudo nano /etc/systemd/system/kite2server.service
+```
+
+```ini
+[Unit]
+Description=Kite2Server Backend
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=kite
+WorkingDirectory=/opt/kite2server
+EnvironmentFile=/opt/kite2server/kite2server.env
+ExecStart=/usr/bin/java -jar Kite2Server.jar
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5s
+# (Optional) Härtung:
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
+```
+
+**Allgemeine Idee:**
+
+- Eine Datei unter `/etc/systemd/system/` beschreibt, **wie** Ihr Dienst gestartet wird:
+    - als welcher Benutzer,
+    - in welchem Verzeichnis,
+    - mit welchem Kommando,
+    - mit welchen Umgebungsvariablen.
+
+- systemd liest:
+    - die `.service`-Datei,
+    - startet später den Java-Prozess mit allen definierten Parametern,
+    - sorgt für automatischen Neustart bei Fehlern.
+
+---
+
+<h5>[Unit] – Metadaten & Abhängigkeiten</h5>
+
+```ini
+[Unit]
+Description=Kite2Server Backend
+After=network-online.target postgresql.service
+Wants=network-online.target
+```
+
+- `Description`
+    - Freitext-Beschreibung, die z. B. bei `systemctl status` angezeigt wird.
+
+- `After=network-online.target postgresql.service`
+    - Dieser Dienst soll **erst nach** der Netzwerkkonfiguration (`network-online.target`) und dem PostgreSQL-Dienst starten.
+    - Es steuert die **Startreihenfolge**:
+        - Spring Boot versucht nicht schon zu starten, bevor Netzwerk + Datenbank bereit sind.
+
+- `Wants=network-online.target`
+    - systemd soll versuchen, `network-online.target` mit zu starten, wenn `kite2server` gestartet wird.
+    - „Wants“ ist eine „lose“ Abhängigkeit (Fehlschlag ist nicht fatal), im Gegensatz zu „Requires“.
+
+---
+
+<h5>[Service] – Wie der Java-Prozess gestartet wird</h5>
+
+```ini
+[Service]
+User=kite
+WorkingDirectory=/opt/kite2server
+EnvironmentFile=/opt/kite2server/kite2server.env
+ExecStart=/usr/bin/java -jar Kite2Server.jar
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+```
+
+**User**
+
+```ini
+User=kite
+```
+
+- Der Dienst läuft nicht als `root`, sondern als Benutzer `kite`.
+- Sicherheitsvorteil: Ein Fehler in der Anwendung gefährdet nicht das ganze System, weil der Prozess nur die Rechte von `kite` hat.
+
+**WorkingDirectory**
+
+```ini
+WorkingDirectory=/opt/kite2server
+```
+
+- Das ist das Verzeichnis, in dem der Java-Prozess gestartet wird.
+- Wichtig: **Alle relativen Pfade** in `ExecStart` beziehen sich auf dieses Verzeichnis.
+- Beispiel:
+    - `ExecStart=/usr/bin/java -jar Kite2Server.jar`
+    - Wenn `WorkingDirectory=/opt/kite2server` gesetzt ist, erwartet systemd das JAR unter `/opt/kite2server/Kite2Server.jar`.
+
+**WICHTIG im Zusammenhang mit `/opt/kite2server/`:**
+
+- Wenn das JAR unter `/opt/kite2server/` liegt (wie in 4.4.10.1 kopiert), muss entweder:
+    - `WorkingDirectory=/opt/kite2server` gesetzt werden  
+      → dann reicht `ExecStart=/usr/bin/java -jar Kite2Server.jar`
+    - **oder** der Pfad in `ExecStart` angepasst werden:
+
+      ```ini
+      ExecStart=/usr/bin/java -jar /opt/kite2server/Kite2Server.jar
+      ```
+
+- Entscheidend ist:
+    - Entweder „WorkingDirectory = Ordner des JAR“ **und** „JAR ohne Pfad“,
+    - oder „WorkingDirectory egal“ **und** „JAR mit absolutem Pfad“.
+
+**EnvironmentFile – Verbindung zur `.env`**
+
+```ini
+EnvironmentFile=/opt/kite2server/kite2server.env
+```
+
+- systemd liest diese Datei ein **bevor** `ExecStart` ausgeführt wird.
+- Die Datei muss simple `KEY=VALUE`-Zeilen enthalten (keine Anführungszeichen, keine Leerzeichen um `=`).
+- Jede Zeile wird zur **Umgebungsvariable** des später gestarteten Prozesses (Java-App).
+
+**Wie kommt das bei Spring Boot an?**
+
+1. Die Variablen aus der `.env` (z. B. `SPRING_DATASOURCE_URL`, `OPENAI_API_KEY`) werden von systemd als Environment gesetzt.
+2. Die Java-Anwendung startet mit genau diesen Environment-Variablen.
+3. Spring Boot hat einen Property-Resolver, der:
+    - zuerst Umgebungsvariablen,
+    - dann `application.yml` / `application.properties`
+      auswertet.
+4. In Ihrer `application.yml` (im JAR oder extern) verwenden Sie Platzhalter wie:
+
+   ```yaml
+   spring:
+     datasource:
+       url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/kite}
+   ```
+
+    - Spring versucht zuerst, `SPRING_DATASOURCE_URL` aus den **Umgebungsvariablen** zu holen.
+    - Wenn die Variable gesetzt ist (über die `.env`), wird dieser Wert genommen.
+    - Ist sie nicht gesetzt, wird der Default nach dem Doppelpunkt (`jdbc:…`) verwendet.
+
+**Wichtig:**  
+Ob `application.yml` im JAR eingebunden ist oder zusätzlich als Datei daneben liegt, ändert nichts daran, wie die Platzhalter `${VAR:default}` funktionieren – sie beziehen sich immer auf Umgebungsvariablen, die z. B. durch `EnvironmentFile=` bereitgestellt werden.
+
+Sie müssen also **nur** sicherstellen:
+
+- `.env`-Datei existiert,
+- `EnvironmentFile=…` verweist auf den richtigen Pfad,
+- Ihre `application.yml` (im JAR) enthält Platzhalter mit `${ENV_NAME:default}`.
+
+**ExecStart**
+
+```ini
+ExecStart=/usr/bin/java -jar Kite2Server.jar
+```
+
+- systemd startet diesen Befehl, wenn der Dienst aktiviert wird.
+- Bestandteile:
+    - `/usr/bin/java`: Pfad zur Java-Binary.
+        - Wenn `java` im PATH liegt, können Sie theoretisch auch nur `java` schreiben, der absolute Pfad ist aber robuster.
+    - `-jar`: sagt der JVM, dass eine ausführbare JAR-Datei gestartet werden soll.
+    - `Kite2Server.jar`: Name des JARs; wird vom `WorkingDirectory` abhängig aufgelöst.
+
+**Erinnerung:**  
+Wenn Ihr JAR unter `/root` liegt, muss die Kombination passen:
+
+- Variante A:
+
+  ```ini
+  WorkingDirectory=/root
+  ExecStart=/usr/bin/java -jar Kite2Server.jar
+  ```
+
+- oder Variante B:
+
+  ```ini
+  WorkingDirectory=/irgendeinpfad
+  ExecStart=/usr/bin/java -jar /opt/kite2server/Kite2Server.jar
+  ```
+
+**Restart-Logik**
+
+```ini
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5s
+```
+
+- `SuccessExitStatus=143`
+    - Normalerweise interpretiert systemd einen Exit-Code ≠ 0 als Fehler.
+    - Viele Spring-Boot-Apps beenden sich beim „sauberen“ Stop per `SIGTERM` mit Code `143`.
+    - Mit dieser Zeile wird `143` als **„erfolgreich beendet“** gewertet.
+
+- `Restart=on-failure`
+    - Wenn der Prozess mit einem Fehlercode endet, wird er automatisch neu gestartet.
+    - Normale, saubere Stops (Exit 0 oder 143) führen **nicht** zu einem Neustart.
+
+- `RestartSec=5s`
+    - systemd wartet 5 Sekunden, bevor es den Dienst nach einem Fehler neu startet.
+    - Verhindert Neustart-Schleifen im Millisekundentakt, falls etwas „dauerhaft kaputt“ ist.
+
+**Optionale Härtung**
+
+```ini
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+```
+
+- `NoNewPrivileges=true`
+    - Der Prozess und alle Kindprozesse können keine zusätzlichen Privilegien mehr erlangen (z. B. via `setuid`).
+    - Erhöht die Sicherheit, falls in der Anwendung eine Schwachstelle existiert.
+
+- `ProtectSystem=full`
+    - Verhindert Schreibzugriffe des Dienstes auf große Teile des Dateisystems.
+    - Schreibzugriff bleibt nur auf explizit beschreibbare Pfade (z. B. `/var/log`, `WorkingDirectory`) möglich.
+
+- `ProtectHome=true`
+    - Verhindert (oder schränkt) Zugriffe auf Home-Verzeichnisse anderer Benutzer ein.
+    - Schutz, damit ein kompromittierter Dienst nicht einfach in andere Home-Verzeichnisse schaut.
+
+---
+
+<h5>[Install] – Wie der Dienst in den Boot-Prozess eingebunden wird</h5>
+
+```ini
+[Install]
+WantedBy=multi-user.target
+```
+
+- Sagt systemd:  
+  „Wenn das System in den **multi-user**-Modus hochfährt, soll dieser Dienst mitgestartet werden.“
+- Wird in Kombination mit `systemctl enable` verwendet.
+
+---
+
+<h4>Dienst aktivieren & starten</h4>
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now kite2server.service
+```
+
+**Erklärung:**
+
+- `sudo systemctl daemon-reload`
+    - systemd liest seine Konfigurationsdateien standardmäßig nur beim Booten.
+    - Wenn Sie eine neue `.service`-Datei erstellen oder eine bestehende geändert haben, müssen Sie mit `daemon-reload` den Konfigurationscache aktualisieren.
+    - Ohne diesen Schritt erkennt systemd Ihre Änderungen nicht.
+
+- `sudo systemctl enable --now kite2server.service`
+    - `enable`:
+        - legt interne Verknüpfungen an, damit `kite2server.service` beim Booten automatisch gestartet wird (gemäß `WantedBy`).
+    - `--now`:
+        - startet den Dienst **sofort**, ohne auf den nächsten Reboot zu warten.
+    - Zusammengenommen:
+        - Dienst wird jetzt gestartet
+        - und auch beim nächsten Systemstart automatisch mit hochgefahren.
+
+---
+
+<h4>Logs prüfen</h4>
+
+```bash
+journalctl -u kite2server.service -f
+```
+
+**Was macht dieser Befehl?**
+
+- `journalctl`
+    - Werkzeug, um die systemd-Logs („Journal“) anzusehen.
+
+- `-u kite2server.service`
+    - Filtert alle Logeinträge auf die Einheit (`Unit`) `kite2server.service`.
+    - Sie sehen nur Nachrichten, die von Ihrem Dienst (oder systemd für diesen Dienst) kommen.
+
+- `-f`
+    - „follow“ – ähnelt `tail -f`.
+    - Neue Logzeilen werden fortlaufend angezeigt, solange der Befehl läuft.
+
+**Wofür ist das nützlich?**
+
+- Direkt nach dem Starten des Dienstes kannst du:
+    - prüfen, ob der Dienst erfolgreich hochfährt,
+    - Fehler bei DB-Verbindung, Konfiguration oder fehlenden Umgebungsvariablen sehen.
+- Speziell für `.env`-Themen:
+    - Wenn eine erwartete Umgebungsvariable nicht gesetzt ist, meldet Spring Boot oft beim Start Konfigurationsfehler.
+    - Diese Meldungen tauchen hier im Log auf.
+
+
+---
+
+### 4.4.11 Laufzeitprüfung & Endpunkte
+
+- Standardport (Beispiel): `8080` → `http://SERVER:8080/`
+- API-Endpunkt (aus **Readme**): `POST /ai` mit **JSON**-Feld `prompt`
+- Health-Check (falls vorhanden, alternativ eigener **Endpoint**): z. B. `/actuator/health`
+
+---
+
+### 4.4.12 Wartung & Betrieb
+
+- **Konfiguration anpassen**: Variablen in `/opt/kite2server/kite2server.env` oder `application.yml` ändern →
+
+  ```bash
+  sudo systemctl restart kite2server.service
+  ```
+- **Update**: neue JAR nach `/opt/kite2server/` kopieren → **Service** neu starten.
+- **Logs**: `journalctl -u kite2server.service -f`
+- **Backup**: **DB**-Backups via `pg_dump` und sichere Ablage von `*.env`/`application.yml`.
+
+---
+
+### 4.4.13 Anhang: Schnelle Kurzanleitung
+
+1. **Build lokal/Server**
+
+   ```bash
+   ./mvnw clean package -DskipTests
+   ```
+
+   → `target/Kite2Server.jar`
+2. **Zielverzeichnis & Konfiguration**
+
+   ```bash
+   sudo mkdir -p /opt/kite2server
+   sudo cp target/Kite2Server.jar /opt/kite2server/
+   sudo cp src/main/resources/application.yml /opt/kite2server/   # optional
+   sudo nano /opt/kite2server/kite2server.env                     # Variablen setzen
+   ```
+3. **SSH-Key einrichten (empfohlen)**
+    - **PuTTYgen** verwenden (siehe [**4.4.9**](#449-ssh-zugriff--dateiverwaltung-putty--filezilla)) und **Public Key** in `~/.ssh/authorized_keys` hinterlegen.
+4. **systemd-Service** anlegen (siehe oben) → aktivieren/starten:
+
+   ```bash
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now kite2server.service
+   ```
+5. **Logs verfolgen**
+
+   ```bash
+   journalctl -u kite2server.service -f
+   ```
+
+---
+
+### 4.4.14 Platzhalter & Hinweise
+
+- **Ersetzen Sie** alle **Platzhalter** (`GEHEIMES_PASSWORT`, `sk-...`, Hostnamen, Ports) durch die realen Werte.
+- **Hosten Sie** die DB **lokal** oder **extern**; **passen Sie** die `SPRING_DATASOURCE_URL` entsprechend an.
+- Für produktive Umgebungen sind **Reverse Proxy (TLS)**, **Secrets-Management**, **Log**-Rotation, **Monitoring (Prometheus/Grafana)**, **DB**-Backups einzuplanen.
+
+---
+
+## 4.5 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)
+
+### 4.5.1 API-Schlüssel erstellen
+
+1. **Legen Sie** einen Account bei [OpenAI](https://platform.openai.com/) an.
+2. **Gehen Sie** in Ihrem **Account** auf den Bereich **API Keys**:\
+   https://platform.openai.com/api-keys
+3. **Klicken Sie** auf **„Create new secret key“** und **kopieren Sie** den angezeigten Schlüssel an einen sicheren Ort.
+    - :warning: Der Schlüssel wird **nur einmal** angezeigt.
+    - Jede Person, die Zugriff auf diesen Schlüssel hat, kann in Ihrem Namen API-Anfragen senden – diese sind in der Regel kostenpflichtig.
+
+---
+
+### 4.5.2 API-Schlüssel sicher im Backend einbinden
+
+Der **API-Key** darf **niemals direkt im Client** (z. B. **Browser** oder **Unity**-Code) stehen, da er dort leicht ausgelesen und missbraucht werden könnte. Stattdessen sollte er über ein **Backend** auf einem sicheren **Server** genutzt werden.
+
+<h4>Schritt 1: .env-Datei anlegen</h4>
+
+**Erstellen Sie** im Projektverzeichnis eine `.env`-Datei, um den Schlüssel und weitere Parameter zentral und sicher zu speichern:
+
+```bash
+cd /pfad/zu/Ihrem/projekt
+touch .env
+nano .env
+```
+
+Inhalt der `.env`-Datei:
+
+```bash
+OPENAI_API_KEY=[Ihr API-Key ohne die eckigen Klammern]
+OPENAI_MODEL=gpt-4o
+OPENAI_TEMPERATURE=0.5
+OPENAI_MAX_TOKENS=2000
+```
+
+_(Ersetzen Sie `Ihr_api_key` durch den zuvor generierten Schlüssel)_
+
+---
+
+<h4>Schritt 2: .gitignore anpassen</h4>
+
+Wenn Sie ein **Versionsverwaltungssystem** wie **Git** (z.B. über **GitHub** oder **GitLab**) nutzen, muss die `.env`-Datei unbedingt in der `.gitignore` stehen. So verhindern Sie, dass Ihr **API-Key** versehentlich im **Repository** veröffentlicht wird:
+
+```bash
+# .gitignore
+.env
+```
+
+---
+
+### 4.5.3 Backend neu deployen
+
+Für die vollständige Anleitung zur Konfiguration eines Linux-Servers für das Hosting des Backends sowie zur Anpassung der Unity-App und des Spring-Boot-Backends siehe: [4.4.5 Linux-Server vorbereiten](#445-linux-server-vorbereiten-spring-boot--postgresql)
+
+---
+
+<h4>Schritt 1: Backend neu bauen</h4>
+
+> Beispiel-IDE: _IntelliJ IDEA (JetBrains)_ \
+> Alternativ sind auch andere **IDEs** mit **Maven**-Unterstützung möglich.
+
+1. **Öffnen Sie** in **IntelliJ** das **Maven-Fenster** (**Symbol „m“** in der rechten **Toolbar**).
+2. \*\* Klappen Sie\*\* folgende Struktur auf:
+
+   ```nginx
+   Kite2Server > Lifecycle
+   ```
+3. **Führen Sie** nacheinander folgende Schritte aus:
+    - **clean**
+    - **install**
+4. Nach Abschluss befindet sich im Ordner
+
+   ```
+   target/
+   ```
+
+   eine neue Datei:
+
+   ```
+   Kite2Server.jar
+   ```
+
+> Falls der Ordner `target` noch nicht existiert, wird er automatisch erstellt.
+
+---
+
+<h4>Schritt 2: Verbindung mit dem Linux-Server herstellen</h4>
+
+Für den Zugriff und Dateitransfer werden folgende Programme empfohlen:
+
+| Zweck | Tool | Beschreibung |
+|-------|------|--------------|
+| SSH-Verbindung | **PuTTY** | Zugriff auf den Server via Konsole |
+| Dateiübertragung | **FileZilla** | Hoch- und Herunterladen von Dateien |
+
+Siehe hierzu Abschnitt [4.4.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-zugriff-dateiverwaltung-putty-filezilla).
+
+---
+
+<h4>Schritt 3: Bestehendes Backend ersetzen</h4>
+
+1. **Navigieren Sie** auf dem **Server** zum Speicherort der aktuellen `Kite2Server.jar` (standardmäßig unter `/opt/kite2server/`).
+2. **Löschen Sie** die bestehende Datei:
+
+   ```bash
+   rm Kite2Server.jar
+   ```
+3. **Laden Sie** über **FileZilla** Ihre neu erstellte `Kite2Server.jar` an denselben Speicherort hoch.
+
+> Der Pfad kann abweichen, solange die **Systemkonfiguration** entsprechend angepasst ist.
+
+---
+
+<h4>Schritt 4: Backend neu starten</h4>
+
+1. **Finden Sie** den aktuell laufenden Prozess:
+
+   ```bash
+   pgrep -f Kite2Server
+   ```
+
+   Beispielausgabe:
+
+   ```
+   2036154
+   ```
+2. **Beenden Sie** diesen Prozess:
+
+   ```bash
+   kill [Prozessnummer]
+   ```
+3. Sollte das **Backend** nicht automatisch neu starten, **führen Sie** im Ordner der **.jar**-Datei folgenden Befehl aus:
+
+   ```bash
+   nohup java -jar Kite2Server.jar > logs.txt 2>&1 &
+   ```
+
+**Erklärung:**
+
+- `nohup` → führt den Prozess unabhängig von der **SSH-Session** aus
+- `> logs.txt` → schreibt **Log**-Ausgaben in die Datei _logs.txt_
+- `2>&1 &` → leitet **Fehlerausgaben** um und startet im **Hintergrund**
+
+---
+
+## 4.6 Deployment der Kite-Webanwendung
+
+Dieses Kapitel beschreibt den vollständigen Ablauf, um die **Kite-Webanwendung** (WebGL-Build aus Unity) **online bereitzustellen**.
+
+Die Anwendung wird über ein **Versionsverwaltungssystem mit automatischer Bereitstellung (CI/CD)** veröffentlicht.
+
+> **Was ist CI/CD?**\
+> Es ist ein **automatisierter Prozess** (Continuous Integration/Continuous Delivery). Statt die Dateien manuell per FTP hochzuladen, senden Sie die Änderungen an das Versionsverwaltungssystem (z.B. per `git push`). Das CI/CD-System übernimmt dann selbstständig das Bauen und Veröffentlichen auf dem Ziel-Host. Dadurch kann das Team Änderungen schnell und reproduzierbar deployen, ohne manuelle Uploads.
+
+> **Ziel:** Nach Abschluss dieses Prozesses ist die aktuelle Version der Kite-Webanwendung unter einer öffentlich zugänglichen URL erreichbar.
+
+---
+
+### 4.6.1 Voraussetzungen
+
+Bevor Sie mit dem Deployment beginnen, sollten folgende Punkte erfüllt sein:
+
+- Das **Deployment-Repository** ist lokal vorhanden (siehe [Anlage A.1 Repository klonen](#a1-repository-klonen)).
+- Eine funktionsfähige **CI/CD-Pipeline** ist eingerichtet (z. B. für Ihren Hosting-Service wie Pages, Netlify, etc.).
+- Die **Unity-Projektdateien** wurden erfolgreich gebaut (WebGL-Build).
+- Sie verfügen über die notwendigen **Schreibrechte** im Repository.
+
+> **Hinweis:**\
+> Falls noch keine Pipeline vorhanden ist, siehe Abschnitt [4.6.6 Deployment-Pipeline anlegen](#466-deployment-pipeline-anlegen-falls-nicht-vorhanden).
+
+---
+
+### 4.6.2 Ziel-Repository und Branch auswählen
+
+Das Deployment erfolgt aus einem **eigenen Repository**, das die Webbuilds enthält. Wechseln Sie im Terminal in das Repository und wählen Sie den Ziel-Branch aus:
+
+```bash
+git checkout <branch_name>
+```
+
+Vor jedem Deployment sollten Sie sicherstellen, dass Sie auf dem aktuellen Stand sind:
+
+```
+git pull
+```
+
+> **Tipp:**\
+> Nutzen Sie für Tests und Zwischenstände eigene Branches (z. B. `develop`), um das Live-System (`main`) stabil zu halten.
+
+---
+
+### 4.6.3 Unity-Projekt vorbereiten und Build erstellen
+
+Der Build erzeugt die Dateien, die später im Browser ausgeführt werden.
+
+Stellen Sie sicher, dass Ihr Projekt korrekt konfiguriert ist.
+
+<h4>4.6.3.1 Projektkonfiguration</h4>
+
+- **Unity-Version**: `6000.2.7f2`
+- **Target Platform**: **WebGL**
+
+1. Öffnen Sie das Projekt in Unity.
+2. Navigieren Sie zu `File` → `Build Profiles`.
+3. Überprüfen Sie die Versionsnummer und passen Sie sie an: `MAJOR.MINOR.PATCH` (z. B. `1.3.0` → `1.3.1`). Achten Sie darauf, dass die Version konsistent zu vorherigen Releases ist.
+4. Wählen Sie als Build-Ziel „WebGL“.
+5. Starten Sie den Build mit **Build** oder **Build and Run**.
+
+   > **Hinweis zum Build-Befehl:**
+   > * **Build:** Erstellt die WebGL-Dateien im Zielordner und schließt den Vorgang ab. **Empfohlen für das Deployment.**
+   > * **Build and Run:** Erstellt die WebGL-Dateien **und öffnet das Ergebnis sofort im Standard-Webbrowser**. Nur für schnelle, lokale Funktionstests nützlich.
+6. **Speicherort:** Wurzelverzeichnis des Deployment-Repositories.
+
+![BuildProfiles](uploads/66f46ba6fa5a848d91e96ce35879f76e/BuildProfiles.png){width="50%"}
+
+Nach Abschluss finden Sie im Zielverzeichnis alle Build-Dateien, die online bereitgestellt werden.
+
+> :gear: **Hinweis:** Die Option „Code Optimization“ in den Build-Einstellungen beeinflusst Ladezeit und Größe der Anwendung.
+
+---
+
+<h4>4.6.3.2 Struktur des Deployment-Repositories</h4>
+
+Nach dem erfolgreichen Build sollten sich folgende Dateien im Deployment-Repository befinden:
+
+![Kite2Web_Repo](uploads/8a40cb6696368f633b2e2be915bcc271/Kite2Web_Repo.png){width="45%"}
+
+| Datei / Ordner | Beschreibung |
+|----------------|--------------|
+| `index.html` | Einstiegspunkt der Webanwendung |
+| `Build/` | Enthält die kompilierten WebGL-Dateien |
+| `StreamingAssets/` | Optionale Ressourcen (z. B. Audiodateien, Textdaten). |
+| `.ci-config.yml` | Definition der Pipeline für das automatische Deployment (z. B. `.gitlab-ci.yml`, `.github/workflows/...`, etc.). |
+
+> Wenn eine dieser Dateien fehlt, prüfen Sie, ob Unity den Build ins richtige Verzeichnis exportiert hat.
+
+---
+
+### 4.6.4 Deployment durchführen
+
+Sobald der Build erfolgreich erstellt wurde und alle Dateien im Repository liegen, kann das Deployment gestartet werden.
+
+1. Fügen Sie alle neuen und geänderten Dateien hinzu:
+
+```bash
+git add .
+```
+
+2. Erstellen Sie einen Commit:
+
+```bash
+git commit -m "Deploy neue Version 1.3.1"
+```
+
+3. Pushen Sie die Änderungen:
+
+```bash
+git push
+```
+
+Damit wird die Pipeline ausgelöst, die automatisch das Hosting aktualisiert.
+
+> Tipp: Verwenden Sie sprechende Commit-Nachrichten („Deploy Beta-Version für Testumgebung“).
+
+---
+
+### 4.6.5 Deployment-Pipeline prüfen
+
+Nach dem Push startet automatisch die CI/CD-Pipeline.
+
+Diese führt die Befehle aus, die in der Konfigurationsdatei (`.ci-config.yml`) definiert sind.
+
+<h4>Typische Branch-Struktur</h4>
+
+| Branch | Zweck | Beispiel-URL (Pages-Dienst) |
+|--------|-------|-----------------------------|
+| `main` | Live-Version (öffentlich) | `/` |
+| `develop` | Vorschau oder Testversion | `/develop/` |
+| `standalone` | Isolierte Variante | `/standalone/` |
+
+<h4>Beispiel CI/CD-Konfiguration (Auszug, auf Pages-Dienst adaptiert)</h4>
+
+```yaml
+stages:
+  - deploy
+
+pages:
+  stage: deploy
+  script:
+    - rm -rf public && mkdir public
+    - cp index.html public/
+    - cp -r Build public/
+    - cp -r StreamingAssets public/StreamingAssets || true
+  artifacts:
+    paths:
+      - public
+  rules:
+    # Definiert, wann die Deployment-Schritte ausgeführt werden (z. B. nur auf dem Standard-Branch)
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+```
+
+**Kurzerklärung des Skripts:** Der Hosting-Service erwartet, dass alle veröffentlichbaren Dateien in einem Ordner namens `public/` liegen. Die Befehle unter `script:` sorgen automatisch dafür, dass alle von Unity erzeugten Dateien in diesen `public/` Ordner kopiert werden.
+
+> **Achtung:** Wenn die Anwendung nicht erreichbar ist, prüfen Sie:
+>
+> - ob der Ziel-Branch korrekt ist (z. B. `main`, nicht `master`).
+> - ob `index.html` im vom Hosting-Service erwarteten Verzeichnis liegt (oft `public/` oder `docs/`).
+> - ob die Pipeline-Logs Fehler enthalten.
+
+---
+
+### 4.6.6 Deployment-Pipeline anlegen (falls nicht vorhanden)
+
+Falls Ihr Repository noch keine CI/CD-Konfigurationsdatei (z. B. `.gitlab-ci.yml`, `.github/workflows/...`) besitzt, müssen Sie diese manuell hinzufügen.
+
+1. Erstellen Sie im Wurzelverzeichnis die passende Konfigurationsdatei (`.ci-config.yml`).
+2. Fügen Sie den für Ihren Hosting-Service benötigten Inhalt ([siehe 4.6.5](#465-deployment-pipeline-prüfen)) ein.
+3. Committen und pushen Sie die Datei:
+
+```bash
+git add .ci-config.yml
+git commit -m "Add deployment pipeline"
+git push
+```
+
+> **Ergebnis:** Nach dem erfolgreichen Pipeline-Lauf sollte Ihre Anwendung automatisch unter der Projekt-URL erreichbar sein.
+
+---
+
+### 4.6.7 Fehlerbehebung
+
+| Problem | Mögliche Ursache | Lösung |
+|---------|------------------|--------|
+| Seite lädt nicht | Falscher Pfad in der CI-Konfiguration | Prüfen, ob das Zielverzeichnis (`public/` oder ähnlich) korrekt erzeugt wird. |
+| „404 Not Found“ | Keine `index.html` im Zielverzeichnis | Überprüfen, ob Unity-Build richtig exportiert wurde. |
+| Pipeline schlägt fehl | Schreibfehler in der Konfiguration oder fehlende Rechte | Syntax prüfen, Berechtigungen im Versionsverwaltungssystem verifizieren. |
+| Alte Version wird angezeigt | Browser-Cache oder CI-Cache | Browser-Cache leeren oder den CI-Job neu starten. |
+
+---
+
+### 4.6.8 Ergebnis
+
+Nach erfolgreicher Ausführung der Pipeline ist die aktuelle Version der Kite-Webanwendung online verfügbar.
+
+* Die Anwendung kann über die Projekt-URL im Browser geöffnet werden.
+* Änderungen in Unity können jederzeit durch einen neuen Build und Commit aktualisiert werden.
+* Das Deployment erfolgt damit **vollautomatisch** – ohne manuelles Hochladen oder Serverzugriff.
+
+> **Fazit:** Durch die CI/CD-basierte Bereitstellung ist der Veröffentlichungsprozess reproduzierbar, versionskontrolliert und effizient.
+
+---
+
+# 5. Entwickler\*innen-Dokumentation (Weiterentwicklung & Anpassung)
+
+Dieses Kapitel richtet sich an Personen, die die laufende Anwendung betreiben, warten und aktualisieren (Systembetreuung/Administration).
+
+## 5.1 Eine Visual Novel importieren
+
+### 5.1.1 Benötigte Dateien
+
+Folgende Dateien müssen vorhanden sein:
+
+- **Meta-File:** `visual_novel_meta_data.txt`
+- **Twee-File:** `visual_novel_event_list.txt`
+
+Diese beiden Dateien müssen **in einem gemeinsamen Unterordner** innerhalb des folgenden Verzeichnisses liegen:
+
+```
+Assets/_novels_twee
+```
+
+Beispiel:
+
+```
+Assets/_novels_twee/Eltern/
+├── visual_novel_meta_data.txt
+└── visual_novel_event_list.txt
+```
+
+In diesem Verzeichnis befindet sich auch die Datei:
+
+- `list_of_novels.txt`
+
+Dort muss die zu importierende Novel nach folgendem Schema eingetragen werden:
+
+```txt
+"_novels_twee\\Eltern",
+```
+
+> **Hinweis:** Achten Sie auf doppelte Backslashes `\\` und das abschließende Komma am Ende des Eintrags. Diese Eintragung teilt dem System mit, dass eine weitere Novel im angegebenen Unterordner importiert werden soll.
+
+---
+
+<h4>Erstellung der Dateien</h4>
+
+- Die Datei `visual_novel_event_list.txt` wird in **Twinery** erstellt.\
+  Sie enthält die eigentliche Geschichte – also alle Dialoge, Verzweigungen und Entscheidungen der Novel – in der von Twinery exportierten Textstruktur.
+- Die Datei `visual_novel_meta_data.txt` beschreibt ergänzende Informationen zur Novel, die für die Darstellung und Funktion innerhalb von KITE relevant sind (z. B. Titel, Farben, Charaktere, Beschreibungstext).
+
+---
+
+<h4>Aufbau der visual_novel_meta_data.txt</h4>
+
+Diese Datei ist im **JSON-Format** aufgebaut und sollte folgendem Schema entsprechen:
+
+```json
+{
+  "idNumberOfNovel": 2,
+  "titleOfNovel": "Eltern informieren",
+  "descriptionOfNovel":
+  "Du hast dich entschieden, ein Unternehmen zu gründen, "
+  "und teilst das nun deinen Eltern mit.",
+  "contextForPrompt":
+  "Es ist das Gespräch einer Gründerin, mit ihrer Mutter. "
+  "Sie hat sich gründlich informiert und hat sich entschlossen, "
+  "ein Unternehmen zu gründen. Sie ruft nun ihre Eltern an, "
+  "um ihnen von dem Gründungsvorhaben zu berichten.",
+  "startTalkingPartnerExpression": "NeutralRelaxed",
+  "talkingPartner01": "Vater",
+  "talkingPartner02": "Mutter",
+  "talkingPartner03": "",
+  "isKiteNovel": true,
+  "novelColor": "#25650E",
+  "novelFrameColor": "#4C9A30"
+}
+```
+
+> **Tipp:**\
+> Achte darauf, dass beide Dateien im selben Unterordner liegen, da das System die Zuordnung zwischen meta_data und event_list automatisch anhand des Verzeichnisnamens vornimmt.\
+> Änderungen an der Struktur oder an Dateinamen können dazu führen, dass die Novel nicht erkannt oder fehlerhaft geladen wird.
+
+---
+
+### 5.1.2 Import in Unity starten
+
+![TestRunner](uploads/f53c201f528efcb0956b3b63a1e13983/TestRunner.png) ![Import Novel](uploads/35783db94ecd28df5659dca13b16afa1/grafik.png){width="45%"}
+
+1. Öffnen Sie Unity.
+2. Gehen Sie zu:\
+   `Window > General > Test Runner`
+3. Wählen Sie den Reiter `PlayMode`.
+4. Starten Sie den Import mit dem Test **`ImportNovel`**.
+
+---
+
+### 5.1.3 Ergebnis
+
+Nach erfolgreichem Import befindet sich die Novel in folgender Datei:
+
+```
+Assets/StreamingAssets/novels.json
+```
+
+Sie kann nun innerhalb der Anwendung aufgerufen und verwendet werden.
+
+> :warning: **Hinweis:**
+>
+> - Wenn die Novel **neue Gesprächspartner (Charaktere)** enthält, müssen diese zusätzlich unter folgendem Pfad eingetragen werden: `Assets/StreamingAssets/CharacterMapping`.\
+    Dadurch wird sichergestellt, dass alle Figuren korrekt erkannt und mit ihrem entsprechenden Sprite-Set geladen werden.
+
+---
+
+### 5.1.4 Löschen einer Novel aus der novels.json
+
+Sollte versehentlich eine Novel in Unity importiert worden sein oder es wird beschlossen aus anderen Gründen eine bestehende Novel zu entfernen gibt es auch dafür eine Methode im Test Runner.
+
+Hierfür muss die Datei "list_of_novels_to_remove_from_json.txt" vorhanden sein.
+
+Diese verwendet ein Json-Format: { "visualNovels": ["[zu entfernende Novel 1], [zu entfernende Novel 2], [zu entfernende Novel ...]"] }
+
+Hier müssen die genauen Titel der Novels angegeben werden, welche entfernt werden sollen. Es spielt dabei keine Rolle, ob nacheinander die jeweiligen Novels entfernt werden oder alle Novels auf einmal.
+
+Im Test Runner -> PlayMode die Methode "RemoveNovelListedInFileFromNovelsJson" aufrufen.
+
+![grafik](uploads/7e9d0159adecadf3e7109120677fed3b/grafik.png){width=417 height=408}
+
+Danach wurden die entsprechenden Novels aus der novels.json entfernt und werden in der Unity-App nicht länger angezeigt.
+
+---
+
+### 5.1.5 Weitere Hinweise
+
+Details zum Aufbau der beiden Quelldateien finden Sie in den [Spezifikationen der Visual Novels](#a4-spezifikationen-der-visual-novels).
+
+---
+
+## 5.2 Neuen Character erstellen und hinzufügen
+
+### 5.2.1 Überblick: Aufbau des Charakter-Prefabs
+
+![](uploads/7287e75000d037b92840b22494e5b9fa/Character_Vorlage.png){width="15%"}
+
+Ein Charakter-Prefab besteht aus mehreren Bild-Assets (PNGs) und Unity-Komponenten, die zusammen die visuelle Darstellung und Funktionalität ermöglichen.\
+Dieses Kapitel beschreibt die benötigten Elemente, ihre Struktur und Abhängigkeiten. Ziel ist es, die Prefabs konsistent zu halten und zukünftige Anpassungen durch andere Teams zu erleichtern.
+
+Wichtig ist, dass:
+
+- alle grafischen Assets vorhanden und korrekt benannt sind,
+- die Prefab-Struktur im Unity-Hierarchie- und Inspector-Fenster nachvollziehbar bleibt,
+- Abhängigkeiten (z. B. zwischen **Animator** und **FaceImage**) klar dokumentiert sind.
+
+---
+
+<h4>5.2.1.1 Vorlage-Prefab</h4>
+
+Zur Erstellung neuer Charaktere wird empfohlen, das bestehende **VorlageCharacterPrefab** zu duplizieren und anzupassen.\
+Dieses befindet sich unter folgendem Pfad:
+
+`Assets/_Prefabs/CharacterPrefabs/VorlageCharacterPrefab.prefab`
+
+> **Tipp:**\
+> Erstellen Sie eine Kopie dieser Vorlage (Rechtsklick → Duplicate) und benennen Sie sie entsprechend der neuen Figur um, z. B. `CharacterPrefabSozialarbeiter.prefab` oder `CharacterPrefabPersonalreferentin.prefab`.\
+> So bleiben alle benötigten Komponenten und Referenzen korrekt erhalten.
+
+---
+
+<h4>5.2.1.2 Grafische Assets (Images)</h4>
+
+Alle Bilddateien (z. B. Haut, Haare, Kleidung, Accessoires) für Charaktere liegen zentral unter folgendem Pfad:
+
+`Assets/_Images_Character`
+
+Wenn neue Grafiken hinzugefügt werden sollen, müssen diese **ebenfalls in diesem Ordner** an der **entsprechenden Stelle innerhalb der bestehenden Struktur** abgelegt werden. So bleiben die Referenzen übersichtlich und die Wiederverwendung zwischen verschiedenen Charakteren ist gewährleistet.
+
+> **Hinweis:**\
+> Achten Sie darauf, dass neue PNGs dieselbe Auflösung, Perspektive und Ausrichtung haben wie die bestehenden Assets.\
+> Dadurch bleiben Animationen, Positionen und der Gesamteindruck im Spiel konsistent.
+
+---
+
+### 5.2.2 Benötigte Komponenten
+
+![](uploads/0d893d82ce8603136b7ad0f1b674dd5b/Character_Vorlage_Inspector_Overview.png){width="45%"}
+
+_Abb. 5.2.1: Übersicht der Unity-Komponenten im Charakter-Prefab (Inspector)._
+
+![](uploads/66264700bcd80567597bbf9a9e77079f/Character_Vorlage_Hierarchy.png){width="45%"}
+
+_Abb. 5.2.2: Struktur des `VorlageCharacterPrefab` im Hierarchie-Fenster._
+
+---
+
+<h4>Haut (Skin)</h4>
+
+![](uploads/6592f600ce6cad6157c7d17444aaefee/Character_Vorlage_Inspector_CharacterController.png){width="45%"}
+
+- **Pflichtbestandteil**
+- Vier Hautfarbgruppen: `a`, `b`, `c`, `d`
+- Namensschema:
+
+```
+XXX_1_a, XXX_1_b, XXX_1_c, XXX_1_d
+```
+
+**Beispiele:**
+
+```
+SkinTone_1_a.png
+SkinTone_2_b.png
+SkinTone_3_c.png
+SkinTone_4_d.png
+```
+
+---
+
+<h4>Brillen (Glasses) (optional)</h4>
+
+- PNGs mit Transparenz
+- Klare Bezeichnungen empfohlen (z. B. `Glasses_Round.png`, `Glasses_Square.png`)
+- Keine feste Namenskonvention notwendig
+
+---
+
+<h4>Haare (Hair)</h4>
+
+- Pflichtbestandteil
+- PNGs mit Transparenz
+- Einheitliche Perspektive und Position
+- Sinnvolle Bezeichnungen für unterschiedliche Stile (z. B. `Hair_Long.png`, `Hair_Short.png`)
+
+---
+
+<h4>Kleidung (Clothes)</h4>
+
+- Pflichtbestandteil
+- PNGs mit Transparenz
+- Einheitliche Benennung empfohlen, z. B.:
+
+```
+Bank_Outfit_1.png
+Bank_Outfit_2.png
+Bank_Outfit_3.png
+```
+
+---
+
+<h4>Hände (Hand) (optional, abhängig von Hautfarbe)</h4>
+
+- Müssen farblich zur gewählten Hautfarbe passen
+- Gruppierung nach Hautfarbe:
+
+| Hautfarbe | Ordner / Reiter |
+|-----------|-----------------|
+| `a` | HandColorA |
+| `b` | HandColorB |
+| `c` | HandColorC |
+| `d` | HandColorD |
+
+- Namensschema innerhalb der Gruppen: z. B. `Hand_1_a.png`, `Hand_2_a.png`, ...
+
+---
+
+<h4>Weitere Accessoires (optional)</h4>
+
+Neben den Standardkomponenten (Haut, Kleidung, Haare etc.) können zusätzliche **Accessoires** hinzugefügt werden, um Charaktere individuell zu gestalten (z. B. **Headset**, **Tasse**, **Schal**, **Schmuck**).
+
+- Accessoires müssen **manuell in die Hierarchie des Character-Prefabs** eingefügt werden.
+- Sie verhalten sich wie **statische Bild-Elemente** (PNG mit Transparenz).
+
+**Empfohlene Platzierung innerhalb der Hierarchie:**
+
+| Accessoire | Empfohlener Parent | Beispiel |
+|------------|--------------------|----------|
+| Headset | unter `HairImage` | `HairImage/Accessory_Headset` |
+| Tasse | unter `HandImage` | `HandImage/Accessory_Cup` |
+| Schal / Schmuck | unter `ClothesImage` | `ClothesImage/Accessory_Scarf` |
+
+**Beispielstruktur:**
+
+```
+CharacterPrefab
+├── BodyImage
+├── FaceImage
+├── HairImage
+│ └── Accessory_Headset
+├── ClothesImage
+│ └── Accessory_Scarf
+├── HandImage
+│ └── Accessory_Cup
+```
+
+> :bulb: **Tipp:**\
+> Für Accessoires mit eigener Animation (z. B. dampfende Tasse) kann die Struktur aus Kapitel [**5.3.4 Aktivierbare Dekorationen**](#534-aktivierbare-dekorationen) übernommen werden.
+
+---
+
+### 5.2.3 Checkliste
+
+| Komponente | Pflicht | Namensschema | Ordnerstruktur |
+|------------|---------|--------------|----------------|
+| Haut | :white_check_mark: | `XXX_1_a` usw. | Ja |
+| Brillen | :x: | frei wählbar | Nein |
+| Haare | :white_check_mark: | frei wählbar | Nein |
+| Kleidung | :white_check_mark: | frei wählbar | Nein |
+| Hände | :x: | `Hand_1.png` usw. | Ja (nach Hautfarbe) |
+| Accessoires | :x: | frei wählbar | Nein |
+
+---
+
+### 5.2.4 Animator (abhängig von FaceImage)
+
+![](uploads/fa98faadd2dc582701070e22465804cd/Character_Vorlage_Inspector_Animator.png){width="50%"}
+
+- **Pflichtbestandteil**
+- Abhängig von den verwendeten Augenbrauen-Grafiken (FaceImage)
+- Zwei Varianten:
+    - Dicke Augenbrauen
+    - Dünne Augenbrauen
+- Der passende Animator muss im Prefab im Feld **Animator Controller** eingetragen werden
+
+---
+
+### 5.2.5 Finalisierung und Überprüfung des Prefabs
+
+Nachdem alle grafischen Assets ausgetauscht und die Komponenten gemäß den vorherigen Abschnitten konfiguriert wurden, ist dies der letzte Schritt, um die Korrektheit und Funktionalität des `CharacterPrefab` sicherzustellen.
+
+**Überprüfungs-Checkliste:**
+
+1. **Referenzen prüfen:** Sind alle `Image`-Komponenten (Haut, Haare, Kleidung etc.) in der Hierarchie mit den korrekten Sprite-Assets verknüpft?
+2. **Animator-Zuweisung:** Ist der korrekte `Animator Controller` (passend zu den Augenbrauen-Grafiken) im `Animator`-Feld des Prefabs zugewiesen?
+3. **Visueller Test:** Ziehen Sie das fertige `CharacterPrefab` testweise aus dem Projektordner in eine leere Szene. Wird der Charakter korrekt ohne fehlende Grafiken oder Fehler in der Konsole angezeigt?
+
+**Nächste Schritte:**
+
+Wenn das `CharacterPrefab` alle Prüfungen besteht, ist es als eigenständiger Baustein fertig. Es kann nun im nächsten Schritt in ein `NovelImagePrefab` (dem visuellen Container für die Szene) integriert werden, wie in [Kapitel 5.3](#53-erstellen-eines-neuen-hintergrundes-novel-image) beschrieben.
+
+---
+
+## 5.3 Erstellen eines neuen Hintergrundes (Novel Image)
+
+![VorlageNovelImagesPrefab](uploads/e83ab6c62b46e49bc2793204cd6c8ad4/VorlageNovelImagesPrefab.png){width="15%"}
+
+_Abb. 5.3.1: `VorlageNovelImagesPrefab` in der Unity-Szene._
+
+Das **NovelImage-Prefab** bildet die visuelle Szene einer Novel.\
+Es enthält die Hintergrundgrafik sowie optionale **Dekorationen** (statisch oder animiert) und **CharacterContainer**, in denen die Charakter-Prefabs platziert werden.
+
+Ziel ist eine konsistente und modulare Struktur, damit neue Szenen leicht ergänzt oder bestehende erweitert werden können.
+
+---
+
+### 5.3.1 Aufbau & Hierarchie
+
+![VorlageNovelImagesPrefab_Hierarchy](uploads/66a553920d962661d9ab0ed165bd58c1/VorlageNovelImagesPrefab_Hierarchy.png){width="45%"}
+
+_Abb. 5.3.1.1: Beispielstruktur eines `NovelImage-Prefabs` im Unity-Hierarchie-Fenster._
+
+Das `NovelImage` besteht typischerweise aus folgenden Komponenten:
+
+- Hintergrundgrafik (`Image`)
+- Einem oder mehreren **CharacterContainern**
+- Optionalen **Deko-Containern** (z. B. Lampen, Pflanzen)
+- Dem Steuer-Skript `NovelImageController`
+
+---
+
+<h4>5.3.1.1 Vorlage-Prefab</h4>
+
+Zur Erstellung neuer Szenen wird empfohlen, das bestehende **VorlageNovelImagesPrefab** zu duplizieren und anzupassen.\
+Dieses befindet sich unter folgendem Pfad:
+
+`Assets/_Prefabs/NovelImagePrefabs/VorlageNovelImagesPrefab.prefab`
+
+> **Tipp:**\
+> Duplizieren Sie dieses Prefab (Rechtsklick → Duplicate) und benennen Sie es passend um, z. B.\
+> `SozialarbeiterNovelImagesPrefab` oder `PersonalreferentinNovelImagesPrefab`.
+
+Damit stellen Sie sicher, dass alle notwendigen Komponenten (z. B. CharacterContainer, Decorations, Controller) korrekt angelegt und verknüpft sind.
+
+---
+
+<h4>5.3.1.2 Grafische Assets (Images)</h4>
+
+Alle Hintergrund- und Dekorationsgrafiken, die in einem NovelImage verwendet werden, liegen zentral unter folgendem Pfad:
+
+`Assets/_Images`
+
+Wenn neue Bilder (z. B. Räume, Möbel, Lichtquellen) hinzugefügt werden, müssen diese **ebenfalls in diesem Ordner** an der **entsprechenden Stelle innerhalb der bestehenden Struktur** abgelegt werden. Dadurch bleiben die Referenzen konsistent und die Prefabs lassen sich einfacher pflegen.
+
+> **Hinweis:**\
+> Verwenden Sie einheitliche Dateiformate (PNG mit Transparenz, falls erforderlich) und benennen Sie neue Dateien eindeutig, z. B.\
+> `Office_Background_01.png`, `CafeTable.png`, `Lamp_Deco_01.png`.
+
+---
+
+<h4>5.3.1.3 Character Container</h4>
+
+- Für jeden Charakter, der in der Szene sichtbar sein soll, wird ein eigener **CharacterContainer** verwendet.
+- **Anleitung:** Um einen Charakter in der Szene zu platzieren, ziehen Sie das entsprechende `CharacterPrefab` (erstellt nach ([Kapitel 5.2](#52-neuen-character-erstellen-und-hinzuf%C3%BCgen)) aus dem Projektordner direkt in das `CharacterContainer`-GameObject innerhalb der Hierarchie Ihres neuen `NovelImagePrefab`.
+- Die Container werden anschließend im `NovelImageController` referenziert, damit dieser die Charaktere steuern kann.
+
+---
+
+### 5.3.2 Statische Dekorationen
+
+Statische Dekorationen sind **rein visuelle Elemente** des Hintergrunds, die keine Interaktion oder Bewegung enthalten (z.B. Möbel, Poster, Gegenstände im Raum).
+
+![StatischeDecoration](uploads/c34093f436e7d59ab4074679e62040d4/StatischeDecoration.png){width="75%"}
+
+<h4>5.3.2.1 Vorgehen: Neue statische Dekoration erstellen</h4>
+
+1. Erstellen Sie ein neues GameObject im NovelImage (z.B. `DecoCabinet`).
+2. Fügen sie die `Image`-Komponente hinzu.
+3. Weisen Sie das PNG zu.
+4. (Optional) Speichern Sie das Prefab.
+
+> :bulb: **Hinweis:** Statische Dekorationen benötigen kein Skript.
+
+---
+
+### 5.3.3 Der NovelImageController
+
+Der `NovelImageController` ist das Gehirn **innerhalb eines jeden `NovelImagePrefab`**. Er dient als lokale Verwaltungseinheit, die alle interaktiven Elemente (Charaktere und Dekorationen) dieser spezifischen Szene steuert. Dadurch wird der globale `PlayNovelSceneController` entlastet, der nur wissen muss, welches `NovelImagePrefab` er laden soll, aber nicht, wie dessen interne Details funktionieren.
+
+![VorlageNovelImagesPrefab_Inspector_NovelImageController](uploads/1fae0f656ebe7db452297c58f87ffaf2/VorlageNovelImagesPrefab_Inspector_NovelImageController.png){width="45%"}
+
+- Er verwaltet alle Charaktere und Dekorationen über Referenzen in seinen Arrays (`characters[]`, `decorations[]`).
+- Er erkennt Klick- oder Touch-Events auf die ihm bekannten Container.
+- Er ruft automatisch die Interaktionslogik des verknüpften Prefabs auf (z.B. `PlayInteraction()` bei Dekorationen).
+
+---
+
+### 5.3.4 Aktivierbare Dekorationen
+
+Aktivierbare Dekorationen sind `interaktive oder animierte Dekoobjekte`, z. B. Lampen, Pflanzen oder Tassen.
+
+Sie können sich **in Aufbau und Verhalten** unterscheiden.
+
+Es gibt zwei Haupttypen:
+
+| Typ | Beispiel | Aufbau | Steuerung |
+|-----|----------|--------|-----------|
+| **Frame-basierte (Container-basierte)** | Pflanzen, Tassen | Separater Container mit Image | Prefab wird über `NovelImageController` in Container geladen |
+| **Zustandsbasierte (direkt platzierte)** | Lampen | Direkt im `NovelImage`, ohne Container | Prefab wird direkt im `NovelImage` referenziert |
+
+---
+
+<h4>5.3.4.1 Aufbau der aktivierbaren Deko</h4>
+
+<h5>(a) Container-/Frame-basierte Dekorationen (z. B. Pflanzen, Tassen)</h5>
+
+![ContainerbasierteDekoration](uploads/483cc11edaa4b5081980f0d023b60b0b/ContainerbasierteDekoration.png){width="75%"}
+
+![ContainerbasierteDekoration_Image](uploads/1f11b71d1ee6a8a226017ecf7e7202c7/ContainerbasierteDekoration_Image.png){width="75%"}
+
+Diese Variante nutzt einen **separaten Container** als anklickbare Fläche.\
+Das eigentliche Prefab wird erst **vom `NovelImageController` in diesen Container geladen**.
+
+**Container-Objekt**
+
+- Enthält eine `AspectRatioFitter`-Komponente (Ratio: „Height Controls Width“)
+- Dient als **anklickbare Fläche** im UI
+
+**Child-Objekt im Container** (Image)
+
+- Zeigt das Standard-Sprite an, solange keine Animation aktiv ist
+
+**Prefab-Objekt (z. B. `DecoPlantPrefab`)**
+
+- Enthält:
+    - `Image`-Komponente
+    - `PlantInteraction`-Skript (implementiert `IDecorationInteraction`)
+- Wird über den Controller mit dem Container verknüpft
+- Steuert Animation, Sound und visuelle Effekte
+
+---
+
+<h5>(b) Zustandsbasierte Dekorationen (z. B. Lampen)</h5>
+
+![ZustandsbasierteDekoration](uploads/7f0927ce60825f5ebcb0a0a5e43cfa28/ZustandsbasierteDekoration.png){width="75%"}
+
+**Prefab-Objekt (z. B. `DecoLampPrefab`)**
+
+- Liegt direkt im `NovelImage`
+- Enthält:
+    - `Image`
+    - `AspectRatioFitter` (Ratio: „Width Controls Height“)
+    - `LampInteraction`-Skript (implementiert `IDecorationInteraction`)
+- Wird im `NovelImageController` **bei Prefab und Container auf dasselbe Objekt gesetzt**
+- Verwaltet eigenständig den Zustand (z. B. „an“/„aus“) und spielt passende Sounds ab
+
+---
+
+> :bulb: **Zusammenfassung:**
+>
+> - **Container-/Frame-basiert** → Prefab wird im Controller an Container gebunden (z. B. Pflanzen, Tassen)
+> - **Zustandsbasiert** → Prefab liegt im NovelImage und ist gleichzeitig Container (z. B. Lampen)
+
+---
+
+### 5.3.5 Schnittstelle: IDecorationInteraction
+
+Alle interaktiven Deko-Prefabs implementieren die Schnittstelle `IDecorationInteraction`:
+
+```csharp
+public interface IDecorationInteraction
+{
+    IEnumerator PlayInteraction(RectTransform container);
+}
+```
+
+- Einheitliche Schnittstelle für alle Deko-Objekte
+- Der `NovelImageController` ruft `PlayInteraction()` automatisch auf, sobald eine Interaktion erkannt wird
+
+---
+
+### 5.3.6 Beispielimplementierungen
+
+<h4>5.3.6.1 Frame-basierte Dekoration (z. B. Pflanzen)</h4>
+
+![DecoPlantPrefab](uploads/2bfe57afc41ad5bed336e34cc239f200/DecoPlantPrefab.png){width="75%"}
+
+- **Prefab**: `DecoPlantPrefab`
+- **Animation**: Sprite-Array (`animationFrames`)
+- **Sound**: optional
+- **Logik**: Animation wird frameweise abgespielt, am Ende wird die Startgrafik wiederhergestellt
+
+**Beispielskript:** `PlantInteraction.cs`
+
+```csharp
+public class PlantInteraction : MonoBehaviour, IDecorationInteraction
+{
+    [SerializeField] private AudioClip sound;
+    [SerializeField] private Sprite[] animationFrames;
+
+    public IEnumerator PlayInteraction(RectTransform container)
+    {
+        if (sound && !TextToSpeechManager.Instance.IsTextToSpeechActivated())
+            GlobalVolumeManager.Instance.PlaySound(sound);
+
+        GameObject instance = container.transform.childCount > 0
+            ? container.transform.GetChild(0).gameObject
+            : Instantiate(gameObject, container.transform);
+
+        Image image = instance.GetComponent<Image>();
+        if (image == null) yield break;
+
+        for (int i = 1; i < animationFrames.Length; i++)
+        {
+            image.sprite = animationFrames[i];
+            yield return new WaitForSeconds(0.5f);
+        }
+
+        image.sprite = animationFrames[0];
+    }
+}
+```
+
+---
+
+<h4>5.3.6.2 Zustandsbasierte Dekoration (z. B. Lampen)</h4>
+
+![DecoLampPrefab](uploads/17885a496607ca9c3381da98b694cced/DecoLampPrefab.png){width="75%"}
+
+- **Prefab**: `DecoLampPrefab`
+- **Animation**: Umschalten zwischen zwei Zuständen (`lampOn` / `lampOff`)
+- **Sound**: `soundOn` / `soundOff`
+- **Logik**: Schaltet Status um, aktualisiert Sprite und spielt den passenden Sound
+
+**Beispielskript**: `LampInteraction`.cs
+
+```csharp
+public class LampInteraction : MonoBehaviour, IDecorationInteraction
+{
+    [SerializeField] private AudioClip soundOn;
+    [SerializeField] private AudioClip soundOff;
+    [SerializeField] private Sprite lampOn;
+    [SerializeField] private Sprite lampOff;
+        
+    private bool _decoLampeStatus;
+    
+    public IEnumerator PlayInteraction(RectTransform container)
+    {
+        AudioClip clip = _decoLampeStatus ? soundOn : soundOff;
+        if (!TextToSpeechManager.Instance.IsTextToSpeechActivated() && clip)
+        {
+                GlobalVolumeManager.Instance.PlaySound(clip);
+        }
+
+        Image image = gameObject.GetComponent<Image>();
+        image.sprite = _decoLampeStatus ? lampOff : lampOn;
+        _decoLampeStatus = !_decoLampeStatus;
+
+        yield return new WaitForSeconds(0.5f);
+    }
+}
+```
+
+---
+
+### 5.3.7 Verwendung im NovelImageController
+
+1. Öffnen Sie das `NovelImage` in der Szene
+2. Wählen Sie den `NovelImageController` aus
+3. Fügen Sie unter **Decorations** neuen Eintrag hinzu:
+    - **prefab**: z. B. `DecoPlantPrefab` oder `DecoLampPrefab`
+    - **container**: z. B. `DecoPlantContainer` oder `DecoLampPrefab`
+4. Im Play-Modus:
+    - Klicks oder Touches auf den Container starten automatisch `PlayInteraction()`
+    - Animation, Sound oder Sprite-Wechsel werden ausgeführt
+
+---
+
+## 5.4 Logische Integration und Verwendung des Charakters
+
+Nachdem die visuellen Assets (`CharacterPrefab` in [5.2.1](#521-%C3%BCberblick-aufbau-des-charakter-prefabs) und `NovelImagePrefab` in [5.3](#53-erstellen-eines-neuen-hintergrundes-novel-image)) erstellt wurden, müssen sie in der Anwendung logisch verankert werden, damit sie in einer Novel verwendet werden können.
+
+Dieser Prozess besteht aus vier Schritten, die den **Charakternamen** als zentralen Schlüssel verwenden.
+
+### 5.4.1 Definition der Charakter-ID
+
+Jeder Charakter benötigt eine eindeutige numerische ID für die interne Story-Logik.
+
+1.  Öffnen Sie die Datei `Assets/StreamingAssets/CharacterMapping.txt`.
+2.  Fügen Sie eine neue Zeile für den neuen Charakter hinzu. Wähle eine ID, die noch nicht vergeben ist.
+    *   **Format:** `CharacterName: ID`
+    *   **Beispiel:** `Sozialarbeiter: 13`
+
+> **Achtung:** Der hier definierte `CharacterName` ist der "Master-Name", der in allen folgenden Schritten exakt gleich verwendet werden muss.
+
+### 5.4.2 Deklaration in den Novel-Metadaten
+
+Jede Novel muss explizit deklarieren, welche Charaktere in ihr auftreten, indem sie einem der `talkingPartner`-Felder zugewiesen werden.
+
+1.  Öffnen Sie die `visual_novel_meta_data.txt` der entsprechenden Novel (z.B. unter `Assets/_novels_twee/Eltern/`).
+2.  Fügen Sie den `CharacterName` aus Schritt 1 einem der verfügbaren` talkingPartnerXX`-Felder hinzu.
+
+**Beispiel:**
+```json
+{
+  "idNumberOfNovel": 123,
+  "titleOfNovel": "Titel",
+  "descriptionOfNovel": "Beschreibungstext unter der Novel in der FoundersBubble.",
+  "contextForPrompt": "Kontextbeschreibung für den Feedback-Prompt.",
+  "startTalkingPartnerExpression": "NeutralRelaxed",
+  "talkingPartner01": "Sozialarbeiter",
+  "talkingPartner02": "",
+  "talkingPartner03": "",
+  "isKiteNovel": true,
+  "novelColor": "#25650E"
+}
+```
+
+### 5.4.3 Zuweisung der visuellen Szene
+
+Dieser Schritt verknüpft den logischen Charakter mit seiner visuellen Darstellung (`NovelImagePrefab`).
+
+1.  Öffnen Sie die `PlayNovelScene` und wählen Sie den `PlayNovelSceneController`.
+2.  Fügen Sie in der Liste **"Novel Visual Mappings"** einen neuen Eintrag hinzu:
+    *   **Character Name**: Der `CharacterName` aus Schritt 1 (z.B. `Sozialarbeiter`).
+    *   **Prefab**: Das zugehörige `NovelImagePrefab` (z.B. `SozialarbeiterNovelImagesPrefab`).
+
+> Nachdem alle Registrierungen abgeschlossen sind, kann der Charakter im Twee-Skript verwendet werden.
+
+---
+
+## 5.5 Rechtliche Texte bearbeiten
+
+Im Ordner `Assets/Resources` befinden sich folgende Dateien:
+
+- `LegalNotice.txt` – Impressum
+- `PrivacyPolicy.txt` – Datenschutzerklärung
+- `TermsOfUse.txt` – Nutzungsbedingungen
+
+### 5.5.1 Bearbeitung
+
+1. Öffnen Sie die gewünschte Datei in einem Editor Ihrer Wahl (z. B. VS Code, Notepad++).
+2. Nehmen Sie die erforderlichen Änderungen am Textinhalt vor.
+3. **Achten Sie unbedingt darauf, die bestehende Formatierung beizubehalten** (Absätze, Sonderzeichen, Zeilenumbrüche).
+4. **Spiegelen Sie jede Änderung zusätzlich in der Projektdokumentation**, damit die Texte in Anwendung und Doku stets konsistent sind.
+5. Starten Sie die Unity-Anwendung und prüfen Sie, ob die Änderungen korrekt angezeigt werden.
+
+> :warning: Änderungen an diesen Dateien wirken sich direkt auf die Darstellung in der Anwendung aus.\
+> :pencil: Bitte beachten Sie, dass die Dokumentation stets den finalen Stand der Rechtstexte widerspiegeln muss.
+
+---
+
+### 5.5.2 Hinweise
+
+- Verwenden Sie nach Möglichkeit Editoren, die UTF-8 unterstützen, um Sonderzeichen korrekt zu speichern.
+- Testen Sie die Darstellung der Texte in der Unity-Anwendung nach jeder Änderung, um Formatierungsfehler frühzeitig zu erkennen.
+
+---
+
+## 5.6 Biases bearbeiten / aktualisieren
+
+Die **Biases** der Anwendung werden zentral in der Datei `KnowledgeBase.json` verwaltet. Diese Datei enthält eine Liste von Einträgen, die jeweils ein Bias-Keyword, eine Kategorie, eine Überschrift (Deutsche Übersetzung) und ausführliche Beschreibungen definieren.
+
+---
+
+### 5.6.1 Aufbau eines Bias-Eintrags
+
+Ein Beispiel aus der `KnowledgeBase.json`:
+
+```json
+{
+  "type": ">>Bias|AccessToFinancing<<",
+  "category": "Strukturelle wirtschaftliche Barrieren",
+  "headline": "Zugang zu Finanzierung",
+  "bias": "Schwierigkeiten von Frauen, Kapital für ihre Unternehmen zu beschaffen.",
+  "preview": "Kapital ist der Schlüssel zum Unternehmenswachstum, doch Gründerinnen erhalten deutlich weniger Zugang zu Finanzierung als ihre männlichen Kollegen. Nur 2 % des gesamten Wagniskapitals in Deutschland fließen in rein weibliche Teams – eine markante Diskrepanz.",
+  "description": "Studien zeigen, dass Investorinnen und Investoren Frauen oft als risikoaverser wahrnehmen und ihre Geschäftsmodelle kritischer hinterfragen. Während männliche Gründer häufiger zu Wachstumsstrategien befragt werden, müssen Frauen verstärkt ihre Risikominimierung erklären. Das führt dazu, dass sie seltener an große Finanzierungsrunden kommen und langsamer skalieren können (<color=LINK_COLOR><link=\\\"https://www.ey.com/de_de/newsroom/2024/02/startup-barometer-gruenderinnen\\\">Quelle</link></color>).\\n\\nIn unseren Stories zeigt sich dieser Bias, wenn ein Familienmitglied skeptisch fragt, ob genügend Kapital vorhanden ist, um das Unternehmen langfristig zu finanzieren. Während männlichen Gründern oft automatisch zugetraut wird, die Finanzierung bereits gesichert zu haben, müssen Frauen erst beweisen, dass sie Kapital beschaffen können."
+}
+```
+
+---
+
+### 5.6.2 Erklärung der Felder
+
+- `type` - Bias-Keyword (siehe [Kapitel A.5](#a5-keywords)), **muss exakt mit den in der Novel verwendeten Keywords übereinstimmen** (inkl. Groß-/Kleinschreibung).
+- `category` - Kapitel der Biases, nach denen diese in der Wissenbasis geordnet werden sollen.
+- `headline` - Deutsche Bezeichnung des Bias, sichtbar in der Wissenbasis.
+- `bias` - Kurzbeschreibung des Bias in einem Satz.
+- `preview` - Kurze Einleitung für Nutzer\*innen.
+- `description` - Ausführliche Beschreibung, inkl. Quellen, Studienhinweise und Story-Beispiele. Links können über Unity Rich Text eingebunden werden:
+
+```
+<color=LINK_COLOR><link="https://...">Quelle</link></color>
+```
+
+---
+
+### 5.6.3 Bias hinzufügen oder ändern
+
+1. Öffnen Sie die Datei `Assets\Resources\KnowledgeBase.json`.
+2. Fügen Sie einen neuen Eintrag im gleichen Schema wie oben hinzu **oder** passen Sie einen bestehenden an.
+    - Achten Sie darauf, dass `type` genau dem Keyword in der Novel entspricht.
+    - Halten Sie sich an die vorhandene Struktur (geschweifte Klammern, Kommata, keine doppelten Keys).
+3. Speichern Sie die Datei.
+4. Deployen Sie die Anwendung neu, damit die Änderung wirksam wird.
+
+---
+
+### 5.6.4 Hinweise
+
+- Das Feld `type` ist das Bindeglied zwischen Novel und KnowledgeBase.json.
+- Kategorien (`category`) dienen nur der Gruppierung und können beliebig erweitert werden.
+- Quellen in `description` können in Unity Rich Text eingebettet werden.
+
+---
+
+## 5.7 Sounds hinzufügen
+
+Die Sounds in den Novels werden in der Datei `SoundMapping.txt` verwaltet. Diese Datei ordnet jedem Sound eine eindeutige **SOUND_ID** zu, die in der Anwendung referenziert wird.
+
+---
+
+### 5.7.1 Ablage der Sound-Dateien
+
+1. Alle Sound-Dateien müssen in `Assets/Resources/_AudioResources` gespeichert werden.
+2. **Dateiformat:** nur `.wav`. Andere Formate werden nicht automatisch erkannt.
+3. **Dateinamen:** keine Sonderzeichen oder Leerzeichen, nur alphanumerische Zeichen und Unterstriche.
+
+---
+
+### 5.7.2 Format in SoundMapping.txt
+
+Ein Eintrag hat das Format:
+
+```
+Dateiname:SOUND_ID
+```
+
+- `Dateiname` - Name der Sound-Datei im `_AudioResources`-Ordner.
+- `SOUND_ID` - fortlaufende ID.
+
+**Beispiel:**
+
+```
+WaterPouring:0
+```
+
+---
+
+### 5.7.3 Sound hinzufügen
+
+1. Kopieren Sie die `.wav`-Datei in `Assets/Resources/_AudioResources`.
+2. Öffnen Sie `SoundMapping.txt` in einem Editor.
+3. Fügen Sie einen neuen Eintrag im oben beschriebenen Format hinzu.
+4. Speicheren Sie die Datei.
+5. Deployen Sie die Anwendung neu, damit der neue Sound geladen wird.
+6. Optional: Testen Sie den Sound in Unity über die Play-Funktion, um sicherzustellen, dass er korrekt abgespielt wird.
+
+---
+
+### 5.7.4 Hinweise
+
+- Jede `SOUND_ID` muss einzigartig sein.
+- Änderungen wirken sich **direkt auf die Anwendung** aus.
+
+---
+
+## 5.8 Face Expressions / Animationen hinzufügen
+
+Die **Gesichtsanimationen** sind im Projekt nach der **Art der Augenbrauen** getrennt. Jede Art besitzt ihren eigenen **Animator** und die dazugehörigen `.anim`-Dateien.
+
+---
+
+### 5.8.1 Verzeichnisstruktur
+
+```
+Assets/_Animations/FacialExpressions/
+ ├── Fine/
+ │    ├── FacialExpressions_Fine_Animator.controller
+ │    ├── Fine_*.anim
+ └── Strong/
+      ├── FacialExpressions_Strong_Animator.controller
+      ├── Strong_*.anim
+```
+
+- `Fine/` -\> alle Animationen mit feinen Augenbrauen
+- `Strong/` -\> alle Animationen mit starken Augenbrauen
+- Jeder Ordner enthält **einen Animator** und alle zugehörigen Gesichtsanimationen.
+
+---
+
+### 5.8.2 Namenskonvention
+
+- **Schema:**
+
+```
+{BrowType}_{Expression}[_Variation]
+```
+
+| Element | Beschreibung |
+|---------|--------------|
+| **BrowType** | `Fine` oder `Strong` |
+| **Expression** | Gesichtsausdruck (z. B. `Happy`, `Amazed`, `Angry`) |
+| **Variation** | Erweiterung für animierte Variante (`Speaking`) |
+
+---
+
+### 5.8.3 Typen von Animationen
+
+| Typ | Beispiel | Beschreibung |
+|-----|----------|--------------|
+| **Statische Expression** | `Fine_Amazed` | Einmalige Veränderung des Gesichtsausdrucks. Kein Bewegungsablauf. |
+| **Animierte Expression (Variation)** | `Fine_Amazed_Speaking` | Enthält aktive Bewegungen (Mundbewegung beim Sprechen, Springen, ...). Dauer: 2 Minuten, alle 20 Frames verändert sich der Mund. |
+
+| Statische Expression | Animierte Expression |
+|----------------------|----------------------|
+| ![SatischeGesichtsausdrücke](uploads/520d04e148c01a88568ac0b70466d720/SatischeGesichtsausdr%C3%BCcke.png) | ![AnimierteGesichtsausdrücke](uploads/9a2fd74fdfded670f927c795d3f10b77/AnimierteGesichtsausdr%C3%BCcke.png) |
+
+---
+
+### 5.8.4 Blinking (unabhängige Augenbewegungen)
+
+Blinzeln wird **getrennt von den Facial Expressions** gesteuert:
+
+```
+Assets/Blinking/
+├── Blinking_Animator.controller
+├── Blinking.anim
+├── Eyes_Open.anim
+
+Assets/_Scripts/Controller/
+ └── BlinkingController.cs  ← Steuerungsskript
+```
+
+- `BlinkingController.cs` wird als **Komponente auf dem EyeImage** des Characters hinzugefügt.
+- Der Animator (`Blinking_Animator`) steuert die Übergänge zwischen Eyes_Open und Blinking und liegt ebenfalls auf dem EyeImage des Characters.
+- Das Skript sorgt dafür, dass Blinzeln automatisch ausgelöst wird (z.B. zufällige Intervalle, Dauer).
+- Blinzeln läuft **parallel zu Facial Expressions** und ist unabhängig von Fine/Strong.
+
+---
+
+### 5.8.5 Neue Animation erstellen
+
+1. **Passendes GameObject wählen**
+    - Im _Project-Fenster:_ wählen Sie den Character mit dem passenden Animator aus (`FacialExpressions_Fine_Animator`, `FacialExpressions_Strong_Animator`).
+2. **Animation-Fenster öffnen**
+    - Menü: **Window → Animation → Animation**.
+    - Wenn das Fenster geöffnet ist, rückt es in den Fokus.
+3. **Neuen Clip erstellen**
+    - Wählen Sie im **Animation-Tab** im Dropdown-Menu **Create New Clip** aus.
+    - Vergeben Sie den Namen nach dem festgelegten Schema:
+        - z. B. `Fine_Angry` oder `Fine_Angry_Speaking`).
+4. **Animation aufnehmen**
+    - Im **Animation-Editor** können Sie Keyframes hinzufügen (z. B. Position, Rotation, Sprite-Wechsel).
+    - Aktivieren Sie die **rote Record-Taste**, um automatisch Keyframes aufzuzeichnen, während Sie Werte ändern.
+5. **Animator-Zuordnung prüfen**
+    - Vergewissern Sie sich, dass der Clip mit dem richtigen **Animator** (Fine oder Strong) verbunden ist.
+    - Ziehen Sie den neuen Clip ggf. manuell in das **Animator-Fenster**, um einen neuen State zu erstellen.
+
+---
+
+### 5.8.6 Tipp
+
+- Verwende das Namensschema konsequent (`Fine_Expression` / `Fine_Expression_Speaking`), damit alle Clips automatisch erkennbar und konsistent bleiben.
+- Für **statische Expressions** nur einen Keyframe verwenden.
+- Für **animierte Varianten** (`_Speaking`) mehrere Keyframes anlegen, z.B. Mundbewegungen.
+
+---
+
+> :warning: **Hinweis:**
+>
+> - Wenn **neue Gesichtsausdrücke** erstellt werden, müssen diese zusätzlich im folgenden Verzeichnis eingetragen werden:
+    >
+    >   ```
+    >   Assets/StreamingAssets/FaceExpressionMapping
+    >   ```
+    >
+    >   Dadurch wird sichergestellt, dass neue Expressions vom Spiel korrekt erkannt und den entsprechenden Charakteren zugeordnet werden.
+
+---
+
+# 6 Architektur und Implementierungsdetails
+
+## 6.1 Erklärung des Scroll-Mechanismus in der FoundersBubble
+
+### 6.1.1 Grundlegendes Konzept
+
+Die FoundersBubble verwendet einen **horizontalen ScrollRect** (`novelButtonsScrollRect`), in dem die Visual Novel-Buttons in einer Reihe angeordnet sind. Die Buttons sind in einem **Zickzack-Muster** (zigzag) positioniert, um visuell interessanter zu wirken.
+
+### 6.1.2 Hauptkomponenten des Scroll-Systems
+
+<h4>1. Layout-Setup</h4>
+
+- Die Novel-Buttons werden in einem Container (`novelButtonsContainer`) platziert
+- Ein `HorizontalLayoutGroup` organisiert die Buttons horizontal
+- Dynamisches Padding sorgt dafür, dass der erste und letzte Button zentriert werden können
+- Jeder Button wird mit einem `Positioner`-Component im Zickzack-Layout angeordnet (`yOffsetForZigzag = 100`)
+
+<h4>2. Automatisches Initial-Scrolling</h4>
+
+Beim Start der Szene gibt es eine **automatische Scroll-Animation** (`PerformInitialScrolling()`):
+
+- **Bei ungerader Button-Anzahl**: Scrollt zur mittleren Position, dann links, dann rechts, dann zurück zur Mitte
+- **Bei gerader Button-Anzahl**: Scrollt zwischen den beiden mittleren Buttons hin und her
+- Diese Animation dauert 1,5 Sekunden pro Scroll-Bewegung
+- Die Animation kann durch **Benutzereingaben unterbrochen** werden (Tastatur, Maus, Touch)
+
+<h4>3. Snap-to-Button Funktion</h4>
+
+Wenn ein Novel-Button angeklickt wird (\`OnNovelButton()\`):
+
+```csharp
+// Der Kern-Mechanismus:
+
+
+SnapToButton(buttonRect)
+```
+
+Dies bewirkt:
+
+- **Berechnung der Zielposition**: Der angeklickte Button wird horizontal zentriert
+- **Sanfte Animation**: Über `SmoothScrollToPosition()` wird eine Lerp-Animation durchgeführt
+- **Dauer**: Standard 0,3 Sekunden (`scrollDuration`)
+- **Skalierung**: Der angeklickte Button wird auf 110% vergrößert (Scale 1.1)
+
+<h4>4. Scroll-Positionsberechnung</h4>
+
+Der wichtigste Teil der Berechnung:
+
+```csharp
+float buttonCenterXInContent = buttonRect.anchoredPosition.x;
+float targetContentX = buttonCenterXInContent - (viewportWidth / 2);
+float normalizedPosition = targetContentX / maxScrollableWidth;
+```
+
+- Die Position wird als **normalisierter Wert** (0-1) berechnet
+- 0 = ganz links, 1 = ganz rechts
+- Der Button wird genau in der Mitte des Viewports positioniert
+
+<h4>5. Benutzer-Unterbrechung</h4>
+
+Das System erkennt Benutzereingaben während des automatischen Scrollens: - Tastatureingaben (\`Input.anyKey\`) - Mausklicks (\`Input.GetMouseButton\`) - Touch-Eingaben (\`Input.touchCount\`)
+
+Bei Erkennung wird das automatische Scrolling sofort gestoppt.
+
+### 6.1.3 Visuelle Effekte
+
+- **Ausgewählter Button**: Wird auf 110% vergrößert
+- **Vorheriger Button**: Wird auf 100% zurückgesetzt
+- **Padding**: Stellt sicher, dass Rand-Buttons vollständig zentriert werden können
+
+### 6.1.4 Zusammenfassung
+
+Das Scroll-System kombiniert:
+
+1. Automatisches animiertes Initial-Scrolling beim Start
+2. Manuelle Snap-to-Center-Funktion beim Klick auf Buttons
+3. Sanfte Animationen mit konfigurierbarer Geschwindigkeit
+4. Benutzer-Unterbrechung für bessere UX
+5. Visuelles Feedback durch Skalierung
+
+Das Ergebnis ist ein flüssiges, intuitives Scroll-Erlebnis, bei dem immer ein Button im Fokus steht.
+
+---
+
+## 6.2 Wie funktioniert das Spielen einer Visual Novel?
+
+### 6.2.1 Übersicht
+
+Das Spielen einer Visual Novel in KITE basiert auf einem **Event-System**, bei dem die Geschichte als Sequenz von Events abgespielt wird. Der `PlayNovelSceneController` ist der zentrale Controller, der den gesamten Ablauf steuert.
+
+### 6.2.2 Hauptkomponenten
+
+<h4>1. VisualNovel - Die Datenstruktur</h4>
+
+Eine \`VisualNovel\` enthält: - \*\*Metadaten\*\*: ID, Titel, Beschreibung, Farben - \*\*novelEvents\*\*: Liste aller Story-Events - \*\*GlobalVariables\*\*: Variablen für Entscheidungen und Spielzustand - \*\*playedPath\*\*: Der vom Spieler gewählte Pfad durch die Story - \*\*characters\*\*: Liste der beteiligten Charaktere
+
+<h4>2. VisualNovelEvent - Einzelne Story-Schritte</h4>
+
+Jedes Event hat: - \*\*id\*\*: Eindeutiger Identifier - \*\*nextId\*\*: ID des nächsten Events - \*\*eventType\*\*: Art des Events (siehe unten) - \*\*text\*\*: Dialog-Text - \*\*character\*\*: Sprechender Charakter - \*\*waitForUserConfirmation\*\*: Wartet auf Benutzer-Tap - Weitere Attribute für Animationen, Audio, Charakterausdrücke, etc.
+
+<h4>3. Event-Typen</h4>
+
+Die Novels unterstützen verschiedene Event-Typen:
+
+```csharp
+- SetBackgroundEvent          // Hintergrund wechseln
+- CharacterJoinEvent          // Charakter betritt Szene
+- CharacterExitEvent          // Charakter verlässt Szene
+- ShowMessageEvent            // Dialog anzeigen
+- AddChoiceEvent              // Entscheidungsoption hinzufügen
+- ShowChoicesEvent            // Auswahlmenü anzeigen
+- EndNovelEvent               // Novel beenden
+- PlaySoundEvent              // Sound abspielen
+- PlayAnimationEvent          // Animation abspielen
+- GptPromptEvent              // KI-Interaktion (GPT)
+- SavePersistentEvent         // Spielstand speichern
+- MarkBiasEvent               // Bias markieren (für Analyse)
+- SaveVariableEvent           // Variable speichern
+- AddFeedbackEvent            // Feedback hinzufügen
+```
+
+### 6.2.3 Der Spielablauf
+
+<h4>Initialisierung (\`Start()\` / \`Initialize()\`)</h4>
+
+1. **Audio laden**: Alle Audio-Clips für die Novel werden geladen
+2. **Novel-Events laden**: Events werden in ein Dictionary geladen
+3. **Charakter-Mappings**: Verbindung zwischen Charakternamen und Prefabs
+4. **UI Setup**: Buttons, Viewport, Scroll-Views werden konfiguriert
+5. **Savegame-Check**: Prüft, ob ein gespeicherter Spielstand existiert
+
+<h4>Event-Abspielen (\`PlayNextEvent()\`)</h4>
+
+Der zentrale Game-Loop funktioniert so:
+
+```csharp
+1. Nächstes Event laden (basierend auf nextEventToPlay)
+2. Event-Typ bestimmen
+3. Entsprechende Handler-Methode aufrufen:
+   - HandlePlaySoundEvent()
+   - HandlePlayAnimationEvent()
+   - HandleGptPromptEvent()
+   - HandleSavePersistentEvent()
+   - etc.
+4. Event-History aktualisieren
+5. Auf Bestätigung warten (wenn waitForUserConfirmation = true)
+```
+
+<h4>Benutzer-Interaktion (\`OnConfirm()\`)</h4>
+
+Wenn der Spieler auf den Bildschirm tippt:
+
+1. **Text-to-Speech abbrechen** (falls aktiv)
+2. **Touch-Events verarbeiten** (z.B. auf Bilder tippen)
+3. **Typing-Animation überspringen** (falls gerade Text getippt wird)
+4. **Nächstes Event starten** (wenn bereit)
+
+<h4>Auswahlmöglichkeiten</h4>
+
+Bei Entscheidungen:
+
+1. `AddChoiceEvent` sammelt Optionen
+2. `ShowChoicesEvent` zeigt die Auswahl an
+3. Spieler wählt eine Option
+4. `SetNextEvent(id)` setzt das nächste Event basierend auf der Wahl
+5. Story verzweigt entsprechend
+
+<h4>Speichern & Laden</h4>
+
+**Speichern** (`SavePersistentEvent`):
+
+- Aktuelles Event-ID
+- Spieler-Pfad (playThroughHistory)
+- Charakterzustände (Aussehen, Ausdrücke)
+- Globale Variablen
+- GUI-Zustand (Chat-Nachrichten)
+
+**Laden** (`ResumeFromSavedState()`):
+
+- Savegame wird geladen
+- Event wird wiederhergestellt
+- GUI wird rekonstruiert
+- Charaktere werden wiederhergestellt
+- Spiel läuft ab dem gespeicherten Punkt weiter
+
+<h4>Chat-Darstellung</h4>
+
+Die Dialoge werden als **Chat-Nachrichten** dargestellt:
+
+- `ConversationContentGuiController` verwaltet die Chat-Bubbles
+- `ChatScrollView` scrollt automatisch nach unten
+- **Typewriter-Effekt**: Text wird buchstabenweise angezeigt
+- Text-to-Speech liest Dialoge vor (optional)
+
+<h4>Charaktere & Visuals</h4>
+
+- **NovelImageController**: Verwaltet Charakter-Sprites
+- **Charakterausdrücke**: Verschiedene Gesichtsausdrücke (faceSpriteId)
+- **Animationen**: Charaktere können animiert werden
+- **Hintergründe**: Wechselnde Hintergrund-Szenen
+
+### 6.2.4 Zusammenfassung des Ablaufs
+
+```
+1. Novel wird geladen
+   ↓
+2. Erstes Event wird gestartet
+   ↓
+3. Event wird verarbeitet (z.B. Dialog anzeigen)
+   ↓
+4. Warten auf Benutzer-Bestätigung
+   ↓
+5. Spieler tippt → OnConfirm()
+   ↓
+6. Nächstes Event wird geladen
+   ↓
+7. Zurück zu Schritt 3 (Loop)
+   ↓
+8. EndNovelEvent → Novel beendet
+```
+
+### 6.2.5 Besondere Features
+
+<h4>\*\*KI-Integration\*\* (GPT-Events)</h4>
+
+- Spieler kann freie Texteingaben machen - GPT generiert Antworten basierend auf Prompts - Antworten werden in die Story integriert
+
+<h4>\*\*Bias-Tracking\*\* (MarkBiasEvent)</h4>
+
+- Diskriminierende Muster werden markiert - Für spätere Analyse und Feedback
+
+<h4>\*\*Feedback-System\*\*</h4>
+
+- Am Ende gibt es Feedback zu Entscheidungen - Reflexion über diskriminierende Interaktionen
+
+---
+
+## 6.3 Wie funktioniert das Speichern und Laden?
+
+Das Speichern und Laden in der Visual Novel ist so konzipiert, dass der Spieler jederzeit eine Pause einlegen und nahtlos an derselben Stelle weiterspielen kann. Der Prozess wird durch den `PlayNovelSceneController` gesteuert und nutzt eine dedizierte Datenstruktur namens `NovelSaveData`.
+
+### 6.3.1 Der Speicherprozess
+
+<h4>Auslöser des Speicherns<h4>
+
+Das Speichern wird nicht manuell vom Spieler, sondern **event-basiert** durch ein `SavePersistentEvent` in der Story-Sequenz ausgelöst. Der Entwickler der Novel legt also fest, an welchen Stellen ein Speicherpunkt sinnvoll ist (z.B. nach wichtigen Entscheidungen oder am Ende eines Kapitels).
+
+<h4>Was wird gespeichert?</h4>
+
+Wenn ein `SavePersistentEvent` auftritt, wird die Methode `HandleSavePersistentEvent` aufgerufen. Diese sammelt den gesamten aktuellen Zustand der Novel und fasst ihn in einem `NovelSaveData`-Objekt zusammen. Dieses Objekt enthält alle Informationen, die zur vollständigen Wiederherstellung des Spiels notwendig sind:
+
+- **Aktueller Spielpunkt**: Die ID des nächsten Events (`currentEventId`), das abgespielt werden würde.
+- **Dialog- und Event-Verlauf**:
+    - `playThroughHistory`: Die komplette bisherige Dialoghistorie (wer was gesagt hat).
+    - `eventHistory`: Eine Liste aller bereits ausgeführten Events.
+- **Zustand von Entscheidungen**:
+    - `optionsId`: Die IDs der letzten angezeigten Auswahlmöglichkeiten.
+    - `optionCount`: Die Anzahl der Optionen bei der letzten Auswahl.
+- **Visueller Zustand der Charaktere**:
+    - `CharacterPrefabData`: Der komplette Look der Charaktere, inklusive gewählter Kleidung, Frisur, Hautfarbe etc.
+    - `CharacterExpressions`: Der aktuelle Gesichtsausdruck jedes Charakters (z.B. fröhlich, wütend).
+- **Globale Variablen**: Alle Variablen, die während des Spiels gesetzt wurden, um den Story-Fortschritt und getroffene Entscheidungen zu verfolgen.
+
+Dieses `NovelSaveData`-Objekt wird anschließend über den `SaveLoadManager` serialisiert und auf dem Gerät des Spielers gespeichert.
+
+### 6.3.2 Der Ladevorgang
+
+<h4>Prüfung beim Start</h4>
+
+1. **Savegame-Check**: Wenn eine Novel gestartet wird, ruft die `Initialize()`-Methode die Funktion `CheckForSavegame()` auf.
+2. **Prüfung**: Diese prüft mittels `GameManager.Instance.HasSavedProgress(novelId)`, ob für die aktuelle Novel-ID bereits ein Spielstand existiert.
+3. **Dialogbox**: Falls ja, wird eine Dialogbox (`HintForSavegameMessageBox`) angezeigt, die den Spieler fragt, ob er vom letzten Speicherpunkt fortsetzen möchte.
+
+<h4>Wiederherstellung des Spielzustands (\`ResumeFromSavedState\`)</h4>
+
+Wenn der Spieler zustimmt, wird die Methode `ResumeFromSavedState` ausgeführt, die den Ladevorgang einleitet:
+
+1. **Laden der Daten**: Der `SaveLoadManager.Load(novelId)` lädt das `NovelSaveData`-Objekt aus dem Speicher.
+2. **Wiederherstellung des Zustands**:
+    - Der `nextEventToPlay` wird auf die gespeicherte `currentEventId` gesetzt.
+    - Die Verläufe (`playThroughHistory`, `eventHistory`) und die Zustände der Entscheidungen werden aus den geladenen Daten wiederhergestellt.
+    - **GUI-Rekonstruktion**: Die Methode `conversationContent.ReconstructGuiContent()` baut die gesamte Chat-Oberfläche aus der `playThroughHistory` neu auf, sodass der bisherige Dialog wieder sichtbar ist.
+    - **Charaktere wiederherstellen**: Die Charaktere werden mit ihrem gespeicherten Aussehen (`ApplyCharacterData`) und Gesichtsausdruck (`RestoreCharacterExpressions`) neu in die Szene geladen.
+    - Alle UI-Elemente werden reaktiviert.
+3. **Fortsetzen des Spiels**: Schließlich wird `StartCoroutine(PlayNextEvent())` aufgerufen, und die Novel läuft exakt ab dem Punkt weiter, an dem sie gespeichert wurde.
+
+### 6.3.3 Neustart der Novel
+
+Wenn der Spieler sich entscheidet, die Novel neu zu starten (`RestartNovel`), wird der `SaveLoadManager` angewiesen, den zur Novel gehörenden Spielstand (`SaveLoadManager.DeleteNovelSaveData(...)`) zu löschen. Danach wird die Novel vom allerersten Event gestartet, als ob sie zum ersten Mal gespielt würde.
+
+### 6.3.4 Zusammenfassung des Ablaufs
+
+```
+Spieler startet eine Novel
+   ↓
+CheckForSavegame() prüft, ob ein Savegame existiert
+   │
+   ├─ JA: Frage "Fortsetzen?"
+   │   ├─ JA: ResumeFromSavedState() → Lade Daten, stelle Szene & UI wieder her
+   │   └─ NEIN: RestartNovel() → Lösche Savegame, starte von vorn
+   │
+   └─ NEIN: Starte von vorn
+       ↓
+Spiel läuft, bis ein SavePersistentEvent kommt
+   ↓
+HandleSavePersistentEvent() → Sammle aktuellen Zustand (Event-ID, History, Charaktere, Vars)
+   ↓
+SaveLoadManager speichert das NovelSaveData-Objekt
+```
+
+Dieses System stellt sicher, dass der Spielfortschritt robust gesichert wird und der Spieler ein unterbrechungsfreies Erlebnis hat.
+
+---
+
+## 6.4 Die `FoundersBubbleScene`: Der zentrale Navigations-Hub
+
+Die `FoundersBubbleScene` ist die Hauptszene der Anwendung, von der aus die Nutzer*innen alle zentralen Inhalte erreichen. Sie dient als interaktiver Startbildschirm nach der Einführungs-Novel und ermöglicht den Zugriff auf alle Visual Novels, die Wissensbasis, das Archiv und weitere Funktionen.
+
+### 6.4.1 Verantwortlichkeiten des `FounderBubbleSceneController`
+
+Der `FounderBubbleSceneController` ist das Herzstück dieser Szene und steuert die gesamte Logik:
+
+1.  **Laden der Novels:**
+    *   Beim Start der Szene liest der Controller die Datei `Assets/_novels_twee/list_of_novels.txt`.
+    *   Für jeden Eintrag in dieser Liste lädt er die zugehörigen Metadaten aus der `novels.json` (die beim Importprozess erstellt wurde).
+
+2.  **Instanziierung der Novel-Buttons:**
+    *   Für jede geladene Novel wird dynamisch ein Button-Prefab (`NovelButtonPrefab`) im horizontalen Scroll-Container (`novelButtonsContainer`) erstellt.
+    *   Der Controller füllt jeden Button mit den spezifischen Informationen aus den Metadaten:
+        *   **Titel:** Der Name der Novel.
+        *   **Farbschema:** Die Hintergrundfarbe des Buttons (`novelColor`) und des Rahmens (`novelFrameColor`) werden gesetzt, um jeder Novel ein eigenes visuelles Thema zu geben.
+        *   **Klick-Event:** Dem Button wird eine Funktion zugewiesen, die beim Anklicken die entsprechende Novel startet.
+
+3.  **Steuerung des Scroll-Verhaltens:**
+    *   Der Controller orchestriert den komplexen Scroll- und "Snap-to-Button"-Mechanismus, der in Kapitel 6.1 detailliert beschrieben ist. Er sorgt für die initiale Scroll-Animation und das Zentrieren des ausgewählten Buttons.
+
+### 6.4.2 Aufbau der UI-Komponenten
+
+Die Szene ist modular aus wiederverwendbaren UI-Prefabs aufgebaut.
+
+*   **Header-Prefab:**
+    *   **Zweck:** Beinhaltet die globale, übergeordnete Navigation, die von fast jeder Szene aus erreichbar ist.
+    *   **Struktur:** Enthält in der Regel zwei Haupt-Buttons:
+        *   **Einstellungs-Button (Zahnrad):** Öffnet das Einstellungsmenü für Barrierefreiheit (Schriftgröße, Audio).
+        *   **Rechtsinformations-Button (Paragraph):** Führt zur Szene mit Impressum, Datenschutz und Nutzungsbedingungen.
+    *   **Erweiterung:** Um einen neuen Button hinzuzufügen, muss das Header-Prefab bearbeitet und ein neuer UI-Button mit entsprechender Logik im zugehörigen `HeaderController`-Skript verankert werden.
+
+*   **Footer-Prefab:**
+    *   **Zweck:** Bietet den Schnellzugriff auf die Kerninhalte der App.
+    *   **Struktur:** Besteht aus einer Button-Leiste mit Icons für:
+        *   **Archiv:** Zeigt abgeschlossene Novels und deren Feedbacks.
+        *   **Wissen:** Öffnet die Wissensbasis mit Erklärungen zu den Biases.
+        *   **Gemerkt:** Zeigt eine Liste der vom Nutzer favorisierten Novels.
+        *   **Links:** Führt zu einer Seite mit weiterführenden externen Ressourcen.
+    *   **Erweiterung:** Ein neuer Menüpunkt kann durch Duplizieren eines bestehenden Buttons im Footer-Prefab und Anpassung von Icon, Text und der `OnClick()`-Funktion im `FooterController` hinzugefügt werden.
+
+---
+
+## 6.5 Die `MainMenuScene`: Der Einstiegspunkt der Anwendung
+
+Die `MainMenuScene` ist die erste Szene, die ein*e Nutzer*in beim allerersten Start der Anwendung sieht. Ihre Hauptaufgabe ist die Anzeige der rechtlichen Hinweise und das Einholen der Zustimmung, bevor die eigentliche Anwendung zugänglich gemacht wird.
+
+### 6.5.1 Verantwortlichkeiten des `MainMenuSceneController`
+
+Der `MainMenuSceneController` steuert den gesamten Onboarding-Prozess:
+
+1.  **Laden der Rechtstexte:**
+    *   Der Controller lädt die Inhalte für die Nutzungsbedingungen und die Datenschutzerklärung aus den Textdateien im `Assets/Resources`-Ordner (`TermsOfUse.txt`, `PrivacyPolicy.txt`).
+    *   Diese Texte werden in den dafür vorgesehenen UI-Textfeldern der Szene angezeigt.
+
+2.  **Verwaltung der Zustimmung:**
+    *   Der "Start"-Button ist initial deaktiviert.
+    *   Der Controller überwacht die Checkboxen für die Zustimmung zu den Nutzungsbedingungen und der Datenschutzerklärung.
+    *   Erst wenn beide Checkboxen aktiviert sind, wird der "Start"-Button freigeschaltet.
+
+### 6.5.2 Aufbau der Szene
+
+Die Szene ist einfach gehalten und fokussiert sich auf die rechtlichen Aspekte:
+
+*   **Hintergrundgrafik:** Zeigt das Logo und die visuelle Identität der App.
+*   **UI-Panel:** Ein zentrales Panel enthält:
+    *   **ScrollView für Rechtstexte:** Zwei separate, scrollbare Textfelder für die Anzeige der Nutzungsbedingungen und der Datenschutzerklärung.
+    *   **Checkboxen:** Zwei UI-Checkboxen für die explizite Zustimmung.
+    *   **Start-Button:** Der Button, der den Übergang zur nächsten Szene auslöst.
+
+Dieses Design stellt sicher, dass die rechtlichen Anforderungen erfüllt werden, bevor der Nutzer mit den Inhalten der App interagiert.
+
+---
+
+## 6.6 Die `FeedbackScene`: Darstellung der Analyse
+
+Die `FeedbackScene` hat die alleinige Aufgabe, das nach Abschluss einer Visual Novel generierte Feedback anzuzeigen. Sie ist als Endpunkt des Spieldurchlaufs konzipiert und dient der Reflexion.
+
+### 6.6.1 Verantwortlichkeiten des `FeedbackSceneController`
+
+Der `FeedbackSceneController` ist für die Entgegennahme, das Anfordern und die Darstellung der Feedback-Daten zuständig:
+
+1.  **Empfangen und Anfordern der Feedback-Daten:**
+    *   Beim Start der Szene holt sich der Controller das `VisualNovel`-Objekt der gerade beendeten Novel vom `PlayManager`.
+    *   Er prüft, ob in diesem Objekt bereits ein Feedback-Text (`novelToPlay.feedback`) existiert.
+    *   **Falls kein Feedback vorhanden ist:** Der `FeedbackSceneController` übernimmt die Verantwortung, das Feedback selbst anzufordern. Er instanziiert einen `GetCompletionServerCall`, sendet den Spieldialog an das Backend und zeigt währenddessen eine Ladeanimation an.
+    *   **Falls bereits Feedback vorhanden ist** (z.B. wenn die Szene aus dem Archiv aufgerufen wird): Der Controller überspringt die Server-Anfrage und geht direkt zur Anzeige über.
+
+2.  **Rendern des Feedbacks:**
+    *   Sobald das Feedback verfügbar ist (entweder sofort oder nach erfolgreicher Server-Antwort), nimmt der Controller den Text und weist ihn einer `TextMeshPro`-Textkomponente zu, die sich innerhalb eines `ScrollView`-UI-Elements befindet.
+    *   Nach erfolgreichem Laden des Feedbacks vom Server wird die Ladeanimation ausgeblendet und der finale Text angezeigt.
+
+3.  **Steuerung der Navigation:**
+    *   Die Szene enthält einen "Zurück zur Bubble"-Button.
+    *   Der `FeedbackSceneController` behandelt den Klick auf diesen Button und löst den Ladevorgang der `FoundersBubbleScene` aus, sodass der/die Nutzer*in eine neue Novel auswählen kann.
+
+### 6.6.2 Aufbau der Szene
+
+Die Szene ist bewusst minimalistisch gestaltet, um den Fokus vollständig auf den Feedback-Text zu lenken:
+
+*   **UI-Panel:** Ein großes Panel, das den größten Teil des Bildschirms einnimmt.
+*   **ScrollView:** Ermöglicht das Scrollen durch den Feedback-Text.
+    *   **TextMeshPro-Textfeld:** Das UI-Element, das den eigentlichen Text anzeigt. Es ist für Rich-Text-Formatierungen (z.B. Fettungen, Farben) konfiguriert, um wichtige Teile des Feedbacks hervorheben zu können.
+*   **Navigations-Button:** Ein einzelner Button am unteren Rand des Panels, um zur `FoundersBubbleScene` zurückzukehren.
+
+---
+
+# Anlage
+
+## A.1 Repository klonen
+
+### Voraussetzungen
+
+* Git ist installiert und verfügbar (siehe Kapitel [4.0 Voraussetzungen & Installationen](#40-voraussetzungen--installationen)).
+* Zugriff auf das Git-Repository (öffentlich oder mit Account + Berechtigungen).
+
+---
+
+### Repository-URL kopieren
+
+1. Gehe auf GitLab zum gewünschten Repository.
+2. Klicke auf **„Clone“**.
+3. Wähle **HTTPS** oder **SSH**
+
+---
+
+### Repository klonen
+
+Öffne ein Terminal und navigiere in den Zielordner:
+
+```bash
+cd /pfad/zum/ordner
+```
+
+Dann klonen:
+
+**HTTPS:**
+
+```bash
+git clone https://gitlab.com/username/repo.git
+```
+
+**SSH:**
+
+```bash
+git clone git@gitlab.com:username/repo.git
+```
+
+### In das Repository wechseln
+
+```bash
+cd repo
+```
+
+> `repo` = Name des geklonten Ordners
+
+---
+
+### Überprüfen der Remote-URL
+
+```bash
+git remote -v
+```
+
+* Zeigt die URL für `origin` an (Quelle des Repos)
+
+---
+
+### Branches ansehen und wechseln
+
+Alle Branches anzeigen:
+
+```bash
+git branch -a
+```
+
+Zu einem Branch wechseln:
+
+```bash
+git checkout branchname
+```
+
+---
+
+### Branch-Übersicht und Hinweise zum Deployment
+
+* **Main** – produktiver Stand für Deployment
+* **Develop** – Integrationsstand für Tests/Staging
+* **Standalone** – dedizierte Variation/Distribution
+
+:warning: **Wichtig:**\
+Beim Deployment immer auf den **richtigen Branch** achten!\
+Änderungen an Inhalten müssen an allen referenzierten Stellen (Menüs, Archiv, Favoriten, Mapping) vollständig eingetragen sein.
+
+---
+
+Jetzt haben Sie das Repository lokal und können Änderungen vornehmen, commits erstellen und (falls Sie Schreibrechte haben) pushen.
+
+---
+
+## A.2 Entwicklungsumgebung und verwendete Tools
+
+Todo: Weiter ausführen.
+
+### Überblick
+
+Die Entwicklungsumgebung besteht aus mehreren spezialisierten Tools, die unterschiedliche Teile des Projekts abdecken. Während **Unity und Rider** primär für die App-Entwicklung eingesetzt werden, dienen **IntelliJ IDEA** und **PuTTY/FileZilla** der Arbeit am Backend. **Twinery** wird zur Erstellung und Pflege der Storys (Visual Novels) verwendet.
+
+| Bereich | Tool | Zweck |
+| :--- | :--- | :--- |
+| Versionsverwaltung | **Git** | Code-Hosting, Merge Requests, CI |
+| App-Entwicklung | **Unity, Rider** | C#-Entwicklung |
+| Backend | **IntelliJ IDEA** | Java-Entwicklung, API-Server |
+| Story-Design | **Twinery** | Erstellen von Narrativen |
+| Serverzugriff | **PuTTY, FileZilla** | SSH/SFTP-Verbindungen zum Backend |
+| Webfrontend | **VS Code** | Bearbeitung von `index.html` und GitLab Pages |
+
+---
+
+### Installation & Setup
+
+<h4>Git</h4>
+
+- **Zweck**: Versionsverwaltung, Issue-Tracking, Merge Requests
+- **Installation**: **Git** ist notwendig, um das **Repository** lokal zu klonen und Änderungen zu verwalten.
+    - **Windows**: Download des Installers via [https://git-scm.com/downloads](https://git-scm.com/downloads).
+    - **Linux (Ubuntu/Debian)**:
+      ```bash
+      sudo apt update
+      sudo apt install git -y
+      ```
+    - **macOS**: Installation über den Download oder via Homebrew.
+
+**Git konfigurieren:**
+
+```bash
+git config --global user.name "Vorname Nachname"
+git config --global user.email "name@beispiel.de"
+```
+
+**Repository klonen:** [**Siehe Kapitel A.1**](#a1-repository-klonen)
+
+---
+
+<h4>Unity</h4>
+
+- **Zweck**: Engine für die App-Entwicklung
+- **Download**: https://unity.com/download
+- **Empfohlene Version**: _6000.2.7f2_
+- **Installation**:
+    1. Unity Hub installieren
+    2. Passende Editor-Version hinzufügen
+    3. Projektordner (`/UnityProject/`) öffnen
+
+> **Hinweis**: Für Builds auf Android oder iOS müssen entsprechende Plattformmodule nachinstalliert werden (Unity Hub → \> Installs → Add Modules).
+
+---
+
+<h4>Rider (JetBrains)</h4>
+
+- **Zweck**: Hauptentwicklungsumgebung für C# (Unity-Projekte)
+- **Download**: https://www.jetbrains.com/rider/
+- **Lizenz**: EDU / JetBrains-Account erforderlich
+- **Setup**:
+    1. Unity öffnen → Projekt auswählen
+    2. Unter `Edit > Preferences > External Tools` **Rider** als Editor auswählen
+    3. Projekt in Rider öffnen
+    4. Plugin-Empfehlung: _Unity Support, Git Integration_
+
+---
+
+<h4>IntelliJ IDEA</h4>
+
+- **Zweck**: Backend-Entwicklung (Java)
+- **Download**: https://www.jetbrains.com/idea/
+- **Setup**:
+    1. Repository mit Backend-Code klonen
+    2. Projekt in IntelliJ öffnen
+    3. SDK auswählen (z. B. Java 17)
+    4. Build-Tool prüfen (Maven oder Gradle)
+
+---
+
+<h4>Visual Studio Code</h4>
+
+- **Verwendung**: `index.html` öffnen → Änderungen speichern → über GitLab Pages bereitstellen
+- **Download**: https://code.visualstudio.com/
+- **Installation**:
+    - **Windows**: Download des Installers von der offiziellen Webseite.
+    - **Linux (Ubuntu/Debian)**: Installation über Snap oder APT.
+      ```bash
+      # Empfohlen: Installation über Snap
+      sudo snap install code --classic
+      # Alternative: Installation über das apt-Repository (falls bevorzugt)
+      ```
+
+---
+
+<h4>Twinery</h4>
+
+- **Zweck**: Erstellung interaktiver Geschichten (Twee-Dateien)
+- **Download**: https://twinery.org/
+- **Verwendung**:
+    1. Browser-Version oder Desktop-App starten
+    2. Neues Story-Projekt anlegen
+    3. Story-Logik und Dialoge als Passagen erstellen
+    4. Über das Menü „Build → Export As Twee" \
+       → Es wird eine Datei im Format .twee erzeugt (z. B. Eltern.twee)
+
+Ablage unter `Assets/_novels_twee/[NovelName]/`
+
+---
+
+<h4>PuTTY</h4>
+
+- **Zweck**: SSH-Verbindung zum Backend-Server
+- **Download**: https://www.putty.org/
+- **Verwendung**:
+    - Hostname: `server.[domain].de`
+    - Port: `22`
+    - Verbindungstyp: `SSH`
+    - Login-Daten über Admin
+    - Nach Login können z. B. Logfiles eingesehen oder Backend-Dienste neugestartet werden.
+
+---
+
+<h4>FileZilla</h4>
+
+- **Zweck**: Dateiübertragung auf den Server (SFTP)
+- **Download**: https://filezilla-project.org/
+- **Verbindung**:
+    - **Protokoll**: `SFTP - SSH File Transfer Protocol`
+    - **Host**: `server.[domain].de`
+    - **Port**: `22`
+    - Zugangsdaten wie bei PuTTY
+
+---
+
+## A.3 Servereinrichtung und Konfigurierung von Backend und App
+
+### Systemvorbereitung und Installation
+
+<h4>Paketquellen aktualisieren & Sicherheitsupdates einspielen</h4>
+
+```bash
+sudo apt update && sudo apt upgrade -y
+```
+
+---
+
+<h4>Benötigte Pakete installieren: Java, PostgreSQL</h4>
+
+```bash
+sudo apt install -y openjdk-17-jdk postgresql
+```
+
+> Optional: Eine Firewall kann bei Bedarf eingerichtet werden.
+
+---
+
+<h4>PostgreSQL einrichten</h4>
+
+> Dieser Schritt ist nur erforderlich, wenn Feedbacks in einer Datenbank gespeichert werden sollen. Andernfalls kann dieser Abschnitt übersprungen werden.
+
+1. Wechseln Sie in die PostgreSQL-Shell:
+
+```bash
+sudo -u postgres psql
+```
+
+2. Datenbank und Benutzer anlegen (Namen und Passwort an die Werte in der `application.yaml` oder `.env`-Datei anpassen):
+
+```sql
+CREATE DATABASE appdb ENCODING 'UTF8';
+CREATE USER appuser WITH ENCRYPTED PASSWORD 'starkes-passwort';
+GRANT ALL PRIVILEGES ON DATABASE appdb TO appuser;
+\q
+```
+
+---
+
+<h4>Konfiguration über Umgebungsvariablen</h4>
+
+1. Eine `.env`-Datei an:
+
+```bash
+sudo nano /etc/app/app.env
+```
+
+2. Sensible Daten eintragen, die nicht im Code hinterlegt werden sollen, z. B.:
+    - `OPENAI_API_KEY`
+    - Datenbank-Zugangsdaten
+
+---
+
+<h4>Backend als systemd-Service einrichten</h4>
+
+Ein systemd-Service stellt sicher, dass das Backend automatisch neu startet, falls es beendet oder gecrasht wird.
+
+> Details zur Erstellung des Service-Files folgen im nächsten Schritt.
+
+---
+
+## A.4 Spezifikationen der Visual Novels
+
+### Formatvorgaben für Visual Novels (Twee + Meta)
+
+Zur Generierung einer Visual Novel werden **zwei Dateien im selben Ordner** benötigt:
+
+- **Meta-File:** `visual_novel_meta_data.txt`
+- **Twee-File:** `visual_novel_event_list.txt`
+
+---
+
+### Meta-File – Spezifikation (visual_novel_meta_data.txt)
+
+- Format: **JSON**
+- Alle Werte müssen als **Strings in Anführungszeichen** angegeben werden, außer:
+    - `idNumberOfNovel` (Zahl)
+    - `isKiteNovel` (Boolean)
+
+**Beispielstruktur:**
+
+```json
+{
+  "idNumberOfNovel": 123,
+  "titleOfNovel": "Titel",
+  "descriptionOfNovel": "Beschreibungstext unter der Novel in der FoundersBubble.",
+  "contextForPrompt": "Kontextbeschreibung für den Feedback-Prompt.",
+  "startTalkingPartnerExpression": "NeutralRelaxed",
+  "talkingPartner01": "Name1",
+  "talkingPartner02": "Name2",
+  "talkingPartner03": "Name3",
+  "isKiteNovel": true,
+  "novelColor": "#25650E"
+}
+```
+
+---
+
+### Twee-File – Spezifikation (visual_novel_event_list.txt)
+
+- **Keine Unterstriche** `_` in Eventbezeichnungen verwenden, da Twinery diese als lokale Variablen interpretieren kann.
+- Jedes Events muss **mindestens ein KeyWord** enthalten.
+- **Mehrere KeyWords** innerhalb eines Events sind möglich – sie werden mit `>>--<<` getrennt.
+- **\[Text\]** steht für den anzuzeigenden Text innerhalb des Events.
+
+<h4>Unterstützte KeyWords</h4>
+
+| KeyWord | Beschreibung |
+|---------|--------------|
+| `>>Info<<[Text]` | Einleitungstext zu Beginn (zentriert angezeigt) |
+| `>>Player<<[Text]` | Text der Spielerin |
+| `>>End<<` | **Beendet die Novel** (Speichert Dialog, sendet Feedback) |
+| `>>Sound\|Soundname<<` | Vordefinierte Sounds abspielen |
+| `>>Bias\|Biasname<<` | Bias angeben (wird beim Feedback angezeigt) |
+| `>>Character1\|FaceExpression<<` | Emotion für Character 1 anzeigen |
+| `>>Character2\|FaceExpression<<` | Emotion für Character 2 anzeigen |
+
+> =\> [Alle verfügbaren KeyWords hier nachsehen](#a5-keywords)
+
+<h4>Beispiel für einen Event-Abschnitt</h4>
+
+```twee
+::Event_Start
+>>Info<<Willkommen zur Gründungs-Novel!
+>>--<<
+>>Character1|NeutralRelaxed<<Hallo, wie geht es dir?
+[[Weiter|Event_Frage]]
+```
+
+---
+
+### Export aus Twinery
+
+- Export-Format: **Harlowe 3.3.9**
+- Twinery-Version: **mindestens 2.10.0**
+- Beim Export bleiben alle **Event-Namen und Übergänge** unverändert erhalten.
+
+---
+
+## A.5 KeyWords
+
+### Basis-KeyWords
+
+| KeyWord | Beschreibung |
+|---------|--------------|
+| `>>Info<<` | Kontext- oder Einführungstext |
+| `>>Player<<` | Text, den die Spielerin spricht |
+| `>>End<<` | Beendet die Novel und löst das Speichern sowie die Feedback-Übermittlung aus. Dieses KeyWord **muss zwingend** am Ende jedes Story-Pfades stehen |
+
+---
+
+### Sounds
+
+Sounds werden mit der Syntax `>>Sound|...<<` eingebunden.
+
+Verfügbare Optionen:
+
+- `>>Sound|TelephoneCall<<`
+- `>>Sound|Paper<<`
+- `>>Sound|WaterPouring<<`
+
+---
+
+### Biases
+
+Biases werden mit der Syntax `>>Bias|...<<` eingebunden und markieren bestimmte Barrieren oder Stereotype, die im Feedback-Prozess hervorgehoben werden.
+
+<h4>Strukturelle wirtschaftliche Barrieren</h4>
+
+- `>>Bias|AccessToFinancing<<`
+- `>>Bias|GenderPayGap<<`
+- `>>Bias|UndervaluationFemaleManagedCompany<<`
+- `>>Bias|RiskAversionBias<<`
+- `>>Bias|ConfirmationBias<<`
+
+<h4>Gesellschaftliche Erwartungen & soziale Normen</h4>
+
+- `>>Bias|Tokenism<<`
+- `>>Bias|BiasInThePerceptionOfLeadershipSkills<<`
+- `>>Bias|BenevolentSexism<<`
+- `>>Bias|AgeAndGenerationsBiases<<`
+- `>>Bias|StereotypesAboutWomenInNonTraditionalIndustries<<`
+
+<h4>Wahrnehmung & Führungsrollen</h4>
+
+- `>>Bias|Heteronormativity<<`
+- `>>Bias|BiasesAgainstWomenWithChildren<<`
+- `>>Bias|ExpectationsRegardingFamilyPlanning<<`
+- `>>Bias|WorkLifeBalanceExpectations<<`
+- `>>Bias|GenderSpecificStereotypes<<`
+
+<h4>Psychologische Barrieren & kommunikative Hindernisse</h4>
+
+- `>>Bias|TightropeBias<<`
+- `>>Bias|Microaggression<<`
+- `>>Bias|PerformanceAttributionBias<<`
+- `>>Bias|UnconsciousBiasInCommunication<<`
+
+---
+
+### Character Actions
+
+**Syntax:**
+
+```twee
+>>Character[index (1 oder 2)]|FaceExpression<<
+```
+
+Beispiel:
+
+```twee
+>>Character1|Critical<<
+```
+
+<h4>Mögliche Werte für FaceExpression</h4>
+
+| Ausdruck | Frühere Bezeichnung |
+|----------|---------------------|
+| `Amazed` | erstaunt |
+| `Critical` | kritisch |
+| `Defeated` | genervt |
+| `Dissatisfied` | unzufrieden |
+| `Laughing` | lachend |
+| `Neutral` | neutral |
+| `NeutralRelaxed` | neutral_entspannt |
+| `Proud` | stolz |
+| `Questioning` | fragend |
+| `Rejecting` | ablehnend |
+| `Scared` | erschrocken |
+| `Smiling` | lächelnd |
+| `SmilingBig` | laecheln_gross |
+
+---
+
+## A.6 Vorgeneriertes Feedback für bestehende Novels
+
+### Ziel
+
+Für eine bestehende Visual Novel kann Feedback vorgeneriert und anschließend in die Unity-App integriert werden.  
+Die Generierung erfolgt im Projekt **StandAloneKITE2**, danach werden die Ergebnisse in das Unity-Projekt (Standalone-Branch) übernommen.
+
+---
+
+### Überblick über den Gesamtprozess
+
+<h4>1. Feedback im Projekt <b>StandAloneKITE2</b> generieren</h4>
+    - Alle relevanten Pfade der Novel werden aus dem Dialoggraphen bestimmt.
+    - Für diese Pfade erzeugt ein LLM automatisch Feedback.
+    - Ergebnisse werden in **pathOutput.txt** und **response.txt** gespeichert.
+
+<h4>2. Feedback in das Unity-Projekt übernehmen</h4>
+    - Die Datei **response.txt** wird in das Unity-Repo kopiert.
+    - Sie wird in das Format überführt, das die Unity-App erwartet (**generated_feedback.txt**).
+
+---
+
+### Funktionsweise der Feedback-Generierung
+
+<h4>Pfadermittlung</h4>
+
+- Das Programm streamt alle möglichen Pfade durch die Novel aus dem Dialoggraphen. Für die Analyse zählen jedoch nur Events:
+    - direkt vor einem Bias-Event,
+    - direkt nach einem Bias-Event,
+    - oder Events, die das Bias-Event selbst enthalten.
+- Dadurch entstehen <b>Bias-relevante Sub-Pfade</b>. Abschnitte ohne Bias dienen nur der Struktur und beeinflussen nicht das Feedback.
+
+<h4>ID-Vergabe & Deduplizierung</h4>
+
+Die Pfade werden anhand ihrer **Bias-/Antwort-Kombinationen** (Pfad-Signatur) dedupliziert:
+
+- Keine ID pro vollständigem Graph-Pfad.
+- Eine ID pro einzigartiger Signatur aus Bias-Events und Spieler*innen-Entscheidungen.
+- Neue Signaturen führen zu:
+    - neuer ID,
+    - neuem Eintrag in `pathOutput.txt`,
+    - neuem Feedback in `response.txt`.
+
+---
+
+### Ausgabedateien
+
+<h4><code>pathOutput.txt</code></h4>
+
+- Enthält die Bias-relevanten Teilpfade.
+- Ein Eintrag pro eindeutiger Pfad-Signatur.
+
+<h4><code>response.txt</code></h4>
+
+- Enthält das generierte LLM-Feedback.
+- Blöcke nach folgendem Schema:
+  - `###<ID>` 
+  - ...Feedback...
+  - "#$%"
+
+---
+
+### Resume-Mechanismus (Wiederaufnahme nach Abbruch)
+
+<h4>1. Analyse vorhandener Daten</h4>
+- Höchster Index aus `response.txt` wird ermittelt (Markierungen der Form `### <n>` → `GetNextIndexFromResponse`).
+- Alle bekannten Signaturen werden eingelesen (`LoadExistingListSignaturesFromResponse`).
+
+<h4>2. Startpunkt bestimmen</h4>
+- Nächster Index = höchster gefundener Index + 1.
+- Bereits bekannte Signaturen werden übersprungen.
+
+<h4>3. Fortsetzen der Generierung</h4>
+- `pathOutput.txt` wird neu eingelesen.
+- Nur neue Signaturen werden an das LLM geschickt.
+
+<h4>Einschränkung: Endlosschleifen</h4>
+
+Der Dialoggraph darf keine Zyklen enthalten. Es existiert keine automatische Erkennung von Endlosschleifen.
+
+---
+
+### Einrichtung im Projekt StandAloneKITE2
+
+<h4>1. LLM im <code>TweePathCalculator</code> festlegen</h4>
+
+In der Klasse `TweePathCalculator` muss das **LLM** angegeben werden, das für die Generierung des Feedbacks verwendet wird.
+
+```csharp
+private const string ModelName = "gpt-4o";
+
+private static readonly HttpClient http  = new HttpClient
+{
+    BaseAddress = new Uri("https://api.openai.com/")
+};
+
+private const string ChatEndpoint = "v1/chat/completions";
+```
+
+Die vollständige URL für die Anfragen an das LLM setzt sich wie folgt zusammen:
+
+- `BaseAddress` → Basis-URL des Anbieters (z. B. `https://api.openai.com/`)
+- `ChatEndpoint` → Pfad zum konkreten Chat-/Completions-Endpunkt (z. B. `v1/chat/completions`)
+
+**Beispiele für Anpassungen:**
+
+- **Anderer Anbieter / eigene API-Gateway-URL:**
+
+```csharp
+private static readonly HttpClient http  = new HttpClient
+{
+    BaseAddress = new Uri("https://mein-llm-provider.example.com/")
+};
+```
+
+- **Anderer Endpunkt-Pfad auf gleicher Basis-URL:**
+
+```csharp
+private const string ChatEndpoint = "v2/custom-chat-endpoint";
+```
+
+<h4>2. API-Key als Umgebungsvariable setzen</h4>
+
+Damit das LLM angesprochen werden kann, muss ein gültiger API-Key als **Umgebungsvariable** hinterlegt werden:
+
+- **Name der Umgebungsvariable:** `API_KEY`
+- **Wert:** API-Key des verwendeten LLM-Anbieters
+
+Der `TweePathCalculator` liest diese Variable zur Laufzeit aus, z. B.:
+
+```csharp
+private static readonly string apiKey = Environment.GetEnvironmentVariable("API_KEY");
+```
+
+Ohne korrekt gesetzte Umgebungsvariable kann keine Anfrage an das LLM gestellt werden.
+
+Unter Windows gibt es zwei gängige Wege, die Umgebungsvariable `API_KEY` zu setzen, die vom `TweePathCalculator` ausgelesen wird:
+
+```csharp
+private static readonly string apiKey = Environment.GetEnvironmentVariable("API_KEY");
+```
+
+<h5>1. Dauerhaft über die Systemeinstellungen (empfohlen)</h5>
+
+1. Windows-Taste drücken und nach „Umgebungsvariablen“ suchen.
+2. „Umgebungsvariablen für dieses Konto bearbeiten“ oder  
+   „Systemumgebungsvariablen bearbeiten“ → Button „Umgebungsvariablen…“ auswählen.
+3. Im Bereich „Benutzervariablen“ (oder „Systemvariablen“, falls global):
+    - „Neu…“ klicken.
+    - Name: `API_KEY`
+    - Wert: `<Ihr_API_Key>` (z. B. `sk-1234...`)
+4. Mit „OK“ bestätigen.
+5. Terminals/IDEs neu starten.
+
+<h5>2. Temporär in einer Shell (nur für aktuelle Sitzung)</h5>
+
+- PowerShell:
+
+```powershell
+$env:API_KEY = "<Ihr_API_Key>"
+```
+
+- Eingabeaufforderung (cmd.exe):
+
+```cmd
+set API_KEY=<Ihr_API_Key>
+```
+
+---
+
+<h4>3. Eingabedateien & Dateipfade konfigurieren</h4>
+
+Für jede Novel wird ein Ordner benötigt, der mindestens die folgenden Dateien enthält:
+
+- `visual_novel_meta_data.txt`
+- `visual_novel_event_list.txt`
+
+In `TweePathCalculator` werden die Pfade wie folgt angegeben:
+
+```csharp
+private const string MetadataFilePath    = @"..\..\..\{folderName}\visual_novel_meta_data.txt";
+private const string EventListFilePath   = @"..\..\..\{folderName}\visual_novel_event_list.txt";
+private const string OutputFilePath      = @"..\..\..\{folderName}\pathOutput.txt";
+private const string ResponseFilePath    = @"..\..\..\{folderName}\response.txt";
+```
+
+`{folderName}` steht für den Ordnernamen der Novel.
+
+---
+
+**Zusammenfassung der Dateien:**
+
+- `visual_novel_meta_data.txt`  
+  Metadaten zur Novel, inkl. Mapping von Charakteren zu Sprechern und ggf. Kontextinformationen für das Prompt.
+
+- `visual_novel_event_list.txt`  
+  Dialogknoten & Verzweigungen.
+
+- `pathOutput.txt`  
+  Vom `TweePathCalculator` erzeugt.  
+  Enthält deduplizierte, Bias-relevante Teilpfade.
+
+- **`response.txt`**  
+  Vom `TweePathCalculator` erzeugt.  
+  Enthält Feedbackblöcke inklusive IDs.  
+  Grundlage für das Resume-Verhalten.
+
+---
+
+<h4>4. Auswahl des <code>TweePathCalculator</code> in <code>Program.cs</code></h4>
+
+In `Program.cs` wird festgelegt, welches Tool gestartet wird:  
+
+```csharp
+// HIER umstellen: welches „Programm“ soll laufen?
+//   App.Twee      -> startet TweePathCalculator
+//   App.Audit     -> startet FeedbackPathAudit
+//   App.Coverage  -> startet DialogListCoverageAudit
+private const App Active = App.Twee;
+```
+
+**Ablauf beim Starten:**
+
+1. Falls `pathOutput.txt` nicht existiert -> Pfade gestreamt & dedupliziert.
+2. Pfade werden ans LLM geschickt → Feedback wird in `response.txt` gespeichert.
+- Falls `response.txt` bereits Daten enthält -> Resume-Modus, es werden nur neue Pfade verarbeitet.
+
+---
+
+### Einbindung der generierten Feedbacks in die Unity-App
+
+Nachdem die Feedbacks in `StandAloneKITE2` generiert wurden, müssen sie in das Repo der eigentlichen Unity-App (Standalone-Branch) übernommen werden.
+
+<h4>1. Zielverzeichnis im Unity-Projekt</h4>
+
+Im Unity-Repo den Standalone-Branch verwenden und folgendes Verzeichnis öffnen:
+
+    ...\Assets\StreamingAssets\feedbacks
+
+<h4>2. Ordner für die Novel anlegen</h4>
+
+In `feedbacks` einen **neuen Ordner mit dem Namen der Novel** erstellen.  
+Beispiel: `MyNovelName`
+
+<h4>3. Feedback-Datei ablegen</h4>
+
+- Die in `StandAloneKITE2` erzeugte Datei **`response.txt`** in den neu angelegten Novel-Ordner kopieren.
+- Die Datei dort in **`generated_feedback.txt`** umbenennen.
+
+Die Unity-App liest für die jeweilige Novel die Datei `generated_feedback.txt` und verwendet die darin enthaltenen Feedbacks im Spiel.
+
+---
+
+### Zusammenfassung
+
+- Die Pfadgenerierung streamt zunächst alle Pfade, reduziert diese aber auf **eindeutige Bias-/Antwort-Kombinationen** (Pfad-Signaturen).
+- Nur für diese eindeutigen Signaturen werden IDs vergeben und Feedbacks erzeugt.
+- Der Resume-Mechanismus nutzt sowohl den **höchsten Index** als auch alle bereits bekannten **Pfad-Signaturen**, um bei einem Neustart nur tatsächlich neue Pfade zu verarbeiten.
+- Die Einbindung in Unity erfolgt über `generated_feedback.txt` im Ordner der jeweiligen Novel unter `Assets/StreamingAssets/feedbacks`.
+
+---
+
+## Validierung der generierten Pfade und Feedbacks
+
+Neben der eigentlichen Generierung gibt es zwei Hilfsprogramme, mit denen die Vollständigkeit und Konsistenz der Daten in `pathOutput.txt` und `response.txt` überprüft werden können:
+
+- `DialogListCoverageAudit` (über `App.Coverage`)
+- `FeedbackPathAudit` (über `App.Audit`)
+
+Diese Kapitel können Sie z. B. nach der Beschreibung der Generierung und vor der Einbindung in Unity in Ihrem Wiki einfügen.
+
+---
+
+### DialogListCoverageAudit (Vollständigkeitscheck der Feedback-Listen)
+
+Der Typ `DialogListCoverageAudit` überprüft, ob zu allen Pfaden in `pathOutput.txt` passende Feedback-Listen in `response.txt` vorhanden sind.  
+Er wird über den `App.Coverage`-Modus in `Program.cs` gestartet.
+
+<h4>Zweck</h4>
+
+- Aus der Datei `pathOutput.txt` werden alle Pfad-Blöcke geladen (die Pfade rund um Bias-Events).
+- Für jeden Block wird – analog zur Generierung – eine **Listenform** gebaut, also eine Zeile wie:
+
+      [Eintrag 1; Eintrag 2; Eintrag 3]
+
+- Aus `response.txt` werden alle bereits vorhandenen Listen-Signaturen extrahiert.
+- Anschließend wird geprüft, welche Listen aus `pathOutput.txt` **noch nicht** in `response.txt` vorkommen.
+- Alle fehlenden Listen werden am Ende in der Konsole ausgegeben, damit sie identifiziert und ggf. nachgeneriert werden können.
+
+Damit dient dieses Audit als Vollständigkeitsprüfung:
+
+> „Zu jedem Pfad, der in `pathOutput.txt` steht, sollte es eine entsprechende Feedback-Liste in `response.txt` geben.“
+
+<h4>Konfiguration der Pfade</h4>
+
+Ganz oben in `DialogListCoverageAudit` werden die Dateipfade gesetzt:
+
+    private const string PathOutputFile = @"..\..\..\{folderName}\pathOutput.txt";
+    private const string ResponseFile   = @"..\..\..\{folderName}\response.txt";
+
+Diese Pfade müssen Sie an Ihre Novel / Ihr Szenario anpassen, z. B.:
+
+- Ordnername (`{folderName}`) passend zur Novel
+- ggf. anderer relativer Pfad, wenn sich die Projektstruktur unterscheidet
+
+Sobald Sie die Pfade geändert haben, zeigt das Audit auf die richtigen Dateien.
+
+<h4>Funktionsweise im Überblick</h4>
+
+1. **Dateien prüfen**  
+   Es wird zuerst geprüft, ob `PathOutputFile` und `ResponseFile` existieren. Falls eine Datei fehlt, wird eine entsprechende Meldung ausgegeben und das Audit abgebrochen.
+
+2. **Pfad-Blöcke laden**  
+   `LoadPromptBlocks` liest `pathOutput.txt` in Blöcken ein:
+    - Blöcke sind durch Zeilen mit `################` getrennt.
+    - Zeilen wie `PATH X FINISHED` werden entfernt.
+    - Ergebnis: eine Liste von „reinen“ Pfad-Textblöcken.
+
+3. **Listen-Signaturen aus Pfaden erzeugen**  
+   Für jeden Block werden mit `ExtractInOrder` die relevanten Textteile extrahiert:
+    - Inhalte zwischen `>>Tag|...<<` und `>>--<<`
+    - Zeilen der Form `Spielerin: ...`
+      Daraus wird mit `BuildListSignature` eine **stabile Signatur** erzeugt (Whitespace normalisiert, konsistentes Format).  
+      Alle eindeutigen Signaturen werden gesammelt.
+
+4. **Bestehende Signaturen aus `response.txt` laden**  
+   `LoadExistingListSignaturesFromResponse` liest `response.txt` und:
+    - parst Blöcke, die mit `### <Zahl>` beginnen,
+    - findet darin die erste Zeile, die mit `[` beginnt und mit `]` endet,
+    - extrahiert daraus die Listen-Signatur (z. B. `Eintrag 1 ; Eintrag 2 ; …`).
+
+5. **Vergleich & Ausgabe**
+    - Alle Signaturen aus `pathOutput.txt`, die nicht in `response.txt` vorkommen, werden als **fehlend** markiert.
+    - Im Konsolen-Output erscheinen sie unter:
+
+          ========== FEHLENDE LISTEN ==========
+
+    - Außerdem gibt es eine Zusammenfassung mit:
+        - Gesamtzahl der Pfad-Signaturen
+        - Anzahl der vorhandenen Signaturen
+        - Anzahl der fehlenden Signaturen
+
+<h4>Verwendung (Start)</h4>
+
+Um das Audit auszuführen, muss in `Program.cs` der Coverage-Modus aktiviert werden:
+
+    //   App.Twee      -> startet TweePathCalculator
+    //   App.Audit     -> startet FeedbackPathAudit
+    //   App.Coverage  -> startet DialogListCoverageAudit
+    private const App Active = App.Coverage;
+
+Anschließend das Projekt starten.  
+In der Konsole erhältst du:
+
+- Hinweise, wie viele Pfad-Blöcke geladen wurden
+- wie viele eindeutige Listen-Signaturen gebildet wurden
+- wie viele davon bereits in `response.txt` vorhanden sind
+- und eine Liste mit fehlenden Listen (falls vorhanden)
+
+---
+
+### FeedbackPathAudit (Duplikat-Analyse und Bereinigung)
+
+Der Typ `FeedbackPathAudit` ist ein weiteres Audit-Tool, das sowohl `response.txt` als auch `pathOutput.txt` auf Duplikate und Konsistenz überprüft.  
+Er wird über den `App.Audit`-Modus in `Program.cs` gestartet.
+
+<h4>Zweck</h4>
+
+- Analyse von **Duplikaten** in:
+    - `response.txt` (Feedback-Blöcke mit identischer Listen-Signatur)
+    - `pathOutput.txt` (Pfad-Blöcke mit identischem Inhalt)
+- Übersicht darüber, wie viele Einträge es gibt, wie viele davon eindeutig sind und wie viele Duplikate vorkommen.
+- Optional: Automatisches Entfernen von Duplikaten und Neuaufbau der Dateien mit bereinigten Inhalten (inkl. Backup).
+
+Damit hilft dieses Audit beim Aufräumen:
+
+> „Gibt es in `response.txt` oder `pathOutput.txt` mehrfach vorhandene Einträge, die inhaltlich identisch sind, und sollen diese ggf. entfernt werden?“
+
+<h4>Konfiguration der Pfade und Optionen</h4>
+
+Oben in `FeedbackPathAudit` werden Pfade und Flags konfiguriert:
+
+    private const string RESPONSE_FILE   = @"..\..\..\{folderName}\response.txt";
+    private const string PATHOUTPUT_FILE = @"..\..\..\{folderName}\pathOutput.txt";
+
+Diese Pfade sollten Sie an Ihre Novel / Ihr Szenario anpassen, den Ordnernamen (`{folderName}` → konkreter Novel-Ordner).
+
+Darunter stehen mehrere Flags:
+
+    // Flags: Welche Files prüfen? (können beide true sein)
+    private const bool ANALYZE_RESPONSE   = true;
+    private const bool ANALYZE_PATHOUTPUT = true;
+
+    // Duplikate direkt entfernen? (nur erste Vorkommnis behalten)
+    private const bool REMOVE_DUPLICATES = false;
+
+    // Optional: Duplikate detailliert auflisten?
+    private const bool LIST_DUPLICATES = true;
+
+    // Groß-/Kleinschreibung bei Signaturen beachten?
+    private static readonly StringComparer SigComparer = StringComparer.Ordinal;
+
+Bedeutung:
+
+- `ANALYZE_RESPONSE`
+    - `true`: `response.txt` wird analysiert.
+    - `false`: `response.txt` wird ignoriert.
+
+- `ANALYZE_PATHOUTPUT`
+    - `true`: `pathOutput.txt` wird analysiert.
+    - `false`: `pathOutput.txt` wird ignoriert.
+
+- `REMOVE_DUPLICATES`
+    - `false`: Es wird nur analysiert, aber nichts an den Dateien verändert.
+    - `true`: Duplikate werden entfernt, die Dateien neu aufgebaut und ein Backup erstellt.
+
+- `LIST_DUPLICATES`
+    - `true`: Duplikate werden inklusive ihrer Indizes ausführlich gelistet.
+    - `false`: Es gibt nur eine Zusammenfassung (Anzahl Duplikate etc.).
+
+- `SigComparer`
+    - Steuert, ob Signaturen case-sensitiv oder case-insensitiv verglichen werden.
+    - `StringComparer.Ordinal` bedeutet: exakter Vergleich (inkl. Groß-/Kleinschreibung).
+
+<h4>Funktionsweise im Überblick</h4>
+
+Die zentrale Methode ist `AnalyzeFile`, die je nach Modus entweder `response.txt` oder `pathOutput.txt` bearbeitet.
+
+1. **Einträge extrahieren**
+    - Für `response.txt`:
+        - `ExtractEntriesFromResponse` sucht Blöcke, die mit `### <Zahl>` beginnen und vor `#$%` enden.
+        - Jeder Block wird als `Entry` mit Index (z. B. 1, 2, 3, …) und Text gespeichert.
+    - Für `pathOutput.txt`:
+        - `ExtractEntriesFromPathOutput` liest Blöcke bis zum Trenner `################`.
+        - Danach wird eine Zeile `PATH X FINISHED` erwartet, aus der der Index gelesen wird.
+        - Der Block-Inhalt wird von Markern bereinigt und als `Entry` gespeichert.
+
+2. **Signaturen bilden und Duplikate zählen**
+    - Mit `BuildSignature` wird für jeden Block eine Signatur erzeugt:
+        - Für `response.txt`:
+            - Es wird die erste Zeile gesucht, die mit `[` beginnt und mit `]` endet (also die Listen-Zeile).
+            - Daraus wird eine normalisierte Signatur aufgebaut.
+        - Für `pathOutput.txt`:
+            - Alle inhaltlichen Zeilen des Blocks werden normalisiert und zu einer Signatur zusammengefügt.
+    - Es wird gezählt:
+        - wie viele Einträge insgesamt vorliegen,
+        - wie viele unterschiedliche Signaturen existieren,
+        - wie viele Einträge **keine** Signatur haben,
+        - und wie viele Duplikate sich daraus ergeben.
+
+3. **Duplikate auflisten (optional)**
+    - Wenn `LIST_DUPLICATES = true`, werden alle Signaturen mit mehr als einem Index ausführlich ausgegeben:
+        - Signatur
+        - Liste der zugehörigen Indizes (`#1, #5, #12`, …)
+
+4. **Duplikate entfernen (optional)**
+    - Wenn `REMOVE_DUPLICATES = true`:
+        - Es wird pro Signatur nur der erste Eintrag behalten.
+        - Alle weiteren Einträge mit derselben Signatur werden verworfen.
+        - `response.txt` oder `pathOutput.txt` werden aus den verbleibenden Einträgen neu aufgebaut:
+            - `RebuildResponseFile` schreibt neue `###`-Blöcke mit fortlaufenden Indizes (1..N).
+            - `RebuildPathOutputFile` schreibt Blöcke mit `################` und neu durchnummerierten `PATH X FINISHED`-Zeilen.
+        - Vor dem Überschreiben wird ein **Backup** mit Zeitstempel erstellt, z. B.:
+
+              response_2025-11-26_1530-00.bak
+
+<h4>Verwendung (Start)</h4>
+
+Um dieses Audit auszuführen, muss in `Program.cs` der Audit-Modus aktiviert werden:
+
+    //   App.Twee      -> startet TweePathCalculator
+    //   App.Audit     -> startet FeedbackPathAudit
+    //   App.Coverage  -> startet DialogListCoverageAudit
+    private const App Active = App.Audit;
+
+Anschließend das Projekt starten.  
+In der Konsole erhalten Sie für jede aktivierte Datei (`ANALYZE_RESPONSE`, `ANALYZE_PATHOUTPUT`):
+
+- eine Übersicht über
+    - Gesamtzahl der Einträge,
+    - Anzahl unterschiedlicher Signaturen,
+    - Anzahl der Duplikate,
+- optional eine Liste der konkreten Duplikate,
+- und, falls `REMOVE_DUPLICATES = true` gesetzt ist, einen Hinweis auf die erzeugte Backup-Datei sowie die Anzahl der verbleibenden Einträge nach der Bereinigung.
+
+Damit können Sie gezielt sicherstellen, dass Ihre Daten:
+
+- keine unerwünschten Duplikate enthalten,
+- konsistent aufgebaut sind,
+- und bei Bedarf automatisch aufgeräumt werden können.
+
+---
+
+## A.7 Glossar
+
+| Begriff | Definition |
+| :--- | :--- |
+| **APT** (Advanced Packaging Tool) | Das primäre Kommandozeilen-Tool zur Verwaltung von Softwarepaketen (Installation, Deinstallation, Aktualisierung) unter Debian-basierten Linux-Systemen wie Ubuntu. |
+| **Artefakt** | Im Kontext der Softwareentwicklung eine ausführbare Datei (wie das `JAR-File`), die aus dem Build-Prozess resultiert und zur Ausführung bereit ist. |
+| **Bias (kognitiv)** | Im Kontext des Serious Games: Eine kognitive Verzerrung oder Voreingenommenheit, die in den Spielszenarien thematisiert oder in Entscheidungen eingebaut wird, um die Reflexion der Spieler zu fördern. |
+| **dpkg** | Der Unterbau von APT; das grundlegende Paketverwaltungssystem in Debian-basierten Systemen, das sich um die Installation, Entfernung und Verwaltung individueller Paketdateien kümmert. |
+| **JAR-File** (Java Archive) | Ein gepacktes Dateiformat, das Java-Klassen, Metadaten und Ressourcen zu einem einzigen, ausführbaren Archiv bündelt, typischerweise für Serveranwendungen verwendet (z. B. `Kite2Server.jar`). |
+| **JsonUtility** | Ein in Unity integriertes Werkzeug, das zur schnellen und einfachen Deserialisierung von JSON-Daten in C#-Klassen und -Strukturen verwendet wird. Es erfordert, dass Klassen mit `[Serializable]` markiert sind. |
+| **KITE** | Der Name der Serious-Game-Anwendung (Kurzform für "Knowledge Integration and Training Environment"). |
+| **LINQ** (Language Integrated Query) | Eine Reihe von Technologien in C#, die es ermöglichen, Abfragen auf Datenobjekten (wie Listen, Dictionaries oder Datenbanken) direkt in der Programmiersprache durchzuführen. |
+| **LogManager** | Eine Utility-Klasse, die im Quellcode für eine standardisierte, plattformunabhängige Protokollierung (Logging) von Fehlern, Warnungen und Informationen verwendet wird. |
+| **MappingManager** | Eine zentrale Unity/C#-Klasse, die für die Verwaltung und Bereitstellung aller Zuordnungen (Mappings) zuständig ist, z.B. von Bias-Typen, Charakter-Namen oder Novel-Titeln zu deren numerischen IDs. |
+| **MonoBehaviour** | Die Basisklasse, von der fast alle Unity-Skripte (wie der `MappingManager`) erben. Sie ermöglicht es Skripten, an GameObjects angehängt zu werden und auf die Lebenszyklen und Funktionen der Unity-Engine zuzugreifen. |
+| **Novel / Visual Novel** | Das Format des Spiels: Eine interaktive, erzählende Anwendung, die typischerweise Story-Text, Charaktere und Entscheidungen kombiniert. |
+| **Resource Folder** | Ein spezieller Ordner in Unity-Projekten (`Assets/Resources`), dessen Inhalt immer in den Build aufgenommen wird und über `Resources.Load()` zur Laufzeit geladen werden kann. |
+| **SCP** (Secure Copy Protocol) | Ein Befehlszeilenprogramm zur sicheren Dateiübertragung über eine verschlüsselte SSH-Verbindung zwischen zwei Computern. |
+| **SFTP** (SSH File Transfer Protocol) | Ein Netzwerkprotokoll, das Dateizugriff, Dateiübertragung und Dateiverwaltung über jeden zuverlässigen Datenstrom ermöglicht und meist über SSH gesichert wird (z. B. in Tools wie FileZilla verwendet). |
+| **SSH** (Secure Shell) | Ein kryptografisches Netzwerkprotokoll, das eine sichere verschlüsselte Verbindung für die Remote-Steuerung von und Datenübertragung zu einem Server bereitstellt. |
+| **StreamingAssets** | Ein spezieller Ordner in Unity-Projekten, dessen Dateien unverändert in das Build-Verzeichnis kopiert werden und über einen plattformspezifischen Pfad zur Laufzeit zugänglich sind (häufig für JSON-Dateien wie `novels.json`). |
+| **target/** | Das Standard-Ausgabeverzeichnis, das von Build-Tools (wie Maven oder Gradle) verwendet wird, um die kompilierten Klassen und die finalen Artefakte (`.jar`-Dateien) zu speichern. |
+| **Ubuntu** | Eine populäre Linux-Distribution, die als Betriebssystem für den Server-Host verwendet wird. |
+| **UnityWebRequest** | Das empfohlene Unity-System für die Abwicklung von Netzwerk- und Datei-I/O-Vorgängen, insbesondere für das Laden von Dateien aus `StreamingAssets` oder von externen URLs. |
+
+---
+
+## A.8 Alle URLs im Überblick
+
+- KITE Webanwendung: [kite-app.de](kite-app.de)
+- KITE Code Repository: https://git.it.hs-heilbronn.de/kite/Kite2
+- KITE WebApp Deployment Repository: https://git.it.hs-heilbronn.de/kite/Kite2Web
+- KITE Server Repository https://github.com/S3nnar/Kite2Server
+
+---
+
+## A.9 Literatur
+
+- **\[NM1\]** Reichert, Tim, Miftari, Mergim, Herling, Claudia & Marsden, Nicola. (2024). Empowering Female Founders with AI and Play: Integration of a Large Language Model into a Serious Game with Player-Generated Content. HCI International, LNCS 14731, Part II, 69-83. doi:10.1007/978-3-031-60695-3_5
+- **\[NM2\]** Marsden, Nicola, Rothe-Wulf, Annelie, Tang, Yvonne, Herling, Claudia & Reichert, Tim. (2025). Navigating Bias: Using LLMs to Analyze Discrimination in Entrepreneurial Game Dialogues. HCI International, LNCS 15816, 202–219.
+
+---
+
+## A.10 Impressum
+
+### Verantwortliche Appbetreiberin
+
+Hochschule Heilbronn Körperschaft des öffentlichen Rechts Vertreten durch den Rektor Professor Dr.-Ing. Oliver Lenzen Max-Planck-Str. 39 74081 Heilbronn Tel.: 07131 / 504-0 E-Mail: info@hs-heilbronn.de
+
+### Zuständige Aufsichtsbehörde
+
+Zuständige Aufsichtsbehörde ist das Ministerium für Wissenschaft, Forschung und Kunst Baden-Württemberg Königstraße 46 70173 Stuttgart
+
+### Inhaltliche Verantwortung
+
+Inhaltlich verantwortlich für redaktionelle Inhalte ist gemäß § 55 Abs. 2 Rundfunkstaatsvertrag (RSTV) Herr Professor Dr.-Ing. Oliver Lenzen Max-Planck-Str. 39 74081 Heilbronn Tel.: 07131 / 504-201 E-Mail: rektor@hs-heilbronn.de
+
+### Umsatzsteuer-Identifikationsnummer
+
+DE 811 275 936
+
+### EORI-Nummer
+
+DE 4043847
+
+---
+
+## A.11 Datenschutzerklärung
+
+Die nachfolgenden Bestimmungen bilden die verbindliche Datenschutzerklärung für die Nutzung dieser Anwendung. Sie regeln die Erhebung, Verarbeitung und Nutzung personenbezogener Daten und müssen in der Anwendung unverändert angezeigt werden. Änderungen an diesen Texten dürfen nur in Abstimmung mit den rechtlichen Vorgaben und dem Backend vorgenommen werden.
+
+### 1. Einführung
+
+Wir freuen uns, dass Sie KITE nutzen. Der Schutz Ihrer Daten ist uns besonders wichtig. Deshalb erheben wir nur das, was wirklich notwendig ist – und das sind keine personenbezogenen Daten, außer Ihrer IP-Adresse. Diese benötigen wir ausschließlich, um Ihnen individuelles Feedback zu den gespielten Dialogen zu geben. Sobald das Feedback übermittelt wurde, wird Ihre IP-Adresse umgehend gelöscht und nicht gespeichert.
+
+### 2. Verantwortliche
+
+Name und Kontaktdaten des Verantwortlichen sowie gegebenenfalls seiner Vertreter: Hochschule Heilbronn Max-Planck-Straße 39 74281 Heilbronn Deutschland
+
+Die Hochschule Heilbronn wird gesetzlich vertreten durch den Rektor, Herrn Prof.-Dr. Ing. Oliver Lenzen.
+
+Tel.: 07131 / 504-0 E-Mail: info@hs-heilbronn.de Website: www.hs-heilbronn.de
+
+### 3. Datenschutzbeauftragter
+
+Wir haben an unserer Hochschule einen externen Datenschutzbeauftragten bestellt. Vertrauliche Anliegen zum Datenschutz können Sie gerne direkt an diesen richten:
+
+Deutsche Datenschutzkanzlei Maximilian Musch Richard-Wagner-Str. 2 88094 Oberteuringen Deutschland Tel: +49 (0) 7542 / 949 21 02 E-Mail: musch@ddsk.de
+
+Internes Datenschutzbüro: Bei Fragen zum Datenschutz steht Ihnen ebenfalls das interne Datenschutzbüro der Hochschule Heilbronn zur Verfügung: dsb@hs-heilbronn.de
+
+### 4. Ziele und Zwecke der Verarbeitung sowie Empfänger
+
+<h4>4.1. Allgemeine Beschreibung App(-funktionen) und Datenverarbeitung</h4>
+
+Die App bietet die Möglichkeit, im Rahmen von Visual Novels Gesprächssituationen zu simulieren. Die Visual Novels in der App basieren auf vorgefertigten Dialogen, bei denen die Spielerin aus verschiedenen vorgegebenen Antwortmöglichkeiten auswählt. In der App kann man sich nicht registrieren oder sich einen Account erstellen. Die Angabe von persönlichen Daten, wie etwa Name, E-Mail, Anschrift, Telefonnummer oder finanzieller Informationen, ist nicht möglich.
+
+<h4>4.2. Datenerhebung/-verarbeitung zu unterschiedlichen Zwecken</h4>
+
+Zweck der Datenverarbeitung ist es, auf Basis der im Dialog gewählten Antwortmöglichkeiten eine Analyse des Gesprächsverlaufs im Rahmen der Visual Novel zu erstellen und diese der nutzenden Person zur Verfügung zu stellen: Am Ende des Gesprächs wird der tatsächlich stattgefundene Dialog zur Analyse an unseren Server geschickt, die Analyse erfolgt mit Hilfe eines Large Language Models. Das Analyseergebnis wird zurück an die nutzende Person geschickt. Um die Analyse des stattgefundenen Dialogs an die nutzende Person zurückzuschicken nutzen wir die IP-Adresse. Diese wird nur zum Zurücksenden des Analyseergebnisses verwendet und nicht gespeichert. Die Verarbeitung des Gesprächsverlaufs wird durch ein Large Language Model ermöglicht. Hierbei werden jedoch keine personenbezogenen Daten gespeichert oder verarbeitet. Wir nutzen einen Server, der von Strato gehostet wird. Dieser Server befindet sich in Deutschland.
+
+### 5. Datenkategorien
+
+Erhoben und verarbeitet wird im Rahmen der App-Nutzung ausschließlich die IP-Adresse. Es werden keine besonders schützenswerten personenbezogenen Daten nach Art. 9 Abs. 1 DSGVO verarbeitet.
+
+### 6. Quellen der Datenerhebung
+
+Wir verarbeiten ausschließlich die Daten (IP-Adresse), die Sie uns im Rahmen der oben beschriebenen Datenverarbeitung und Nutzung der App zur Verfügung stellen.
+
+### 7. Rechtsgrundlagen der Datenverarbeitung
+
+Rechtsgrundlage für die Verarbeitung Ihrer Daten ist die Bereitstellung der App. Die Verarbeitung der Daten erfolgt somit auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO.
+
+### 8. Weitere Datenschutzinformationen
+
+<h4>8.1. Bestehen einer automatisierten Entscheidungsfindung (Profiling)</h4>
+
+Wir setzen keine rein automatisierten Entscheidungsverfahren gemäß Art. 22 DSGVO ein.
+
+<h4>8.2. Umfang der Pflichten, uns Daten bereitzustellen</h4>
+
+Die Nutzung der App erfolgt freiwillig. Die Bereitstellung bestimmter personenbezogener Daten ist für die Nutzung unserer App erforderlich. Ohne diese Daten können wir die gewünschten Funktionen nicht bereitstellen. Dies betrifft ausschließlich die IP-Adresse. Falls Sie uns diese Daten nicht zur Verfügung stellen, können wir Ihnen unsere Dienste möglicherweise nicht oder nur eingeschränkt bereitstellen.
+
+<h4>8.3. Speicher- und Löschfristen</h4>
+
+Die IP-Adresse wird im Rahmen der Bereitstellung von Feedback zu den gespielten Dialogen kurzfristig verarbeitet. Sobald das Feedback übermittelt wurde, wird die IP-Adresse umgehend gelöscht und nicht gespeichert.
+
+### 9. Ihre Rechte
+
+Unter bestimmten Voraussetzungen können Sie uns gegenüber Ihre Datenschutzrechte geltend machen. Ihre Anträge über die Ausübung Ihrer Rechte sollten nach Möglichkeit schriftlich oder per E-Mail an die oben angegebene Anschrift adressiert werden.
+
+- Sie haben das Recht, von uns Auskunft über Ihre bei uns gespeicherten Daten nach den Regeln von Art. 15 DSGVO (ggf. mit Einschränkungen nach § 9 LDSG) zu erhalten.
+- Auf Ihren Antrag hin werden wir die über Sie gespeicherten Daten nach Art. 16 DSGVO berichtigen, wenn diese unzutreffend oder fehlerhaft sind.
+- Wenn Sie es wünschen, werden wir Ihre Daten nach den Grundsätzen von Art. 17 DSGVO löschen, sofern andere gesetzliche Regelungen (z.B. gesetzliche Aufbewahrungspflichten oder die Einschränkungen nach § 10 LDSG) oder ein überwiegendes Interesse unsererseits (z. B. zur Verteidigung unserer Rechte und Ansprüche) dem nicht entgegenstehen.
+- Unter Berücksichtigung der Voraussetzungen des Art. 18 DSGVO können Sie von uns verlangen, die Verarbeitung Ihrer Daten einzuschränken.
+- Ferner können Sie gegen die Verarbeitung Ihrer Daten Widerspruch nach Art. 21 DSGVO einlegen, aufgrund dessen wir die Verarbeitung Ihrer Daten beenden. Dieses Widerspruchsrecht gilt nur bei Vorliegen besonderer Umstände Ihrer persönlichen Situation, wobei Rechte unseres Hauses Ihrem Widerspruchsrecht ggf. entgegenstehen können.
+- Auch haben Sie das Recht, Ihre Daten unter den Voraussetzungen von Art. 20 DSGVO in einem strukturierten, gängigen und maschinenlesbaren Format zu erhalten oder sie einem Dritten zu übermitteln.
+- Darüber hinaus haben Sie das Recht, eine erteilte Einwilligung in die Verarbeitung personenbezogener Daten jederzeit uns gegenüber mit Wirkung für die Zukunft zu widerrufen. Ferner steht Ihnen ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde zu (Art. 77 DSGVO). Die zuständige Aufsichtsbehörde im Land Baden-Württemberg: Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg E-Mail: poststelle@lfdi.bwl.de Internet: https://www.baden-wuerttemberg.datenschutz.de
+
+---
+
+## A.12 Nutzungsbedingungen
+
+### 1. Allgemeines
+
+1.1 Diese Nutzungsbedingungen regeln die Nutzung der Mobile App KITE,
+
+– nachfolgend: App –,
+
+angeboten von der Hochschule Heilbronn, Körperschaft des öffentlichen Rechts, vertreten durch deren Rektor Prof. Dr.-Ing. Oliver Lenzen, Max-Plack-Straße 39, 74081 Heilbronn.
+
+– nachfolgend: Hochschule –.
+
+Weitere Informationen über die Hochschule finden Sie im Impressum.
+
+1.2 Die App ist ein Forschungsprojekt der Hochschule und soll helfen, Diskriminierungen in realitätsnahen Dialogen festzustellen und angemessen darauf zu reagieren. Zu diesen Zwecken wird ein Gespräch mit einer grafisch dargestellten Person, z.B. einem Bankberater, einem Notar, einem Investor oder Vermieter, simuliert
+
+– nachfolgend: Visual Novel –
+
+und so auf spielerische Weise hinsichtlich diskriminierender Inhalte sensibilisiert. Am Ende des jeweils gewählten Visual Novel wird das Gespräch durch Künstliche Intelligenz (KI) analysiert und ein Feedback generiert. Weiterführende Informationen über die App finden Sie auf der Webseite https://www.hs-heilbronn.de/de/kite-II.
+
+### 2. Nutzung der App, Missachtung von Rechten der Hochschule
+
+2.1 Zur Nutzung der App sind ausschließlich natürliche Personen berechtigt, die das 18. Lebensjahr vollendet haben. Die Nutzung der App ist kostenlos; ein Rechtsanspruch zur Nutzung besteht nicht.
+
+2.2 Die Hochschule gewährt Ihnen ein nicht-ausschließliches, nicht übertragbares und nicht (unter-) lizenzierbares Recht zur privaten eigenen Nutzung der App im Rahmen dieser Nutzungsbedingungen. Alle weiteren, auch kommerzielle Nutzungen sind untersagt. Untersagt ist es auch, die Software der App oder Teile davon zu vervielfältigen, zu verbreiten, zu dekompilieren oder anderweitig zu verwerten oder verwerten zu lassen.
+
+2.3 Mit der Nutzung der App bestätigen Sie, die Rechte der Hochschule zu achten. Hierzu gehören Urheber- und daraus abgeleitete Nutzungsrechte, z.B. an Texten, Software und Grafiken, Kennzeichenrechte, z.B. an KITE und KITE II.
+
+2.4 Bei schuldhaften Verstößen gegen die Bestimmungen dieser Ziffer sind Sie verpflichtet, der Hochschule alle Schäden einschließlich der notwendigen Gerichts- und Anwaltskosten zu erstatten.
+
+### 3. Haftungsbeschränkung
+
+3.1 Die Hochschule haftet nicht für leicht fahrlässige Pflichtverletzungen, sofern diese keine vertragswesentlichen Pflichten oder Garantien betreffen oder Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit oder Ansprüche aus dem Produkthaftungsgesetz begründen.
+
+3.2 Sofern die Hochschule für leichte Fahrlässigkeit haftet, ist die Haftung der Höhe nach begrenzt auf den typischerweise entstehenden, vorhersehbaren Schaden.
+
+3.3 Sofern die Haftung der Hochschule ausgeschlossen oder beschränkt ist, gilt dies auch für eine solche von gesetzlichen Vertretern, Mitarbeitern oder Erfüllungsgehilfen.
+
+3.4 Die Hochschule steht nicht ein für die Funktionsfähigkeit von Datennetzen, Servern und Datenleitungen sowie die ständige Verfügbarkeit der Dienste. Eine 100%ige Verfügbarkeit ist technisch nicht zu realisieren, die Hochschule ist jedoch bemüht, die Dienste möglichst konstant und vollständig bereitzustellen. Insbesondere Wartungs- oder Sicherheitsarbeiten sowie Ereignisse, die nicht im Machtbereich der Hochschule liegen, können zu Störungen oder vorübergehender Einstellung der Dienste führen wie z.B. Störungen von öffentlichen Kommunikationsnetzen, Stromausfälle.
+
+### 4. Information über die Interaktion mit KI
+
+4.1 Nach Beendigung des Visual Novels analysiert KI den Gesprächsverlauf und erstellt ein Feedback. Analyse und Feedback sind kein Ersatz für eine individuelle psychologische, juristische oder berufliche Beratung.
+
+4.2 Die App wird über künstlich erzeugte Ausgaben durch textlichen Hinweis klar und verständlich informieren. Inhalte von Analyse und Feedback werden wie folgt gekennzeichnet: „Hinweis: Analyse und Feedback wurden durch KI künstlich erzeugt. Eine individuelle Beratung wird hierdurch nicht ersetzt.“
+
+### 5. Datenschutz
+
+Wir erheben, verarbeiten und nutzen personenbezogene Daten nur, soweit wirklich erforderlich, und das sind keine personenbezogenen Daten, außer Ihrer IP-Adresse. Weiter Informationen finden Sie in der Datenschutzerklärung.
+
+### 6. Schlussbestimmungen
+
+6.1 Die Nutzungsbedingungen können heruntergeladen und ausgedruckt werden.
+
+6.2 Es gilt deutsches Recht. Die Hochschule ist nicht zur Teilnahme an einem Schlichtungsverfahren vor einer Verbraucherschlichtungsstelle verpflichtet und kann eine Teilnahme auch nicht anbieten.
+
+6.3 Die Hochschule ist berechtigt, mit einer Ankündigungsfrist von vier Wochen die Rechte und Pflichten zur Nutzung der App ganz oder teilweise auf einen Dritten zu übertragen.
+
+Stand: Oktober 2025
+
+---
