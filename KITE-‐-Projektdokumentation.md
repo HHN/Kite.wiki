@@ -5095,9 +5095,9 @@ Damit können Sie gezielt sicherstellen, dass Ihre Daten:
 ## A.8 Alle URLs im Überblick
 
 - KITE Webanwendung: [kite-app.de](kite-app.de)
-- KITE Code Repository: https://git.it.hs-heilbronn.de/kite/Kite2
-- KITE WebApp Deployment Repository: https://git.it.hs-heilbronn.de/kite/Kite2Web
-- KITE Server Repository https://github.com/S3nnar/Kite2Server
+- KITE Code Repository: https://github.com/HHN/Kite
+- KITE WebApp Deployment Repository: https://github.com/HHN/KiteWeb
+- KITE Server Repository: https://github.com/HHN/KiteServer
 
 ---
 
