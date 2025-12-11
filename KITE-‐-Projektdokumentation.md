@@ -1,10 +1,10 @@
-- [1. Einleitung & Überblick](#1-einleitung--%C3%BCberblick)
+- [1 Einleitung & Überblick](#1-einleitung--%C3%BCberblick)
     - [1.1 Zweck der Dokumentation](#11-zweck-der-dokumentation)
     - [1.2 Zielgruppen](#12-zielgruppen)
     - [1.3 Stakeholder](#13-stakeholder)
     - [1.4 Förderkontext „KI für Gemeinwohl“](#14-f%C3%B6rderkontext-ki-f%C3%BCr-gemeinwohl)
     - [1.5 Lizenzierung](#15-lizenzierung)
-- [2. Produktüberblick](#2-produkt%C3%BCberblick)
+- [2 Produktüberblick](#2-produkt%C3%BCberblick)
     - [2.1 Grundidee und Mehrwert](#21-grundidee-und-mehrwert)
     - [2.2 Nutzungsfluss](#22-nutzungsfluss)
 	    - [a. Start der Anwendung](#a-start-der-anwendung)
@@ -16,7 +16,7 @@
     - [2.5 Systemvoraussetzungen](#25-systemvoraussetzungen)
     - [2.6 Bezug zum Pilotprojekt](#26-bezug-zum-pilotprojekt)
     - [2.7 Barrierefreiheit](#27-barrierefreiheit)
-- [3. Nutzer*innen-Dokumentation](#3-nutzerinnen-dokumentation)
+- [3 Nutzer*innen-Dokumentation](#3-nutzerinnen-dokumentation)
     - [3.1 Erste Schritte](#31-erste-schritte)
 	    - [3.1.1 Installation und Zugriff](#311-installation-und-zugriff)
 	    - [3.1.2 Einstiegsnovel](#312-einstiegsnovel)
@@ -34,7 +34,7 @@
     - [3.7 Einstellungen anpassen](#37-einstellungen-anpassen)
 	    - [3.7.1 Audiooptionen](#371-audiooptionen)
 	    - [3.7.2 Schriftgröße anpassen](#372-schriftgr%C3%B6%C3%9Fe-anpassen)
-- [4. Systemdokumentation (Betrieb & Wartung)](#4-systemdokumentation-betrieb--wartung)
+- [4 Systemdokumentation (Betrieb & Wartung)](#4-systemdokumentation-betrieb--wartung)
     - [4.0 Voraussetzungen & Installationen](#40-voraussetzungen--installationen)
 	    - [4.0.1 Git installieren](#401-git-installieren)
 	    - [4.0.2 Unity installieren](#402-unity-installieren)
@@ -78,7 +78,7 @@
 	    - [4.6.6 Deployment-Pipeline anlegen (falls nicht vorhanden)](#466-deployment-pipeline-anlegen-falls-nicht-vorhanden)
 	    - [4.6.7 Fehlerbehebung](#467-fehlerbehebung)
 	    - [4.6.8 Ergebnis](#468-ergebnis)
-- [5. Entwickler*innen-Dokumentation (Weiterentwicklung & Anpassung)](#5-entwicklerinnen-dokumentation-weiterentwicklung--anpassung)
+- [5 Entwickler*innen-Dokumentation (Weiterentwicklung & Anpassung)](#5-entwicklerinnen-dokumentation-weiterentwicklung--anpassung)
     - [5.1 Eine Visual Novel importieren](#51-eine-visual-novel-importieren)
 	    - [5.1.1 Benötigte Dateien](#511-ben%C3%B6tigte-dateien)
 	    - [5.1.2 Import in Unity starten](#512-import-in-unity-starten)
@@ -193,7 +193,7 @@
 ---
 ---
 
-# 1. Einleitung & Überblick
+# 1 Einleitung & Überblick
 
 ## 1.1 Zweck der Dokumentation
 
@@ -255,7 +255,7 @@ Damit wird sowohl eine technische als auch inhaltliche Weiterentwicklung durch D
 
 ---
 
-# 2. Produktüberblick
+# 2 Produktüberblick
 
 ## 2.1 Grundidee und Mehrwert
 
@@ -379,7 +379,7 @@ Diese Funktionen tragen dazu bei, die Zugänglichkeit für eine breitere Nutzer\
 
 ---
 
-# 3. Nutzer\*innen-Dokumentation
+# 3 Nutzer\*innen-Dokumentation
 
 ## 3.1 Erste Schritte
 
@@ -389,20 +389,20 @@ Dazu bietet die Anwendung verschiedene Szenarien in Form von **Visual Novels (VN
 
 Die Visual Novels bestehen aus animierten Dialogen, in denen Sie aus verschiedenen Antwortmöglichkeiten wählen können, um den Gesprächsverlauf aktiv zu beeinflussen.
 
-![Notarin](uploads/ce3761a11da8bb2caecc98d58e94af80/Notarin.png){width="45%"}
+<img alt="Notarin" src="https://github.com/user-attachments/assets/6f3a5373-78ab-45d0-9c69-a6b7ca68b99e" width=25% />
 
 ---
 
 Nach jedem Dialog **wertet** eine **KI** Ihren Spielverlauf **aus**. Sie erhalten Feedback, das Ihr Gespräch reflektiert und aufzeigt, welche **Biases und Stereotypen** Gründerinnen häufig begegnen.
 
-![Feedback](uploads/8a0290d5fc636d8fa3da0f7caa607d41/Feedback_2.png){width="45%"}
+<img alt="Feedback_2" src="https://github.com/user-attachments/assets/5647ef8d-0e0f-47b6-8ef8-2917eabc4477" width=25% />
 
 ---
 
 Um mehr über diese Biases zu erfahren, können Sie die integrierte **Wissensbasis** nutzen.\
 Dort finden Sie weiterführende Informationen zu allen in der Anwendung auftretenden Biases – so lernen Sie, sie künftig schneller zu erkennen und angemessen darauf zu reagieren.
 
-![FoundersBubble_Wissensbasis](uploads/8d4078f20a54549fd84b028fa9351c3b/FoundersBubble_Wissensbasis.png){width="45%"}
+<img alt="FoundersBubble_Wissensbasis" src="https://github.com/user-attachments/assets/6040ea95-cf39-4784-9b08-b31b39976787" width=25% />
 
 ---
 
@@ -418,7 +418,7 @@ Beim ersten Aufruf erscheint die **Startseite** mit den [Nutzungsbedingungen](#a
 
 Erst nach Ihrer Zustimmung können Sie die Anwendung verwenden.
 
-![MainMenu](uploads/7deb860fca85b9fe135e2e339e0c5b89/MainMenu.png){width="45%"}
+<img alt="MainMenu" src="https://github.com/user-attachments/assets/aa3e6997-d4a6-41a4-8f3c-cefa72c0c293" width=25% />
 
 ---
 
@@ -426,7 +426,7 @@ Erst nach Ihrer Zustimmung können Sie die Anwendung verwenden.
 
 Beim ersten Start öffnet sich automatisch die **Einstiegsnovel**:
 
-![Einstiegsnovel](uploads/5280a8a887d186f08c5582bd62ce6bae/Einstiegsnovel.png){width="45%"}
+<img alt="Einstiegsnovel" src="https://github.com/user-attachments/assets/898a0b04-9c0a-4644-9eea-fcedf728785c" width=25% />
 
 In dieser Einführung …
 
@@ -462,7 +462,7 @@ Sie können verschiedene Wege nutzen, um eine **Visual Novel** zu finden, zu mer
 
 Innerhalb der **Founders Bubble** können Sie durch Wischen nach rechts oder links zwischen den verfügbaren **Novels** wechseln.
 
-![FoundersBubble](uploads/669aab87a2ff4e0d6448b79351f61f57/FoundersBubble.png){width="45%"}
+<img alt="FoundersBubble" src="https://github.com/user-attachments/assets/a0a9119c-9fd8-4b8c-a85c-93654df14775" width=25% />
 
 ---
 
@@ -472,19 +472,19 @@ Von dort aus können Sie sie **direkt starten** oder **für später merken**.
 
 **Gemerkte Novels** erhalten ein Lesezeichen und sind im Menü unter **„Gemerkt“** abrufbar.
 
-![FoundersBubble_NovelAuswaehlen](uploads/2672a88c3ee85f30c8f097efdf9d1f29/FoundersBubble_NovelAuswaehlen.png){width="45%"}
+<img alt="FoundersBubble_NovelAuswaehlen" src="https://github.com/user-attachments/assets/265481db-4fd8-4255-9092-2f760d0f2e73" width=25% />
 
 ---
 
 Alternativ können Sie über das **Burgermenü** (oben links) eine vollständige Liste aller **Novels** anzeigen lassen.
 
-![BurgerMenu](uploads/69592988fb300fb1ab3934cb37f91e5e/BurgerMenu.png){width="45%"}
+<img alt="BurgerMenu" src="https://github.com/user-attachments/assets/cc4f1f44-d2f0-441a-ba1f-c081ec57c3f5" width=25% />
 
 ---
 
 Unter dem Menüpunkt **„Gemerkt“** finden Sie alle gespeicherten **Novels** und können sie direkt starten.
 
-![GemerkteNovels_alleNovels](uploads/fb6dfc4b4da9811ba8dae35f0088a1e4/GemerkteNovels_alleNovels.png){width="45%"}
+<img alt="GemerkteNovels_alleNovels" src="https://github.com/user-attachments/assets/1c055bf5-f192-4be9-9bf3-2e39d58b90f0" width=25% />
 
 ---
 
@@ -494,19 +494,19 @@ Nach Auswahl startet die **Novel** in der **PlayNovelScene**.
 
 Die Dialoge erscheinen im oberen Bildschirmbereich, während Hintergrundbilder und Charaktere die Szene visualisieren.
 
-![ElternNovel](uploads/883a82333edbfc7e9c2bdba602fd0732/ElternNovel.png){width="45%"}
+<img alt="ElternNovel" src="https://github.com/user-attachments/assets/0d8675b9-1f9b-4772-a006-16043d8078b1" width=25% />
 
 In einigen Szenen können Sie mit **interaktiven Elementen** spielen – etwa das Licht ein- oder ausschalten oder Animationen wie Dampf, Blasen oder sich bewegende Pflanzen aktivieren. Diese Details erhöhen die Immersion und unterstützen das erzählerische Erlebnis.
 
 | Licht | Kanne |
 |-------|-------|
-| ![ElternNovel_Licht](uploads/70ab3b5655ea936c840d3a3ecc464c7a/ElternNovel_Licht.png) | ![ElternNovel_Kanne](uploads/1f75923479eaa5227e71182886dde7a3/ElternNovel_Kanne.png) |
+| <img alt="ElternNovel_Licht" src="https://github.com/user-attachments/assets/b789e6ba-6bf3-47a9-b14d-3f4e5f8d315c" width=45% /> | <img alt="ElternNovel_Kanne" src="https://github.com/user-attachments/assets/3baf8ba6-ca5c-4c41-a4ce-23e6a7a916d6" width=45% /> |
 
 An Entscheidungspunkten können Sie zwischen Antwortmöglichkeiten wählen, die den weiteren Verlauf der Geschichte beeinflussen.
 
 | Zu treffende Auswahl | Getroffene Auswahl |
 |----------------------|--------------------|
-| ![ElternNovel_Auswahl](uploads/c6c5c1d0d1757e49276dccfacb34545f/ElternNovel_Auswahl.png) | ![Eltern_Novel_GetroffeneAuswahl](uploads/bf04f9cf7753085ba05f55aa59ad6771/Eltern_Novel_GetroffeneAuswahl.png) |
+| <img alt="ElternNovel_Auswahl" src="https://github.com/user-attachments/assets/58cd76fc-71d2-45b2-a952-bc7d03782d92" width=45% /> | <img alt="ElternNovel_GetroffeneAuswahl" src="https://github.com/user-attachments/assets/579d774b-5525-4683-844b-9e5a79ca6096" width=45% /> |
 
 Beim Klick auf **„Zurück“** erscheint ein Menü mit folgenden Optionen:
 
@@ -517,7 +517,7 @@ Beim Klick auf **„Zurück“** erscheint ein Menü mit folgenden Optionen:
 
 | Zurück-Button | Gespeicherte Novel |
 |---------------|--------------------|
-| ![ZurueckButton](uploads/4739ed3f1aa6957e461a7afd06f39f38/ZurueckButton.png) | ![NovelFortsetzen](uploads/72fe103f67e72aa2fd3b39fc6709a9bc/NovelFortsetzen.png) |
+| <img alt="ZurueckButton" src="https://github.com/user-attachments/assets/a0bc6c8f-129e-4a6a-b514-69f0cc6597e5" width=45% /> | <img alt="NovelFortsetzen" src="https://github.com/user-attachments/assets/65b5c2df-c9ca-4907-bb05-9392b0f67e0a" width=45% /> |
 
 Nach Abschluss oder vorzeitigem Beenden mit Feedback öffnet sich automatisch die **FeedbackScene**.
 
@@ -529,20 +529,20 @@ Nach jeder abgeschlossenen **Novel** erhalten Sie ein **individuelles Feedback**
 
 Es hebt besondere Situationen hervor, bewertet Ihre Entscheidungen und zeigt alternative Handlungsoptionen auf.
 
-![Feedback_1](uploads/06e35286484f980ee0aa1975f2d4402a/Feedback_1.png){width="45%"}
+<img alt="Feedback_1" src="https://github.com/user-attachments/assets/c3689e64-cf90-4d0f-b9cc-49780f49218d" width=25% />
 
 Feedback-Varianten
 
 1. **Online-Version (mit LLM-Anbindung)** In der Online-Version werden nach Abschluss der **Novel** die relevanten Spieldaten an ein **Language Model (LLM)** übermittelt. Dieses wertet die Daten anhand eines vordefinierten Prompts aus und generiert darauf basierend ein individuelles Feedback. Das Ergebnis wird an die Anwendung zurückgesendet und in der **FeedbackScene** angezeigt.
 2. **Standalone-Version (ohne LLM)** In der Standalone-Variante ist kein externer Server notwendig. Stattdessen wurde für jede existierende **Novel** und für alle möglichen Handlungsverläufe bereits im Vorfeld ein passendes Feedback erstellt – ebenfalls auf Grundlage des definierten Prompts. Nach Abschluss der **Novel** wird das entsprechende Feedback direkt aus den gespeicherten Daten abgerufen und angezeigt.
 
-![Feedback_2](uploads/50ff36a1fa459c17b2e78d4a9fdf3cab/Feedback_2.png){width="45%"}
+<img alt="Feedback_2" src="https://github.com/user-attachments/assets/2b85f1b0-7d5e-4a0d-80ba-4228e58189d6" width=25% />
 
 Nach der Feedbackanzeige gelangen Sie zurück zur **Founders Bubble**, um neue **Novels** auszuwählen.
 
 Alle erhaltenen Rückmeldungen **sind** zusätzlich im **Archiv** gespeichert.
 
-![ArchivFeedback](uploads/3d1cde0623191cc9022c807a0c97a627/ArchivFeedback.png){width="45%"}
+<img alt="ArchivFeedback" src="https://github.com/user-attachments/assets/c0477870-9f23-48e3-a7ad-c7e7716d4ef7" width=25% />
 
 ---
 
@@ -550,17 +550,17 @@ Alle erhaltenen Rückmeldungen **sind** zusätzlich im **Archiv** gespeichert.
 
 Um Erklärungen zu Biases einzusehen, klicken Sie in der **Founders Bubble** unten rechts den Button **„Wissen“**.
 
-![FoundersBubble_Wissensbasis](uploads/8d4078f20a54549fd84b028fa9351c3b/FoundersBubble_Wissensbasis.png){width="45%"}
+<img alt="FoundersBubble_Wissensbasis" src="https://github.com/user-attachments/assets/d5d5a30a-3875-4ebc-8469-fa278b003656" width=25% />
 
 Dort finden Sie eine Übersicht aller Biases.
 
-![Wissensbasis_1](uploads/5302db40952f476745e6d4e8f7419fdb/Wissensbasis_1.png){width="45%"}
+<img alt="Wissensbasis_1" src="https://github.com/user-attachments/assets/3f59d9fa-0e36-4291-a97b-09b482b4f1d5" width=45% />
 
 Zu jedem Eintrag gibt es eine Vorschau und eine detaillierte Erklärung.
 
 | Vorschau | Detaillierte Erklärung |
 |----------|------------------------|
-| ![Wissensbasi_2](uploads/c08623e709d44a3662e47ecb3e2edd5d/Wissensbasi_2.png){width="85%"} | ![Wissensbasi_3](uploads/794b1ac5230cece1c0b68d7633b0bcb2/Wissensbasi_3.png) |
+| <img alt="Wissensbasis_2" src="https://github.com/user-attachments/assets/4688dfe4-afae-47e8-8ef2-803bda30351c" width=45%/> | <img alt="Wissensbasis_3" src="https://github.com/user-attachments/assets/aba5590c-f9f6-4a20-8b9b-b4e3336a8d6e" width=45%/> |
 
 ---
 
@@ -576,15 +576,15 @@ Löschvorgang:
 
 1. Öffnen Sie die **rechtlichen Informationen**.
 
-![FoundersBubble_Rechtliches](uploads/c236ef652d72da7b3fff30e7b12319ec/FoundersBubble_Rechtliches.png){width="45%"}
+<img alt="FoundersBubble_Rechtliches" src="https://github.com/user-attachments/assets/d304b38e-373c-4ee5-b6a6-9aa325e200a0" width=25% />
 
 2. Wählen Sie den Bereich **Datenschutz**.
 
-![Rechtliches_Datenschutz](uploads/c884557093e94967a104ad328ba30ad7/Rechtliches_Datenschutz.png){width="45%"}
+<img alt="Rechtliches_Datenschutz" src="https://github.com/user-attachments/assets/c8441969-fbe1-408c-a9ff-f990a825b2db" width=25% />
 
 3. Klicken Sie auf **App zurücksetzen**.
 
-![Datenschutz_Zuruecksetzen](uploads/a233cc639237264e71ce4179fa5b81fd/Datenschutz_Zuruecksetzen.png){width="45%"}
+<img alt="Datenschutz_Zuruecksetzen" src="https://github.com/user-attachments/assets/a00077c1-c1eb-46d6-b791-9b9bc1b2c99e" width=25% />
 
 **Hinweis:** Gelöschte Daten können nicht wiederhergestellt werden.
 
@@ -594,7 +594,7 @@ Löschvorgang:
 
 Das **Paragrafensymbol** oben rechts führt zu den **Rechtlichen Informationen**.
 
-![FoundersBubble_Rechtliches](uploads/c236ef652d72da7b3fff30e7b12319ec/FoundersBubble_Rechtliches.png){width="45%"}
+<img alt="FoundersBubble_Rechtliches" src="https://github.com/user-attachments/assets/d304b38e-373c-4ee5-b6a6-9aa325e200a0" width=25% />
 
 Hier finden Sie die statischen Dokumente zur Anwendung:
 
@@ -602,7 +602,7 @@ Hier finden Sie die statischen Dokumente zur Anwendung:
 - **Datenschutzerklärung**
 - **Nutzungsbedingungen**
 
-![Rechtliches](uploads/ac3b4888a3378c490be3c357f2d8c3ff/Rechtliches.png){width="45%"}
+<img alt="Rechtliches" src="https://github.com/user-attachments/assets/624b6ee4-1959-4017-9205-994dcfa917f2" width=25% />
 
 > **Hinweis zur Datenlöschung:** Die Funktion **„App zurücksetzen“** zur vollständigen Löschung aller lokal gespeicherten Daten finden Sie im Bereich **Datenschutz**. Eine genaue Anleitung dazu finden Sie im vorherigen Abschnitt **3.3.5**.
 
@@ -618,7 +618,7 @@ KITE wurde barrierearm gestaltet und bietet Funktionen zur individuellen Anpassu
 
 |  |  |
 |--|--|
-| ![Einstellungen_1](uploads/b2209699ddd2ea0559e455bda5d5168b/Einstellungen_1.png){width="95%"} | ![Einstellungen_2](uploads/414123a4117bcd8eb797294f984ad784/Einstellungen_2.png){width="95%"} |
+| <img alt="Einstellungen_1" src="https://github.com/user-attachments/assets/12e1ffa3-5258-4e51-80dd-7f373df18180" width=45%/> | <img alt="Einstellungen_2" src="https://github.com/user-attachments/assets/6eafc394-de0a-4c28-822b-b5be3d5f159d" width=45%/> |
 
 Diese Optionen finden Sie im [**Einstellungsmenü**](#37-einstellungen-anpassen).
 
@@ -642,7 +642,7 @@ Diese Optionen finden Sie im [**Einstellungsmenü**](#37-einstellungen-anpassen)
 
 ## 3.7 Einstellungen anpassen
 
-![FoundersBubble_Einstellungen](uploads/69d768dc5fcf2633b93e21c46a9e0780/FoundersBubble_Einstellungen.png){width="45%"}
+<img alt="FoundersBubble_Einstellungen" src="https://github.com/user-attachments/assets/c1b57272-654d-4d0d-87a7-cbb25bcaa3b4" width=25% />
 
 Das Einstellungsmenü kann von fast allen Szenen aus geöffnet werden, indem oben rechts auf das **Zahnradsymbol** geklickt wird.
 
@@ -650,7 +650,7 @@ Das Einstellungsmenü kann von fast allen Szenen aus geöffnet werden, indem obe
 
 ### 3.7.1 Audiooptionen
 
-![](uploads/60a1abf4ba2f4a3307f94b3c6994b341/grafik.png){width="25%"}
+<img alt="Einstellungen_1" src="https://github.com/user-attachments/assets/12e1ffa3-5258-4e51-80dd-7f373df18180" width=25%/>
 
 In den Audiooptionen können Sie folgende Einstellungen vornehmen:
 
@@ -669,7 +669,7 @@ In den Audiooptionen können Sie folgende Einstellungen vornehmen:
 
 ### 3.7.2 Schriftgröße anpassen
 
-![](uploads/9a340229cf32b3aa0cd5e2ae3a05b641/grafik.png){width="25%"}
+<img alt="Einstellungen_2" src="https://github.com/user-attachments/assets/6eafc394-de0a-4c28-822b-b5be3d5f159d" width=25%/>
 
 Unterhalb der Audiooptionen befindet sich der Bereich **„Schriftgröße“**.\
 Hier können Sie die Textgröße aller Texte (außer mancher Buttons oder Menüpunkte) verändern.
@@ -682,7 +682,7 @@ Hier können Sie die Textgröße aller Texte (außer mancher Buttons oder Menüp
 
 ---
 
-# 4. Systemdokumentation (Betrieb & Wartung)
+# 4 Systemdokumentation (Betrieb & Wartung)
 
 ## 4.0 Voraussetzungen & Installationen
 
@@ -755,13 +755,13 @@ Eine Übersicht sowie Installationshinweise finden Sie in [**Anhang A.2**](#a2-e
 <td valign="top">
 
 <h4>Default Version</h4>
-<img width="366" height="966" alt="Container Diagram Kite" src="https://github.com/user-attachments/assets/4c99aae3-d852-4fa5-aeef-5d638142beb1" />
+<img alt="Container Diagram Kite" src="https://github.com/user-attachments/assets/4c99aae3-d852-4fa5-aeef-5d638142beb1" />
 
 </td>
 <td valign="top">
 
 <h4>Standalone Version</h4>
-<img width="383" height="980" alt="Container Diagram Kite" src="https://github.com/user-attachments/assets/3ff3d366-0773-4712-94d1-878554ee18ef" />
+<img alt="Container Diagram Kite" src="https://github.com/user-attachments/assets/3ff3d366-0773-4712-94d1-878554ee18ef" />
 
 </td>
 </tr>
@@ -772,17 +772,17 @@ Eine Übersicht sowie Installationshinweise finden Sie in [**Anhang A.2**](#a2-e
 ### Level 3: Component Diagram
 
 <h4>Core-Spielablauf</h4>
-<img width="602" height="688" alt="Core-GameFlow" src="https://github.com/user-attachments/assets/7da935c2-b267-49e9-a19e-182f59d3dd94" />
+<img alt="Core-GameFlow" src="https://github.com/user-attachments/assets/7da935c2-b267-49e9-a19e-182f59d3dd94" />
 
 ---
 
 <h4>Header-bezogene Komponenten und Beziehungen</h4>
-<img width="906" height="920" alt="Diagrams-5" src="https://github.com/user-attachments/assets/5ff0fa1c-4c4e-4265-82e2-fbf3bb28d5bb" />
+<img alt="Diagrams-5" src="https://github.com/user-attachments/assets/5ff0fa1c-4c4e-4265-82e2-fbf3bb28d5bb" />
 
 ---
 
 <h4>Footer-bezogene Komponenten und Beziehungen</h4>
-<img width="648" height="390" alt="Footer-related Components and Relationships" src="https://github.com/user-attachments/assets/e1fe1287-36eb-474c-8ea5-bf0e2f96a09d" />
+<img alt="Footer-related Components and Relationships" src="https://github.com/user-attachments/assets/e1fe1287-36eb-474c-8ea5-bf0e2f96a09d" />
 
 ---
 
@@ -807,7 +807,7 @@ Sie trennen die Bereiche **Frontend (Unity-Anwendung)**, **Backend (Server)** un
 
 ## 4.3 In Unity öffnen
 
-![Unity Hub](uploads/49c33cbeb203c87bcc9681497945deaa/Unity_Hub.png){width="50%"}
+<img alt="Unity Hub" src="https://github.com/user-attachments/assets/16e510e4-49e8-426c-9010-95af618b4b7b" width=50%/>
 
 Um das geklonte **Repository** als **Unity**-Projekt starten zu können, gehen Sie wie folgt vor:
 
@@ -836,7 +836,7 @@ Um das geklonte **Repository** als **Unity**-Projekt starten zu können, gehen S
 
 ### 4.3.4 Erste Überprüfung
 
-![Unity](uploads/3f8b1d0dbed84e332861a1f2c10a13d0/Unity.png){width="50%"}
+<img alt="Unity" src="https://github.com/user-attachments/assets/1abdca5c-c185-4fcd-818d-caaee2b8fec2" width=50%/>
 
 Nach dem Öffnen sollten Sie einige Grundeinstellungen überprüfen, um sicherzustellen, dass das Projekt korrekt geladen wurde und lauffähig ist:
 
@@ -2434,7 +2434,7 @@ Stellen Sie sicher, dass Ihr Projekt korrekt konfiguriert ist.
    > * **Build and Run:** Erstellt die WebGL-Dateien **und öffnet das Ergebnis sofort im Standard-Webbrowser**. Nur für schnelle, lokale Funktionstests nützlich.
 6. **Speicherort:** Wurzelverzeichnis des Deployment-Repositories.
 
-![BuildProfiles](uploads/66f46ba6fa5a848d91e96ce35879f76e/BuildProfiles.png){width="50%"}
+<img alt="BuildProfiles" src="https://github.com/user-attachments/assets/8850bf30-ebbb-4db8-a2b2-75321c0f16e3" width=50% />
 
 Nach Abschluss finden Sie im Zielverzeichnis alle Build-Dateien, die online bereitgestellt werden.
 
@@ -2446,7 +2446,7 @@ Nach Abschluss finden Sie im Zielverzeichnis alle Build-Dateien, die online bere
 
 Nach dem erfolgreichen Build sollten sich folgende Dateien im Deployment-Repository befinden:
 
-![Kite2Web_Repo](uploads/8a40cb6696368f633b2e2be915bcc271/Kite2Web_Repo.png){width="45%"}
+<img alt="KiteWeb_Repo" src="https://github.com/user-attachments/assets/f4f1cda1-c3be-4b13-b44a-342982f4795a" width=25% />
 
 | Datei / Ordner | Beschreibung |
 |----------------|--------------|
@@ -2573,7 +2573,7 @@ Nach erfolgreicher Ausführung der Pipeline ist die aktuelle Version der Kite-We
 
 ---
 
-# 5. Entwickler\*innen-Dokumentation (Weiterentwicklung & Anpassung)
+# 5 Entwickler\*innen-Dokumentation (Weiterentwicklung & Anpassung)
 
 Dieses Kapitel richtet sich an Personen, die die laufende Anwendung betreiben, warten und aktualisieren (Systembetreuung/Administration).
 
@@ -2656,7 +2656,8 @@ Diese Datei ist im **JSON-Format** aufgebaut und sollte folgendem Schema entspre
 
 ### 5.1.2 Import in Unity starten
 
-![TestRunner](uploads/f53c201f528efcb0956b3b63a1e13983/TestRunner.png) ![Import Novel](uploads/35783db94ecd28df5659dca13b16afa1/grafik.png){width="45%"}
+<img alt="TestRunner" src="https://github.com/user-attachments/assets/2ae39251-70c9-4be6-926c-4a9d3a5b3f27" width=45%/>
+<img alt="ImportNovel" src="https://github.com/user-attachments/assets/708488ec-2faa-4699-8ef9-a6ffcc82c4e9" width=45% />
 
 1. Öffnen Sie Unity.
 2. Gehen Sie zu:\
@@ -2695,7 +2696,7 @@ Hier müssen die genauen Titel der Novels angegeben werden, welche entfernt werd
 
 Im Test Runner -> PlayMode die Methode "RemoveNovelListedInFileFromNovelsJson" aufrufen.
 
-![grafik](uploads/7e9d0159adecadf3e7109120677fed3b/grafik.png){width=417 height=408}
+<img alt="RemoveNovel" src="https://github.com/user-attachments/assets/4c0a1c82-4965-4a59-80ed-f08e8fcc7bec" width=45%/>
 
 Danach wurden die entsprechenden Novels aus der novels.json entfernt und werden in der Unity-App nicht länger angezeigt.
 
@@ -2711,7 +2712,7 @@ Details zum Aufbau der beiden Quelldateien finden Sie in den [Spezifikationen de
 
 ### 5.2.1 Überblick: Aufbau des Charakter-Prefabs
 
-![](uploads/7287e75000d037b92840b22494e5b9fa/Character_Vorlage.png){width="15%"}
+<img alt="Character_Vorlage" src="https://github.com/user-attachments/assets/d8e37bdc-b3bd-4a3d-8041-51def6c60f3d" width=15%/>
 
 Ein Charakter-Prefab besteht aus mehreren Bild-Assets (PNGs) und Unity-Komponenten, die zusammen die visuelle Darstellung und Funktionalität ermöglichen.\
 Dieses Kapitel beschreibt die benötigten Elemente, ihre Struktur und Abhängigkeiten. Ziel ist es, die Prefabs konsistent zu halten und zukünftige Anpassungen durch andere Teams zu erleichtern.
@@ -2753,11 +2754,11 @@ Wenn neue Grafiken hinzugefügt werden sollen, müssen diese **ebenfalls in dies
 
 ### 5.2.2 Benötigte Komponenten
 
-![](uploads/0d893d82ce8603136b7ad0f1b674dd5b/Character_Vorlage_Inspector_Overview.png){width="45%"}
+<img alt="Character_Vorlage_Inspector_Overview" src="https://github.com/user-attachments/assets/88c1f7b8-971c-4758-9cd9-6a16eeac9198" width=45% />
 
 _Abb. 5.2.1: Übersicht der Unity-Komponenten im Charakter-Prefab (Inspector)._
 
-![](uploads/66264700bcd80567597bbf9a9e77079f/Character_Vorlage_Hierarchy.png){width="45%"}
+<img alt="Character_Vorlage_Hierarchy" src="https://github.com/user-attachments/assets/49c6b5f4-8671-4f0f-a054-151b665f34c1" width=45%/>
 
 _Abb. 5.2.2: Struktur des `VorlageCharacterPrefab` im Hierarchie-Fenster._
 
@@ -2882,7 +2883,7 @@ CharacterPrefab
 
 ### 5.2.4 Animator (abhängig von FaceImage)
 
-![](uploads/fa98faadd2dc582701070e22465804cd/Character_Vorlage_Inspector_Animator.png){width="50%"}
+<img alt="Character_Vorlage_Inspector_Animator" src="https://github.com/user-attachments/assets/418c1c4b-405b-427e-9423-13ed1a818d4f" width=50% />
 
 - **Pflichtbestandteil**
 - Abhängig von den verwendeten Augenbrauen-Grafiken (FaceImage)
@@ -2911,7 +2912,7 @@ Wenn das `CharacterPrefab` alle Prüfungen besteht, ist es als eigenständiger B
 
 ## 5.3 Erstellen eines neuen Hintergrundes (Novel Image)
 
-![VorlageNovelImagesPrefab](uploads/e83ab6c62b46e49bc2793204cd6c8ad4/VorlageNovelImagesPrefab.png){width="15%"}
+<img alt="VorlageNovelImagesPrefab" src="https://github.com/user-attachments/assets/ec0078e8-657c-481a-8465-95c4a31654ea" width=15% />
 
 _Abb. 5.3.1: `VorlageNovelImagesPrefab` in der Unity-Szene._
 
@@ -2924,7 +2925,7 @@ Ziel ist eine konsistente und modulare Struktur, damit neue Szenen leicht ergän
 
 ### 5.3.1 Aufbau & Hierarchie
 
-![VorlageNovelImagesPrefab_Hierarchy](uploads/66a553920d962661d9ab0ed165bd58c1/VorlageNovelImagesPrefab_Hierarchy.png){width="45%"}
+<img alt="VorlageNovelImagesPrefab_Hierarchy" src="https://github.com/user-attachments/assets/f939cf0a-99ed-45fc-9257-b2875879deca" width=45% />
 
 _Abb. 5.3.1.1: Beispielstruktur eines `NovelImage-Prefabs` im Unity-Hierarchie-Fenster._
 
@@ -2978,7 +2979,7 @@ Wenn neue Bilder (z. B. Räume, Möbel, Lichtquellen) hinzugefügt werden, müss
 
 Statische Dekorationen sind **rein visuelle Elemente** des Hintergrunds, die keine Interaktion oder Bewegung enthalten (z.B. Möbel, Poster, Gegenstände im Raum).
 
-![StatischeDecoration](uploads/c34093f436e7d59ab4074679e62040d4/StatischeDecoration.png){width="75%"}
+<img alt="StatischeDecoration" src="https://github.com/user-attachments/assets/1183c6f2-532d-4a5c-b913-a5f06b51c15c" width=75% />
 
 <h4>5.3.2.1 Vorgehen: Neue statische Dekoration erstellen</h4>
 
@@ -2995,7 +2996,7 @@ Statische Dekorationen sind **rein visuelle Elemente** des Hintergrunds, die kei
 
 Der `NovelImageController` ist das Gehirn **innerhalb eines jeden `NovelImagePrefab`**. Er dient als lokale Verwaltungseinheit, die alle interaktiven Elemente (Charaktere und Dekorationen) dieser spezifischen Szene steuert. Dadurch wird der globale `PlayNovelSceneController` entlastet, der nur wissen muss, welches `NovelImagePrefab` er laden soll, aber nicht, wie dessen interne Details funktionieren.
 
-![VorlageNovelImagesPrefab_Inspector_NovelImageController](uploads/1fae0f656ebe7db452297c58f87ffaf2/VorlageNovelImagesPrefab_Inspector_NovelImageController.png){width="45%"}
+<img alt="VorlageNovelImagesPrefab_Inspector_NovelImageController" src="https://github.com/user-attachments/assets/f6300266-3b0b-4d48-9d16-272448ab101b" width=45% />
 
 - Er verwaltet alle Charaktere und Dekorationen über Referenzen in seinen Arrays (`characters[]`, `decorations[]`).
 - Er erkennt Klick- oder Touch-Events auf die ihm bekannten Container.
@@ -3022,9 +3023,9 @@ Es gibt zwei Haupttypen:
 
 <h5>(a) Container-/Frame-basierte Dekorationen (z. B. Pflanzen, Tassen)</h5>
 
-![ContainerbasierteDekoration](uploads/483cc11edaa4b5081980f0d023b60b0b/ContainerbasierteDekoration.png){width="75%"}
+<img alt="ContainerbasierteDekoration" src="https://github.com/user-attachments/assets/df6724bd-ab2c-4ae6-8473-98ddfe7168f9" width=75% />
 
-![ContainerbasierteDekoration_Image](uploads/1f11b71d1ee6a8a226017ecf7e7202c7/ContainerbasierteDekoration_Image.png){width="75%"}
+<img alt="ContainerbasierteDekoration_Image" src="https://github.com/user-attachments/assets/3ae004bc-6d59-401d-88f0-57bbae89dca2" width=75% />
 
 Diese Variante nutzt einen **separaten Container** als anklickbare Fläche.\
 Das eigentliche Prefab wird erst **vom `NovelImageController` in diesen Container geladen**.
@@ -3050,7 +3051,7 @@ Das eigentliche Prefab wird erst **vom `NovelImageController` in diesen Containe
 
 <h5>(b) Zustandsbasierte Dekorationen (z. B. Lampen)</h5>
 
-![ZustandsbasierteDekoration](uploads/7f0927ce60825f5ebcb0a0a5e43cfa28/ZustandsbasierteDekoration.png){width="75%"}
+<img alt="ZustandsbasierteDekoration" src="https://github.com/user-attachments/assets/a915bc66-4fd8-44df-9391-0eb24181a410" width=75% />
 
 **Prefab-Objekt (z. B. `DecoLampPrefab`)**
 
@@ -3091,7 +3092,7 @@ public interface IDecorationInteraction
 
 <h4>5.3.6.1 Frame-basierte Dekoration (z. B. Pflanzen)</h4>
 
-![DecoPlantPrefab](uploads/2bfe57afc41ad5bed336e34cc239f200/DecoPlantPrefab.png){width="75%"}
+<img alt="DecoPlantPrefab" src="https://github.com/user-attachments/assets/f2668e64-17c8-49ed-ac7d-4835404f83ea" width=75% />
 
 - **Prefab**: `DecoPlantPrefab`
 - **Animation**: Sprite-Array (`animationFrames`)
@@ -3132,8 +3133,7 @@ public class PlantInteraction : MonoBehaviour, IDecorationInteraction
 ---
 
 <h4>5.3.6.2 Zustandsbasierte Dekoration (z. B. Lampen)</h4>
-
-![DecoLampPrefab](uploads/17885a496607ca9c3381da98b694cced/DecoLampPrefab.png){width="75%"}
+<img alt="DecoLampPrefab" src="https://github.com/user-attachments/assets/6ca83efc-c558-4130-a620-618b1f97208c" width=75% />
 
 - **Prefab**: `DecoLampPrefab`
 - **Animation**: Umschalten zwischen zwei Zuständen (`lampOn` / `lampOff`)
@@ -3422,7 +3422,7 @@ Assets/_Animations/FacialExpressions/
 
 | Statische Expression | Animierte Expression |
 |----------------------|----------------------|
-| ![SatischeGesichtsausdrücke](uploads/520d04e148c01a88568ac0b70466d720/SatischeGesichtsausdr%C3%BCcke.png) | ![AnimierteGesichtsausdrücke](uploads/9a2fd74fdfded670f927c795d3f10b77/AnimierteGesichtsausdr%C3%BCcke.png) |
+| <img alt="SatischeGesichtsausdrücke" src="https://github.com/user-attachments/assets/69d23d2e-5f38-41d4-ba26-14fe38a39715" width=45% /> | <img alt="AnimierteGesichtsausdrücke" src="https://github.com/user-attachments/assets/b2d9688d-130e-47e0-be50-18ce7a992190" width=45% /> |
 
 ---
 
