@@ -727,16 +727,16 @@ Eine Übersicht sowie Installationshinweise finden Sie in [**Anhang A.2**](#a2-e
 
 <table>
 <tr>
-<td>
+<td valign="top">
 
 <h4>Default Version</h4>
-<img width="274" height="594" alt="Context Diagram Kite" src="https://github.com/user-attachments/assets/5c7afcff-0195-4b28-b05b-c1081c319938" />
+<img alt="Context Diagram Kite" src="https://github.com/user-attachments/assets/5c7afcff-0195-4b28-b05b-c1081c319938" />
 
 </td>
-<td>
+<td valign="top">
 
 <h4>Standalone Version</h4>
-<img width="250" height="391" alt="Context Diagram Kite" src="https://github.com/user-attachments/assets/3fbff6ee-7227-4af0-9636-ff3656826f3a" />
+<img alt="Context Diagram Kite" src="https://github.com/user-attachments/assets/3fbff6ee-7227-4af0-9636-ff3656826f3a" />
 
 </td>
 </tr>
@@ -748,13 +748,13 @@ Eine Übersicht sowie Installationshinweise finden Sie in [**Anhang A.2**](#a2-e
 
 <table>
 <tr>
-<td>
+<td valign="top">
 
 <h4>Default Version</h4>
 <img width="366" height="966" alt="Container Diagram Kite" src="https://github.com/user-attachments/assets/4c99aae3-d852-4fa5-aeef-5d638142beb1" />
 
 </td>
-<td>
+<td valign="top">
 
 <h4>Standalone Version</h4>
 <img width="383" height="980" alt="Container Diagram Kite" src="https://github.com/user-attachments/assets/3ff3d366-0773-4712-94d1-878554ee18ef" />
