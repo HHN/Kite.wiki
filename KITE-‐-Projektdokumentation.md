@@ -182,9 +182,7 @@
 	    - [Einrichtung im Projekt StandAloneKITE2](#einrichtung-im-projekt-standalonekite2)
 	    - [Einbindung der generierten Feedbacks in die Unity-App](#einbindung-der-generierten-feedbacks-in-die-unity-app)
 	    - [Zusammenfassung](#zusammenfassung)
-    - [Validierung der generierten Pfade und Feedbacks](#validierung-der-generierten-pfade-und-feedbacks)
-	    - [DialogListCoverageAudit (Vollständigkeitscheck der Feedback-Listen)](#dialoglistcoverageaudit-vollst%C3%A4ndigkeitscheck-der-feedback-listen)
-	    - [FeedbackPathAudit (Duplikat-Analyse und Bereinigung)](#feedbackpathaudit-duplikat-analyse-und-bereinigung)
+            - [Validierung der generierten Pfade und Feedbacks](#validierung-der-generierten-pfade-und-feedbacks)
     - [A.7 Glossar](#a7-glossar)
     - [A.8 Alle URLs im Überblick](#a8-alle-urls-im-%C3%BCberblick)
     - [A.9 Literatur](#a9-literatur)
@@ -4916,7 +4914,7 @@ Sobald Sie die Pfade geändert haben, zeigt das Audit auf die richtigen Dateien.
         - Anzahl der vorhandenen Signaturen
         - Anzahl der fehlenden Signaturen
 
-<h4>Verwendung (Start)</h4>
+##### Verwendung (Start)
 
 Um das Audit auszuführen, muss in `Program.cs` der Coverage-Modus aktiviert werden:
 
