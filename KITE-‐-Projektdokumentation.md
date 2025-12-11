@@ -45,7 +45,7 @@
 	    - [Level 3: Component Diagram](#level-3-component-diagram)
     - [4.2 Repositories klonen](#42-repositories-klonen)
 	    - [4.2.1 Übersicht der Repositories](#421-%C3%BCbersicht-der-repositories)
-    - [4.3 In Unity öffnen]#43-in-unity-%C3%B6ffnen)
+    - [4.3 In Unity öffnen](#43-in-unity-%C3%B6ffnen)
 	    - [4.3.1 Unity Hub starten](#431-unity-hub-starten)
 	    - [4.3.2 Projekt hinzufügen](#432-projekt-hinzuf%C3%BCgen)
 	    - [4.3.3 Projekt öffnen](#433-projekt-%C3%B6ffnen)
