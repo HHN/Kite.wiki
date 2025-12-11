@@ -3906,15 +3906,15 @@ Die Dialoge werden als **Chat-Nachrichten** dargestellt:
 
 ### 6.2.5 Besondere Features
 
-<h4>\*\*KI-Integration\*\* (GPT-Events)</h4>
+#### KI-Integration (GPT-Events)
 
 - Spieler kann freie Texteingaben machen - GPT generiert Antworten basierend auf Prompts - Antworten werden in die Story integriert
 
-<h4>\*\*Bias-Tracking\*\* (MarkBiasEvent)</h4>
+#### Bias-Tracking (MarkBiasEvent)
 
 - Diskriminierende Muster werden markiert - Für spätere Analyse und Feedback
 
-<h4>\*\*Feedback-System\*\*</h4>
+#### Feedback-System
 
 - Am Ende gibt es Feedback zu Entscheidungen - Reflexion über diskriminierende Interaktionen
 
