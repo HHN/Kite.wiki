@@ -4836,7 +4836,7 @@ Die Unity-App liest für die jeweilige Novel die Datei `generated_feedback.txt` 
 
 ---
 
-## Validierung der generierten Pfade und Feedbacks
+### Validierung der generierten Pfade und Feedbacks
 
 Neben der eigentlichen Generierung gibt es zwei Hilfsprogramme, mit denen die Vollständigkeit und Konsistenz der Daten in `pathOutput.txt` und `response.txt` überprüft werden können:
 
@@ -4847,12 +4847,12 @@ Diese Kapitel können Sie z. B. nach der Beschreibung der Generierung und vor de
 
 ---
 
-### DialogListCoverageAudit (Vollständigkeitscheck der Feedback-Listen)
+#### DialogListCoverageAudit (Vollständigkeitscheck der Feedback-Listen)
 
 Der Typ `DialogListCoverageAudit` überprüft, ob zu allen Pfaden in `pathOutput.txt` passende Feedback-Listen in `response.txt` vorhanden sind.  
 Er wird über den `App.Coverage`-Modus in `Program.cs` gestartet.
 
-<h4>Zweck</h4>
+##### Zweck
 
 - Aus der Datei `pathOutput.txt` werden alle Pfad-Blöcke geladen (die Pfade rund um Bias-Events).
 - Für jeden Block wird – analog zur Generierung – eine **Listenform** gebaut, also eine Zeile wie:
@@ -4867,7 +4867,7 @@ Damit dient dieses Audit als Vollständigkeitsprüfung:
 
 > „Zu jedem Pfad, der in `pathOutput.txt` steht, sollte es eine entsprechende Feedback-Liste in `response.txt` geben.“
 
-<h4>Konfiguration der Pfade</h4>
+##### Konfiguration der Pfade
 
 Ganz oben in `DialogListCoverageAudit` werden die Dateipfade gesetzt:
 
@@ -4881,7 +4881,7 @@ Diese Pfade müssen Sie an Ihre Novel / Ihr Szenario anpassen, z. B.:
 
 Sobald Sie die Pfade geändert haben, zeigt das Audit auf die richtigen Dateien.
 
-<h4>Funktionsweise im Überblick</h4>
+##### Funktionsweise im Überblick
 
 1. **Dateien prüfen**  
    Es wird zuerst geprüft, ob `PathOutputFile` und `ResponseFile` existieren. Falls eine Datei fehlt, wird eine entsprechende Meldung ausgegeben und das Audit abgebrochen.
@@ -4935,12 +4935,12 @@ In der Konsole erhältst du:
 
 ---
 
-### FeedbackPathAudit (Duplikat-Analyse und Bereinigung)
+#### FeedbackPathAudit (Duplikat-Analyse und Bereinigung)
 
 Der Typ `FeedbackPathAudit` ist ein weiteres Audit-Tool, das sowohl `response.txt` als auch `pathOutput.txt` auf Duplikate und Konsistenz überprüft.  
 Er wird über den `App.Audit`-Modus in `Program.cs` gestartet.
 
-<h4>Zweck</h4>
+##### Zweck
 
 - Analyse von **Duplikaten** in:
     - `response.txt` (Feedback-Blöcke mit identischer Listen-Signatur)
@@ -4952,7 +4952,7 @@ Damit hilft dieses Audit beim Aufräumen:
 
 > „Gibt es in `response.txt` oder `pathOutput.txt` mehrfach vorhandene Einträge, die inhaltlich identisch sind, und sollen diese ggf. entfernt werden?“
 
-<h4>Konfiguration der Pfade und Optionen</h4>
+##### Konfiguration der Pfade und Optionen
 
 Oben in `FeedbackPathAudit` werden Pfade und Flags konfiguriert:
 
@@ -4998,7 +4998,7 @@ Bedeutung:
     - Steuert, ob Signaturen case-sensitiv oder case-insensitiv verglichen werden.
     - `StringComparer.Ordinal` bedeutet: exakter Vergleich (inkl. Groß-/Kleinschreibung).
 
-<h4>Funktionsweise im Überblick</h4>
+##### Funktionsweise im Überblick
 
 Die zentrale Methode ist `AnalyzeFile`, die je nach Modus entweder `response.txt` oder `pathOutput.txt` bearbeitet.
 
@@ -5040,7 +5040,7 @@ Die zentrale Methode ist `AnalyzeFile`, die je nach Modus entweder `response.txt
 
               response_2025-11-26_1530-00.bak
 
-<h4>Verwendung (Start)</h4>
+##### Verwendung (Start)
 
 Um dieses Audit auszuführen, muss in `Program.cs` der Audit-Modus aktiviert werden:
 
