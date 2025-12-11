@@ -730,45 +730,14 @@ Eine Übersicht sowie Installationshinweise finden Sie in [**Anhang A.2**](#a2-e
 <td>
 
 <h4>Default Version</h4>
+<img width="274" height="594" alt="Context Diagram Kite" src="https://github.com/user-attachments/assets/5c7afcff-0195-4b28-b05b-c1081c319938" />
 
-```plantuml
-
-@startuml
-!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
-
-title C4 Context Diagram – Kite
-
-Person(user, "User", "Plays interactive novels in a web browser")
-System(kite, "Kite", "Web application for playing novels and displaying feedback")
-System_Ext(llm, "LLM", "AI system for analyzing gameplay data and generating feedback")
-
-Rel(user, kite, " Plays novels")
-Rel(kite, llm, " Sends gameplay data")
-Rel(llm, kite, " Returns feedback")
-Rel(kite, user, " Displays feedback")
-
-@enduml
-```
 </td>
 <td>
 
 <h4>Standalone Version</h4>
+<img width="250" height="391" alt="Context Diagram Kite" src="https://github.com/user-attachments/assets/3fbff6ee-7227-4af0-9636-ff3656826f3a" />
 
-```plantuml
-
-@startuml
-!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
-
-title C4 Context Diagram – Kite
-
-Person(user, "User", "Plays interactive novels in a web browser")
-System(kite, "Kite", "Web application for playing novels and displaying feedback")
-
-Rel(user, kite, " Plays novels")
-Rel(kite, user, " Displays feedback")
-
-@enduml
-```
 </td>
 </tr>
 </table>
@@ -782,66 +751,14 @@ Rel(kite, user, " Displays feedback")
 <td>
 
 <h4>Default Version</h4>
+<img width="366" height="966" alt="Container Diagram Kite" src="https://github.com/user-attachments/assets/4c99aae3-d852-4fa5-aeef-5d638142beb1" />
 
-```plantuml
-
-@startuml
-!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
-
-title C4 Container Diagram – Kite
-
-Person(user, "User", "Plays interactive novels in a web browser")
-
-System_Boundary(kite, "Kite – Online (Unity WebGL via GitLab Pages)") {
-    Container(frontend, "Frontend", "Unity WebGL", "Runs in the browser via GitLab Pages. Provides the UI for playing and showing feedback.")
-    Container(backend, "Backend", "Server (API)", "Receives gameplay data from the frontend, communicates with the LLM, and returns feedback.")
-}
-
-Container_Ext(llm, "LLM", "LLM", "Analyzes gameplay data and generates dynamic feedback.")
-
-Rel_Down(user, frontend, "Uses web browser", "HTTPS")
-Rel_Up(frontend, user, "Displays feedback", "HTTPS")
-
-Rel_Down(frontend, backend, "Sends gameplay data", "HTTPS")
-Rel_Up(backend, frontend, "Returns feedback", "HTTPS")
-
-Rel_Down(backend, llm, "Requests feedback", "HTTPS")
-Rel_Up(llm, backend, "Returns feedback", "HTTPS")
-
-@enduml
-```
 </td>
 <td>
 
 <h4>Standalone Version</h4>
+<img width="383" height="980" alt="Container Diagram Kite" src="https://github.com/user-attachments/assets/3ff3d366-0773-4712-94d1-878554ee18ef" />
 
-```plantuml
-
-@startuml
-!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
-
-title C4 Container Diagram – Kite (with static feedback)
-
-Person(user, "User", "Plays interactive novels in a web browser")
-
-System_Boundary(kite, "Kite – Online (Unity WebGL via GitLab Pages)") {
-    Container(frontend, "Frontend", "Unity WebGL", "Runs in the browser via GitLab Pages. Provides the UI for playing and showing feedback.")
-    Container(backend, "Backend", "Server (API)", "Receives gameplay data from the frontend and searches for coresponding feedback in the Feedback File.")
-    Container(localFiles, "Feedback File", "Text / JSON", "Static feedback data stored in the WebGL build.")
-}
-
-' Beziehungen
-Rel_Down(user, frontend, "Uses web browser", "HTTPS")
-Rel_Up(frontend, user, "Displays feedback", "HTTPS")
-
-Rel_Down(frontend, backend, "Sends gameplay data", "HTTPS")
-Rel_Up(backend, frontend, "Returns feedback", "HTTPS")
-
-Rel_Down(backend, localFiles, "Loads static feedback from file")
-Rel_Up(localFiles, backend, "Provides pre-generated feedback")
-
-@enduml
-```
 </td>
 </tr>
 </table>
@@ -851,132 +768,17 @@ Rel_Up(localFiles, backend, "Provides pre-generated feedback")
 ### Level 3: Component Diagram
 
 <h4>Core-Spielablauf</h4>
-
-```plantuml
-
-@startuml Core-GameFlow
-scale 0.75
-!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
-
-Container(webApp, "WebApp", "Unity WebGL", "For playing interactive novels")
-
-Component(mainMenuScene, "MainMenuScene", "Unity Scene", "Start with acceptance of Privacy Policy & Terms")
-Component(playNovelIntro, "PlayNovelScene", "Unity Scene", "Intro novel only")
-Component(foundersBubbleScene, "FoundersBubbleScene", "Unity Scene", "Central navigation hub")
-Component(playInstructionScene, "PlayInstructionScene", "Unity Scene", "Provides basic information about the app and the gameplay; only gets displayed when 'Mehr zu KITE' is clicked")
-Component(playNovelRegular, "PlayNovelScene", "Unity Scene", "Regular novels")
-Component(feedbackScene, "FeedbackScene", "Unity Scene", "Sends gameplay/playthrough to an LLM and provides its feedback, or delivers its own feedback (standalone version)")
-Component(knowledgeScene, "KnowledgeScene", "Unity Scene", "Bias list & explanations")
-
-Rel(webApp, mainMenuScene, "Starts")
-Rel(mainMenuScene, playNovelIntro, "Intro Novel")
-Rel_R(playNovelIntro, foundersBubbleScene, "Go to Navigation")
-
-Rel(foundersBubbleScene, playInstructionScene, "Play Introduction")
-Rel(playInstructionScene, playNovelIntro, "Intro Novel")
-Rel(playInstructionScene, foundersBubbleScene, "Return to Novel Selection")
-Rel(playInstructionScene, knowledgeScene, "Open Knowledge Base")
-
-Rel_R(foundersBubbleScene, playNovelRegular, "Start Regular Novel")
-Rel(playNovelRegular, feedbackScene, "Shows Feedback")
-Rel(feedbackScene, foundersBubbleScene, "Back to Navigation")
-
-@enduml
-```
+<img width="602" height="688" alt="Core-GameFlow" src="https://github.com/user-attachments/assets/7da935c2-b267-49e9-a19e-182f59d3dd94" />
 
 ---
 
 <h4>Header-bezogene Komponenten und Beziehungen</h4>
-
-```plantuml
-
-@startuml
-scale 0.75
-!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
-
-' --- Horizontale Anordnung ---
-left to right direction
-
-' --- Gameplay Scenes Layer ---
-package "Gameplay Scenes" {
-    Component(playNovelScene, "PlayNovelScene", "Unity Scene", "Used for Intro & Regular Novels")
-    Component(playInstructionScene, "PlayInstructionScene", "Unity Scene", "Introduction to Visual Novels")
-    Component(feedbackScene, "FeedbackScene", "Unity Scene", "Shows feedback after regular novels")
-    Component(foundersBubbleScene, "FoundersBubbleScene", "Unity Scene", "Central navigation to Novels, Archive, Bookmarked Novels, Important Links & Knowledge")
-    Component(novelHistoryScene, "NovelHistoryScene", "Unity Scene", "Archive of past novels and feedback")
-    Component(bookmarkedNovelsScene, "BookmarkedNovelsScene", "Unity Scene", "Bookmarked Novels")
-    Component(resourcesScene, "ResourcesScene", "Unity Scene", "Important external links")
-    Component(knowledgeScene, "KnowledgeScene", "Unity Scene", "Bias list & explanations")
-}
-
-' --- Header Layer ---
-package "Header Navigation" {
-    Component(headerAccess, "Header Navigation", "UI Access", "Access to Settings & Legal Information")
-
-    Component(settingsScene, "SettingsScene", "Unity Scene", "Audio & Text options")
-
-    package "Legal" {
-        Component(legalInformationScene, "LegalInformationScene", "Unity Scene", "Imprint, Privacy Policy, Terms of Use")
-        Component(legalNoticeScene, "LegalNoticeScene", "Unity Scene", "Imprint")
-        Component(privacyPolicyScene, "PrivacyPolicyScene", "Unity Scene", "Privacy Policy")
-        Component(termsOfUseScene, "TermsOfUseScene", "Unity Scene", "Terms of Use")
-    }
-}
-
-' --- Relationships: Gameplay -> Header ---
-playNovelScene --> headerAccess : "Opens Header"
-playInstructionScene --> headerAccess : "Opens Header"
-feedbackScene --> headerAccess : "Opens Header"
-foundersBubbleScene --> headerAccess : "Opens Header"
-novelHistoryScene --> headerAccess : "Opens Header"
-bookmarkedNovelsScene --> headerAccess : "Opens Header"
-resourcesScene --> headerAccess : "Opens Header"
-knowledgeScene --> headerAccess : "Opens Header"
-
-' --- Relationships: Header -> Header Pages ---
-headerAccess --> settingsScene : "Access"
-headerAccess --> legalInformationScene : "Access"
-legalInformationScene --> legalNoticeScene : "Links to"
-legalInformationScene --> privacyPolicyScene : "Links to"
-legalInformationScene --> termsOfUseScene : "Links to"
-
-@enduml
-```
+<img width="906" height="920" alt="Diagrams-5" src="https://github.com/user-attachments/assets/5ff0fa1c-4c4e-4265-82e2-fbf3bb28d5bb" />
 
 ---
 
 <h4>Footer-bezogene Komponenten und Beziehungen</h4>
-
-```plantuml
-
-@startuml Footer-related Components and Relationships
-scale 0.75
-!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
-
-' Entry scene with access to Footer
-Component(foundersBubbleScene, "FoundersBubbleScene", "Unity Scene")
-
-' Footer access point
-Component(footerAccess, "Footer Navigation", "UI Access", "Access to Archive, Knowledge, Links, Bookmarked Novels")
-
-' Footer components
-package "Footer" {
-  Component(novelHistoryScene, "NovelHistoryScene", "Unity Scene", "Archieve of past novel playthroughs")
-  Component(bookmarkedNovelsScene, "BookmarkedNovelsScene", "Unity Scene", "Bookmarked Novels")
-  Component(resourcesScene, "ResourcesScene", "Unity Scene", "Important external links")
-  Component(knowledgeScene, "KnowledgeScene", "Unity Scene", "Bias list & explanations")
-}
-
-' Relationships
-Rel(foundersBubbleScene, footerAccess, "Opens Footer")
-
-Rel(footerAccess, novelHistoryScene, "Access")
-Rel(footerAccess, bookmarkedNovelsScene, "Access")
-Rel(footerAccess, resourcesScene, "Access")
-Rel(footerAccess, knowledgeScene, "Access")
-
-@enduml
-```
+<img width="648" height="390" alt="Footer-related Components and Relationships" src="https://github.com/user-attachments/assets/e1fe1287-36eb-474c-8ea5-bf0e2f96a09d" />
 
 ---
 
