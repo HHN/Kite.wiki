@@ -303,10 +303,14 @@ Beim ersten Aufruf erscheinen die **Nutzungsbedingungen** (siehe Anlage „[Nutz
 
 ```mermaid
 flowchart TD
-    A["Start der Anwendung\n(Nutzungsbedingungen & Datenschutz)"] --> 
-    B["Einstiegsnovel\n(Einführung & Zielsetzung)"] -->
-    C["Visual Novels zu Gründungsgesprächen\n(Biases, Dialoge, Szenen)"] -->
-    D["Feedback & Reflexion\n(Analyse & Einordnung)"]
+    A["Start der Anwendung 
+(Nutzungsbedingungen & Datenschutz)"] --> 
+    B["Einstiegsnovel
+(Einführung & Zielsetzung)"] -->
+    C["Visual Novels zu Gründungsgesprächen
+(Biases, Dialoge, Szenen)"] -->
+    D["Feedback & Reflexion
+(Analyse & Einordnung)"]
     D --> E["Ende / Neustart möglich"]
 ```
 
