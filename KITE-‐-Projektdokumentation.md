@@ -2985,7 +2985,7 @@ Wenn das `CharacterPrefab` alle Prüfungen besteht, ist es als eigenständiger B
 
 ## 5.3 Erstellen eines neuen Hintergrundes (Novel Image)
 
-<img alt="VorlageNovelImagesPrefab" src="https://github.com/user-attachments/assets/ec0078e8-657c-481a-8465-95c4a31654ea" width=45% />
+<img alt="VorlageNovelImagesPrefab" src="https://github.com/user-attachments/assets/ec0078e8-657c-481a-8465-95c4a31654ea" width=25% />
 
 _Abb. 5.3.1: `VorlageNovelImagesPrefab` in der Unity-Szene._
 
@@ -2998,7 +2998,7 @@ Ziel ist eine konsistente und modulare Struktur, damit neue Szenen leicht ergän
 
 ### 5.3.1 Aufbau & Hierarchie
 
-<img alt="VorlageNovelImagesPrefab_Hierarchy" src="https://github.com/user-attachments/assets/f939cf0a-99ed-45fc-9257-b2875879deca" width=25% />
+<img alt="VorlageNovelImagesPrefab_Hierarchy" src="https://github.com/user-attachments/assets/f939cf0a-99ed-45fc-9257-b2875879deca" width=45% />
 
 _Abb. 5.3.1.1: Beispielstruktur eines `NovelImage-Prefabs` im Unity-Hierarchie-Fenster._
 
