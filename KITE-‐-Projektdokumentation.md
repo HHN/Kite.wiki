@@ -3655,11 +3655,22 @@ Das Spielen einer Visual Novel in KITE basiert auf einem **Event-System**, bei d
 
 #### 1. VisualNovel - Die Datenstruktur
 
-Eine `VisualNovel` enthält: - **Metadaten**: ID, Titel, Beschreibung, Farben - **novelEvents**: Liste aller Story-Events - **GlobalVariables**: Variablen für Entscheidungen und Spielzustand - **playedPath**: Der vom Spieler gewählte Pfad durch die Story - **characters**: Liste der beteiligten Charaktere
+Eine `VisualNovel` enthält: 
+- **Metadaten**: ID, Titel, Beschreibung, Farben 
+- **novelEvents**: Liste aller Story-Events 
+- **GlobalVariables**: Variablen für Entscheidungen und Spielzustand 
+- **playedPath**: Der vom Spieler gewählte Pfad durch die Story 
+- **characters**: Liste der beteiligten Charaktere
 
 #### 2. VisualNovelEvent - Einzelne Story-Schritte
 
-Jedes Event hat: - **id**: Eindeutiger Identifier - **nextId**: ID des nächsten Events - **eventType**: Art des Events (siehe unten) - **text**: Dialog-Text - **character**: Sprechender Charakter - **waitForUserConfirmation**: Wartet auf Benutzer-Tap - Weitere Attribute für Animationen, Audio, Charakterausdrücke, etc.
+Jedes Event hat: 
+- **id**: Eindeutiger Identifier 
+- **nextId**: ID des nächsten Events 
+- **eventType**: Art des Events (siehe unten) 
+- **text**: Dialog-Text - **character**: Sprechender Charakter 
+- **waitForUserConfirmation**: Wartet auf Benutzer-Tap 
+- Weitere Attribute für Animationen, Audio, Charakterausdrücke, etc.
 
 #### 3. Event-Typen
 
@@ -3786,15 +3797,19 @@ Die Dialoge werden als **Chat-Nachrichten** dargestellt:
 
 #### KI-Integration (GPT-Events)
 
-- Spieler kann freie Texteingaben machen - GPT generiert Antworten basierend auf Prompts - Antworten werden in die Story integriert
+- Spieler kann freie Texteingaben machen 
+- GPT generiert Antworten basierend auf Prompts 
+- Antworten werden in die Story integriert
 
 #### Bias-Tracking (MarkBiasEvent)
 
-- Diskriminierende Muster werden markiert - Für spätere Analyse und Feedback
+- Diskriminierende Muster werden markiert 
+- Für spätere Analyse und Feedback
 
 #### Feedback-System
 
-- Am Ende gibt es Feedback zu Entscheidungen - Reflexion über diskriminierende Interaktionen
+- Am Ende gibt es Feedback zu Entscheidungen 
+- Reflexion über diskriminierende Interaktionen
 
 ---
 
