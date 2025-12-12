@@ -2785,7 +2785,7 @@ Details zum Aufbau der beiden Quelldateien finden Sie in den [Spezifikationen de
 
 ### 5.2.1 Überblick: Aufbau des Charakter-Prefabs
 
-<img alt="Character_Vorlage" src="https://github.com/user-attachments/assets/d8e37bdc-b3bd-4a3d-8041-51def6c60f3d" width=45%/>
+<img alt="Character_Vorlage" src="https://github.com/user-attachments/assets/d8e37bdc-b3bd-4a3d-8041-51def6c60f3d" width=35%/>
 
 Ein Charakter-Prefab besteht aus mehreren Bild-Assets (PNGs) und Unity-Komponenten, die zusammen die visuelle Darstellung und Funktionalität ermöglichen.\
 Dieses Kapitel beschreibt die benötigten Elemente, ihre Struktur und Abhängigkeiten. Ziel ist es, die Prefabs konsistent zu halten und zukünftige Anpassungen durch andere Teams zu erleichtern.
