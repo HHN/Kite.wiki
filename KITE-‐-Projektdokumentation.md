@@ -806,9 +806,9 @@ Sie trennen die Bereiche **Frontend (Unity-Anwendung)**, **Backend (Server)** un
 
 | Repository | Zweck | Hauptinhalt | Sprache / Framework | Hinweise |
 |------------|-------|-------------|---------------------|----------|
-| **Kite2** | Hauptprojekt der Anwendung (Unity-App) | Unity-Szenen, C#-Skripte, Assets | Unity / C# | Wird lokal in Unity Hub geöffnet und im WebGL-Modus ausgeführt. Siehe [Kapitel 4.3 In Unity öffnen](#43-in-unity-%C3%B6ffnen). |
-| **Kite2Server** | Backend-Server für die Anwendung | Spring Boot-Projekt, API-Endpunkte, Datenbankanbindung (PostgreSQL) | Java / Spring Boot | Enthält Logik zur Verarbeitung der Anfragen aus der App. Siehe [Kapitel 4.4 Herunterladen und in Betrieb nehmen des Backends](#44-herunterladen-und-in-betrieb-nehmen-des-backends). |
-| **Kite2Web** | Statische Website für Deployment über GitLab Pages | HTML, CSS, `index.html`, Konfigurationsdateien | HTML / JavaScript | Dient zur Veröffentlichung der WebGL-Builds. Siehe [Kapitel 4.6 Kite Webanwendung Deployment via GitLab Pages](#46-deployment-der-kite-webanwendung). |
+| **Kite** | Hauptprojekt der Anwendung (Unity-App) | Unity-Szenen, C#-Skripte, Assets | Unity / C# | Wird lokal in Unity Hub geöffnet und im WebGL-Modus ausgeführt. Siehe [Kapitel 4.3 In Unity öffnen](#43-in-unity-%C3%B6ffnen). |
+| **KiteServer** | Backend-Server für die Anwendung | Spring Boot-Projekt, API-Endpunkte, Datenbankanbindung (PostgreSQL) | Java / Spring Boot | Enthält Logik zur Verarbeitung der Anfragen aus der App. Siehe [Kapitel 4.4 Herunterladen und in Betrieb nehmen des Backends](#44-herunterladen-und-in-betrieb-nehmen-des-backends). |
+| **KiteWeb** | Statische Website für Deployment über GitLab Pages | HTML, CSS, `index.html`, Konfigurationsdateien | HTML / JavaScript | Dient zur Veröffentlichung der WebGL-Builds. Siehe [Kapitel 4.6 Kite Webanwendung Deployment via GitLab Pages](#46-deployment-der-kite-webanwendung). |
 
 > **Hinweis:**\
 > Alle Repositories können mit den jeweiligen Zugriffsrechten über HTTPS oder SSH geklont werden.\
@@ -818,7 +818,7 @@ Sie trennen die Bereiche **Frontend (Unity-Anwendung)**, **Backend (Server)** un
 
 ## 4.3 In Unity öffnen
 
-<img alt="Unity Hub" src="https://github.com/user-attachments/assets/81d018b1-5e8f-4d41-9a95-724888ceda69" width=45%/>
+<img alt="Unity Hub" src="https://github.com/user-attachments/assets/81d018b1-5e8f-4d41-9a95-724888ceda69" width=95%/>
 
 Um das geklonte **Repository** als **Unity**-Projekt starten zu können, gehen Sie wie folgt vor:
 
@@ -2445,7 +2445,7 @@ Stellen Sie sicher, dass Ihr Projekt korrekt konfiguriert ist.
    > * **Build and Run:** Erstellt die WebGL-Dateien **und öffnet das Ergebnis sofort im Standard-Webbrowser**. Nur für schnelle, lokale Funktionstests nützlich.
 6. **Speicherort:** Wurzelverzeichnis des Deployment-Repositories.
 
-<img alt="BuildProfiles" src="https://github.com/user-attachments/assets/8850bf30-ebbb-4db8-a2b2-75321c0f16e3" width=50% />
+<img width="872" height="1121" alt="BuildProfiles" src="https://github.com/user-attachments/assets/203b28e2-08b5-4a1c-b435-fd2876b71314" width=50% />
 
 Nach Abschluss finden Sie im Zielverzeichnis alle Build-Dateien, die online bereitgestellt werden.
 
