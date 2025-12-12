@@ -3349,6 +3349,7 @@ Die **Biases** der Anwendung werden zentral in der Datei `KnowledgeBase.json` ve
 
 Ein Beispiel aus der `KnowledgeBase.json`:
 
+```json
 {
   "type": ">>Bias|AccessToFinancing<<",
   "category": "Strukturelle wirtschaftliche Barrieren",
@@ -3371,6 +3372,7 @@ Ein Beispiel aus der `KnowledgeBase.json`:
                  "automatisch zugetraut wird, die Finanzierung bereits gesichert zu haben, " +
                  "müssen Frauen erst beweisen, dass sie Kapital beschaffen können."
 }
+```
 
 ---
 
