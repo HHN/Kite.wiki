@@ -558,10 +558,10 @@ Dort finden Sie eine Übersicht aller Biases.
 
 Zu jedem Eintrag gibt es eine Vorschau und eine detaillierte Erklärung.
 
-<table>
+<table width="100%">
 <tr>
-  <th>Vorschau</th>
-  <th>Detaillierte Erklärung</th>
+  <th style="width: 50%;">Vorschau</th>
+  <th style="width: 50%;">Detaillierte Erklärung</th>
 </tr>
 <tr>
   <td valign="top">
