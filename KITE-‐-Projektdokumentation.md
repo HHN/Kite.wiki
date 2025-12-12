@@ -3495,7 +3495,7 @@ Assets/_Animations/FacialExpressions/
 
 | Statische Expression | Animierte Expression |
 |----------------------|----------------------|
-| <img alt="SatischeGesichtsausdrücke" src="https://github.com/user-attachments/assets/69d23d2e-5f38-41d4-ba26-14fe38a39715" width=45% /> | <img alt="AnimierteGesichtsausdrücke" src="https://github.com/user-attachments/assets/b2d9688d-130e-47e0-be50-18ce7a992190" width=45% /> |
+| <img alt="SatischeGesichtsausdrücke" src="https://github.com/user-attachments/assets/69d23d2e-5f38-41d4-ba26-14fe38a39715" /> | <img alt="AnimierteGesichtsausdrücke" src="https://github.com/user-attachments/assets/b2d9688d-130e-47e0-be50-18ce7a992190" /> |
 
 ---
 
