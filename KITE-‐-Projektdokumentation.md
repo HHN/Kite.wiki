@@ -389,20 +389,20 @@ Dazu bietet die Anwendung verschiedene Szenarien in Form von **Visual Novels (VN
 
 Die Visual Novels bestehen aus animierten Dialogen, in denen Sie aus verschiedenen Antwortmöglichkeiten wählen können, um den Gesprächsverlauf aktiv zu beeinflussen.
 
-<img alt="Notarin" src="https://github.com/user-attachments/assets/6f3a5373-78ab-45d0-9c69-a6b7ca68b99e" width=25% />
+<img alt="Notarin" src="https://github.com/user-attachments/assets/6f3a5373-78ab-45d0-9c69-a6b7ca68b99e" width=45% />
 
 ---
 
 Nach jedem Dialog **wertet** eine **KI** Ihren Spielverlauf **aus**. Sie erhalten Feedback, das Ihr Gespräch reflektiert und aufzeigt, welche **Biases und Stereotypen** Gründerinnen häufig begegnen.
 
-<img alt="Feedback_2" src="https://github.com/user-attachments/assets/5647ef8d-0e0f-47b6-8ef8-2917eabc4477" width=25% />
+<img alt="Feedback_2" src="https://github.com/user-attachments/assets/5647ef8d-0e0f-47b6-8ef8-2917eabc4477" width=45% />
 
 ---
 
 Um mehr über diese Biases zu erfahren, können Sie die integrierte **Wissensbasis** nutzen.\
 Dort finden Sie weiterführende Informationen zu allen in der Anwendung auftretenden Biases – so lernen Sie, sie künftig schneller zu erkennen und angemessen darauf zu reagieren.
 
-<img alt="FoundersBubble_Wissensbasis" src="https://github.com/user-attachments/assets/6040ea95-cf39-4784-9b08-b31b39976787" width=25% />
+<img alt="FoundersBubble_Wissensbasis" src="https://github.com/user-attachments/assets/6040ea95-cf39-4784-9b08-b31b39976787" width=45% />
 
 ---
 
@@ -418,7 +418,7 @@ Beim ersten Aufruf erscheint die **Startseite** mit den [Nutzungsbedingungen](#a
 
 Erst nach Ihrer Zustimmung können Sie die Anwendung verwenden.
 
-<img alt="MainMenu" src="https://github.com/user-attachments/assets/aa3e6997-d4a6-41a4-8f3c-cefa72c0c293" width=25% />
+<img alt="MainMenu" src="https://github.com/user-attachments/assets/aa3e6997-d4a6-41a4-8f3c-cefa72c0c293" width=45% />
 
 ---
 
@@ -426,7 +426,7 @@ Erst nach Ihrer Zustimmung können Sie die Anwendung verwenden.
 
 Beim ersten Start öffnet sich automatisch die **Einstiegsnovel**:
 
-<img alt="Einstiegsnovel" src="https://github.com/user-attachments/assets/898a0b04-9c0a-4644-9eea-fcedf728785c" width=25% />
+<img alt="Einstiegsnovel" src="https://github.com/user-attachments/assets/898a0b04-9c0a-4644-9eea-fcedf728785c" width=45% />
 
 In dieser Einführung …
 
@@ -462,7 +462,7 @@ Sie können verschiedene Wege nutzen, um eine **Visual Novel** zu finden, zu mer
 
 Innerhalb der **Founders Bubble** können Sie durch Wischen nach rechts oder links zwischen den verfügbaren **Novels** wechseln.
 
-<img alt="FoundersBubble" src="https://github.com/user-attachments/assets/a0a9119c-9fd8-4b8c-a85c-93654df14775" width=25% />
+<img alt="FoundersBubble" src="https://github.com/user-attachments/assets/a0a9119c-9fd8-4b8c-a85c-93654df14775" width=45% />
 
 ---
 
@@ -472,19 +472,19 @@ Von dort aus können Sie sie **direkt starten** oder **für später merken**.
 
 **Gemerkte Novels** erhalten ein Lesezeichen und sind im Menü unter **„Gemerkt“** abrufbar.
 
-<img alt="FoundersBubble_NovelAuswaehlen" src="https://github.com/user-attachments/assets/265481db-4fd8-4255-9092-2f760d0f2e73" width=25% />
+<img alt="FoundersBubble_NovelAuswaehlen" src="https://github.com/user-attachments/assets/265481db-4fd8-4255-9092-2f760d0f2e73" width=45% />
 
 ---
 
 Alternativ können Sie über das **Burgermenü** (oben links) eine vollständige Liste aller **Novels** anzeigen lassen.
 
-<img alt="BurgerMenu" src="https://github.com/user-attachments/assets/cc4f1f44-d2f0-441a-ba1f-c081ec57c3f5" width=25% />
+<img alt="BurgerMenu" src="https://github.com/user-attachments/assets/cc4f1f44-d2f0-441a-ba1f-c081ec57c3f5" width=45% />
 
 ---
 
 Unter dem Menüpunkt **„Gemerkt“** finden Sie alle gespeicherten **Novels** und können sie direkt starten.
 
-<img alt="GemerkteNovels_alleNovels" src="https://github.com/user-attachments/assets/1c055bf5-f192-4be9-9bf3-2e39d58b90f0" width=25% />
+<img alt="GemerkteNovels_alleNovels" src="https://github.com/user-attachments/assets/1c055bf5-f192-4be9-9bf3-2e39d58b90f0" width=45% />
 
 ---
 
@@ -494,19 +494,19 @@ Nach Auswahl startet die **Novel** in der **PlayNovelScene**.
 
 Die Dialoge erscheinen im oberen Bildschirmbereich, während Hintergrundbilder und Charaktere die Szene visualisieren.
 
-<img alt="ElternNovel" src="https://github.com/user-attachments/assets/0d8675b9-1f9b-4772-a006-16043d8078b1" width=25% />
+<img alt="ElternNovel" src="https://github.com/user-attachments/assets/0d8675b9-1f9b-4772-a006-16043d8078b1" width=45% />
 
 In einigen Szenen können Sie mit **interaktiven Elementen** spielen – etwa das Licht ein- oder ausschalten oder Animationen wie Dampf, Blasen oder sich bewegende Pflanzen aktivieren. Diese Details erhöhen die Immersion und unterstützen das erzählerische Erlebnis.
 
 | Licht | Kanne |
 |-------|-------|
-| <img alt="ElternNovel_Licht" src="https://github.com/user-attachments/assets/b789e6ba-6bf3-47a9-b14d-3f4e5f8d315c" width=45% /> | <img alt="ElternNovel_Kanne" src="https://github.com/user-attachments/assets/3baf8ba6-ca5c-4c41-a4ce-23e6a7a916d6" width=45% /> |
+| <img alt="ElternNovel_Licht" src="https://github.com/user-attachments/assets/b789e6ba-6bf3-47a9-b14d-3f4e5f8d315c" /> | <img alt="ElternNovel_Kanne" src="https://github.com/user-attachments/assets/3baf8ba6-ca5c-4c41-a4ce-23e6a7a916d6" /> |
 
 An Entscheidungspunkten können Sie zwischen Antwortmöglichkeiten wählen, die den weiteren Verlauf der Geschichte beeinflussen.
 
 | Zu treffende Auswahl | Getroffene Auswahl |
 |----------------------|--------------------|
-| <img alt="ElternNovel_Auswahl" src="https://github.com/user-attachments/assets/58cd76fc-71d2-45b2-a952-bc7d03782d92" width=45% /> | <img alt="ElternNovel_GetroffeneAuswahl" src="https://github.com/user-attachments/assets/579d774b-5525-4683-844b-9e5a79ca6096" width=45% /> |
+| <img alt="ElternNovel_Auswahl" src="https://github.com/user-attachments/assets/58cd76fc-71d2-45b2-a952-bc7d03782d92" /> | <img alt="ElternNovel_GetroffeneAuswahl" src="https://github.com/user-attachments/assets/579d774b-5525-4683-844b-9e5a79ca6096" /> |
 
 Beim Klick auf **„Zurück“** erscheint ein Menü mit folgenden Optionen:
 
@@ -517,7 +517,7 @@ Beim Klick auf **„Zurück“** erscheint ein Menü mit folgenden Optionen:
 
 | Zurück-Button | Gespeicherte Novel |
 |---------------|--------------------|
-| <img alt="ZurueckButton" src="https://github.com/user-attachments/assets/a0bc6c8f-129e-4a6a-b514-69f0cc6597e5" width=45% /> | <img alt="NovelFortsetzen" src="https://github.com/user-attachments/assets/65b5c2df-c9ca-4907-bb05-9392b0f67e0a" width=45% /> |
+| <img alt="ZurueckButton" src="https://github.com/user-attachments/assets/a0bc6c8f-129e-4a6a-b514-69f0cc6597e5" /> | <img alt="NovelFortsetzen" src="https://github.com/user-attachments/assets/65b5c2df-c9ca-4907-bb05-9392b0f67e0a" /> |
 
 Nach Abschluss oder vorzeitigem Beenden mit Feedback öffnet sich automatisch die **FeedbackScene**.
 
@@ -529,20 +529,20 @@ Nach jeder abgeschlossenen **Novel** erhalten Sie ein **individuelles Feedback**
 
 Es hebt besondere Situationen hervor, bewertet Ihre Entscheidungen und zeigt alternative Handlungsoptionen auf.
 
-<img alt="Feedback_1" src="https://github.com/user-attachments/assets/c3689e64-cf90-4d0f-b9cc-49780f49218d" width=25% />
+<img alt="Feedback_1" src="https://github.com/user-attachments/assets/c3689e64-cf90-4d0f-b9cc-49780f49218d" width=45% />
 
 Feedback-Varianten
 
 1. **Online-Version (mit LLM-Anbindung)** In der Online-Version werden nach Abschluss der **Novel** die relevanten Spieldaten an ein **Language Model (LLM)** übermittelt. Dieses wertet die Daten anhand eines vordefinierten Prompts aus und generiert darauf basierend ein individuelles Feedback. Das Ergebnis wird an die Anwendung zurückgesendet und in der **FeedbackScene** angezeigt.
 2. **Standalone-Version (ohne LLM)** In der Standalone-Variante ist kein externer Server notwendig. Stattdessen wurde für jede existierende **Novel** und für alle möglichen Handlungsverläufe bereits im Vorfeld ein passendes Feedback erstellt – ebenfalls auf Grundlage des definierten Prompts. Nach Abschluss der **Novel** wird das entsprechende Feedback direkt aus den gespeicherten Daten abgerufen und angezeigt.
 
-<img alt="Feedback_2" src="https://github.com/user-attachments/assets/2b85f1b0-7d5e-4a0d-80ba-4228e58189d6" width=25% />
+<img alt="Feedback_2" src="https://github.com/user-attachments/assets/2b85f1b0-7d5e-4a0d-80ba-4228e58189d6" width=45% />
 
 Nach der Feedbackanzeige gelangen Sie zurück zur **Founders Bubble**, um neue **Novels** auszuwählen.
 
 Alle erhaltenen Rückmeldungen **sind** zusätzlich im **Archiv** gespeichert.
 
-<img alt="ArchivFeedback" src="https://github.com/user-attachments/assets/c0477870-9f23-48e3-a7ad-c7e7716d4ef7" width=25% />
+<img alt="ArchivFeedback" src="https://github.com/user-attachments/assets/c0477870-9f23-48e3-a7ad-c7e7716d4ef7" width=45% />
 
 ---
 
@@ -550,7 +550,7 @@ Alle erhaltenen Rückmeldungen **sind** zusätzlich im **Archiv** gespeichert.
 
 Um Erklärungen zu Biases einzusehen, klicken Sie in der **Founders Bubble** unten rechts den Button **„Wissen“**.
 
-<img alt="FoundersBubble_Wissensbasis" src="https://github.com/user-attachments/assets/d5d5a30a-3875-4ebc-8469-fa278b003656" width=25% />
+<img alt="FoundersBubble_Wissensbasis" src="https://github.com/user-attachments/assets/d5d5a30a-3875-4ebc-8469-fa278b003656" width=45% />
 
 Dort finden Sie eine Übersicht aller Biases.
 
@@ -560,7 +560,7 @@ Zu jedem Eintrag gibt es eine Vorschau und eine detaillierte Erklärung.
 
 | Vorschau | Detaillierte Erklärung |
 |----------|------------------------|
-| <img alt="Wissensbasis_2" src="https://github.com/user-attachments/assets/4688dfe4-afae-47e8-8ef2-803bda30351c" width=45%/> | <img alt="Wissensbasis_3" src="https://github.com/user-attachments/assets/aba5590c-f9f6-4a20-8b9b-b4e3336a8d6e" width=45%/> |
+| <img alt="Wissensbasis_2" src="https://github.com/user-attachments/assets/4688dfe4-afae-47e8-8ef2-803bda30351c" > | <img alt="Wissensbasis_3" src="https://github.com/user-attachments/assets/aba5590c-f9f6-4a20-8b9b-b4e3336a8d6e" > |
 
 ---
 
@@ -576,15 +576,15 @@ Löschvorgang:
 
 1. Öffnen Sie die **rechtlichen Informationen**.
 
-<img alt="FoundersBubble_Rechtliches" src="https://github.com/user-attachments/assets/d304b38e-373c-4ee5-b6a6-9aa325e200a0" width=25% />
+<img alt="FoundersBubble_Rechtliches" src="https://github.com/user-attachments/assets/d304b38e-373c-4ee5-b6a6-9aa325e200a0" width=45% />
 
 2. Wählen Sie den Bereich **Datenschutz**.
 
-<img alt="Rechtliches_Datenschutz" src="https://github.com/user-attachments/assets/c8441969-fbe1-408c-a9ff-f990a825b2db" width=25% />
+<img alt="Rechtliches_Datenschutz" src="https://github.com/user-attachments/assets/c8441969-fbe1-408c-a9ff-f990a825b2db" width=45% />
 
 3. Klicken Sie auf **App zurücksetzen**.
 
-<img alt="Datenschutz_Zuruecksetzen" src="https://github.com/user-attachments/assets/a00077c1-c1eb-46d6-b791-9b9bc1b2c99e" width=25% />
+<img alt="Datenschutz_Zuruecksetzen" src="https://github.com/user-attachments/assets/a00077c1-c1eb-46d6-b791-9b9bc1b2c99e" width=45% />
 
 **Hinweis:** Gelöschte Daten können nicht wiederhergestellt werden.
 
@@ -594,7 +594,7 @@ Löschvorgang:
 
 Das **Paragrafensymbol** oben rechts führt zu den **Rechtlichen Informationen**.
 
-<img alt="FoundersBubble_Rechtliches" src="https://github.com/user-attachments/assets/d304b38e-373c-4ee5-b6a6-9aa325e200a0" width=25% />
+<img alt="FoundersBubble_Rechtliches" src="https://github.com/user-attachments/assets/d304b38e-373c-4ee5-b6a6-9aa325e200a0" width=45% />
 
 Hier finden Sie die statischen Dokumente zur Anwendung:
 
@@ -602,7 +602,7 @@ Hier finden Sie die statischen Dokumente zur Anwendung:
 - **Datenschutzerklärung**
 - **Nutzungsbedingungen**
 
-<img alt="Rechtliches" src="https://github.com/user-attachments/assets/624b6ee4-1959-4017-9205-994dcfa917f2" width=25% />
+<img alt="Rechtliches" src="https://github.com/user-attachments/assets/624b6ee4-1959-4017-9205-994dcfa917f2" width=45% />
 
 > **Hinweis zur Datenlöschung:** Die Funktion **„App zurücksetzen“** zur vollständigen Löschung aller lokal gespeicherten Daten finden Sie im Bereich **Datenschutz**. Eine genaue Anleitung dazu finden Sie im vorherigen Abschnitt **3.3.5**.
 
@@ -642,7 +642,7 @@ Diese Optionen finden Sie im [**Einstellungsmenü**](#37-einstellungen-anpassen)
 
 ## 3.7 Einstellungen anpassen
 
-<img alt="FoundersBubble_Einstellungen" src="https://github.com/user-attachments/assets/c1b57272-654d-4d0d-87a7-cbb25bcaa3b4" width=25% />
+<img alt="FoundersBubble_Einstellungen" src="https://github.com/user-attachments/assets/c1b57272-654d-4d0d-87a7-cbb25bcaa3b4" width=45% />
 
 Das Einstellungsmenü kann von fast allen Szenen aus geöffnet werden, indem oben rechts auf das **Zahnradsymbol** geklickt wird.
 
@@ -650,7 +650,7 @@ Das Einstellungsmenü kann von fast allen Szenen aus geöffnet werden, indem obe
 
 ### 3.7.1 Audiooptionen
 
-<img alt="Einstellungen_1" src="https://github.com/user-attachments/assets/12e1ffa3-5258-4e51-80dd-7f373df18180" width=25%/>
+<img alt="Einstellungen_1" src="https://github.com/user-attachments/assets/12e1ffa3-5258-4e51-80dd-7f373df18180" width=45%/>
 
 In den Audiooptionen können Sie folgende Einstellungen vornehmen:
 
@@ -669,7 +669,7 @@ In den Audiooptionen können Sie folgende Einstellungen vornehmen:
 
 ### 3.7.2 Schriftgröße anpassen
 
-<img alt="Einstellungen_2" src="https://github.com/user-attachments/assets/6eafc394-de0a-4c28-822b-b5be3d5f159d" width=25%/>
+<img alt="Einstellungen_2" src="https://github.com/user-attachments/assets/6eafc394-de0a-4c28-822b-b5be3d5f159d" width=45%/>
 
 Unterhalb der Audiooptionen befindet sich der Bereich **„Schriftgröße“**.\
 Hier können Sie die Textgröße aller Texte (außer mancher Buttons oder Menüpunkte) verändern.
@@ -807,7 +807,7 @@ Sie trennen die Bereiche **Frontend (Unity-Anwendung)**, **Backend (Server)** un
 
 ## 4.3 In Unity öffnen
 
-<img alt="Unity Hub" src="https://github.com/user-attachments/assets/16e510e4-49e8-426c-9010-95af618b4b7b" width=50%/>
+<img alt="Unity Hub" src="https://github.com/user-attachments/assets/16e510e4-49e8-426c-9010-95af618b4b7b" />
 
 Um das geklonte **Repository** als **Unity**-Projekt starten zu können, gehen Sie wie folgt vor:
 
@@ -836,7 +836,7 @@ Um das geklonte **Repository** als **Unity**-Projekt starten zu können, gehen S
 
 ### 4.3.4 Erste Überprüfung
 
-<img alt="Unity" src="https://github.com/user-attachments/assets/1abdca5c-c185-4fcd-818d-caaee2b8fec2" width=50%/>
+<img alt="Unity" src="https://github.com/user-attachments/assets/1abdca5c-c185-4fcd-818d-caaee2b8fec2" />
 
 Nach dem Öffnen sollten Sie einige Grundeinstellungen überprüfen, um sicherzustellen, dass das Projekt korrekt geladen wurde und lauffähig ist:
 
@@ -2446,7 +2446,7 @@ Nach Abschluss finden Sie im Zielverzeichnis alle Build-Dateien, die online bere
 
 Nach dem erfolgreichen Build sollten sich folgende Dateien im Deployment-Repository befinden:
 
-<img alt="KiteWeb_Repo" src="https://github.com/user-attachments/assets/f4f1cda1-c3be-4b13-b44a-342982f4795a" width=25% />
+<img alt="KiteWeb_Repo" src="https://github.com/user-attachments/assets/f4f1cda1-c3be-4b13-b44a-342982f4795a" width=45% />
 
 | Datei / Ordner | Beschreibung |
 |----------------|--------------|
@@ -2712,7 +2712,7 @@ Details zum Aufbau der beiden Quelldateien finden Sie in den [Spezifikationen de
 
 ### 5.2.1 Überblick: Aufbau des Charakter-Prefabs
 
-<img alt="Character_Vorlage" src="https://github.com/user-attachments/assets/d8e37bdc-b3bd-4a3d-8041-51def6c60f3d" width=15%/>
+<img alt="Character_Vorlage" src="https://github.com/user-attachments/assets/d8e37bdc-b3bd-4a3d-8041-51def6c60f3d" width=45%/>
 
 Ein Charakter-Prefab besteht aus mehreren Bild-Assets (PNGs) und Unity-Komponenten, die zusammen die visuelle Darstellung und Funktionalität ermöglichen.\
 Dieses Kapitel beschreibt die benötigten Elemente, ihre Struktur und Abhängigkeiten. Ziel ist es, die Prefabs konsistent zu halten und zukünftige Anpassungen durch andere Teams zu erleichtern.
@@ -2912,7 +2912,7 @@ Wenn das `CharacterPrefab` alle Prüfungen besteht, ist es als eigenständiger B
 
 ## 5.3 Erstellen eines neuen Hintergrundes (Novel Image)
 
-<img alt="VorlageNovelImagesPrefab" src="https://github.com/user-attachments/assets/ec0078e8-657c-481a-8465-95c4a31654ea" width=15% />
+<img alt="VorlageNovelImagesPrefab" src="https://github.com/user-attachments/assets/ec0078e8-657c-481a-8465-95c4a31654ea" width=45% />
 
 _Abb. 5.3.1: `VorlageNovelImagesPrefab` in der Unity-Szene._
 
