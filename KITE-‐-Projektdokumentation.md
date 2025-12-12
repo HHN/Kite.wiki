@@ -2294,7 +2294,7 @@ Für die vollständige Anleitung zur Konfiguration eines Linux-Servers für das 
 > Alternativ sind auch andere **IDEs** mit **Maven**-Unterstützung möglich.
 
 1. **Öffnen Sie** in **IntelliJ** das **Maven-Fenster** (**Symbol „m“** in der rechten **Toolbar**).
-2. \*\* Klappen Sie\*\* folgende Struktur auf:
+2. ** Klappen Sie** folgende Struktur auf:
 
    ```nginx
    Kite2Server > Lifecycle
