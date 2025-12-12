@@ -818,7 +818,7 @@ Sie trennen die Bereiche **Frontend (Unity-Anwendung)**, **Backend (Server)** un
 
 ## 4.3 In Unity öffnen
 
-<img alt="Unity Hub" src="https://github.com/user-attachments/assets/16e510e4-49e8-426c-9010-95af618b4b7b" />
+<img alt="Unity Hub" src="https://github.com/user-attachments/assets/81d018b1-5e8f-4d41-9a95-724888ceda69" />
 
 Um das geklonte **Repository** als **Unity**-Projekt starten zu können, gehen Sie wie folgt vor:
 
