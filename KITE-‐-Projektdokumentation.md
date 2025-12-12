@@ -2731,7 +2731,7 @@ Diese Datei ist im **JSON-Format** aufgebaut und sollte folgendem Schema entspre
 
 <img alt="TestRunner" src="https://github.com/user-attachments/assets/2ae39251-70c9-4be6-926c-4a9d3a5b3f27" width=95%/>
 
-<img alt="ImportNovel" src="https://github.com/user-attachments/assets/708488ec-2faa-4699-8ef9-a6ffcc82c4e9" width=45% />
+<img alt="ImportNovel" src="https://github.com/user-attachments/assets/ff23ea0c-6f03-44d4-88f6-1bbfcb8c4979" width=45% />
 
 1. Öffnen Sie Unity.
 2. Gehen Sie zu:\
