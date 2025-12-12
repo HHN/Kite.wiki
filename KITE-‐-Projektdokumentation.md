@@ -745,13 +745,13 @@ Eine Übersicht sowie Installationshinweise finden Sie in [**Anhang A.2**](#a2-e
 <td valign="top">
 
 <h4>Default Version</h4>
-<img alt="Context Diagram Kite" src="https://github.com/user-attachments/assets/5c7afcff-0195-4b28-b05b-c1081c319938" />
+<img alt="Context Diagram Kite" src="https://github.com/user-attachments/assets/fd66bc6f-21ae-4f83-937b-c47a3effb3a2" />
 
 </td>
 <td valign="top">
 
 <h4>Standalone Version</h4>
-<img alt="Context Diagram Kite" src="https://github.com/user-attachments/assets/3fbff6ee-7227-4af0-9636-ff3656826f3a" />
+<img alt="Context Diagram Kite" src="https://github.com/user-attachments/assets/691c9619-ce80-4469-b153-712d35698c42" />
 
 </td>
 </tr>
