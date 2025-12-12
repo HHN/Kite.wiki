@@ -744,13 +744,13 @@ Eine Übersicht sowie Installationshinweise finden Sie in [**Anhang A.2**](#a2-e
 <tr>
 <td valign="top">
 
-<h4>Default Version</h4>
+#### Default Version
 <img alt="Context Diagram Kite" src="https://github.com/user-attachments/assets/c48bbd13-141f-4c02-b61c-b3e6f12b5b69" />
 
 </td>
 <td valign="top">
 
-<h4>Standalone Version</h4>
+#### Standalone Version
 <img alt="Context Diagram Kite" src="https://github.com/user-attachments/assets/06e0c4e1-ae00-412a-bfc5-31a14e3d7bf0" />
 
 </td>
@@ -765,13 +765,13 @@ Eine Übersicht sowie Installationshinweise finden Sie in [**Anhang A.2**](#a2-e
 <tr>
 <td valign="top">
 
-<h4>Default Version</h4>
+#### Default Version
 <img alt="Container Diagram Kite" src="https://github.com/user-attachments/assets/7b6a1388-923a-415b-9195-43e7b06ad7ba" />
 
 </td>
 <td valign="top">
 
-<h4>Standalone Version</h4>
+#### Standalone Version
 <img alt="Container Diagram Kite" src="https://github.com/user-attachments/assets/9fd6c999-6648-4267-8547-7f11c9724ab2" />
 
 </td>
@@ -782,17 +782,17 @@ Eine Übersicht sowie Installationshinweise finden Sie in [**Anhang A.2**](#a2-e
 
 ### Level 3: Component Diagram
 
-<h4>Core-Spielablauf</h4>
+#### Core-Spielablauf
 <img alt="Core-GameFlow" src="https://github.com/user-attachments/assets/7da935c2-b267-49e9-a19e-182f59d3dd94" />
 
 ---
 
-<h4>Header-bezogene Komponenten und Beziehungen</h4>
+#### Header-bezogene Komponenten und Beziehungen
 <img alt="Diagrams-5" src="https://github.com/user-attachments/assets/5ff0fa1c-4c4e-4265-82e2-fbf3bb28d5bb" />
 
 ---
 
-<h4>Footer-bezogene Komponenten und Beziehungen</h4>
+#### Footer-bezogene Komponenten und Beziehungen
 <img alt="Footer-related Components and Relationships" src="https://github.com/user-attachments/assets/e1fe1287-36eb-474c-8ea5-bf0e2f96a09d" />
 
 ---
@@ -926,7 +926,7 @@ Diese Dokumentation zeigt:
 1. wie ein neues Spring-Boot-Projekt mit Maven in IntelliJ angelegt wird
 2. wie ein bestehendes Spring-Boot-Maven-Projekt das erste Mal in IntelliJ geöffnet wird
 
-<h4>Teil A: Neues Spring-Boot-Projekt mit Maven in IntelliJ anlegen</h4>
+#### Teil A: Neues Spring-Boot-Projekt mit Maven in IntelliJ anlegen
 
 **Voraussetzungen:**
 - Installierte **Java Development Kit (JDK)** Version **17**
@@ -1002,7 +1002,7 @@ Um sicherzustellen, dass alles korrekt eingerichtet ist:
 Wenn alles korrekt ist, sollte im Run-Console-Output zu sehen sein, wie Spring Boot startet und z. B. auf Port `8080` lauscht.  
 Die Anwendung kann dann z. B. unter `http://localhost:8080` im Browser getestet werden (sofern ein Web-Endpoint definiert ist).
 
-<h4>Teil B: Bestehendes Spring-Boot-Projekt mit Maven erstmals in IntelliJ öffnen</h4>
+#### Teil B: Bestehendes Spring-Boot-Projekt mit Maven erstmals in IntelliJ öffnen
 
 **1. Projektquellcode bereitstellen**
 
@@ -1029,7 +1029,7 @@ Klonen Sie das Projekt wie oben beschrieben. Im Root-Ordner muss eine **`pom.xml
 Wenn die Anwendung fehlerfrei startet, erscheint im Log u. a. eine Zeile, die anzeigt, dass der Tomcat-Server auf einem bestimmten Port lauscht, z. B. `8080`.  
 Über diesen Port kann die Anwendung im Browser oder per API-Client aufgerufen werden.
 
-<h4>Teil C: Typische Probleme und Lösungen</h4>
+#### Teil C: Typische Probleme und Lösungen
 
 - **Falsches JDK / kein JDK gesetzt**
   - **Symptome:**
@@ -1289,7 +1289,7 @@ sudo chmod 640 /opt/kite2server/kite2server.env
 
 ---
 
-<h4>4.4.8.1 Über `scp` (CLI)</h4>
+#### 4.4.8.1 Über `scp` (CLI)
 
 
 - `scp` (secure copy) ist ein Kommandozeilen-Tool, um Dateien **verschlüsselt** über das Netzwerk zu kopieren.
@@ -1368,7 +1368,7 @@ scp target/Kite2Server.jar user@server:/opt/kite2server/
 
 ---
 
-<h4>4.4.8.2 Mit FileZilla (GUI)</h4>
+#### 4.4.8.2 Mit FileZilla (GUI)
 
 - Nicht jede:r arbeitet gerne auf der Kommandozeile.
 - **FileZilla** bietet eine grafische Oberfläche, um Dateien komfortabel per Drag-&-Drop zu übertragen.
@@ -1444,7 +1444,7 @@ SFTP läuft über **Port 22** und verwendet dieselben Zugangsdaten wie `ssh`.
 
 ---
 
-<h4>4.4.8.3 Zusammenfassung</h4>
+#### 4.4.8.3 Zusammenfassung
 
 - **Warum diese Schritte?**
     - Um das lokal gebaute JAR (`Kite2Server.jar`) sicher auf den Linux-Server zu kopieren, damit es dort **gestartet** werden kann.
@@ -1478,7 +1478,7 @@ Die neue Version der Anwendung liegt als JAR auf dem Server im vorgesehenen Inst
 
 ---
 
-<h4>4.4.9.1 SSH-Schlüsselpaar mit PuTTYgen erzeugen und auf dem Server hinterlegen</h4>
+#### 4.4.9.1 SSH-Schlüsselpaar mit PuTTYgen erzeugen und auf dem Server hinterlegen
 
 Hier geht es darum, ein **Schlüsselpaar** zu erzeugen:
 
@@ -1684,7 +1684,7 @@ sudo systemctl reload sshd
 
 ---
 
-<h4>4.4.9.2 PuTTY (SSH)</h4>
+#### 4.4.9.2 PuTTY (SSH)
 
 PuTTY ist der eigentliche **SSH-Client** unter Windows – damit bekommt man ein Terminal auf dem Server.
 
@@ -1730,7 +1730,7 @@ Wichtige Felder in der Sitzungskonfiguration:
 
 ---
 
-<h4>4.4.9.3 FileZilla (SFTP) mit Schlüssel</h4>
+#### 4.4.9.3 FileZilla (SFTP) mit Schlüssel
 
 FileZilla nutzt für SFTP denselben SSH-Mechanismus – nur eben für **Dateiübertragungen** statt interaktiver Shell.
 
@@ -1790,7 +1790,7 @@ Ergebnis:
 
 ---
 
-<h4>4.4.10.1 Dateien in Arbeitsverzeichnis kopieren</h4>
+#### 4.4.10.1 Dateien in Arbeitsverzeichnis kopieren
 
 ```bash
 sudo cp /pfad/zu/Kite2Server.jar /opt/kite2server/
@@ -1869,7 +1869,7 @@ sudo chown -R kite:kite /opt/kite2server
 
 ---
 
-<h4>4.4.10.2 systemd-Service anlegen: `/etc/systemd/system/kite2server.service`</h4>
+#### 4.4.10.2 systemd-Service anlegen: `/etc/systemd/system/kite2server.service`
 
 ```bash
 sudo nano /etc/systemd/system/kite2server.service
@@ -2113,7 +2113,7 @@ WantedBy=multi-user.target
 
 ---
 
-<h4>Dienst aktivieren & starten</h4>
+#### Dienst aktivieren & starten
 
 ```bash
 sudo systemctl daemon-reload
@@ -2138,7 +2138,7 @@ sudo systemctl enable --now kite2server.service
 
 ---
 
-<h4>Logs prüfen</h4>
+#### Logs prüfen
 
 ```bash
 journalctl -u kite2server.service -f
@@ -2248,7 +2248,7 @@ journalctl -u kite2server.service -f
 
 Der **API-Key** darf **niemals direkt im Client** (z. B. **Browser** oder **Unity**-Code) stehen, da er dort leicht ausgelesen und missbraucht werden könnte. Stattdessen sollte er über ein **Backend** auf einem sicheren **Server** genutzt werden.
 
-<h4>Schritt 1: .env-Datei anlegen</h4>
+#### Schritt 1: .env-Datei anlegen
 
 **Erstellen Sie** im Projektverzeichnis eine `.env`-Datei, um den Schlüssel und weitere Parameter zentral und sicher zu speichern:
 
@@ -2271,7 +2271,7 @@ _(Ersetzen Sie `Ihr_api_key` durch den zuvor generierten Schlüssel)_
 
 ---
 
-<h4>Schritt 2: .gitignore anpassen</h4>
+#### Schritt 2: .gitignore anpassen
 
 Wenn Sie ein **Versionsverwaltungssystem** wie **Git** (z.B. über **GitHub** oder **GitLab**) nutzen, muss die `.env`-Datei unbedingt in der `.gitignore` stehen. So verhindern Sie, dass Ihr **API-Key** versehentlich im **Repository** veröffentlicht wird:
 
@@ -2288,7 +2288,7 @@ Für die vollständige Anleitung zur Konfiguration eines Linux-Servers für das 
 
 ---
 
-<h4>Schritt 1: Backend neu bauen</h4>
+#### Schritt 1: Backend neu bauen
 
 > Beispiel-IDE: _IntelliJ IDEA (JetBrains)_ \
 > Alternativ sind auch andere **IDEs** mit **Maven**-Unterstützung möglich.
@@ -2318,7 +2318,7 @@ Für die vollständige Anleitung zur Konfiguration eines Linux-Servers für das 
 
 ---
 
-<h4>Schritt 2: Verbindung mit dem Linux-Server herstellen</h4>
+#### Schritt 2: Verbindung mit dem Linux-Server herstellen
 
 Für den Zugriff und Dateitransfer werden folgende Programme empfohlen:
 
@@ -2331,7 +2331,7 @@ Siehe hierzu Abschnitt [4.4.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](
 
 ---
 
-<h4>Schritt 3: Bestehendes Backend ersetzen</h4>
+#### Schritt 3: Bestehendes Backend ersetzen
 
 1. **Navigieren Sie** auf dem **Server** zum Speicherort der aktuellen `Kite2Server.jar` (standardmäßig unter `/opt/kite2server/`).
 2. **Löschen Sie** die bestehende Datei:
@@ -2345,7 +2345,7 @@ Siehe hierzu Abschnitt [4.4.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](
 
 ---
 
-<h4>Schritt 4: Backend neu starten</h4>
+#### Schritt 4: Backend neu starten
 
 1. **Finden Sie** den aktuell laufenden Prozess:
 
@@ -2504,7 +2504,7 @@ Nach dem Push startet automatisch die CI/CD-Pipeline.
 
 Diese führt die Befehle aus, die in der Konfigurationsdatei (`pages.yml`) definiert sind.
 
-<h4>Typische Branch-Struktur</h4>
+#### Typische Branch-Struktur
 
 | Branch | Zweck | Beispiel-URL (Pages-Dienst) |
 |--------|-------|-----------------------------|
@@ -2687,7 +2687,7 @@ Dort muss die zu importierende Novel nach folgendem Schema eingetragen werden:
 
 ---
 
-<h4>Erstellung der Dateien</h4>
+#### Erstellung der Dateien
 
 - Die Datei `visual_novel_event_list.txt` wird in **Twinery** erstellt.\
   Sie enthält die eigentliche Geschichte – also alle Dialoge, Verzweigungen und Entscheidungen der Novel – in der von Twinery exportierten Textstruktur.
@@ -2695,7 +2695,7 @@ Dort muss die zu importierende Novel nach folgendem Schema eingetragen werden:
 
 ---
 
-<h4>Aufbau der visual_novel_meta_data.txt</h4>
+#### Aufbau der visual_novel_meta_data.txt
 
 Diese Datei ist im **JSON-Format** aufgebaut und sollte folgendem Schema entsprechen:
 
@@ -2798,7 +2798,7 @@ Wichtig ist, dass:
 
 ---
 
-<h4>5.2.1.1 Vorlage-Prefab</h4>
+#### 5.2.1.1 Vorlage-Prefab
 
 Zur Erstellung neuer Charaktere wird empfohlen, das bestehende **VorlageCharacterPrefab** zu duplizieren und anzupassen.\
 Dieses befindet sich unter folgendem Pfad:
@@ -2811,7 +2811,7 @@ Dieses befindet sich unter folgendem Pfad:
 
 ---
 
-<h4>5.2.1.2 Grafische Assets (Images)</h4>
+#### 5.2.1.2 Grafische Assets (Images)
 
 Alle Bilddateien (z. B. Haut, Haare, Kleidung, Accessoires) für Charaktere liegen zentral unter folgendem Pfad:
 
@@ -2837,7 +2837,7 @@ _Abb. 5.2.2: Struktur des `VorlageCharacterPrefab` im Hierarchie-Fenster._
 
 ---
 
-<h4>Haut (Skin)</h4>
+#### Haut (Skin)
 
 ![](uploads/6592f600ce6cad6157c7d17444aaefee/Character_Vorlage_Inspector_CharacterController.png){width="45%"}
 
@@ -2860,7 +2860,7 @@ SkinTone_4_d.png
 
 ---
 
-<h4>Brillen (Glasses) (optional)</h4>
+#### Brillen (Glasses) (optional)
 
 - PNGs mit Transparenz
 - Klare Bezeichnungen empfohlen (z. B. `Glasses_Round.png`, `Glasses_Square.png`)
@@ -2868,7 +2868,7 @@ SkinTone_4_d.png
 
 ---
 
-<h4>Haare (Hair)</h4>
+#### Haare (Hair)
 
 - Pflichtbestandteil
 - PNGs mit Transparenz
@@ -2877,7 +2877,7 @@ SkinTone_4_d.png
 
 ---
 
-<h4>Kleidung (Clothes)</h4>
+#### Kleidung (Clothes)
 
 - Pflichtbestandteil
 - PNGs mit Transparenz
@@ -2891,7 +2891,7 @@ Bank_Outfit_3.png
 
 ---
 
-<h4>Hände (Hand) (optional, abhängig von Hautfarbe)</h4>
+#### Hände (Hand) (optional, abhängig von Hautfarbe)
 
 - Müssen farblich zur gewählten Hautfarbe passen
 - Gruppierung nach Hautfarbe:
@@ -2907,7 +2907,7 @@ Bank_Outfit_3.png
 
 ---
 
-<h4>Weitere Accessoires (optional)</h4>
+#### Weitere Accessoires (optional)
 
 Neben den Standardkomponenten (Haut, Kleidung, Haare etc.) können zusätzliche **Accessoires** hinzugefügt werden, um Charaktere individuell zu gestalten (z. B. **Headset**, **Tasse**, **Schal**, **Schmuck**).
 
@@ -3011,7 +3011,7 @@ Das `NovelImage` besteht typischerweise aus folgenden Komponenten:
 
 ---
 
-<h4>5.3.1.1 Vorlage-Prefab</h4>
+#### 5.3.1.1 Vorlage-Prefab
 
 Zur Erstellung neuer Szenen wird empfohlen, das bestehende **VorlageNovelImagesPrefab** zu duplizieren und anzupassen.\
 Dieses befindet sich unter folgendem Pfad:
@@ -3026,7 +3026,7 @@ Damit stellen Sie sicher, dass alle notwendigen Komponenten (z. B. CharacterCont
 
 ---
 
-<h4>5.3.1.2 Grafische Assets (Images)</h4>
+#### 5.3.1.2 Grafische Assets (Images)
 
 Alle Hintergrund- und Dekorationsgrafiken, die in einem NovelImage verwendet werden, liegen zentral unter folgendem Pfad:
 
@@ -3040,7 +3040,7 @@ Wenn neue Bilder (z. B. Räume, Möbel, Lichtquellen) hinzugefügt werden, müss
 
 ---
 
-<h4>5.3.1.3 Character Container</h4>
+#### 5.3.1.3 Character Container
 
 - Für jeden Charakter, der in der Szene sichtbar sein soll, wird ein eigener **CharacterContainer** verwendet.
 - **Anleitung:** Um einen Charakter in der Szene zu platzieren, ziehen Sie das entsprechende `CharacterPrefab` (erstellt nach ([Kapitel 5.2](#52-neuen-character-erstellen-und-hinzuf%C3%BCgen)) aus dem Projektordner direkt in das `CharacterContainer`-GameObject innerhalb der Hierarchie Ihres neuen `NovelImagePrefab`.
@@ -3054,7 +3054,7 @@ Statische Dekorationen sind **rein visuelle Elemente** des Hintergrunds, die kei
 
 <img alt="StatischeDecoration" src="https://github.com/user-attachments/assets/1183c6f2-532d-4a5c-b913-a5f06b51c15c" width=75% />
 
-<h4>5.3.2.1 Vorgehen: Neue statische Dekoration erstellen</h4>
+#### 5.3.2.1 Vorgehen: Neue statische Dekoration erstellen
 
 1. Erstellen Sie ein neues GameObject im NovelImage (z.B. `DecoCabinet`).
 2. Fügen sie die `Image`-Komponente hinzu.
@@ -3092,7 +3092,7 @@ Es gibt zwei Haupttypen:
 
 ---
 
-<h4>5.3.4.1 Aufbau der aktivierbaren Deko</h4>
+#### 5.3.4.1 Aufbau der aktivierbaren Deko
 
 <h5>(a) Container-/Frame-basierte Dekorationen (z. B. Pflanzen, Tassen)</h5>
 
@@ -3163,7 +3163,7 @@ public interface IDecorationInteraction
 
 ### 5.3.6 Beispielimplementierungen
 
-<h4>5.3.6.1 Frame-basierte Dekoration (z. B. Pflanzen)</h4>
+#### 5.3.6.1 Frame-basierte Dekoration (z. B. Pflanzen)
 
 <img alt="DecoPlantPrefab" src="https://github.com/user-attachments/assets/f2668e64-17c8-49ed-ac7d-4835404f83ea" width=75% />
 
@@ -3205,7 +3205,7 @@ public class PlantInteraction : MonoBehaviour, IDecorationInteraction
 
 ---
 
-<h4>5.3.6.2 Zustandsbasierte Dekoration (z. B. Lampen)</h4>
+#### 5.3.6.2 Zustandsbasierte Dekoration (z. B. Lampen)
 <img alt="DecoLampPrefab" src="https://github.com/user-attachments/assets/6ca83efc-c558-4130-a620-618b1f97208c" width=75% />
 
 - **Prefab**: `DecoLampPrefab`
@@ -3570,14 +3570,14 @@ Die FoundersBubble verwendet einen **horizontalen ScrollRect** (`novelButtonsScr
 
 ### 6.1.2 Hauptkomponenten des Scroll-Systems
 
-<h4>1. Layout-Setup</h4>
+#### 1. Layout-Setup
 
 - Die Novel-Buttons werden in einem Container (`novelButtonsContainer`) platziert
 - Ein `HorizontalLayoutGroup` organisiert die Buttons horizontal
 - Dynamisches Padding sorgt dafür, dass der erste und letzte Button zentriert werden können
 - Jeder Button wird mit einem `Positioner`-Component im Zickzack-Layout angeordnet (`yOffsetForZigzag = 100`)
 
-<h4>2. Automatisches Initial-Scrolling</h4>
+#### 2. Automatisches Initial-Scrolling
 
 Beim Start der Szene gibt es eine **automatische Scroll-Animation** (`PerformInitialScrolling()`):
 
@@ -3586,9 +3586,9 @@ Beim Start der Szene gibt es eine **automatische Scroll-Animation** (`PerformIni
 - Diese Animation dauert 1,5 Sekunden pro Scroll-Bewegung
 - Die Animation kann durch **Benutzereingaben unterbrochen** werden (Tastatur, Maus, Touch)
 
-<h4>3. Snap-to-Button Funktion</h4>
+#### 3. Snap-to-Button Funktion
 
-Wenn ein Novel-Button angeklickt wird (\`OnNovelButton()\`):
+Wenn ein Novel-Button angeklickt wird (`OnNovelButton()`):
 
 ```csharp
 // Der Kern-Mechanismus:
@@ -3604,7 +3604,7 @@ Dies bewirkt:
 - **Dauer**: Standard 0,3 Sekunden (`scrollDuration`)
 - **Skalierung**: Der angeklickte Button wird auf 110% vergrößert (Scale 1.1)
 
-<h4>4. Scroll-Positionsberechnung</h4>
+#### 4. Scroll-Positionsberechnung
 
 Der wichtigste Teil der Berechnung:
 
@@ -3618,9 +3618,9 @@ float normalizedPosition = targetContentX / maxScrollableWidth;
 - 0 = ganz links, 1 = ganz rechts
 - Der Button wird genau in der Mitte des Viewports positioniert
 
-<h4>5. Benutzer-Unterbrechung</h4>
+#### 5. Benutzer-Unterbrechung
 
-Das System erkennt Benutzereingaben während des automatischen Scrollens: - Tastatureingaben (\`Input.anyKey\`) - Mausklicks (\`Input.GetMouseButton\`) - Touch-Eingaben (\`Input.touchCount\`)
+Das System erkennt Benutzereingaben während des automatischen Scrollens: - Tastatureingaben (`Input.anyKey`) - Mausklicks (`Input.GetMouseButton`) - Touch-Eingaben (`Input.touchCount`)
 
 Bei Erkennung wird das automatische Scrolling sofort gestoppt.
 
@@ -3652,15 +3652,15 @@ Das Spielen einer Visual Novel in KITE basiert auf einem **Event-System**, bei d
 
 ### 6.2.2 Hauptkomponenten
 
-<h4>1. VisualNovel - Die Datenstruktur</h4>
+#### 1. VisualNovel - Die Datenstruktur
 
-Eine \`VisualNovel\` enthält: - \*\*Metadaten\*\*: ID, Titel, Beschreibung, Farben - \*\*novelEvents\*\*: Liste aller Story-Events - \*\*GlobalVariables\*\*: Variablen für Entscheidungen und Spielzustand - \*\*playedPath\*\*: Der vom Spieler gewählte Pfad durch die Story - \*\*characters\*\*: Liste der beteiligten Charaktere
+Eine `VisualNovel` enthält: - **Metadaten**: ID, Titel, Beschreibung, Farben - **novelEvents**: Liste aller Story-Events - **GlobalVariables**: Variablen für Entscheidungen und Spielzustand - **playedPath**: Der vom Spieler gewählte Pfad durch die Story - **characters**: Liste der beteiligten Charaktere
 
-<h4>2. VisualNovelEvent - Einzelne Story-Schritte</h4>
+#### 2. VisualNovelEvent - Einzelne Story-Schritte
 
-Jedes Event hat: - \*\*id\*\*: Eindeutiger Identifier - \*\*nextId\*\*: ID des nächsten Events - \*\*eventType\*\*: Art des Events (siehe unten) - \*\*text\*\*: Dialog-Text - \*\*character\*\*: Sprechender Charakter - \*\*waitForUserConfirmation\*\*: Wartet auf Benutzer-Tap - Weitere Attribute für Animationen, Audio, Charakterausdrücke, etc.
+Jedes Event hat: - **id**: Eindeutiger Identifier - **nextId**: ID des nächsten Events - **eventType**: Art des Events (siehe unten) - **text**: Dialog-Text - **character**: Sprechender Charakter - **waitForUserConfirmation**: Wartet auf Benutzer-Tap - Weitere Attribute für Animationen, Audio, Charakterausdrücke, etc.
 
-<h4>3. Event-Typen</h4>
+#### 3. Event-Typen
 
 Die Novels unterstützen verschiedene Event-Typen:
 
@@ -3683,7 +3683,7 @@ Die Novels unterstützen verschiedene Event-Typen:
 
 ### 6.2.3 Der Spielablauf
 
-<h4>Initialisierung (\`Start()\` / \`Initialize()\`)</h4>
+#### Initialisierung (`Start()` / `Initialize()`)
 
 1. **Audio laden**: Alle Audio-Clips für die Novel werden geladen
 2. **Novel-Events laden**: Events werden in ein Dictionary geladen
@@ -3691,7 +3691,7 @@ Die Novels unterstützen verschiedene Event-Typen:
 4. **UI Setup**: Buttons, Viewport, Scroll-Views werden konfiguriert
 5. **Savegame-Check**: Prüft, ob ein gespeicherter Spielstand existiert
 
-<h4>Event-Abspielen (\`PlayNextEvent()\`)</h4>
+#### Event-Abspielen (`PlayNextEvent()`)
 
 Der zentrale Game-Loop funktioniert so:
 
@@ -3708,7 +3708,7 @@ Der zentrale Game-Loop funktioniert so:
 5. Auf Bestätigung warten (wenn waitForUserConfirmation = true)
 ```
 
-<h4>Benutzer-Interaktion (\`OnConfirm()\`)</h4>
+#### Benutzer-Interaktion (`OnConfirm()`)
 
 Wenn der Spieler auf den Bildschirm tippt:
 
@@ -3717,7 +3717,7 @@ Wenn der Spieler auf den Bildschirm tippt:
 3. **Typing-Animation überspringen** (falls gerade Text getippt wird)
 4. **Nächstes Event starten** (wenn bereit)
 
-<h4>Auswahlmöglichkeiten</h4>
+#### Auswahlmöglichkeiten
 
 Bei Entscheidungen:
 
@@ -3727,7 +3727,7 @@ Bei Entscheidungen:
 4. `SetNextEvent(id)` setzt das nächste Event basierend auf der Wahl
 5. Story verzweigt entsprechend
 
-<h4>Speichern & Laden</h4>
+#### Speichern & Laden
 
 **Speichern** (`SavePersistentEvent`):
 
@@ -3745,7 +3745,7 @@ Bei Entscheidungen:
 - Charaktere werden wiederhergestellt
 - Spiel läuft ab dem gespeicherten Punkt weiter
 
-<h4>Chat-Darstellung</h4>
+#### Chat-Darstellung
 
 Die Dialoge werden als **Chat-Nachrichten** dargestellt:
 
@@ -3754,7 +3754,7 @@ Die Dialoge werden als **Chat-Nachrichten** dargestellt:
 - **Typewriter-Effekt**: Text wird buchstabenweise angezeigt
 - Text-to-Speech liest Dialoge vor (optional)
 
-<h4>Charaktere & Visuals</h4>
+#### Charaktere & Visuals
 
 - **NovelImageController**: Verwaltet Charakter-Sprites
 - **Charakterausdrücke**: Verschiedene Gesichtsausdrücke (faceSpriteId)
@@ -3803,11 +3803,11 @@ Das Speichern und Laden in der Visual Novel ist so konzipiert, dass der Spieler 
 
 ### 6.3.1 Der Speicherprozess
 
-<h4>Auslöser des Speicherns<h4>
+#### Auslöser des Speicherns
 
 Das Speichern wird nicht manuell vom Spieler, sondern **event-basiert** durch ein `SavePersistentEvent` in der Story-Sequenz ausgelöst. Der Entwickler der Novel legt also fest, an welchen Stellen ein Speicherpunkt sinnvoll ist (z.B. nach wichtigen Entscheidungen oder am Ende eines Kapitels).
 
-<h4>Was wird gespeichert?</h4>
+#### Was wird gespeichert?
 
 Wenn ein `SavePersistentEvent` auftritt, wird die Methode `HandleSavePersistentEvent` aufgerufen. Diese sammelt den gesamten aktuellen Zustand der Novel und fasst ihn in einem `NovelSaveData`-Objekt zusammen. Dieses Objekt enthält alle Informationen, die zur vollständigen Wiederherstellung des Spiels notwendig sind:
 
@@ -3827,13 +3827,13 @@ Dieses `NovelSaveData`-Objekt wird anschließend über den `SaveLoadManager` ser
 
 ### 6.3.2 Der Ladevorgang
 
-<h4>Prüfung beim Start</h4>
+#### Prüfung beim Start
 
 1. **Savegame-Check**: Wenn eine Novel gestartet wird, ruft die `Initialize()`-Methode die Funktion `CheckForSavegame()` auf.
 2. **Prüfung**: Diese prüft mittels `GameManager.Instance.HasSavedProgress(novelId)`, ob für die aktuelle Novel-ID bereits ein Spielstand existiert.
 3. **Dialogbox**: Falls ja, wird eine Dialogbox (`HintForSavegameMessageBox`) angezeigt, die den Spieler fragt, ob er vom letzten Speicherpunkt fortsetzen möchte.
 
-<h4>Wiederherstellung des Spielzustands (\`ResumeFromSavedState\`)</h4>
+#### Wiederherstellung des Spielzustands (`ResumeFromSavedState`)
 
 Wenn der Spieler zustimmt, wird die Methode `ResumeFromSavedState` ausgeführt, die den Ladevorgang einleitet:
 
@@ -4096,7 +4096,7 @@ Die Entwicklungsumgebung besteht aus mehreren spezialisierten Tools, die untersc
 
 ### Installation & Setup
 
-<h4>Git</h4>
+#### Git
 
 - **Zweck**: Versionsverwaltung, Issue-Tracking, Merge Requests
 - **Installation**: **Git** ist notwendig, um das **Repository** lokal zu klonen und Änderungen zu verwalten.
@@ -4119,7 +4119,7 @@ git config --global user.email "name@beispiel.de"
 
 ---
 
-<h4>Unity</h4>
+#### Unity
 
 - **Zweck**: Engine für die App-Entwicklung
 - **Download**: https://unity.com/download
@@ -4133,7 +4133,7 @@ git config --global user.email "name@beispiel.de"
 
 ---
 
-<h4>Rider (JetBrains)</h4>
+#### Rider (JetBrains)
 
 - **Zweck**: Hauptentwicklungsumgebung für C# (Unity-Projekte)
 - **Download**: https://www.jetbrains.com/rider/
@@ -4146,7 +4146,7 @@ git config --global user.email "name@beispiel.de"
 
 ---
 
-<h4>IntelliJ IDEA</h4>
+#### IntelliJ IDEA
 
 - **Zweck**: Backend-Entwicklung (Java)
 - **Download**: https://www.jetbrains.com/idea/
@@ -4158,7 +4158,7 @@ git config --global user.email "name@beispiel.de"
 
 ---
 
-<h4>Visual Studio Code</h4>
+#### Visual Studio Code
 
 - **Verwendung**: `index.html` öffnen → Änderungen speichern → über GitHub Pages bereitstellen
 - **Download**: https://code.visualstudio.com/
@@ -4173,7 +4173,7 @@ git config --global user.email "name@beispiel.de"
 
 ---
 
-<h4>Twinery</h4>
+#### Twinery
 
 - **Zweck**: Erstellung interaktiver Geschichten (Twee-Dateien)
 - **Download**: https://twinery.org/
@@ -4188,7 +4188,7 @@ Ablage unter `Assets/_novels_twee/[NovelName]/`
 
 ---
 
-<h4>PuTTY</h4>
+#### PuTTY
 
 - **Zweck**: SSH-Verbindung zum Backend-Server
 - **Download**: https://www.putty.org/
@@ -4201,7 +4201,7 @@ Ablage unter `Assets/_novels_twee/[NovelName]/`
 
 ---
 
-<h4>FileZilla</h4>
+#### FileZilla
 
 - **Zweck**: Dateiübertragung auf den Server (SFTP)
 - **Download**: https://filezilla-project.org/
@@ -4217,7 +4217,7 @@ Ablage unter `Assets/_novels_twee/[NovelName]/`
 
 ### Systemvorbereitung und Installation
 
-<h4>Paketquellen aktualisieren & Sicherheitsupdates einspielen</h4>
+#### Paketquellen aktualisieren & Sicherheitsupdates einspielen
 
 ```bash
 sudo apt update && sudo apt upgrade -y
@@ -4225,7 +4225,7 @@ sudo apt update && sudo apt upgrade -y
 
 ---
 
-<h4>Benötigte Pakete installieren: Java, PostgreSQL</h4>
+#### Benötigte Pakete installieren: Java, PostgreSQL
 
 ```bash
 sudo apt install -y openjdk-17-jdk postgresql
@@ -4235,7 +4235,7 @@ sudo apt install -y openjdk-17-jdk postgresql
 
 ---
 
-<h4>PostgreSQL einrichten</h4>
+#### PostgreSQL einrichten
 
 > Dieser Schritt ist nur erforderlich, wenn Feedbacks in einer Datenbank gespeichert werden sollen. Andernfalls kann dieser Abschnitt übersprungen werden.
 
@@ -4256,7 +4256,7 @@ GRANT ALL PRIVILEGES ON DATABASE appdb TO appuser;
 
 ---
 
-<h4>Konfiguration über Umgebungsvariablen</h4>
+#### Konfiguration über Umgebungsvariablen
 
 1. Eine `.env`-Datei an:
 
@@ -4270,7 +4270,7 @@ sudo nano /etc/app/app.env
 
 ---
 
-<h4>Backend als systemd-Service einrichten</h4>
+#### Backend als systemd-Service einrichten
 
 Ein systemd-Service stellt sicher, dass das Backend automatisch neu startet, falls es beendet oder gecrasht wird.
 
@@ -4322,7 +4322,7 @@ Zur Generierung einer Visual Novel werden **zwei Dateien im selben Ordner** ben�
 - **Mehrere KeyWords** innerhalb eines Events sind möglich – sie werden mit `>>--<<` getrennt.
 - **\[Text\]** steht für den anzuzeigenden Text innerhalb des Events.
 
-<h4>Unterstützte KeyWords</h4>
+#### Unterstützte KeyWords
 
 | KeyWord | Beschreibung |
 |---------|--------------|
@@ -4336,7 +4336,7 @@ Zur Generierung einer Visual Novel werden **zwei Dateien im selben Ordner** ben�
 
 > =\> [Alle verfügbaren KeyWords hier nachsehen](#a5-keywords)
 
-<h4>Beispiel für einen Event-Abschnitt</h4>
+#### Beispiel für einen Event-Abschnitt
 
 ```twee
 ::Event_Start
@@ -4384,7 +4384,7 @@ Verfügbare Optionen:
 
 Biases werden mit der Syntax `>>Bias|...<<` eingebunden und markieren bestimmte Barrieren oder Stereotype, die im Feedback-Prozess hervorgehoben werden.
 
-<h4>Strukturelle wirtschaftliche Barrieren</h4>
+#### Strukturelle wirtschaftliche Barrieren
 
 - `>>Bias|AccessToFinancing<<`
 - `>>Bias|GenderPayGap<<`
@@ -4392,7 +4392,7 @@ Biases werden mit der Syntax `>>Bias|...<<` eingebunden und markieren bestimmte 
 - `>>Bias|RiskAversionBias<<`
 - `>>Bias|ConfirmationBias<<`
 
-<h4>Gesellschaftliche Erwartungen & soziale Normen</h4>
+#### Gesellschaftliche Erwartungen & soziale Normen
 
 - `>>Bias|Tokenism<<`
 - `>>Bias|BiasInThePerceptionOfLeadershipSkills<<`
@@ -4400,7 +4400,7 @@ Biases werden mit der Syntax `>>Bias|...<<` eingebunden und markieren bestimmte 
 - `>>Bias|AgeAndGenerationsBiases<<`
 - `>>Bias|StereotypesAboutWomenInNonTraditionalIndustries<<`
 
-<h4>Wahrnehmung & Führungsrollen</h4>
+#### Wahrnehmung & Führungsrollen
 
 - `>>Bias|Heteronormativity<<`
 - `>>Bias|BiasesAgainstWomenWithChildren<<`
@@ -4408,7 +4408,7 @@ Biases werden mit der Syntax `>>Bias|...<<` eingebunden und markieren bestimmte 
 - `>>Bias|WorkLifeBalanceExpectations<<`
 - `>>Bias|GenderSpecificStereotypes<<`
 
-<h4>Psychologische Barrieren & kommunikative Hindernisse</h4>
+#### Psychologische Barrieren & kommunikative Hindernisse
 
 - `>>Bias|TightropeBias<<`
 - `>>Bias|Microaggression<<`
@@ -4431,7 +4431,7 @@ Beispiel:
 >>Character1|Critical<<
 ```
 
-<h4>Mögliche Werte für FaceExpression</h4>
+#### Mögliche Werte für FaceExpression
 
 | Ausdruck | Frühere Bezeichnung |
 |----------|---------------------|
@@ -4462,12 +4462,12 @@ Die Generierung erfolgt im Projekt **StandAloneKITE2**, danach werden die Ergebn
 
 ### Überblick über den Gesamtprozess
 
-<h4>1. Feedback im Projekt <b>StandAloneKITE2</b> generieren</h4>
+#### 1. Feedback im Projekt <b>StandAloneKITE2</b> generieren
     - Alle relevanten Pfade der Novel werden aus dem Dialoggraphen bestimmt.
     - Für diese Pfade erzeugt ein LLM automatisch Feedback.
     - Ergebnisse werden in **pathOutput.txt** und **response.txt** gespeichert.
 
-<h4>2. Feedback in das Unity-Projekt übernehmen</h4>
+#### 2. Feedback in das Unity-Projekt übernehmen
     - Die Datei **response.txt** wird in das Unity-Repo kopiert.
     - Sie wird in das Format überführt, das die Unity-App erwartet (**generated_feedback.txt**).
 
@@ -4475,7 +4475,7 @@ Die Generierung erfolgt im Projekt **StandAloneKITE2**, danach werden die Ergebn
 
 ### Funktionsweise der Feedback-Generierung
 
-<h4>Pfadermittlung</h4>
+#### Pfadermittlung
 
 - Das Programm streamt alle möglichen Pfade durch die Novel aus dem Dialoggraphen. Für die Analyse zählen jedoch nur Events:
     - direkt vor einem Bias-Event,
@@ -4483,7 +4483,7 @@ Die Generierung erfolgt im Projekt **StandAloneKITE2**, danach werden die Ergebn
     - oder Events, die das Bias-Event selbst enthalten.
 - Dadurch entstehen <b>Bias-relevante Sub-Pfade</b>. Abschnitte ohne Bias dienen nur der Struktur und beeinflussen nicht das Feedback.
 
-<h4>ID-Vergabe & Deduplizierung</h4>
+#### ID-Vergabe & Deduplizierung
 
 Die Pfade werden anhand ihrer **Bias-/Antwort-Kombinationen** (Pfad-Signatur) dedupliziert:
 
@@ -4498,12 +4498,12 @@ Die Pfade werden anhand ihrer **Bias-/Antwort-Kombinationen** (Pfad-Signatur) de
 
 ### Ausgabedateien
 
-<h4><code>pathOutput.txt</code></h4>
+#### <code>pathOutput.txt</code>
 
 - Enthält die Bias-relevanten Teilpfade.
 - Ein Eintrag pro eindeutiger Pfad-Signatur.
 
-<h4><code>response.txt</code></h4>
+#### <code>response.txt</code>
 
 - Enthält das generierte LLM-Feedback.
 - Blöcke nach folgendem Schema:
@@ -4515,19 +4515,19 @@ Die Pfade werden anhand ihrer **Bias-/Antwort-Kombinationen** (Pfad-Signatur) de
 
 ### Resume-Mechanismus (Wiederaufnahme nach Abbruch)
 
-<h4>1. Analyse vorhandener Daten</h4>
+#### 1. Analyse vorhandener Daten
 - Höchster Index aus `response.txt` wird ermittelt (Markierungen der Form `### <n>` → `GetNextIndexFromResponse`).
 - Alle bekannten Signaturen werden eingelesen (`LoadExistingListSignaturesFromResponse`).
 
-<h4>2. Startpunkt bestimmen</h4>
+#### 2. Startpunkt bestimmen
 - Nächster Index = höchster gefundener Index + 1.
 - Bereits bekannte Signaturen werden übersprungen.
 
-<h4>3. Fortsetzen der Generierung</h4>
+#### 3. Fortsetzen der Generierung
 - `pathOutput.txt` wird neu eingelesen.
 - Nur neue Signaturen werden an das LLM geschickt.
 
-<h4>Einschränkung: Endlosschleifen</h4>
+#### Einschränkung: Endlosschleifen
 
 Der Dialoggraph darf keine Zyklen enthalten. Es existiert keine automatische Erkennung von Endlosschleifen.
 
@@ -4535,7 +4535,7 @@ Der Dialoggraph darf keine Zyklen enthalten. Es existiert keine automatische Erk
 
 ### Einrichtung im Projekt StandAloneKITE2
 
-<h4>1. LLM im <code>TweePathCalculator</code> festlegen</h4>
+#### 1. LLM im <code>TweePathCalculator</code> festlegen
 
 In der Klasse `TweePathCalculator` muss das **LLM** angegeben werden, das für die Generierung des Feedbacks verwendet wird.
 
@@ -4572,7 +4572,7 @@ private static readonly HttpClient http  = new HttpClient
 private const string ChatEndpoint = "v2/custom-chat-endpoint";
 ```
 
-<h4>2. API-Key als Umgebungsvariable setzen</h4>
+#### 2. API-Key als Umgebungsvariable setzen
 
 Damit das LLM angesprochen werden kann, muss ein gültiger API-Key als **Umgebungsvariable** hinterlegt werden:
 
@@ -4621,7 +4621,7 @@ set API_KEY=<Ihr_API_Key>
 
 ---
 
-<h4>3. Eingabedateien & Dateipfade konfigurieren</h4>
+#### 3. Eingabedateien & Dateipfade konfigurieren
 
 Für jede Novel wird ein Ordner benötigt, der mindestens die folgenden Dateien enthält:
 
@@ -4660,7 +4660,7 @@ private const string ResponseFilePath    = @"..\..\..\{folderName}\response.txt"
 
 ---
 
-<h4>4. Auswahl des <code>TweePathCalculator</code> in <code>Program.cs</code></h4>
+#### 4. Auswahl des <code>TweePathCalculator</code> in <code>Program.cs</code>
 
 In `Program.cs` wird festgelegt, welches Tool gestartet wird:  
 
@@ -4684,18 +4684,18 @@ private const App Active = App.Twee;
 
 Nachdem die Feedbacks in `StandAloneKITE2` generiert wurden, müssen sie in das Repo der eigentlichen Unity-App (Standalone-Branch) übernommen werden.
 
-<h4>1. Zielverzeichnis im Unity-Projekt</h4>
+#### 1. Zielverzeichnis im Unity-Projekt
 
 Im Unity-Repo den Standalone-Branch verwenden und folgendes Verzeichnis öffnen:
 
     ...\Assets\StreamingAssets\feedbacks
 
-<h4>2. Ordner für die Novel anlegen</h4>
+#### 2. Ordner für die Novel anlegen
 
 In `feedbacks` einen **neuen Ordner mit dem Namen der Novel** erstellen.  
 Beispiel: `MyNovelName`
 
-<h4>3. Feedback-Datei ablegen</h4>
+#### 3. Feedback-Datei ablegen
 
 - Die in `StandAloneKITE2` erzeugte Datei **`response.txt`** in den neu angelegten Novel-Ordner kopieren.
 - Die Datei dort in **`generated_feedback.txt`** umbenennen.
@@ -5037,11 +5037,11 @@ Internes Datenschutzbüro: Bei Fragen zum Datenschutz steht Ihnen ebenfalls das 
 
 ### 4. Ziele und Zwecke der Verarbeitung sowie Empfänger
 
-<h4>4.1. Allgemeine Beschreibung App(-funktionen) und Datenverarbeitung</h4>
+#### 4.1. Allgemeine Beschreibung App(-funktionen) und Datenverarbeitung
 
 Die App bietet die Möglichkeit, im Rahmen von Visual Novels Gesprächssituationen zu simulieren. Die Visual Novels in der App basieren auf vorgefertigten Dialogen, bei denen die Spielerin aus verschiedenen vorgegebenen Antwortmöglichkeiten auswählt. In der App kann man sich nicht registrieren oder sich einen Account erstellen. Die Angabe von persönlichen Daten, wie etwa Name, E-Mail, Anschrift, Telefonnummer oder finanzieller Informationen, ist nicht möglich.
 
-<h4>4.2. Datenerhebung/-verarbeitung zu unterschiedlichen Zwecken</h4>
+#### 4.2. Datenerhebung/-verarbeitung zu unterschiedlichen Zwecken
 
 Zweck der Datenverarbeitung ist es, auf Basis der im Dialog gewählten Antwortmöglichkeiten eine Analyse des Gesprächsverlaufs im Rahmen der Visual Novel zu erstellen und diese der nutzenden Person zur Verfügung zu stellen: Am Ende des Gesprächs wird der tatsächlich stattgefundene Dialog zur Analyse an unseren Server geschickt, die Analyse erfolgt mit Hilfe eines Large Language Models. Das Analyseergebnis wird zurück an die nutzende Person geschickt. Um die Analyse des stattgefundenen Dialogs an die nutzende Person zurückzuschicken nutzen wir die IP-Adresse. Diese wird nur zum Zurücksenden des Analyseergebnisses verwendet und nicht gespeichert. Die Verarbeitung des Gesprächsverlaufs wird durch ein Large Language Model ermöglicht. Hierbei werden jedoch keine personenbezogenen Daten gespeichert oder verarbeitet. Wir nutzen einen Server, der von Strato gehostet wird. Dieser Server befindet sich in Deutschland.
 
@@ -5059,15 +5059,15 @@ Rechtsgrundlage für die Verarbeitung Ihrer Daten ist die Bereitstellung der App
 
 ### 8. Weitere Datenschutzinformationen
 
-<h4>8.1. Bestehen einer automatisierten Entscheidungsfindung (Profiling)</h4>
+#### 8.1. Bestehen einer automatisierten Entscheidungsfindung (Profiling)
 
 Wir setzen keine rein automatisierten Entscheidungsverfahren gemäß Art. 22 DSGVO ein.
 
-<h4>8.2. Umfang der Pflichten, uns Daten bereitzustellen</h4>
+#### 8.2. Umfang der Pflichten, uns Daten bereitzustellen
 
 Die Nutzung der App erfolgt freiwillig. Die Bereitstellung bestimmter personenbezogener Daten ist für die Nutzung unserer App erforderlich. Ohne diese Daten können wir die gewünschten Funktionen nicht bereitstellen. Dies betrifft ausschließlich die IP-Adresse. Falls Sie uns diese Daten nicht zur Verfügung stellen, können wir Ihnen unsere Dienste möglicherweise nicht oder nur eingeschränkt bereitstellen.
 
-<h4>8.3. Speicher- und Löschfristen</h4>
+#### 8.3. Speicher- und Löschfristen
 
 Die IP-Adresse wird im Rahmen der Bereitstellung von Feedback zu den gespielten Dialogen kurzfristig verarbeitet. Sobald das Feedback übermittelt wurde, wird die IP-Adresse umgehend gelöscht und nicht gespeichert.
 
