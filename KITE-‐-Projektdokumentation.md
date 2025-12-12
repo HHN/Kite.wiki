@@ -2998,7 +2998,7 @@ Ziel ist eine konsistente und modulare Struktur, damit neue Szenen leicht ergän
 
 ### 5.3.1 Aufbau & Hierarchie
 
-<img alt="VorlageNovelImagesPrefab_Hierarchy" src="https://github.com/user-attachments/assets/f939cf0a-99ed-45fc-9257-b2875879deca" width=45% />
+<img alt="VorlageNovelImagesPrefab_Hierarchy" src="https://github.com/user-attachments/assets/f939cf0a-99ed-45fc-9257-b2875879deca" width=25% />
 
 _Abb. 5.3.1.1: Beispielstruktur eines `NovelImage-Prefabs` im Unity-Hierarchie-Fenster._
 
