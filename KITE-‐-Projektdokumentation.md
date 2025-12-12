@@ -7,10 +7,10 @@
 - [2 Produktüberblick](#2-produkt%C3%BCberblick)
     - [2.1 Grundidee und Mehrwert](#21-grundidee-und-mehrwert)
     - [2.2 Nutzungsfluss](#22-nutzungsfluss)
-	    - [a. Start der Anwendung](#a-start-der-anwendung)
-	    - [b. Einstiegsnovel](#b-einstiegsnovel)
-	    - [c. Visual Novels zu Gründungsgesprächen](#c-visual-novels-zu-gr%C3%BCndungsgespr%C3%A4chen)
-	    - [d. Feedback und Reflexion](#d-feedback-und-reflexion)
+        - [a. Start der Anwendung](#a-start-der-anwendung)
+        - [b. Einstiegsnovel](#b-einstiegsnovel)
+        - [c. Visual Novels zu Gründungsgesprächen](#c-visual-novels-zu-gr%C3%BCndungsgespr%C3%A4chen)
+        - [d. Feedback und Reflexion](#d-feedback-und-reflexion)
     - [2.3 Anwendungsfelder](#23-anwendungsfelder)
     - [2.4 Abgrenzung und ethische Hinweise](#24-abgrenzung-und-ethische-hinweise)
     - [2.5 Systemvoraussetzungen](#25-systemvoraussetzungen)
@@ -18,170 +18,170 @@
     - [2.7 Barrierefreiheit](#27-barrierefreiheit)
 - [3 Nutzer*innen-Dokumentation](#3-nutzerinnen-dokumentation)
     - [3.1 Erste Schritte](#31-erste-schritte)
-	    - [3.1.1 Installation und Zugriff](#311-installation-und-zugriff)
-	    - [3.1.2 Einstiegsnovel](#312-einstiegsnovel)
+        - [3.1.1 Installation und Zugriff](#311-installation-und-zugriff)
+        - [3.1.2 Einstiegsnovel](#312-einstiegsnovel)
     - [3.2 Navigation in der Anwendung](#32-navigation-in-der-anwendung)
     - [3.3 Kernfunktionen](#33-kernfunktionen)
-	    - [3.3.1 Novel auswählen](#331-novel-ausw%C3%A4hlen)
-	    - [3.3.2 Novel spielen](#332-novel-spielen)
-	    - [3.3.3 Feedback erhalten](#333-feedback-erhalten)
-	    - [3.3.4 Wissensbasis nutzen](#334-wissensbasis-nutzen)
-	    - [3.3.5 Anwendung zurücksetzen / Daten löschen](#335-anwendung-zur%C3%BCcksetzen--daten-l%C3%B6schen)
-	    - [3.3.6 Rechtliche Informationen](#336-rechtliche-informationen)
+        - [3.3.1 Novel auswählen](#331-novel-ausw%C3%A4hlen)
+        - [3.3.2 Novel spielen](#332-novel-spielen)
+        - [3.3.3 Feedback erhalten](#333-feedback-erhalten)
+        - [3.3.4 Wissensbasis nutzen](#334-wissensbasis-nutzen)
+        - [3.3.5 Anwendung zurücksetzen / Daten löschen](#335-anwendung-zur%C3%BCcksetzen--daten-l%C3%B6schen)
+        - [3.3.6 Rechtliche Informationen](#336-rechtliche-informationen)
     - [3.4 Barrierefreiheit](#34-barrierefreiheit)
     - [3.5 Datenspeicherung](#35-datenspeicherung)
     - [3.6 Häufige Probleme & Lösungen](#36-h%C3%A4ufige-probleme--l%C3%B6sungen)
     - [3.7 Einstellungen anpassen](#37-einstellungen-anpassen)
-	    - [3.7.1 Audiooptionen](#371-audiooptionen)
-	    - [3.7.2 Schriftgröße anpassen](#372-schriftgr%C3%B6%C3%9Fe-anpassen)
+        - [3.7.1 Audiooptionen](#371-audiooptionen)
+        - [3.7.2 Schriftgröße anpassen](#372-schriftgr%C3%B6%C3%9Fe-anpassen)
 - [4 Systemdokumentation (Betrieb & Wartung)](#4-systemdokumentation-betrieb--wartung)
     - [4.0 Voraussetzungen & Installationen](#40-voraussetzungen--installationen)
-	    - [4.0.1 Git installieren](#401-git-installieren)
-	    - [4.0.2 Unity installieren](#402-unity-installieren)
-	    - [4.0.3 Weitere Tools (optional)](#403-weitere-tools-optional)
+        - [4.0.1 Git installieren](#401-git-installieren)
+        - [4.0.2 Unity installieren](#402-unity-installieren)
+        - [4.0.3 Weitere Tools (optional)](#403-weitere-tools-optional)
     - [4.1 Systemkontext & Architektur](#41-systemkontext--architektur)
-	    - [Level 1: System Context Diagram](#level-1-system-context-diagram)
-	    - [Level 2: Container Diagram](#level-2-container-diagram)
-	    - [Level 3: Component Diagram](#level-3-component-diagram)
+        - [Level 1: System Context Diagram](#level-1-system-context-diagram)
+        - [Level 2: Container Diagram](#level-2-container-diagram)
+        - [Level 3: Component Diagram](#level-3-component-diagram)
     - [4.2 Repositories klonen](#42-repositories-klonen)
-	    - [4.2.1 Übersicht der Repositories](#421-%C3%BCbersicht-der-repositories)
+        - [4.2.1 Übersicht der Repositories](#421-%C3%BCbersicht-der-repositories)
     - [4.3 In Unity öffnen](#43-in-unity-%C3%B6ffnen)
-	    - [4.3.1 Unity Hub starten](#431-unity-hub-starten)
-	    - [4.3.2 Projekt hinzufügen](#432-projekt-hinzuf%C3%BCgen)
-	    - [4.3.3 Projekt öffnen](#433-projekt-%C3%B6ffnen)
-	    - [4.3.4 Erste Überprüfung](#434-erste-%C3%BCberpr%C3%BCfung)
+        - [4.3.1 Unity Hub starten](#431-unity-hub-starten)
+        - [4.3.2 Projekt hinzufügen](#432-projekt-hinzuf%C3%BCgen)
+        - [4.3.3 Projekt öffnen](#433-projekt-%C3%B6ffnen)
+        - [4.3.4 Erste Überprüfung](#434-erste-%C3%BCberpr%C3%BCfung)
     - [4.4 Herunterladen und in Betrieb nehmen des Backends](#44-herunterladen-und-in-betrieb-nehmen-des-backends)
-	    - [4.4.1 Überblick](#441-%C3%BCberblick)
-	    - [4.4.2 Voraussetzungen](#442-voraussetzungen)
-	    - [4.4.3 Repository herunterladen](#443-repository-herunterladen)
-	    - [4.4.4 IDE-Empfehlung: IntelliJ IDEA mit Maven](#444-ide-empfehlung-intellij-idea-mit-maven)
-	    - [4.4.5 Linux-Server vorbereiten (Spring Boot + PostgreSQL)](#445-linux-server-vorbereiten-spring-boot--postgresql)
-	    - [4.4.6 Build (JAR) mittels IntelliJ erstellen](#446-build-jar-mittels-intellij-erstellen)
-	    - [4.4.7 Konfigurationsdateien erstellen (Server)](#447-konfigurationsdateien-erstellen-server)
-	    - [4.4.8 Artefakte auf den Server übertragen](#448-artefakte-auf-den-server-%C3%BCbertragen)
-	    - [4.4.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-zugriff--dateiverwaltung-putty--filezilla)
-	    - [4.4.10 Deployment & Inbetriebnahme (systemd)](#4410-deployment--inbetriebnahme-systemd)
-	    - [4.4.11 Laufzeitprüfung & Endpunkte](#4411-laufzeitpr%C3%BCfung--endpunkte)
-	    - [4.4.12 Wartung & Betrieb](#4412-wartung--betrieb)
-	    - [4.4.13 Anhang: Schnelle Kurzanleitung](#4413-anhang-schnelle-kurzanleitung)
-	    - [4.4.14 Platzhalter & Hinweise](#4414-platzhalter--hinweise)
+        - [4.4.1 Überblick](#441-%C3%BCberblick)
+        - [4.4.2 Voraussetzungen](#442-voraussetzungen)
+        - [4.4.3 Repository herunterladen](#443-repository-herunterladen)
+        - [4.4.4 IDE-Empfehlung: IntelliJ IDEA mit Maven](#444-ide-empfehlung-intellij-idea-mit-maven)
+        - [4.4.5 Linux-Server vorbereiten (Spring Boot + PostgreSQL)](#445-linux-server-vorbereiten-spring-boot--postgresql)
+        - [4.4.6 Build (JAR) mittels IntelliJ erstellen](#446-build-jar-mittels-intellij-erstellen)
+        - [4.4.7 Konfigurationsdateien erstellen (Server)](#447-konfigurationsdateien-erstellen-server)
+        - [4.4.8 Artefakte auf den Server übertragen](#448-artefakte-auf-den-server-%C3%BCbertragen)
+        - [4.4.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-zugriff--dateiverwaltung-putty--filezilla)
+        - [4.4.10 Deployment & Inbetriebnahme (systemd)](#4410-deployment--inbetriebnahme-systemd)
+        - [4.4.11 Laufzeitprüfung & Endpunkte](#4411-laufzeitpr%C3%BCfung--endpunkte)
+        - [4.4.12 Wartung & Betrieb](#4412-wartung--betrieb)
+        - [4.4.13 Anhang: Schnelle Kurzanleitung](#4413-anhang-schnelle-kurzanleitung)
+        - [4.4.14 Platzhalter & Hinweise](#4414-platzhalter--hinweise)
     - [4.5 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)](#45-an-eine-llm-api-anbinden-beispiel-openai-chatgpt)
-	    - [4.5.1 API-Schlüssel erstellen](#451-api-schl%C3%BCssel-erstellen)
-	    - [4.5.2 API-Schlüssel sicher im Backend einbinden](#452-api-schl%C3%BCssel-sicher-im-backend-einbinden)
-	    - [4.5.3 Backend neu deployen](#453-backend-neu-deployen)
+        - [4.5.1 API-Schlüssel erstellen](#451-api-schl%C3%BCssel-erstellen)
+        - [4.5.2 API-Schlüssel sicher im Backend einbinden](#452-api-schl%C3%BCssel-sicher-im-backend-einbinden)
+        - [4.5.3 Backend neu deployen](#453-backend-neu-deployen)
     - [4.6 Deployment der Kite-Webanwendung](#46-deployment-der-kite-webanwendung)
-	    - [4.6.1 Voraussetzungen](#461-voraussetzungen)
-	    - [4.6.2 Ziel-Repository und Branch auswählen](#462-ziel-repository-und-branch-ausw%C3%A4hlen)
-	    - [4.6.3 Unity-Projekt vorbereiten und Build erstellen](#463-unity-projekt-vorbereiten-und-build-erstellen)
-	    - [4.6.4 Deployment durchführen](#464-deployment-durchf%C3%BChren)
-	    - [4.6.5 Deployment-Pipeline prüfen](#465-deployment-pipeline-pr%C3%BCfen)
-	    - [4.6.6 Deployment-Pipeline anlegen (falls nicht vorhanden)](#466-deployment-pipeline-anlegen-falls-nicht-vorhanden)
-	    - [4.6.7 Fehlerbehebung](#467-fehlerbehebung)
-	    - [4.6.8 Ergebnis](#468-ergebnis)
+        - [4.6.1 Voraussetzungen](#461-voraussetzungen)
+        - [4.6.2 Ziel-Repository und Branch auswählen](#462-ziel-repository-und-branch-ausw%C3%A4hlen)
+        - [4.6.3 Unity-Projekt vorbereiten und Build erstellen](#463-unity-projekt-vorbereiten-und-build-erstellen)
+        - [4.6.4 Deployment durchführen](#464-deployment-durchf%C3%BChren)
+        - [4.6.5 Deployment-Pipeline prüfen](#465-deployment-pipeline-pr%C3%BCfen)
+        - [4.6.6 Deployment-Pipeline anlegen (falls nicht vorhanden)](#466-deployment-pipeline-anlegen-falls-nicht-vorhanden)
+        - [4.6.7 Fehlerbehebung](#467-fehlerbehebung)
+        - [4.6.8 Ergebnis](#468-ergebnis)
 - [5 Entwickler*innen-Dokumentation (Weiterentwicklung & Anpassung)](#5-entwicklerinnen-dokumentation-weiterentwicklung--anpassung)
-    - [5.1 Eine Visual Novel importieren](#51-eine-visual-novel-importieren)
-	    - [5.1.1 Benötigte Dateien](#511-ben%C3%B6tigte-dateien)
-	    - [5.1.2 Import in Unity starten](#512-import-in-unity-starten)
-	    - [5.1.3 Ergebnis](#513-ergebnis)
-	    - [5.1.4 Löschen einer Novel aus der novels.json](#514-l%C3%B6schen-einer-novel-aus-der-novelsjson)
-	    - [5.1.5 Weitere Hinweise](#515-weitere-hinweise)
-    - [5.2 Neuen Character erstellen und hinzufügen](#52-neuen-character-erstellen-und-hinzuf%C3%BCgen)
-	    - [5.2.1 Überblick: Aufbau des Charakter-Prefabs](#521-%C3%BCberblick-aufbau-des-charakter-prefabs)
-	    - [5.2.2 Benötigte Komponenten](#522-ben%C3%B6tigte-komponenten)
-	    - [5.2.3 Checkliste](#523-checkliste)
-	    - [5.2.4 Animator (abhängig von FaceImage)](#524-animator-abh%C3%A4ngig-von-faceimage)
-	    - [5.2.5 Finalisierung und Überprüfung des Prefabs](#525-finalisierung-und-%C3%BCberpr%C3%BCfung-des-prefabs)
-    - [5.3 Erstellen eines neuen Hintergrundes (Novel Image)](#53-erstellen-eines-neuen-hintergrundes-novel-image)
-	    - [5.3.1 Aufbau & Hierarchie](#531-aufbau--hierarchie)
-	    - [5.3.2 Statische Dekorationen](#532-statische-dekorationen)
-	    - [5.3.3 Der NovelImageController](#533-der-novelimagecontroller)
-	    - [5.3.4 Aktivierbare Dekorationen](#534-aktivierbare-dekorationen)
-	    - [5.3.5 Schnittstelle: IDecorationInteraction](#535-schnittstelle-idecorationinteraction)
-	    - [5.3.6 Beispielimplementierungen](#536-beispielimplementierungen)
-	    - [5.3.7 Verwendung im NovelImageController](#537-verwendung-im-novelimagecontroller)
-    - [5.4 Logische Integration und Verwendung des Charakters](#54-logische-integration-und-verwendung-des-charakters)
-	    - [5.4.1 Definition der Charakter-ID](#541-definition-der-charakter-id)
-	    - [5.4.2 Deklaration in den Novel-Metadaten](#542-deklaration-in-den-novel-metadaten)
-	    - [5.4.3 Zuweisung der visuellen Szene](#543-zuweisung-der-visuellen-szene)
-    - [5.5 Rechtliche Texte bearbeiten](#55-rechtliche-texte-bearbeiten)
-	    - [5.5.1 Bearbeitung](#551-bearbeitung)
-	    - [5.5.2 Hinweise](#552-hinweise)
-    - [5.6 Biases bearbeiten / aktualisieren](#56-biases-bearbeiten--aktualisieren)
-	    - [5.6.1 Aufbau eines Bias-Eintrags](#561-aufbau-eines-bias-eintrags)
-	    - [5.6.2 Erklärung der Felder](#562-erkl%C3%A4rung-der-felder)
-	    - [5.6.3 Bias hinzufügen oder ändern](#563-bias-hinzuf%C3%BCgen-oder-%C3%A4ndern)
-	    - [5.6.4 Hinweise](#564-hinweise)
-    - [5.7 Sounds hinzufügen](#57-sounds-hinzuf%C3%BCgen)
-	    - [5.7.1 Ablage der Sound-Dateien](#571-ablage-der-sound-dateien)
-	    - [5.7.2 Format in SoundMapping.txt](#572-format-in-soundmappingtxt)
-	    - [5.7.3 Sound hinzufügen](#573-sound-hinzuf%C3%BCgen)
-	    - [5.7.4 Hinweise](#574-hinweise)
-    - [5.8 Face Expressions / Animationen hinzufügen](#58-face-expressions--animationen-hinzuf%C3%BCgen)
-	    - [5.8.1 Verzeichnisstruktur](#581-verzeichnisstruktur)
-	    - [5.8.2 Namenskonvention](#582-namenskonvention)
-	    - [5.8.3 Typen von Animationen](#583-typen-von-animationen)
-	    - [5.8.4 Blinking (unabhängige Augenbewegungen)](#584-blinking-unabh%C3%A4ngige-augenbewegungen)
-	    - [5.8.5 Neue Animation erstellen](#585-neue-animation-erstellen)
-	    - [5.8.6 Tipp](#586-tipp)
+    - [5.2 Eine Visual Novel importieren](#52-eine-visual-novel-importieren)
+        - [5.2.1 Benötigte Dateien](#521-ben%C3%B6tigte-dateien)
+        - [5.2.2 Import in Unity starten](#522-import-in-unity-starten)
+        - [5.2.3 Ergebnis](#523-ergebnis)
+        - [5.2.4 Löschen einer Novel aus der novels.json](#524-l%C3%B6schen-einer-novel-aus-der-novelsjson)
+        - [5.2.5 Weitere Hinweise](#525-weitere-hinweise)
+    - [5.3 Neuen Character erstellen und hinzufügen](#53-neuen-character-erstellen-und-hinzuf%C3%BCgen)
+        - [5.3.1 Überblick: Aufbau des Charakter-Prefabs](#531-%C3%BCberblick-aufbau-des-charakter-prefabs)
+        - [5.3.2 Benötigte Komponenten](#532-ben%C3%B6tigte-komponenten)
+        - [5.3.3 Checkliste](#533-checkliste)
+        - [5.3.4 Animator (abhängig von FaceImage)](#534-animator-abh%C3%A4ngig-von-faceimage)
+        - [5.3.5 Finalisierung und Überprüfung des Prefabs](#535-finalisierung-und-%C3%BCberpr%C3%BCfung-des-prefabs)
+    - [5.4 Erstellen eines neuen Hintergrundes (Novel Image)](#54-erstellen-eines-neuen-hintergrundes-novel-image)
+        - [5.4.1 Aufbau & Hierarchie](#541-aufbau--hierarchie)
+        - [5.4.2 Statische Dekorationen](#542-statische-dekorationen)
+        - [5.4.3 Der NovelImageController](#543-der-novelimagecontroller)
+        - [5.4.4 Aktivierbare Dekorationen](#544-aktivierbare-dekorationen)
+        - [5.4.5 Schnittstelle: IDecorationInteraction](#545-schnittstelle-idecorationinteraction)
+        - [5.4.6 Beispielimplementierungen](#546-beispielimplementierungen)
+        - [5.4.7 Verwendung im NovelImageController](#547-verwendung-im-novelimagecontroller)
+    - [5.5 Logische Integration und Verwendung des Charakters](#55-logische-integration-und-verwendung-des-charakters)
+        - [5.5.1 Definition der Charakter-ID](#551-definition-der-charakter-id)
+        - [5.5.2 Deklaration in den Novel-Metadaten](#552-deklaration-in-den-novel-metadaten)
+        - [5.5.3 Zuweisung der visuellen Szene](#553-zuweisung-der-visuellen-szene)
+    - [5.6 Rechtliche Texte bearbeiten](#56-rechtliche-texte-bearbeiten)
+        - [5.6.1 Bearbeitung](#561-bearbeitung)
+        - [5.6.2 Hinweise](#562-hinweise)
+    - [5.7 Biases bearbeiten / aktualisieren](#57-biases-bearbeiten--aktualisieren)
+        - [5.7.1 Aufbau eines Bias-Eintrags](#571-aufbau-eines-bias-eintrags)
+        - [5.7.2 Erklärung der Felder](#572-erkl%C3%A4rung-der-felder)
+        - [5.7.3 Bias hinzufügen oder ändern](#573-bias-hinzuf%C3%BCgen-oder-%C3%A4ndern)
+        - [5.7.4 Hinweise](#574-hinweise)
+    - [5.8 Sounds hinzufügen](#58-sounds-hinzuf%C3%BCgen)
+        - [5.8.1 Ablage der Sound-Dateien](#581-ablage-der-sound-dateien)
+        - [5.8.2 Format in SoundMapping.txt](#582-format-in-soundmappingtxt)
+        - [5.8.3 Sound hinzufügen](#583-sound-hinzuf%C3%BCgen)
+        - [5.8.4 Hinweise](#584-hinweise)
+    - [5.9 Face Expressions / Animationen hinzufügen](#59-face-expressions--animationen-hinzuf%C3%BCgen)
+        - [5.9.1 Verzeichnisstruktur](#591-verzeichnisstruktur)
+        - [5.9.2 Namenskonvention](#592-namenskonvention)
+        - [5.9.3 Typen von Animationen](#593-typen-von-animationen)
+        - [5.9.4 Blinking (unabhängige Augenbewegungen)](#594-blinking-unabh%C3%A4ngige-augenbewegungen)
+        - [5.9.5 Neue Animation erstellen](#595-neue-animation-erstellen)
+        - [5.9.6 Tipp](#596-tipp)
 - [6 Architektur und Implementierungsdetails](#6-architektur-und-implementierungsdetails)
     - [6.1 Erklärung des Scroll-Mechanismus in der FoundersBubble](#61-erkl%C3%A4rung-des-scroll-mechanismus-in-der-foundersbubble)
-	    - [6.1.1 Grundlegendes Konzept](#611-grundlegendes-konzept)
-	    - [6.1.2 Hauptkomponenten des Scroll-Systems](#612-hauptkomponenten-des-scroll-systems)
-	    - [6.1.3 Visuelle Effekte](#613-visuelle-effekte)
-	    - [6.1.4 Zusammenfassung](#614-zusammenfassung)
+        - [6.1.1 Grundlegendes Konzept](#611-grundlegendes-konzept)
+        - [6.1.2 Hauptkomponenten des Scroll-Systems](#612-hauptkomponenten-des-scroll-systems)
+        - [6.1.3 Visuelle Effekte](#613-visuelle-effekte)
+        - [6.1.4 Zusammenfassung](#614-zusammenfassung)
     - [6.2 Wie funktioniert das Spielen einer Visual Novel?](#62-wie-funktioniert-das-spielen-einer-visual-novel)
-	    - [6.2.1 Übersicht](#621-%C3%BCbersicht)
-	    - [6.2.2 Hauptkomponenten](#622-hauptkomponenten)
-	    - [6.2.3 Der Spielablauf](#623-der-spielablauf)
-	    - [6.2.4 Zusammenfassung des Ablaufs](#624-zusammenfassung-des-ablaufs)
-	    - [6.2.5 Besondere Features](#625-besondere-features)
+        - [6.2.1 Übersicht](#621-%C3%BCbersicht)
+        - [6.2.2 Hauptkomponenten](#622-hauptkomponenten)
+        - [6.2.3 Der Spielablauf](#623-der-spielablauf)
+        - [6.2.4 Zusammenfassung des Ablaufs](#624-zusammenfassung-des-ablaufs)
+        - [6.2.5 Besondere Features](#625-besondere-features)
     - [6.3 Wie funktioniert das Speichern und Laden?](#63-wie-funktioniert-das-speichern-und-laden)
-	    - [6.3.1 Der Speicherprozess](#631-der-speicherprozess)
-	    - [6.3.2 Der Ladevorgang](#632-der-ladevorgang)
-	    - [6.3.3 Neustart der Novel](#633-neustart-der-novel)
-	    - [6.3.4 Zusammenfassung des Ablaufs](#634-zusammenfassung-des-ablaufs)
+        - [6.3.1 Der Speicherprozess](#631-der-speicherprozess)
+        - [6.3.2 Der Ladevorgang](#632-der-ladevorgang)
+        - [6.3.3 Neustart der Novel](#633-neustart-der-novel)
+        - [6.3.4 Zusammenfassung des Ablaufs](#634-zusammenfassung-des-ablaufs)
     - [6.4 Die `FoundersBubbleScene`: Der zentrale Navigations-Hub](#64-die-foundersbubblescene-der-zentrale-navigations-hub)
-	    - [6.4.1 Verantwortlichkeiten des `FounderBubbleSceneController`](#641-verantwortlichkeiten-des-founderbubblescenecontroller)
-	    - [6.4.2 Aufbau der UI-Komponenten](#642-aufbau-der-ui-komponenten)
+        - [6.4.1 Verantwortlichkeiten des `FounderBubbleSceneController`](#641-verantwortlichkeiten-des-founderbubblescenecontroller)
+        - [6.4.2 Aufbau der UI-Komponenten](#642-aufbau-der-ui-komponenten)
     - [6.5 Die `MainMenuScene`: Der Einstiegspunkt der Anwendung](#65-die-mainmenuscene-der-einstiegspunkt-der-anwendung)
-	    - [6.5.1 Verantwortlichkeiten des `MainMenuSceneController`](#651-verantwortlichkeiten-des-mainmenuscenecontroller)
-	    - [6.5.2 Aufbau der Szene](#652-aufbau-der-szene)
+        - [6.5.1 Verantwortlichkeiten des `MainMenuSceneController`](#651-verantwortlichkeiten-des-mainmenuscenecontroller)
+        - [6.5.2 Aufbau der Szene](#652-aufbau-der-szene)
     - [6.6 Die `FeedbackScene`: Darstellung der Analyse](#66-die-feedbackscene-darstellung-der-analyse)
-	    - [6.6.1 Verantwortlichkeiten des `FeedbackSceneController`](#661-verantwortlichkeiten-des-feedbackscenecontroller)
-	    - [6.6.2 Aufbau der Szene](#662-aufbau-der-szene)
+        - [6.6.1 Verantwortlichkeiten des `FeedbackSceneController`](#661-verantwortlichkeiten-des-feedbackscenecontroller)
+        - [6.6.2 Aufbau der Szene](#662-aufbau-der-szene)
 - [Anlage](#anlage)
     - [A.1 Repository klonen](#a1-repository-klonen)
-	    - [Voraussetzungen](#voraussetzungen)
-	    - [Repository-URL kopieren](#repository-url-kopieren)
-	    - [Repository klonen](#repository-klonen)
-	    - [In das Repository wechseln](#in-das-repository-wechseln)
-	    - [Überprüfen der Remote-URL](#%C3%BCberpr%C3%BCfen-der-remote-url)
-	    - [Branches ansehen und wechseln](#branches-ansehen-und-wechseln)
-	    - [Branch-Übersicht und Hinweise zum Deployment](#branch-%C3%BCbersicht-und-hinweise-zum-deployment)
+        - [Voraussetzungen](#voraussetzungen)
+        - [Repository-URL kopieren](#repository-url-kopieren)
+        - [Repository klonen](#repository-klonen)
+        - [In das Repository wechseln](#in-das-repository-wechseln)
+        - [Überprüfen der Remote-URL](#%C3%BCberpr%C3%BCfen-der-remote-url)
+        - [Branches ansehen und wechseln](#branches-ansehen-und-wechseln)
+        - [Branch-Übersicht und Hinweise zum Deployment](#branch-%C3%BCbersicht-und-hinweise-zum-deployment)
     - [A.2 Entwicklungsumgebung und verwendete Tools](#a2-entwicklungsumgebung-und-verwendete-tools)
-	    - [Überblick](#%C3%BCberblick)
-	    - [Installation & Setup](#installation--setup)
+        - [Überblick](#%C3%BCberblick)
+        - [Installation & Setup](#installation--setup)
     - [A.3 Servereinrichtung und Konfigurierung von Backend und App](#a3-servereinrichtung-und-konfigurierung-von-backend-und-app)
-	    - [Systemvorbereitung und Installation](#systemvorbereitung-und-installation)
+        - [Systemvorbereitung und Installation](#systemvorbereitung-und-installation)
     - [A.4 Spezifikationen der Visual Novels](#a4-spezifikationen-der-visual-novels)
-	    - [Formatvorgaben für Visual Novels (Twee + Meta)](#formatvorgaben-für-visual-novels-twee--meta)
-	    - [Meta-File – Spezifikation (visual_novel_meta_data.txt)](#meta-file--spezifikation-visual_novel_meta_datatxt)
-	    - [Twee-File – Spezifikation (visual_novel_event_list.txt)](#twee-file--spezifikation-visual_novel_event_listtxt)
-	    - [Export aus Twinery](#export-aus-twinery)
+        - [Formatvorgaben für Visual Novels (Twee + Meta)](#formatvorgaben-für-visual-novels-twee--meta)
+        - [Meta-File – Spezifikation (visual_novel_meta_data.txt)](#meta-file--spezifikation-visual_novel_meta_datatxt)
+        - [Twee-File – Spezifikation (visual_novel_event_list.txt)](#twee-file--spezifikation-visual_novel_event_listtxt)
+        - [Export aus Twinery](#export-aus-twinery)
     - [A.5 KeyWords](#a5-keywords)
-	    - [Basis-KeyWords](#basis-keywords)
-	    - [Sounds](#sounds)
-	    - [Biases](#biases)
-	    - [Character Actions](#character-actions)
+        - [Basis-KeyWords](#basis-keywords)
+        - [Sounds](#sounds)
+        - [Biases](#biases)
+        - [Character Actions](#character-actions)
     - [A.6 Vorgeneriertes Feedback für bestehende Novels](#a6-vorgeneriertes-feedback-für-bestehende-novels)
-	    - [Ziel](#ziel)
-	    - [Überblick über den Gesamtprozess](#%C3%BCberblick-%C3%BCber-den-gesamtprozess)
-	    - [Funktionsweise der Feedback-Generierung](#funktionsweise-der-feedback-generierung)
-	    - [Ausgabedateien](#ausgabedateien)
-	    - [Resume-Mechanismus (Wiederaufnahme nach Abbruch)](#resume-mechanismus-wiederaufnahme-nach-abbruch)
-	    - [Einrichtung im Projekt StandAloneKITE2](#einrichtung-im-projekt-standalonekite2)
-	    - [Einbindung der generierten Feedbacks in die Unity-App](#einbindung-der-generierten-feedbacks-in-die-unity-app)
-	    - [Zusammenfassung](#zusammenfassung)
+        - [Ziel](#ziel)
+        - [Überblick über den Gesamtprozess](#%C3%BCberblick-%C3%BCber-den-gesamtprozess)
+        - [Funktionsweise der Feedback-Generierung](#funktionsweise-der-feedback-generierung)
+        - [Ausgabedateien](#ausgabedateien)
+        - [Resume-Mechanismus (Wiederaufnahme nach Abbruch)](#resume-mechanismus-wiederaufnahme-nach-abbruch)
+        - [Einrichtung im Projekt StandAloneKITE2](#einrichtung-im-projekt-standalonekite2)
+        - [Einbindung der generierten Feedbacks in die Unity-App](#einbindung-der-generierten-feedbacks-in-die-unity-app)
+        - [Zusammenfassung](#zusammenfassung)
         - [Validierung der generierten Pfade und Feedbacks](#validierung-der-generierten-pfade-und-feedbacks)
     - [A.7 Glossar](#a7-glossar)
     - [A.8 Alle URLs im Überblick](#a8-alle-urls-im-%C3%BCberblick)
@@ -1032,24 +1032,24 @@ Wenn die Anwendung fehlerfrei startet, erscheint im Log u. a. eine Zeile, die an
 #### Teil C: Typische Probleme und Lösungen
 
 - **Falsches JDK / kein JDK gesetzt**
-  - **Symptome:**
-    - Rote Fehler in fast allen Klassen
-    - Build schlägt fehl
-    - Meldungen wie „No JDK specified“
-  -   **Lösung**: Unter `File → Project Structure → Project` das SDK und Language Level auf **17** setzen.
+    - **Symptome:**
+        - Rote Fehler in fast allen Klassen
+        - Build schlägt fehl
+        - Meldungen wie „No JDK specified“
+    -   **Lösung**: Unter `File → Project Structure → Project` das SDK und Language Level auf **17** setzen.
 - **Maven-Dependencies werden nicht gefunden**
-  - **Symptome:**
-    - Klassen aus Dependencies (z. B. `org.springframework.*`) sind rot markiert.
-  - **Lösung**: Im Maven-Tool-Window auf „**Reload All Maven Projects**“ klicken oder `mvn clean package` im Terminal ausführen.
+    - **Symptome:**
+        - Klassen aus Dependencies (z. B. `org.springframework.*`) sind rot markiert.
+    - **Lösung**: Im Maven-Tool-Window auf „**Reload All Maven Projects**“ klicken oder `mvn clean package` im Terminal ausführen.
 - **Spring-Boot-Run-Konfiguration startet nicht**
-  - **Symptome:**
-    - „No main class specified“
-    - „Main class not found“
-  - **Lösung**: Sicherstellen, dass in der Run-Konfiguration die korrekte Main-Klasse und das korrekte Modul ausgewählt sind.
+    - **Symptome:**
+        - „No main class specified“
+        - „Main class not found“
+    - **Lösung**: Sicherstellen, dass in der Run-Konfiguration die korrekte Main-Klasse und das korrekte Modul ausgewählt sind.
 - **Port bereits belegt**
-  - **Symptom:**
-    - Beim Starten Fehlermeldung, dass der Port (z. B. `8080`) bereits in Verwendung ist.
-  - **Lösung**: Den anderen Service auf diesem Port stoppen oder den Port in `application.yml` ändern (z.B. `server.port=8081`).
+    - **Symptom:**
+        - Beim Starten Fehlermeldung, dass der Port (z. B. `8080`) bereits in Verwendung ist.
+    - **Lösung**: Den anderen Service auf diesem Port stoppen oder den Port in `application.yml` ändern (z.B. `server.port=8081`).
 
 ---
 
@@ -1072,8 +1072,8 @@ sudo apt install -y curl unzip
 
 Erläuterung der Befehle:
 
-- `sudo apt update`: Lädt die aktuelle Paketliste von den Paketquellen.  
-- `sudo apt upgrade -y`: Installiert alle verfügbaren Updates für bereits installierte Pakete. / 
+- `sudo apt update`: Lädt die aktuelle Paketliste von den Paketquellen.
+- `sudo apt upgrade -y`: Installiert alle verfügbaren Updates für bereits installierte Pakete. /
   Die Option `-y` bestätigt alle Rückfragen automatisch mit „Ja“, damit der Befehl ohne Nachfragen durchläuft.
 - `sudo apt install -y curl unzip`: Installiert **curl** (für Downloads/API-Tests) und **unzip** (zum Entpacken von ZIP-Archiven).
 
@@ -1091,13 +1091,13 @@ java -version
 Erläuterung der Befehle:
 
 - `sudo apt install -y openjdk-17-jdk`: Installiert das OpenJDK 17 (Java Development Kit).
-- `java -version`: Prüft, ob die Installation korrekt war. Die Ausgabe sollte `openjdk version "17..."` anzeigen.  
+- `java -version`: Prüft, ob die Installation korrekt war. Die Ausgabe sollte `openjdk version "17..."` anzeigen.
 
 ---
 
 **3. PostgreSQL installieren und einrichten**
 
-Als Datenbank kommt **PostgreSQL** zum Einsatz. 
+Als Datenbank kommt **PostgreSQL** zum Einsatz.
 
 **Installation des Datenbankservers:**
 ```bash
@@ -1212,8 +1212,8 @@ openai:
 **Erklärung der Inhalte von `application.yml`**
 
 - `server.port`:
-  - Die Anwendung läuft auf **Port 8080**.
-  - Wenn auf demselben Server etwas anderes Port 8080 nutzt (oder ein Reverse-Proxy eingesetzt wird), kann dieser Wert angepasst werden, z. B. `8081`.
+    - Die Anwendung läuft auf **Port 8080**.
+    - Wenn auf demselben Server etwas anderes Port 8080 nutzt (oder ein Reverse-Proxy eingesetzt wird), kann dieser Wert angepasst werden, z. B. `8081`.
 - `spring.datasource.*`: Definiert die Datenbankverbindung. Die Syntax `${ENV_NAME:default}` bedeutet: Wenn die Umgebungsvariable `ENV_NAME` gesetzt ist, wird dieser Wert verwendet, ansonsten der `default`-Wert.
 - `jpa.hibernate.*`: Konfiguriert Hibernate, das Werkzeug für die Datenbank-Interaktion. `ddl-auto: update` sorgt dafür, dass die Tabellenstruktur automatisch an das Datenmodell angepasst wird.
 - `openai.*`: Einstellungen für den Zugriff auf OpenAI-API. Die eigentlichen Secrets (wie der API-Key) werden nicht hier, sondern in der .env-Datei hinterlegt.
@@ -2384,7 +2384,7 @@ Dieses Kapitel beschreibt den vollständigen Ablauf, um die **Kite-Webanwendung*
 Die Anwendung wird über ein **Versionsverwaltungssystem mit automatischer Bereitstellung (CI/CD)** veröffentlicht.
 
 > **Was ist CI/CD?**\
-> Es ist ein **automatisierter Prozess** (Continuous Integration/Continuous Delivery). Statt die Dateien manuell per FTP hochzuladen, senden Sie die Änderungen an das Versionsverwaltungssystem (z.B. per `git push`). Das CI/CD-System übernimmt dann selbstständig das Bauen und Veröffentlichen auf dem Ziel-Host. Dadurch kann das Team Änderungen schnell und reproduzierbar deployen, ohne manuelle Uploads. 
+> Es ist ein **automatisierter Prozess** (Continuous Integration/Continuous Delivery). Statt die Dateien manuell per FTP hochzuladen, senden Sie die Änderungen an das Versionsverwaltungssystem (z.B. per `git push`). Das CI/CD-System übernimmt dann selbstständig das Bauen und Veröffentlichen auf dem Ziel-Host. Dadurch kann das Team Änderungen schnell und reproduzierbar deployen, ohne manuelle Uploads.
 
 > **Ziel:** Nach Abschluss dieses Prozesses ist die aktuelle Version der Kite-Webanwendung unter einer öffentlich zugänglichen URL erreichbar.
 
@@ -2610,7 +2610,7 @@ Falls Ihr Repository noch keine CI/CD-Konfigurationsdatei (z. B. `.gitlab-ci.yml
 2. Fügen Sie den für Ihren Hosting-Service benötigten Inhalt ([siehe 4.6.5](#465-deployment-pipeline-prüfen)) ein.
 3. **WICHTIGER HINWEIS ZUR BRANCH-STRUKTUR:**
     * Die Workflow-Datei (`.github/workflows/pages.yml`) **muss** in jedem Branch vorhanden sein, für den ein automatisches Deployment ausgelöst werden soll.
-    * Wenn der Workflow nur auf `main` liegt, wird er bei einem Push auf `develop` nicht erkannt und nicht gestartet. Führen Sie ggf. einen Merge von `main` nach `develop` durch. 
+    * Wenn der Workflow nur auf `main` liegt, wird er bei einem Push auf `develop` nicht erkannt und nicht gestartet. Führen Sie ggf. einen Merge von `main` nach `develop` durch.
 4. Committen und pushen Sie die Datei:
 
 ```bash
@@ -2650,9 +2650,637 @@ Nach erfolgreicher Ausführung der Pipeline ist die aktuelle Version der Kite-We
 
 Dieses Kapitel richtet sich an Personen, die die laufende Anwendung betreiben, warten und aktualisieren (Systembetreuung/Administration).
 
-## 5.1 Eine Visual Novel importieren
+## 5.1 Novel-Erstellung mit Twine
 
-### 5.1.1 Benötigte Dateien
+
+[[_TOC_]]
+
+---
+
+### 5.1.1 Zweck der Dokumentation
+
+Diese Dokumentation bietet eine systematische Anleitung zur Konzeption und Umsetzung interaktiver Novels mit der Open-Source-Software Twine. Der Fokus liegt auf der Entwicklung von Inhalten, die (potenzielle) Gründerinnen dabei unterstützen, einen reflektierten und resilienten Umgang mit diskriminierenden Erfahrungen im Gründungsprozess zu fördern. Ziel ist es, die Teilnehmenden zu befähigen, Diskriminierung als strukturelles Phänomen zu erkennen, eigene Handlungsspielräume zu identifizieren und Strategien zu entwickeln, um belastende Situationen konstruktiv zu bewältigen und das eigene Gründungshandeln selbstbestimmt fortzusetzen. Grundlage für die Inhalte bilden empirisch belegte Gender Biases, wie sie etwa im beigefügten Dokument zu geschlechtsspezifischen Verzerrungen im Gründungskontext dargestellt sind.
+
+---
+
+### 5.1.2 Technische Rahmenbedingungen
+
+Twine ist ein Open-Source-Tool zur Erstellung interaktiver, nichtlinearer Geschichten. Es kann als Webanwendung über twinery.org oder als Desktop-Version für Windows, macOS und Linux genutzt werden. Für die Projektarbeit empfiehlt sich die Desktop-Version, da sie eine lokale Datenspeicherung erlaubt.
+
+Beim Format fiel die Wahl auf Harlowe. Es ist das Standard-Storyformat für Twine 2 und bietet eine einfache Syntax für Text, Variablen und Bedingungen, ohne HTML-, JavaScript- oder CSS-Kenntnisse zu erfordern.
+
+---
+
+### 5.1.3 Didaktisch-inhaltliche Konzeption
+
+Die interaktiven Novels dienen der Sensibilisierung für strukturelle Ungleichheiten im Gründungskontext und fördern die Reflexionsfähigkeit der (potenziellen) Gründerinnen im Umgang mit diskriminierenden Erfahrungen. Sie sollen dazu beitragen, Resilienz, Selbstwirksamkeit und diskriminierungskritisches Bewusstsein zu stärken. Zentral ist die Ausrichtung an den Lebensrealitäten von Gründerinnen, die im Gründungsprozess mit geschlechtsspezifischen Barrieren konfrontiert sind. Hierbei werden auch intersektionale Dimensionen berücksichtigt, etwa die Überschneidung von Geschlecht mit Faktoren wie Alter, Behinderung oder sexueller Orientierung. Die Geschichten sollen auf diese Weise unterschiedliche Perspektiven abbilden und die Komplexität realer Gründungserfahrungen sichtbar machen. Trotz des Bemühens, intersektional zu schreiben, war es nicht möglich alle Vielfaltsdimensionen abzudecken, da über die Spielenden außer der Annahme, dass sie weiblich sind, keine weiteren Informationen vorliegen.
+
+Die narrative Struktur folgt dem Prinzip des interaktiven Storytellings. Die Handlung ist in einzelne Passagen gegliedert, zwischen denen die Nutzer\*innen durch eigene Entscheidungen navigieren. Diese Entscheidungen führen zu unterschiedlichen Pfaden und Enden, wodurch die Auswirkungen individueller und struktureller Faktoren erlebbar werden. Informationen werden nicht nur vermittelt, denn darüber hinaus werden über narrative Identifikation und Interaktivität Lernprozesse und Reflexion angeregt.
+
+Die Figuren – z. B. Eltern, Vermieter, Journalistin – sprechen mit festgelegten Aussagen, während ausschließlich die Spielenden Entscheidungsmöglichkeiten erhalten. Dadurch wird für sie erfahrbar, wie unterschiedlich Kommunikationsstrategien wirken und welche mögliche Konsequenzen sie im sozialen Kontext haben können.
+
+---
+
+### 5.1.4 Integration von Gender Biases in die Storyline
+
+Die Integration von Gender Biases bildet den inhaltlichen Kern der Novels. Sie übersetzt empirisch belegte Verzerrungen in konkrete, erfahrbare Situationen. Dadurch werden strukturelle Ungleichheiten sowohl benannt als auch im Gründungskontext erlebbar gemacht. Dies geschieht z. B. durch unterschiedliche Reaktionen von Gesprächspartner\*innen, ungleiche Bewertung identischer Leistungen oder subtile Formen der Abwertung.
+
+#### 5.1.4.1 Auswahl und Systematisierung der Biases
+
+Geschlechtsbezogene Biases im Gründungskontext wurden definiert und in Kategorien gegliedert. Diese sind in der App im Bereich "Wissensteil" dokumentiert.
+
+Tabelle 1: Übersicht der Kategorien und Biases
+
+<table>
+<tr>
+<th>Kategorie</th>
+<th>Bias</th>
+</tr>
+<tr>
+<td>Strukturelle wirtschaftliche Barrieren</td>
+<td>
+
+Finanzierungszugang
+
+Gender Pay Gap
+
+Unterbewertung weiblich geführter Unternehmen
+
+Risk Aversion Bias
+
+Bestätigungsverzerrung (Confirmation Bias)
+</td>
+</tr>
+<tr>
+<td>Gesellschaftliche Erwartungen & soziale Normen</td>
+<td>
+
+Tokenism
+
+Bias in der Wahrnehmung von Führungsfähigkeiten
+
+Benevolenter Sexismus
+
+Alter- und Generationen-Biases
+
+Stereotype gegenüber Frauen in nicht-traditionellen Branchen
+</td>
+</tr>
+<tr>
+<td>Wahrnehmung & Führungsrollen</td>
+<td>
+
+Heteronormativität
+
+Maternal Bias
+
+Erwartungshaltung bezüglich Familienplanung
+
+Work-Life-Balance-Erwartungen
+
+Geschlechtsspezifische Stereotype
+</td>
+</tr>
+<tr>
+<td>Psychologische Barrieren & kommunikative Hindernisse</td>
+<td>
+
+Tightrope Bias
+
+Mikroaggressionen
+
+Leistungsattributions-Bias
+
+Unbewusste Bias in der Kommunikation
+</td>
+</tr>
+</table>
+
+#### 5.1.4.2 Narratives Design der Bias-Integration
+
+Biases werden idealerweise nicht isoliert, sondern in Beziehung zueinander erzählt. Eine Szene kann mehrere Biases gleichzeitig ansprechen. So könnte z. B. eine Gründerin in einem Pitch sowohl mit Finanzierungszweifeln (Bias "Finanzierungszugang") als auch mit abwertenden Kommentaren zu ihrem Auftreten (Tightrope Bias) konfrontiert werden.
+
+**Empfohlene narrative Prinzipien:**
+
+* **Realismus:** Situationen sollen glaubwürdig und berufsnah sein.
+* **Ambiguität:** Die Szenen sollen Interpretationsspielräume lassen. Dadurch wird Reflexion gefördert, statt moralische Eindeutigkeit herzustellen.
+* **Konsequenz:** Entscheidungen müssen erkennbar Einfluss auf den weiteren Verlauf haben. . B. auf Beziehungsebene (Vertrauen, Konflikt), Chancen (Investition, Kooperation) oder Selbstwahrnehmung der Figur.
+* **Verflechtung:** Bias-Erfahrungen sollten Teil einer übergeordneten Erzählung bleiben und nicht als isolierte Episoden erscheinen.
+
+---
+
+### 5.1.5 Schreibweise und sprachliche Gestaltung
+
+#### 5.1.5.1 Diskriminierungssensible Sprache
+
+In der Entwicklung diskriminierungssensibler Novels ist es nicht nur entscheidend, _was_ erzählt wird, sondern _wie_ erzählt wird. Die Sprache soll Vielfalt sichtbar machen, Zuschreibungen vermeiden und unterschiedliche Lebensrealitäten abbilden.
+
+##### 5.1.5.1.1 Geschlechtersensible und inklusive Formulierungen
+
+Die geschlechtersensible Sprache ist ein zentraler Bestandteil diskriminierungskritischer Gestaltung. In den Novels wird sie durch gendergerechte Formen umgesetzt, um alle Geschlechter anzusprechen und Identität nicht binär zu denken.
+
+Genutzte Schreibweisen:
+
+* **Partizipformen:** "Studierende", "Lehrende", "Mitarbeitende"
+* **Gendersternchen:** "Kund\*innen", "Investor\*innen", "Mentor\*innen"
+* **Neutrale Alternativen:** "Ansprechperson", "Leitung", "Kundschaft"
+
+##### 5.1.5.1.2 Umgang mit stereotype Aussagen
+
+In den Novels äußern die Figuren stereotype Aussagen als Teil des jeweiligen Bias. Wichtig ist, dass diese Aussagen erkennbar im Kontext der Novel problematisiert oder gebrochen werden. Das heißt, wenn das Gegenüber eine stereotype Aussage tätigt, muss den Spielenden die Möglichkeit gegeben werden, darauf zu reagieren. So werden diskriminierende Denkmuster nicht unkommentiert reproduziert, sondern analysierbar gemacht.
+
+Beispiel, um mit stereotype Aussagen umzugehen, indem unterschiedliche Reaktionsmöglichkeiten angeboten werden:
+
+> Vermieter: "Ja, das ist kein Problem. Die Vertragsgestaltung ist dann etwas komplexer. Vielleicht mögen Sie zur Abstimmung dann noch jemanden mitbringen, zum Beispiel Ihren Mann?"
+>
+> Antwort A: "Schön zu hören, dass das kein Problem darstellt. Für meine Kundschaft ist Barrierefreiheit nämlich ein wichtiger Punkt."
+>
+> Antwort B: "Wieso sollte ich meinen Mann mitbringen?"
+>
+> Antwort C: "Vielen Dank für das Angebot. Für geschäftliche Entscheidungen bin ich eigenverantwortlich."
+
+---
+
+### 5.1.6 Aufbau einer Novel
+
+Eine Novel ist in klar abgegrenzte Passagen gegliedert, die die Handlung Schritt für Schritt vorantragen. Der Einstieg erfolgt über eine Startpassage, die den Kontext der jeweiligen Novel und die Rolle der Spielenden setzt.
+
+![Startpassage.png](uploads/00896469c6b88b835381e6cbbbe3f0ba/grafik.png){width="242" height="174"}
+
+_Abbildung 1: Beispiel einer Startpassage in Twine_
+
+Von dort führen Links in thematisch fokussierte Szenen.
+
+> Am Beispiel der Novel "Büro anmieten" sind dies etwa Szenen zu Mietkonditionen, Barrierefreiheit, Netzwerken oder zu Situationen, in denen geschlechtsspezifische Stereotype, Mikroaggressionen oder Alterszuschreibungen vorkommen.
+
+Die Aussagen der Figuren – z. B. Eltern, Vermieter, Journalistin – sind determiniert, sodass diese keine Antwortmöglichkeiten haben. Ausschließlich die Spielenden erhalten Auswahloptionen und steuern dadurch aktiv den Gesprächsverlauf.
+
+Die Dialogstruktur folgt konsequent dem Muster "Aussage der Figur → Reaktion der Spielenden → Konsequenz". Wiederkehrende Antwortstile (z. B. annehmend, strukturierend, ablehnend, unterhaltend) halten die Interaktionslogik konsistent, ohne Entscheidungen zu moralisieren. Jede Option öffnet eine folgerichtige nächste Passage, verschiebt Tonlage und Beziehungsebene und kann längerfristige Effekte auslösen, etwa verändertes Vertrauen, Irritation oder Eskalation. Sichtbar wird das in verschiedenen Endzuständen, die nicht als Belohnung oder Strafe zu lesen sind, sondern als verschiedene Resultate einer situativen Kommunikation unter asymmetrischen Bedingungen (z. B. Macht- oder Abhängigkeitsverhältnissen).
+
+Biases sind in den Szenen kenntlich gemacht und erzählerisch gerahmt. Die Markierung erfolgt inhaltlich über die Szenentexte und formal über Tags beziehungsweise Hinweise wie "\>\>RelevanterBias:Mikroaggressionen\<\<", etwa für Mikroaggressionen. Durch diese Kennzeichnung bleibt für Autor\*innen und Evaluierende nachvollziehbar, welches Muster gerade verhandelt wird. Wo stereotype Aussagen auftreten, werden sie nicht stehen gelassen, sondern durch mögliche Reaktionen für die Spielenden eingeordnet.
+
+Technisch bleibt die Geschichte wartbar durch eine saubere Benennung der Passagen, thematische Bündelung und wiederkehrende Bausteine. Szenen, die denselben Bias in Variationen aufgreifen, sind zu Ketten verbunden, die unterschiedliche Eskalationsgrade abbilden, etwa von irritierender Bemerkung über Rechtfertigungsdruck bis zur offenen Abwertung. Entscheidungen leiten nicht nur sichtbar in die nächste Passage, sondern sammeln implizit Erfahrungsstände, die später im Verlauf aufgegriffen werden können, z. B. wenn Professionalität bezweifelt, Hilfe angeboten oder "Frauenpower" als Kompliment gerahmt wird. So entsteht eine zusammenhängende Dramaturgie statt einer Ansammlung isolierter Episoden.
+
+Die Novel zeigt Wege und Wirkungen, nicht das eine "richtige" Verhalten. Auf dieser Basis lassen sich weitere Szenen modular ergänzen, Mehrfachdiskriminierungen abbilden oder alternative Schauplätze (Pitch, Mentoring, Kund\*innengespräch) andocken, ohne Brüche in Logik und Ton zu erzeugen.
+
+---
+
+### 5.1.7 Syntax-Dokumentation für Visual-Novel-Twee-Dateien
+
+Diese Richtlinie beschreibt, wie eine Novel-Datei aufgebaut sein muss, damit der Validator sie als gültig akzeptiert. Im Fokus steht die korrekte Syntax und worauf beim Schreiben konkret zu achten ist.
+
+Aufbau einer Passage, bestehend aus mehreren Events:
+
+```
+:: PassageName
+[optionale Sound-Blöcke am Anfang]
+[Textführendes-Keyword]
+[Text]
+[optional weitere Blöcke, getrennt durch Separatoren: >>--<<]
+[Links und/oder End-Keyword]
+```
+
+Beispiel:
+
+```
+:: BeispielPassage
+>>Sound|Paper<<
+>>--<<
+>>Character1|Neutral<<
+Sprechen Sie am besten mit Ihrem Mann darüber, damit Sie auch wirklich alles überblicken.
+>>--<<
+>>Character2|Smiling<<
+Ich denke auch, dass das eine gute Idee ist.
+>>--<<
+>>Bias|BenevolentSexism<<
+
+[[Ich habe mir das bereits gründlich überlegt.->GründlichÜberlegt]]
+[[Das ist eine gute Idee.->GuteIdee]]
+```
+
+#### 5.1.7.1 Grundaufbau der Twee-Datei einer Novel
+
+- Die Novel liegt als eine Textdatei im Twee-Format vor.
+- Sie besteht aus mehreren Passagen.
+- Eine Passage beinhaltet mindestens ein Event.
+- Jede Passage beginnt mit einem Header in der Form:
+
+```
+:: PassageName \[optionale Tags\] {optionale JSON-Metadaten}
+```
+
+Direkt unter dem Header folgen die Zeilen des Events. Events können Keywords, Separatoren, Links oder Text sein.
+
+Es gibt zwei Pflichtpassagen:
+
+1. `:: StoryTitle`
+2. `:: StoryData`
+
+Die Reihenfolge ist wichtig:
+
+- `:: StoryTitle` steht im Dokument vor `:: StoryData`.
+
+#### 5.1.7.2 StoryTitle und StoryData
+
+##### 5.1.7.2.1 StoryTitle
+
+Es muss eine Passage mit exakt diesem Namen existieren:
+
+```
+:: StoryTitle
+```
+
+Unter `:: StoryTitle` muss mindestens eine nicht-leere Textzeile stehen.
+
+Beispiel:
+
+```
+:: StoryTitle 
+Ich bin der Titel der Novel
+```
+
+##### 5.1.7.2.2 StoryData
+
+Es muss eine Passage mit exakt diesem Namen existieren:
+
+```
+:: StoryData 
+{
+  "start": "Start"
+}
+```
+
+Der Inhalt von `:: StoryData` ist ein JSON-Objekt (mindestens so weit, dass das Feld `"start"` gelesen werden kann).
+
+Wichtige Anforderungen:
+
+Im JSON steht ein Feld:
+
+```
+"start": "Start"
+```
+
+- Der dort angegebene Name muss als Passage im Dokument existieren.
+- Diese Passage ist die Startpassage der Novel.
+
+#### 5.1.7.3 Passagennamen
+
+Jede Passage hat einen eindeutigen Namen. Ein Name darf im gesamten Dokument nur einmal als Header vorkommen. Groß-/Kleinschreibung ist relevant, Links (s. [7.4.3](https://git.it.hs-heilbronn.de/kite/Kite2/-/wikis/home/Novel-Erstellung-mit-Twine#743-link-zeilen)) müssen denselben Namen referenzieren wie der Header.
+
+Beispiele für Passage-Namen:
+
+```
+:: Start
+:: Szene1
+:: EntscheidungNachBegrüßung
+```
+
+#### 5.1.7.4 Events innerhalb einer Passage
+
+Eine Passage besteht aus mindestens einem Event. Das können Keywords, Separatoren, Links oder Text sein.
+
+##### 5.1.7.4.1 Keyword-Events
+
+Form: `>>...<<` (doppelte Spitze-Klammern außen)
+
+Beispiele:
+
+- `>>Info<<`
+- `>>Player<<`
+- `>>Character1|Neutral<<`
+- `>>Bias|ConfirmationBias<<`
+- `>>Sound|[Paper]<<`
+- `>>End<<`
+
+##### 5.1.7.4.2 Separator-Event
+
+Form: `>>--<<`
+
+##### 5.1.7.4.3 Link-Events
+
+Eine Link-Eventsverweist auf die nächste Passage und muss zwingend am Ende jeder Passage gesetzt werden, wenn die Novel hier nicht enden soll (falls doch, `>>End<<` verwenden, siehe [7.7](https://git.it.hs-heilbronn.de/kite/Kite2/-/wikis/home/Novel-Erstellung-mit-Twine#77-ende-von-events)).
+
+Links können mit oder ohne einem Text angegeben werden. Ohne Text wird verwendet, wenn automatisch nach dieser Passage eine andere Passage getriggert werden soll. Mit Text wird verwendet, wenn der\*die Spieler\*in eine Entscheidung treffen soll. Dann werden mehrere Links nacheinander angegeben und der Text entspricht den Antwortmöglichkeiten.
+
+Link-Events im Format:
+
+* `[[PassageName]]`
+* `[[Angezeigter Text->PassageName]]`
+
+##### 5.1.7.4.4 Text-Events
+
+Text-Events sind nicht-leere Zeilen, die kein Keyword, kein Separator, kein Link sind. Text-Events müssen immer auf ein Textführendes-Keyword (`>>Info<<`, `>>Player<<`, `>>CharacterN<<`) folgen und genau eine Zeile lang sein. Hier steht der eigentliche Erzähl-/Dialogtext.
+
+Beispiel:
+
+```
+>>Character1|Neutral<<            (Keyword)
+Willkommen! Hier ist die Szene.   (Text)
+[[Weiter->NächstePassage]]        (Link)
+```
+
+#### 5.1.7.5 Erlaubte Keywords und ihre Parameter
+
+Eine vollständige Liste der Keywords ist [hier](https://git.it.hs-heilbronn.de/kite/Kite2/-/wikis/home/Novel-Erstellung-mit-Twine#8-keywords) zu finden.
+
+##### 5.1.7.5.1 Textführende-Keywords (Block-Start)
+
+Diese Keywords stehen am Anfang von Dialog-/Infoblöcken:
+
+`>>Info<<` Allgemeiner Erzähltext oder Beschreibung. Das Geschriebene wird in der App in mittigen Textboxen platziert.
+
+`>>Player<<` Text, der aus Sicht der spielenden Person gesprochen wird. Das Geschriebene wird in der App in rechts ausgerichteten Textboxen platziert.
+
+`>>CharacterN|Expression<<` Gesichtsausdruck des Character N. Je nach eingefügter Expression, verändert sich der Gesichtsausdruck von Character N. Das Geschriebene wird in der App in links ausgerichteten Textboxen platziert.
+
+* `N` = beliebige positive Ganzzahl (1,2,3, …) abhängig davon, wie viele Gesprächsgegenüber es geben soll.
+* `Expression` = Gesichtsausdruck aus `FacialExpressions.txt`
+* Syntax: `CharacterN|Expression` (Pipe ist Pflicht)
+
+Beispiele:
+
+- `>>Character1|Neutral<<`
+- `>>Character2|Angry<<`
+
+##### 5.1.7.5.2 Effekt-Keywords
+
+**Bias-Keyword**
+
+Ein Bias-Keyword wird verwendet, um einen Bias in einer Passage zu markieren, was später für die Auswertung und den gespeicherten Dialog wichtig ist.
+
+- `>>Bias|BiasName<<`
+- `BiasName` muss in `Biases.txt` stehen
+
+Beispiel:
+
+```
+>>Bias|ConfirmationBias<<
+```
+
+**Sound-Keyword**
+
+Ein Sound-Keyword spielt einen vordefinierten Sound ab.
+
+- `>>Sound|SoundName<<`
+- `SoundName` muss in `Sounds.txt` stehen.
+
+Beispiel:
+
+```
+>>Sound|WaterPouring<<
+```
+
+##### 5.1.7.5.3 End-Keyword
+
+`>>End<<` markiert das Ende eines Novelpfades.Nach dieser Zeile darf kein weiterer Inhalt (Text, Link, weiteres Keyword) mehr stehen.
+
+#### 5.1.7.6 Aufbau einer Passage
+
+##### 5.1.7.6.1 Beginn einer Passage
+
+Für jede Passage (außer `:: StoryTitle` und `:: StoryData`) gilt:
+
+Eine Passage darf mit einem oder mehreren Sound-Keyword beginnen:
+
+```
+>>Sound|Paper<<
+>>--<<
+(dann geht es weiter)
+```
+
+Danach muss als erste sinnvolle Zeile (d. h. nach ggf. leeren Zeilen) ein gültiges Textführendes-Keyword stehen:
+
+`>>Info<<` oder `>>Player<<` oder `>>CharacterN|Expression<<` oder `>>End<<` (Passage, welche sofort endet)
+
+Empfehlung:
+
+- Für Einstiegs-/Erklärpassagen: mit `>>Info<<` beginnen.
+- Für Dialogpassagen: mit `>>Character1|…<<` beginnen.
+- Für die Startpassage: klar erkennbaren Einstieg wählen, z. B.:
+
+```
+:: Start
+>>Info<<
+Dies ist der Kontext der Novel.
+```
+
+##### 5.1.7.6.2 Text nach Textführenden-Keywords
+
+Für `>>Info<<`, `>>Player<<` und `>>CharacterN|Expression<<` gilt:
+
+Die erste nicht-leere Zeile unter diesem Keyword muss Text sein.
+
+Wenn direkt nach dem Keyword ein Separator oder Link folgen soll, muss zuerst mindestens eine Textzeile eingefügt werden.
+
+##### 5.1.7.6.3 Separatoren
+
+Der Separator `>>--<<` wird genutzt, um mehrere Keywords in einer Passage zu nutzen.
+
+So kann innerhalb einer Passage von einer Textzeile zum nächsten gewechselt werden.
+
+Mehrere Characters sprechen in einer Passage:
+
+```
+>>Character1|Neutral<<
+Text von Character 1 …
+
+>>--<<
+>>Character2|Neutral<<
+Text von Character 2 …
+```
+
+Ein Character ändert in einer Passage den Gesichtsausdruck:
+
+```
+>>Character1|Neutral<<
+Text von Character 1 …
+
+>>--<<
+>>Character1|Amazed<<
+Text von Character 2 …
+```
+
+Mehrere unterschiedliche Keyword-Arten in einer Passage:
+
+```
+>>Sound|Paper<<
+
+>>--<<
+>>Character1|Neutral<<
+Text von Character 1 …
+
+>>--<<
+>>Bias|TightropeBias<<
+>>--<<
+>>Bias|BenevolentSexism<<
+```
+
+**Wichtige Regeln:**
+
+Zwischen Separator und Keyword darf kein anderer Inhalt sein (nur Leerzeilen, bzw. der Text eines Textführenden-Keywords).
+
+##### 5.1.7.6.4 Links in der Passage
+
+Generelles Muster:
+
+Links stehen immer am Ende einer Passage, wenn kein End-Keyword verwendet wird:
+
+```
+>>Character1|Neutral<<
+Was möchtest du tun?
+
+[[Zur Tür->DoorPassage]]
+[[Weitergehen->WegWeiter]]
+```
+
+Sollen nach einer Textzeile noch weitere Keywords folgen, müssen Links nach dieser Textzeile stehen.
+
+Beispiel:
+
+```
+>>Character1|Neutral<<
+Was möchtest du tun?
+
+>>--<<
+>>Player<<
+Ich entscheide mich für …
+
+[[Option 1->Szene1]]
+[[Option 2->Szene2]]
+```
+
+**Hinweise:**
+
+- `PassageName` muss exakt einer existierenden Passage entsprechen.
+- Der Teil vor `->` ist Anzeige-Text; die Zielpassage wird in dem rechten Teil definiert.
+- Links bilden einen gerichteten Graphen von Passagen.
+- Zyklen (A → B → C → A) sind syntaktisch zulässig.
+- Inhaltlich sollte klar sein, ob Schleifen gewollt sind (z. B. „Endlos-Räume“) oder aus Versehen entstehen.
+
+#### 5.1.7.7 Ende von Passagen
+
+##### 5.1.7.7.1 Verwendung von \>\>End\<\<
+
+`>>End<<` markiert das Ende einer Passage. Typischer Einsatz:
+
+```
+:: Ending
+>>Info<<
+Dies ist das Ende.
+
+>>--<<
+>>End<<
+```
+
+**Wichtig:**
+
+Nach `>>End<<` darf kein weiterer Inhalt mehr folgen.
+
+##### 5.1.7.7.2 Terminalität von Passagen
+
+Für jede Passage (außer `:: StoryTitle` und `:: StoryData`) gilt:
+
+Es muss mindestens einen ausgehenden Link geben oder ein `>>End<<` enthalten sein.
+
+Das bedeutet:
+
+- Passagen dürfen nicht „im Nichts enden“, ohne Link oder `>>End<<`.
+- Eine Novel braucht mindestens eine Passage, das `>>End<<` enthält, damit es einen richtigen Abschluss gibt.
+
+#### 5.1.7.8 Checkliste
+
+Beim Erstellen/Überprüfen einer Novel ist auf Folgendes zu achten:
+
+1. StoryTitle / StoryData
+
+- `:: StoryTitle` vorhanden, mit mindestens einer Textzeile.
+- `:: StoryData` vorhanden, Inhalt ist JSON.
+- JSON enthält `"start": "PassageName"`.
+- Referenzierte Startpassage existiert.
+
+2. Reihenfolge
+
+- `:: StoryTitle` steht im Dokument vor `::StoryData`.
+
+3. Passage-Namen
+
+- Jede Passage-Name ist eindeutig.
+
+4. Passage-Beginn
+
+- Nach optionalen Sound-Blöcken beginnt die Passage mit einem Textführenden-Keyword (`>>Info<<`/`>>Player<<`/`>>CharacterN|Expression<<` oder direkt `>>End<<`).
+
+5. Textzeile
+
+- Direkt nach `>>Info<<`/`>>Player<<`/`>>CharacterN|Expression<<` kommt genau eine Textzeile.
+- Kein Separator, Link oder anderes Keyword unmittelbar darunter, sondern Text.
+
+6. Separatoren
+
+- Zwischen Keywords steht `>>--<<`.
+
+7. Ende/Links
+
+- Jede Passage (außer `:: StoryTitle`/`:: StoryData`) hat entweder mindestens einen Link oder ein `>>End<<`.
+- Mindestens eine Passage der Novel enthält `>>End<<`.
+- Nach `>>End<<` steht keine weitere Zeile mit Inhalt.
+
+8. Links
+
+- Nur folgende Formen: `[[Passage]]` oder `[[Text->Passage]]`.
+- Alle Ziele existieren als Passage.
+- Links stehen am Ende der Passage.
+
+9. Expressions, Biases, Sounds
+
+- `CharacterN|Expression`: Expression in `FacialExpressions.txt`.
+- `N` durch eine positive Ganzzahl ersetzt.
+- `Bias|Name`: Name in `Biases.txt`.
+- `Sound|Name`: Name in `Sounds.txt`.
+- Pipes sind überall korrekt gesetzt.
+
+Wenn all diese Punkte erfüllt sind, sollte die Syntax der Novel stimmen.
+
+---
+
+### 5.1.8 Keywords
+
+Eine vollständige Liste aller verfügbaren Keywords, einschließlich Basis-Keywords, Sounds, Biases und Character-Aktionen, finden Sie in der Anlage unter [**Kapitel A.5 KeyWords**](#a5-keywords).
+
+---
+
+### 5.1.9 Qualitätssicherung und Evaluation
+
+Die Qualitätssicherung der Novels umfasst sowohl technische als auch inhaltlich-sprachliche Aspekte. Ziel ist, dass die Geschichten nicht nur technisch funktionieren, sondern glaubwürdig, sprachlich zugänglich und inhaltlich fundiert sind.
+
+#### 5.1.9.1 Sprachliche und narrative Qualität
+
+Damit die Dialoge lebendig, verständlich und realitätsnah wirken, wurde besonderes Augenmerk auf Tonfall und Sprachrhythmus gelegt. Die Sprache soll authentisch sein: klar, direkt und anschlussfähig. Um sicherzustellen, dass die Texte nicht zu formal, theoretisch oder steril klingen, wurde eine externe Redaktionsberatung hinzugezogen. Diese unterstützte dabei, den Sprachstil an mündliche Kommunikationssituationen anzupassen, ohne dabei die diskriminierungssensible Haltung oder fachliche Präzision aufzugeben.
+
+Die Redaktion achtete insbesondere auf:
+
+- Überprüfung der Dialoge auf ihre „Natürlichkeit“ und inhaltliche Plausibilität
+- Glaubwürdige emotionale Nuancen in Reaktionen der Figuren
+- Konsistente Ansprache und einheitliche Erzählperspektive
+- Verständlichkeit auch für Personen ohne Vorwissen über Biases oder Gründungsthemen
+
+#### 5.1.9.2 Inhaltliche Validierung
+
+Damit die dargestellten Situationen nicht konstruiert wirken, sondern reale Dynamiken widerspiegeln, wurden die Szenarien mit der bundesweiten Gründerinnenagentur (bga) abgestimmt. Diese Abstimmung stellte sicher, dass die Dialoge und geschilderten Interaktionen typische Erfahrungen von Gründerinnen realistisch abbilden.
+
+Im Rahmen der Zusammenarbeit wurden exemplarische Fallgeschichten und Erfahrungsberichte herangezogen, typische Kommunikationssituationen im Gründungskontext identifiziert (z. B. Gespräche mit Banken, Investor\*innen, Vermieter\*innen) und die Relevanz einzelner Bias-Kategorien empirisch geprüft.
+
+Die Rückmeldungen der bga flossen direkt in die Textüberarbeitung ein – etwa in der Gewichtung bestimmter Themen (z. B. Alterszuschreibungen, Zweifel an Kompetenz, paternalistische Unterstützungsangebote) oder in der Formulierung der Reaktionsoptionen.
+
+#### 5.1.9.3 Überarbeitung und Evaluation
+
+Die Überarbeitung erfolgte iterativ: Nach jedem Testlauf wurden Rückmeldungen dokumentiert, bewertet und eingearbeitet. Entscheidungen zur Überarbeitung wurden transparent festgehalten, um die Weiterentwicklung der Stories nachvollziehbar zu machen. Dabei galt das Prinzip, didaktische Klarheit, narrative Kohärenz und eine diskriminierungssensible Haltung in Balance zu halten. Ziel der Evaluation ist nicht, "richtige" Antworten zu ermitteln, sondern zu verstehen, wie die Spielenden die Situationen wahrnehmen und welche Reflexionsprozesse ausgelöst werden.
+
+---
+
+## 5.2 Eine Visual Novel importieren
+
+### 5.2.1 Benötigte Dateien
 
 Folgende Dateien müssen vorhanden sein:
 
@@ -2727,7 +3355,7 @@ Diese Datei ist im **JSON-Format** aufgebaut und sollte folgendem Schema entspre
 
 ---
 
-### 5.1.2 Import in Unity starten
+### 5.2.2 Import in Unity starten
 
 <img alt="TestRunner" src="https://github.com/user-attachments/assets/2ae39251-70c9-4be6-926c-4a9d3a5b3f27" width=95%/>
 
@@ -2741,7 +3369,7 @@ Diese Datei ist im **JSON-Format** aufgebaut und sollte folgendem Schema entspre
 
 ---
 
-### 5.1.3 Ergebnis
+### 5.2.3 Ergebnis
 
 Nach erfolgreichem Import befindet sich die Novel in folgender Datei:
 
@@ -2758,7 +3386,7 @@ Sie kann nun innerhalb der Anwendung aufgerufen und verwendet werden.
 
 ---
 
-### 5.1.4 Löschen einer Novel aus der novels.json
+### 5.2.4 Löschen einer Novel aus der novels.json
 
 Sollte versehentlich eine Novel in Unity importiert worden sein oder es wird beschlossen aus anderen Gründen eine bestehende Novel zu entfernen gibt es auch dafür eine Methode im Test Runner.
 
@@ -2776,15 +3404,15 @@ Danach wurden die entsprechenden Novels aus der novels.json entfernt und werden 
 
 ---
 
-### 5.1.5 Weitere Hinweise
+### 5.2.5 Weitere Hinweise
 
 Details zum Aufbau der beiden Quelldateien finden Sie in den [Spezifikationen der Visual Novels](#a4-spezifikationen-der-visual-novels).
 
 ---
 
-## 5.2 Neuen Character erstellen und hinzufügen
+## 5.3 Neuen Character erstellen und hinzufügen
 
-### 5.2.1 Überblick: Aufbau des Charakter-Prefabs
+### 5.3.1 Überblick: Aufbau des Charakter-Prefabs
 
 <img alt="Character_Vorlage" src="https://github.com/user-attachments/assets/d8e37bdc-b3bd-4a3d-8041-51def6c60f3d" width=25%/>
 
@@ -2799,7 +3427,7 @@ Wichtig ist, dass:
 
 ---
 
-#### 5.2.1.1 Vorlage-Prefab
+#### 5.3.1.1 Vorlage-Prefab
 
 Zur Erstellung neuer Charaktere wird empfohlen, das bestehende **VorlageCharacterPrefab** zu duplizieren und anzupassen.\
 Dieses befindet sich unter folgendem Pfad:
@@ -2812,7 +3440,7 @@ Dieses befindet sich unter folgendem Pfad:
 
 ---
 
-#### 5.2.1.2 Grafische Assets (Images)
+#### 5.3.1.2 Grafische Assets (Images)
 
 Alle Bilddateien (z. B. Haut, Haare, Kleidung, Accessoires) für Charaktere liegen zentral unter folgendem Pfad:
 
@@ -2826,7 +3454,7 @@ Wenn neue Grafiken hinzugefügt werden sollen, müssen diese **ebenfalls in dies
 
 ---
 
-### 5.2.2 Benötigte Komponenten
+### 5.3.2 Benötigte Komponenten
 
 <img alt="Character_Vorlage_Inspector_Overview" src="https://github.com/user-attachments/assets/88c1f7b8-971c-4758-9cd9-6a16eeac9198" width=45% />
 
@@ -2942,7 +3570,7 @@ CharacterPrefab
 
 ---
 
-### 5.2.3 Checkliste
+### 5.3.3 Checkliste
 
 | Komponente | Pflicht | Namensschema | Ordnerstruktur |
 |------------|---------|--------------|----------------|
@@ -2955,7 +3583,7 @@ CharacterPrefab
 
 ---
 
-### 5.2.4 Animator (abhängig von FaceImage)
+### 5.3.4 Animator (abhängig von FaceImage)
 
 <img alt="Character_Vorlage_Inspector_Animator" src="https://github.com/user-attachments/assets/418c1c4b-405b-427e-9423-13ed1a818d4f" width=50% />
 
@@ -2968,7 +3596,7 @@ CharacterPrefab
 
 ---
 
-### 5.2.5 Finalisierung und Überprüfung des Prefabs
+### 5.3.5 Finalisierung und Überprüfung des Prefabs
 
 Nachdem alle grafischen Assets ausgetauscht und die Komponenten gemäß den vorherigen Abschnitten konfiguriert wurden, ist dies der letzte Schritt, um die Korrektheit und Funktionalität des `CharacterPrefab` sicherzustellen.
 
@@ -2984,7 +3612,7 @@ Wenn das `CharacterPrefab` alle Prüfungen besteht, ist es als eigenständiger B
 
 ---
 
-## 5.3 Erstellen eines neuen Hintergrundes (Novel Image)
+## 5.4 Erstellen eines neuen Hintergrundes (Novel Image)
 
 <img alt="VorlageNovelImagesPrefab" src="https://github.com/user-attachments/assets/ec0078e8-657c-481a-8465-95c4a31654ea" width=25% />
 
@@ -2997,7 +3625,7 @@ Ziel ist eine konsistente und modulare Struktur, damit neue Szenen leicht ergän
 
 ---
 
-### 5.3.1 Aufbau & Hierarchie
+### 5.4.1 Aufbau & Hierarchie
 
 <img alt="VorlageNovelImagesPrefab_Hierarchy" src="https://github.com/user-attachments/assets/f939cf0a-99ed-45fc-9257-b2875879deca" width=45% />
 
@@ -3012,7 +3640,7 @@ Das `NovelImage` besteht typischerweise aus folgenden Komponenten:
 
 ---
 
-#### 5.3.1.1 Vorlage-Prefab
+#### 5.4.1.1 Vorlage-Prefab
 
 Zur Erstellung neuer Szenen wird empfohlen, das bestehende **VorlageNovelImagesPrefab** zu duplizieren und anzupassen.\
 Dieses befindet sich unter folgendem Pfad:
@@ -3027,7 +3655,7 @@ Damit stellen Sie sicher, dass alle notwendigen Komponenten (z. B. CharacterCont
 
 ---
 
-#### 5.3.1.2 Grafische Assets (Images)
+#### 5.4.1.2 Grafische Assets (Images)
 
 Alle Hintergrund- und Dekorationsgrafiken, die in einem NovelImage verwendet werden, liegen zentral unter folgendem Pfad:
 
@@ -3041,7 +3669,7 @@ Wenn neue Bilder (z. B. Räume, Möbel, Lichtquellen) hinzugefügt werden, müss
 
 ---
 
-#### 5.3.1.3 Character Container
+#### 5.4.1.3 Character Container
 
 - Für jeden Charakter, der in der Szene sichtbar sein soll, wird ein eigener **CharacterContainer** verwendet.
 - **Anleitung:** Um einen Charakter in der Szene zu platzieren, ziehen Sie das entsprechende `CharacterPrefab` (erstellt nach ([Kapitel 5.2](#52-neuen-character-erstellen-und-hinzuf%C3%BCgen)) aus dem Projektordner direkt in das `CharacterContainer`-GameObject innerhalb der Hierarchie Ihres neuen `NovelImagePrefab`.
@@ -3049,13 +3677,13 @@ Wenn neue Bilder (z. B. Räume, Möbel, Lichtquellen) hinzugefügt werden, müss
 
 ---
 
-### 5.3.2 Statische Dekorationen
+### 5.4.2 Statische Dekorationen
 
 Statische Dekorationen sind **rein visuelle Elemente** des Hintergrunds, die keine Interaktion oder Bewegung enthalten (z.B. Möbel, Poster, Gegenstände im Raum).
 
 <img alt="StatischeDecoration" src="https://github.com/user-attachments/assets/1183c6f2-532d-4a5c-b913-a5f06b51c15c" width=75% />
 
-#### 5.3.2.1 Vorgehen: Neue statische Dekoration erstellen
+#### 5.4.2.1 Vorgehen: Neue statische Dekoration erstellen
 
 1. Erstellen Sie ein neues GameObject im NovelImage (z.B. `DecoCabinet`).
 2. Fügen sie die `Image`-Komponente hinzu.
@@ -3066,7 +3694,7 @@ Statische Dekorationen sind **rein visuelle Elemente** des Hintergrunds, die kei
 
 ---
 
-### 5.3.3 Der NovelImageController
+### 5.4.3 Der NovelImageController
 
 Der `NovelImageController` ist das Gehirn **innerhalb eines jeden `NovelImagePrefab`**. Er dient als lokale Verwaltungseinheit, die alle interaktiven Elemente (Charaktere und Dekorationen) dieser spezifischen Szene steuert. Dadurch wird der globale `PlayNovelSceneController` entlastet, der nur wissen muss, welches `NovelImagePrefab` er laden soll, aber nicht, wie dessen interne Details funktionieren.
 
@@ -3078,7 +3706,7 @@ Der `NovelImageController` ist das Gehirn **innerhalb eines jeden `NovelImagePre
 
 ---
 
-### 5.3.4 Aktivierbare Dekorationen
+### 5.4.4 Aktivierbare Dekorationen
 
 Aktivierbare Dekorationen sind `interaktive oder animierte Dekoobjekte`, z. B. Lampen, Pflanzen oder Tassen.
 
@@ -3093,7 +3721,7 @@ Es gibt zwei Haupttypen:
 
 ---
 
-#### 5.3.4.1 Aufbau der aktivierbaren Deko
+#### 5.4.4.1 Aufbau der aktivierbaren Deko
 
 <h5>(a) Container-/Frame-basierte Dekorationen (z. B. Pflanzen, Tassen)</h5>
 
@@ -3146,7 +3774,7 @@ Das eigentliche Prefab wird erst **vom `NovelImageController` in diesen Containe
 
 ---
 
-### 5.3.5 Schnittstelle: IDecorationInteraction
+### 5.4.5 Schnittstelle: IDecorationInteraction
 
 Alle interaktiven Deko-Prefabs implementieren die Schnittstelle `IDecorationInteraction`:
 
@@ -3162,9 +3790,9 @@ public interface IDecorationInteraction
 
 ---
 
-### 5.3.6 Beispielimplementierungen
+### 5.4.6 Beispielimplementierungen
 
-#### 5.3.6.1 Frame-basierte Dekoration (z. B. Pflanzen)
+#### 5.4.6.1 Frame-basierte Dekoration (z. B. Pflanzen)
 
 <img alt="DecoPlantPrefab" src="https://github.com/user-attachments/assets/f2668e64-17c8-49ed-ac7d-4835404f83ea" width=75% />
 
@@ -3206,7 +3834,7 @@ public class PlantInteraction : MonoBehaviour, IDecorationInteraction
 
 ---
 
-#### 5.3.6.2 Zustandsbasierte Dekoration (z. B. Lampen)
+#### 5.4.6.2 Zustandsbasierte Dekoration (z. B. Lampen)
 <img alt="DecoLampPrefab" src="https://github.com/user-attachments/assets/6ca83efc-c558-4130-a620-618b1f97208c" width=75% />
 
 - **Prefab**: `DecoLampPrefab`
@@ -3245,7 +3873,7 @@ public class LampInteraction : MonoBehaviour, IDecorationInteraction
 
 ---
 
-### 5.3.7 Verwendung im NovelImageController
+### 5.4.7 Verwendung im NovelImageController
 
 1. Öffnen Sie das `NovelImage` in der Szene
 2. Wählen Sie den `NovelImageController` aus
@@ -3258,13 +3886,13 @@ public class LampInteraction : MonoBehaviour, IDecorationInteraction
 
 ---
 
-## 5.4 Logische Integration und Verwendung des Charakters
+## 5.5 Logische Integration und Verwendung des Charakters
 
 Nachdem die visuellen Assets (`CharacterPrefab` in [5.2.1](#521-%C3%BCberblick-aufbau-des-charakter-prefabs) und `NovelImagePrefab` in [5.3](#53-erstellen-eines-neuen-hintergrundes-novel-image)) erstellt wurden, müssen sie in der Anwendung logisch verankert werden, damit sie in einer Novel verwendet werden können.
 
 Dieser Prozess besteht aus vier Schritten, die den **Charakternamen** als zentralen Schlüssel verwenden.
 
-### 5.4.1 Definition der Charakter-ID
+### 5.5.1 Definition der Charakter-ID
 
 Jeder Charakter benötigt eine eindeutige numerische ID für die interne Story-Logik.
 
@@ -3275,7 +3903,7 @@ Jeder Charakter benötigt eine eindeutige numerische ID für die interne Story-L
 
 > **Achtung:** Der hier definierte `CharacterName` ist der "Master-Name", der in allen folgenden Schritten exakt gleich verwendet werden muss.
 
-### 5.4.2 Deklaration in den Novel-Metadaten
+### 5.5.2 Deklaration in den Novel-Metadaten
 
 Jede Novel muss explizit deklarieren, welche Charaktere in ihr auftreten, indem sie einem der `talkingPartner`-Felder zugewiesen werden.
 
@@ -3298,7 +3926,7 @@ Jede Novel muss explizit deklarieren, welche Charaktere in ihr auftreten, indem 
 }
 ```
 
-### 5.4.3 Zuweisung der visuellen Szene
+### 5.5.3 Zuweisung der visuellen Szene
 
 Dieser Schritt verknüpft den logischen Charakter mit seiner visuellen Darstellung (`NovelImagePrefab`).
 
@@ -3311,7 +3939,7 @@ Dieser Schritt verknüpft den logischen Charakter mit seiner visuellen Darstellu
 
 ---
 
-## 5.5 Rechtliche Texte bearbeiten
+## 5.6 Rechtliche Texte bearbeiten
 
 Im Ordner `Assets/Resources` befinden sich folgende Dateien:
 
@@ -3319,7 +3947,7 @@ Im Ordner `Assets/Resources` befinden sich folgende Dateien:
 - `PrivacyPolicy.txt` – Datenschutzerklärung
 - `TermsOfUse.txt` – Nutzungsbedingungen
 
-### 5.5.1 Bearbeitung
+### 5.6.1 Bearbeitung
 
 1. Öffnen Sie die gewünschte Datei in einem Editor Ihrer Wahl (z. B. VS Code, Notepad++).
 2. Nehmen Sie die erforderlichen Änderungen am Textinhalt vor.
@@ -3332,20 +3960,20 @@ Im Ordner `Assets/Resources` befinden sich folgende Dateien:
 
 ---
 
-### 5.5.2 Hinweise
+### 5.6.2 Hinweise
 
 - Verwenden Sie nach Möglichkeit Editoren, die UTF-8 unterstützen, um Sonderzeichen korrekt zu speichern.
 - Testen Sie die Darstellung der Texte in der Unity-Anwendung nach jeder Änderung, um Formatierungsfehler frühzeitig zu erkennen.
 
 ---
 
-## 5.6 Biases bearbeiten / aktualisieren
+## 5.7 Biases bearbeiten / aktualisieren
 
 Die **Biases** der Anwendung werden zentral in der Datei `KnowledgeBase.json` verwaltet. Diese Datei enthält eine Liste von Einträgen, die jeweils ein Bias-Keyword, eine Kategorie, eine Überschrift (Deutsche Übersetzung) und ausführliche Beschreibungen definieren.
 
 ---
 
-### 5.6.1 Aufbau eines Bias-Eintrags
+### 5.7.1 Aufbau eines Bias-Eintrags
 
 Ein Beispiel aus der `KnowledgeBase.json`:
 
@@ -3373,7 +4001,7 @@ Ein Beispiel aus der `KnowledgeBase.json`:
 
 ---
 
-### 5.6.2 Erklärung der Felder
+### 5.7.2 Erklärung der Felder
 
 - `type` - Bias-Keyword (siehe [Kapitel A.5](#a5-keywords)), **muss exakt mit den in der Novel verwendeten Keywords übereinstimmen** (inkl. Groß-/Kleinschreibung).
 - `category` - Kapitel der Biases, nach denen diese in der Wissenbasis geordnet werden sollen.
@@ -3388,7 +4016,7 @@ Ein Beispiel aus der `KnowledgeBase.json`:
 
 ---
 
-### 5.6.3 Bias hinzufügen oder ändern
+### 5.7.3 Bias hinzufügen oder ändern
 
 1. Öffnen Sie die Datei `Assets\Resources\KnowledgeBase.json`.
 2. Fügen Sie einen neuen Eintrag im gleichen Schema wie oben hinzu **oder** passen Sie einen bestehenden an.
@@ -3399,7 +4027,7 @@ Ein Beispiel aus der `KnowledgeBase.json`:
 
 ---
 
-### 5.6.4 Hinweise
+### 5.7.4 Hinweise
 
 - Das Feld `type` ist das Bindeglied zwischen Novel und KnowledgeBase.json.
 - Kategorien (`category`) dienen nur der Gruppierung und können beliebig erweitert werden.
@@ -3407,13 +4035,13 @@ Ein Beispiel aus der `KnowledgeBase.json`:
 
 ---
 
-## 5.7 Sounds hinzufügen
+## 5.8 Sounds hinzufügen
 
 Die Sounds in den Novels werden in der Datei `SoundMapping.txt` verwaltet. Diese Datei ordnet jedem Sound eine eindeutige **SOUND_ID** zu, die in der Anwendung referenziert wird.
 
 ---
 
-### 5.7.1 Ablage der Sound-Dateien
+### 5.8.1 Ablage der Sound-Dateien
 
 1. Alle Sound-Dateien müssen in `Assets/Resources/_AudioResources` gespeichert werden.
 2. **Dateiformat:** nur `.wav`. Andere Formate werden nicht automatisch erkannt.
@@ -3421,7 +4049,7 @@ Die Sounds in den Novels werden in der Datei `SoundMapping.txt` verwaltet. Diese
 
 ---
 
-### 5.7.2 Format in SoundMapping.txt
+### 5.8.2 Format in SoundMapping.txt
 
 Ein Eintrag hat das Format:
 
@@ -3440,7 +4068,7 @@ WaterPouring:0
 
 ---
 
-### 5.7.3 Sound hinzufügen
+### 5.8.3 Sound hinzufügen
 
 1. Kopieren Sie die `.wav`-Datei in `Assets/Resources/_AudioResources`.
 2. Öffnen Sie `SoundMapping.txt` in einem Editor.
@@ -3451,20 +4079,20 @@ WaterPouring:0
 
 ---
 
-### 5.7.4 Hinweise
+### 5.8.4 Hinweise
 
 - Jede `SOUND_ID` muss einzigartig sein.
 - Änderungen wirken sich **direkt auf die Anwendung** aus.
 
 ---
 
-## 5.8 Face Expressions / Animationen hinzufügen
+## 5.9 Face Expressions / Animationen hinzufügen
 
 Die **Gesichtsanimationen** sind im Projekt nach der **Art der Augenbrauen** getrennt. Jede Art besitzt ihren eigenen **Animator** und die dazugehörigen `.anim`-Dateien.
 
 ---
 
-### 5.8.1 Verzeichnisstruktur
+### 5.9.1 Verzeichnisstruktur
 
 ```
 Assets/_Animations/FacialExpressions/
@@ -3482,7 +4110,7 @@ Assets/_Animations/FacialExpressions/
 
 ---
 
-### 5.8.2 Namenskonvention
+### 5.9.2 Namenskonvention
 
 - **Schema:**
 
@@ -3498,7 +4126,7 @@ Assets/_Animations/FacialExpressions/
 
 ---
 
-### 5.8.3 Typen von Animationen
+### 5.9.3 Typen von Animationen
 
 | Typ | Beispiel | Beschreibung |
 |-----|----------|--------------|
@@ -3511,7 +4139,7 @@ Assets/_Animations/FacialExpressions/
 
 ---
 
-### 5.8.4 Blinking (unabhängige Augenbewegungen)
+### 5.9.4 Blinking (unabhängige Augenbewegungen)
 
 Blinzeln wird **getrennt von den Facial Expressions** gesteuert:
 
@@ -3532,7 +4160,7 @@ Assets/_Scripts/Controller/
 
 ---
 
-### 5.8.5 Neue Animation erstellen
+### 5.9.5 Neue Animation erstellen
 
 1. **Passendes GameObject wählen**
     - Im _Project-Fenster:_ wählen Sie den Character mit dem passenden Animator aus (`FacialExpressions_Fine_Animator`, `FacialExpressions_Strong_Animator`).
@@ -3552,7 +4180,7 @@ Assets/_Scripts/Controller/
 
 ---
 
-### 5.8.6 Tipp
+### 5.9.6 Tipp
 
 - Verwende das Namensschema konsequent (`Fine_Expression` / `Fine_Expression_Speaking`), damit alle Clips automatisch erkennbar und konsistent bleiben.
 - Für **statische Expressions** nur einen Keyframe verwenden.
@@ -3666,21 +4294,21 @@ Das Spielen einer Visual Novel in KITE basiert auf einem **Event-System**, bei d
 
 #### 1. VisualNovel - Die Datenstruktur
 
-Eine `VisualNovel` enthält: 
-- **Metadaten**: ID, Titel, Beschreibung, Farben 
-- **novelEvents**: Liste aller Story-Events 
-- **GlobalVariables**: Variablen für Entscheidungen und Spielzustand 
-- **playedPath**: Der vom Spieler gewählte Pfad durch die Story 
+Eine `VisualNovel` enthält:
+- **Metadaten**: ID, Titel, Beschreibung, Farben
+- **novelEvents**: Liste aller Story-Events
+- **GlobalVariables**: Variablen für Entscheidungen und Spielzustand
+- **playedPath**: Der vom Spieler gewählte Pfad durch die Story
 - **characters**: Liste der beteiligten Charaktere
 
 #### 2. VisualNovelEvent - Einzelne Story-Schritte
 
-Jedes Event hat: 
-- **id**: Eindeutiger Identifier 
-- **nextId**: ID des nächsten Events 
-- **eventType**: Art des Events (siehe unten) 
-- **text**: Dialog-Text - **character**: Sprechender Charakter 
-- **waitForUserConfirmation**: Wartet auf Benutzer-Tap 
+Jedes Event hat:
+- **id**: Eindeutiger Identifier
+- **nextId**: ID des nächsten Events
+- **eventType**: Art des Events (siehe unten)
+- **text**: Dialog-Text - **character**: Sprechender Charakter
+- **waitForUserConfirmation**: Wartet auf Benutzer-Tap
 - Weitere Attribute für Animationen, Audio, Charakterausdrücke, etc.
 
 #### 3. Event-Typen
@@ -3808,18 +4436,18 @@ Die Dialoge werden als **Chat-Nachrichten** dargestellt:
 
 #### KI-Integration (GPT-Events)
 
-- Spieler kann freie Texteingaben machen 
-- GPT generiert Antworten basierend auf Prompts 
+- Spieler kann freie Texteingaben machen
+- GPT generiert Antworten basierend auf Prompts
 - Antworten werden in die Story integriert
 
 #### Bias-Tracking (MarkBiasEvent)
 
-- Diskriminierende Muster werden markiert 
+- Diskriminierende Muster werden markiert
 - Für spätere Analyse und Feedback
 
 #### Feedback-System
 
-- Am Ende gibt es Feedback zu Entscheidungen 
+- Am Ende gibt es Feedback zu Entscheidungen
 - Reflexion über diskriminierende Interaktionen
 
 ---
@@ -4526,9 +5154,9 @@ Die Pfade werden anhand ihrer **Bias-/Antwort-Kombinationen** (Pfad-Signatur) de
 
 - Enthält das generierte LLM-Feedback.
 - Blöcke nach folgendem Schema:
-  - `###<ID>` 
-  - ...Feedback...
-  - "#$%"
+    - `###<ID>`
+    - ...Feedback...
+    - "#$%"
 
 ---
 
@@ -4681,7 +5309,7 @@ private const string ResponseFilePath    = @"..\..\..\{folderName}\response.txt"
 
 #### 4. Auswahl des `TweePathCalculator` in `Program.cs`
 
-In `Program.cs` wird festgelegt, welches Tool gestartet wird:  
+In `Program.cs` wird festgelegt, welches Tool gestartet wird:
 
 ```csharp
 // HIER umstellen: welches „Programm“ soll laufen?
