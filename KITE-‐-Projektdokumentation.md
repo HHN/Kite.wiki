@@ -802,13 +802,13 @@ Eine Übersicht sowie Installationshinweise finden Sie in [**Anhang A.2**](#a2-e
 ### 4.2.1 Übersicht der Repositories
 
 Im Rahmen des Projekts werden drei zentrale Git-Repositories verwendet.\
-Sie trennen die Bereiche **Frontend (Unity-Anwendung)**, **Backend (Server)** und **Web-Deployment (GitLab Pages)**, um eine klare Verantwortungsstruktur und einfaches Deployment zu gewährleisten.
+Sie trennen die Bereiche **Frontend (Unity-Anwendung)**, **Backend (Server)** und **Web-Deployment (GitHub Pages)**, um eine klare Verantwortungsstruktur und einfaches Deployment zu gewährleisten.
 
 | Repository | Zweck | Hauptinhalt | Sprache / Framework | Hinweise |
 |------------|-------|-------------|---------------------|----------|
 | **Kite** | Hauptprojekt der Anwendung (Unity-App) | Unity-Szenen, C#-Skripte, Assets | Unity / C# | Wird lokal in Unity Hub geöffnet und im WebGL-Modus ausgeführt. Siehe [Kapitel 4.3 In Unity öffnen](#43-in-unity-%C3%B6ffnen). |
 | **KiteServer** | Backend-Server für die Anwendung | Spring Boot-Projekt, API-Endpunkte, Datenbankanbindung (PostgreSQL) | Java / Spring Boot | Enthält Logik zur Verarbeitung der Anfragen aus der App. Siehe [Kapitel 4.4 Herunterladen und in Betrieb nehmen des Backends](#44-herunterladen-und-in-betrieb-nehmen-des-backends). |
-| **KiteWeb** | Statische Website für Deployment über GitLab Pages | HTML, CSS, `index.html`, Konfigurationsdateien | HTML / JavaScript | Dient zur Veröffentlichung der WebGL-Builds. Siehe [Kapitel 4.6 Kite Webanwendung Deployment via GitLab Pages](#46-deployment-der-kite-webanwendung). |
+| **KiteWeb** | Statische Website für Deployment über GitHub Pages | HTML, CSS, `index.html`, Konfigurationsdateien | HTML / JavaScript | Dient zur Veröffentlichung der WebGL-Builds. Siehe [Kapitel 4.6 Kite Webanwendung Deployment via GitHub Pages](#46-deployment-der-kite-webanwendung). |
 
 > **Hinweis:**\
 > Alle Repositories können mit den jeweiligen Zugriffsrechten über HTTPS oder SSH geklont werden.\
@@ -2464,7 +2464,7 @@ Nach dem erfolgreichen Build sollten sich folgende Dateien im Deployment-Reposit
 | `index.html` | Einstiegspunkt der Webanwendung |
 | `Build/` | Enthält die kompilierten WebGL-Dateien |
 | `StreamingAssets/` | Optionale Ressourcen (z. B. Audiodateien, Textdaten). |
-| `.ci-config.yml` | Definition der Pipeline für das automatische Deployment (z. B. `.gitlab-ci.yml`, `.github/workflows/...`, etc.). |
+| `.github/workflows/pages.yml` | Definition der Pipeline für das automatische Deployment (z. B. `.gitlab-ci.yml`, `.github/workflows/...`, etc.). |
 
 > Wenn eine dieser Dateien fehlt, prüfen Sie, ob Unity den Build ins richtige Verzeichnis exportiert hat.
 
@@ -2515,22 +2515,69 @@ Diese führt die Befehle aus, die in der Konfigurationsdatei (`.ci-config.yml`) 
 <h4>Beispiel CI/CD-Konfiguration (Auszug, auf Pages-Dienst adaptiert)</h4>
 
 ```yaml
-stages:
-  - deploy
+name: Deploy Web App to GitHub Pages
 
-pages:
-  stage: deploy
-  script:
-    - rm -rf public && mkdir public
-    - cp index.html public/
-    - cp -r Build public/
-    - cp -r StreamingAssets public/StreamingAssets || true
-  artifacts:
-    paths:
-      - public
-  rules:
-    # Definiert, wann die Deployment-Schritte ausgeführt werden (z. B. nur auf dem Standard-Branch)
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+on:
+  push:
+    branches:
+      # Löst den Workflow bei Push auf allen relevanten Branches aus
+      - main
+      - develop
+      - standalone
+      - lab01
+  workflow_dispatch:
+
+# Erlaubt GitHub Actions, den gh-pages Branch zu erstellen/aktualisieren
+permissions:
+  contents: write 
+  pages: write # Kann für die peaceiris Action optional sein, aber ist sicherer
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # 1. Öffentliche Artefaktstruktur erstellen (GitLab CI Logik)
+      # Wir erstellen den 'public' Ordner und befüllen ihn wie in Ihrer GitLab CI
+      - name: Create Public Artifact Folder
+        run: |
+          rm -rf public && mkdir public
+          cp index.html public/
+          # Kopiert das gesamte Build-Verzeichnis
+          cp -r Build public/
+          # Kopiert optional StreamingAssets (falls vorhanden)
+          cp -r StreamingAssets public/StreamingAssets || true
+
+      # 2. Bestimmen des Ziel-Unterordners
+      - name: Determine Branch Subpath
+        id: subpath
+        run: |
+          BRANCH_NAME="${{ github.ref_name }}"
+          # Wenn der Branch nicht 'main' ist, setzen wir den Unterordner-Pfad
+          if [[ "$BRANCH_NAME" != "main" ]]; then
+            echo "SUB_PATH=$BRANCH_NAME" >> $GITHUB_ENV
+          else
+            echo "SUB_PATH=" >> $GITHUB_ENV
+          fi
+          
+      # 3. Deployment in den gh-pages Branch (Peaceiris Action)
+      # Diese Action pusht den Inhalt von 'public' in den 'gh-pages' Branch
+      - name: Deploy to GitHub Pages (Peaceiris)
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          # TOKEN ist notwendig, um in den gh-pages Branch zu pushen
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          # Der Ordner, den wir hochladen wollen (der generierte 'public' Ordner)
+          publish_dir: ./public
+          # Der Ziel-Branch von GitHub Pages (muss gh-pages sein)
+          publish_branch: gh-pages
+          # Das Zielverzeichnis INNERHALB des gh-pages Branches 
+          # (z.B. /develop für Previews)
+          destination_dir: ${{ env.SUB_PATH }}
 ```
 
 **Kurzerklärung des Skripts:** Der Hosting-Service erwartet, dass alle veröffentlichbaren Dateien in einem Ordner namens `public/` liegen. Die Befehle unter `script:` sorgen automatisch dafür, dass alle von Unity erzeugten Dateien in diesen `public/` Ordner kopiert werden.
@@ -2547,12 +2594,12 @@ pages:
 
 Falls Ihr Repository noch keine CI/CD-Konfigurationsdatei (z. B. `.gitlab-ci.yml`, `.github/workflows/...`) besitzt, müssen Sie diese manuell hinzufügen.
 
-1. Erstellen Sie im Wurzelverzeichnis die passende Konfigurationsdatei (`.ci-config.yml`).
+1. Erstellen Sie im Wurzelverzeichnis die passende Konfigurationsdatei (`pages.yml`).
 2. Fügen Sie den für Ihren Hosting-Service benötigten Inhalt ([siehe 4.6.5](#465-deployment-pipeline-prüfen)) ein.
 3. Committen und pushen Sie die Datei:
 
 ```bash
-git add .ci-config.yml
+git add .github/
 git commit -m "Add deployment pipeline"
 git push
 ```
@@ -3933,7 +3980,7 @@ Die Szene ist bewusst minimalistisch gestaltet, um den Fokus vollständig auf de
 
 ### Repository-URL kopieren
 
-1. Gehe auf GitLab zum gewünschten Repository.
+1. Gehe auf GitHub zum gewünschten Repository.
 2. Klicke auf **„Clone“**.
 3. Wähle **HTTPS** oder **SSH**
 
@@ -3952,13 +3999,13 @@ Dann klonen:
 **HTTPS:**
 
 ```bash
-git clone https://gitlab.com/username/repo.git
+git clone https://github.com/username/repo.git
 ```
 
 **SSH:**
 
 ```bash
-git clone git@gitlab.com:username/repo.git
+git clone git@github.com:username/repo.git
 ```
 
 ### In das Repository wechseln
@@ -4028,7 +4075,7 @@ Die Entwicklungsumgebung besteht aus mehreren spezialisierten Tools, die untersc
 | Backend | **IntelliJ IDEA** | Java-Entwicklung, API-Server |
 | Story-Design | **Twinery** | Erstellen von Narrativen |
 | Serverzugriff | **PuTTY, FileZilla** | SSH/SFTP-Verbindungen zum Backend |
-| Webfrontend | **VS Code** | Bearbeitung von `index.html` und GitLab Pages |
+| Webfrontend | **VS Code** | Bearbeitung von `index.html` und GitHub Pages |
 
 ---
 
@@ -4098,7 +4145,7 @@ git config --global user.email "name@beispiel.de"
 
 <h4>Visual Studio Code</h4>
 
-- **Verwendung**: `index.html` öffnen → Änderungen speichern → über GitLab Pages bereitstellen
+- **Verwendung**: `index.html` öffnen → Änderungen speichern → über GitHub Pages bereitstellen
 - **Download**: https://code.visualstudio.com/
 - **Installation**:
     - **Windows**: Download des Installers von der offiziellen Webseite.
