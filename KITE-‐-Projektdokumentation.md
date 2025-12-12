@@ -2294,7 +2294,7 @@ Für die vollständige Anleitung zur Konfiguration eines Linux-Servers für das 
 > Alternativ sind auch andere **IDEs** mit **Maven**-Unterstützung möglich.
 
 1. **Öffnen Sie** in **IntelliJ** das **Maven-Fenster** (**Symbol „m“** in der rechten **Toolbar**).
-2. ** Klappen Sie** folgende Struktur auf:
+2. **Klappen Sie** folgende Struktur auf:
 
    ```nginx
    Kite2Server > Lifecycle
@@ -4479,14 +4479,16 @@ Die Generierung erfolgt im Projekt **StandAloneKITE2**, danach werden die Ergebn
 
 #### 1. Feedback im Projekt **StandAloneKITE2** generieren
 
-    - Alle relevanten Pfade der Novel werden aus dem Dialoggraphen bestimmt.
-    - Für diese Pfade erzeugt ein LLM automatisch Feedback.
-    - Ergebnisse werden in **pathOutput.txt** und **response.txt** gespeichert.
+#### 1. Feedback im Projekt **StandAloneKITE2** generieren
+
+- Alle relevanten Pfade der Novel werden aus dem Dialoggraphen bestimmt.
+- Für diese Pfade erzeugt ein LLM automatisch Feedback.
+- Ergebnisse werden in **pathOutput.txt** und **response.txt** gespeichert.
 
 #### 2. Feedback in das Unity-Projekt übernehmen
 
-    - Die Datei **response.txt** wird in das Unity-Repo kopiert.
-    - Sie wird in das Format überführt, das die Unity-App erwartet (**generated_feedback.txt**).
+- Die Datei **response.txt** wird in das Unity-Repo kopiert.
+- Sie wird in das Format überführt, das die Unity-App erwartet (**generated_feedback.txt**).
 
 ---
 
