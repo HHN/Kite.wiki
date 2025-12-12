@@ -4478,11 +4478,13 @@ Die Generierung erfolgt im Projekt **StandAloneKITE2**, danach werden die Ergebn
 ### Überblick über den Gesamtprozess
 
 #### 1. Feedback im Projekt **StandAloneKITE2** generieren
+
     - Alle relevanten Pfade der Novel werden aus dem Dialoggraphen bestimmt.
     - Für diese Pfade erzeugt ein LLM automatisch Feedback.
     - Ergebnisse werden in **pathOutput.txt** und **response.txt** gespeichert.
 
 #### 2. Feedback in das Unity-Projekt übernehmen
+
     - Die Datei **response.txt** wird in das Unity-Repo kopiert.
     - Sie wird in das Format überführt, das die Unity-App erwartet (**generated_feedback.txt**).
 
