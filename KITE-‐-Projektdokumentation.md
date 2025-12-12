@@ -629,7 +629,7 @@ KITE wurde barrierearm gestaltet und bietet Funktionen zur individuellen Anpassu
 
 |  |  |
 |--|--|
-| <img alt="Einstellungen_1" src="https://github.com/user-attachments/assets/12e1ffa3-5258-4e51-80dd-7f373df18180" width=45%/> | <img alt="Einstellungen_2" src="https://github.com/user-attachments/assets/6eafc394-de0a-4c28-822b-b5be3d5f159d" width=45%/> |
+| <img alt="Einstellungen_1" src="https://github.com/user-attachments/assets/12e1ffa3-5258-4e51-80dd-7f373df18180" > | <img alt="Einstellungen_2" src="https://github.com/user-attachments/assets/6eafc394-de0a-4c28-822b-b5be3d5f159d" /> |
 
 Diese Optionen finden Sie im [**Einstellungsmenü**](#37-einstellungen-anpassen).
 
