@@ -2384,7 +2384,7 @@ Dieses Kapitel beschreibt den vollständigen Ablauf, um die **Kite-Webanwendung*
 Die Anwendung wird über ein **Versionsverwaltungssystem mit automatischer Bereitstellung (CI/CD)** veröffentlicht.
 
 > **Was ist CI/CD?**\
-> Es ist ein **automatisierter Prozess** (Continuous Integration/Continuous Delivery). Statt die Dateien manuell per FTP hochzuladen, senden Sie die Änderungen an das Versionsverwaltungssystem (z.B. per `git push`). Das CI/CD-System übernimmt dann selbstständig das Bauen und Veröffentlichen auf dem Ziel-Host. Dadurch kann das Team Änderungen schnell und reproduzierbar deployen, ohne manuelle Uploads.
+> Es ist ein **automatisierter Prozess** (Continuous Integration/Continuous Delivery). Statt die Dateien manuell per FTP hochzuladen, senden Sie die Änderungen an das Versionsverwaltungssystem (z.B. per `git push`). Das CI/CD-System übernimmt dann selbstständig das Bauen und Veröffentlichen auf dem Ziel-Host. Dadurch kann das Team Änderungen schnell und reproduzierbar deployen, ohne manuelle Uploads. 
 
 > **Ziel:** Nach Abschluss dieses Prozesses ist die aktuelle Version der Kite-Webanwendung unter einer öffentlich zugänglichen URL erreichbar.
 
@@ -2394,10 +2394,10 @@ Die Anwendung wird über ein **Versionsverwaltungssystem mit automatischer Berei
 
 Bevor Sie mit dem Deployment beginnen, sollten folgende Punkte erfüllt sein:
 
-- Das **Deployment-Repository** ist lokal vorhanden (siehe [Anlage A.1 Repository klonen](#a1-repository-klonen)).
-- Eine funktionsfähige **CI/CD-Pipeline** ist eingerichtet (z. B. für Ihren Hosting-Service wie Pages, Netlify, etc.).
-- Die **Unity-Projektdateien** wurden erfolgreich gebaut (WebGL-Build).
-- Sie verfügen über die notwendigen **Schreibrechte** im Repository.
+* Das **Deployment-Repository** ist lokal vorhanden (siehe [Anlage A.1 Repository klonen](#a1-repository-klonen)).
+* Eine funktionsfähige **CI/CD-Pipeline** ist eingerichtet (z. B. für Ihren Hosting-Service wie Pages, Netlify, etc.).
+* Die **Unity-Projektdateien** wurden erfolgreich gebaut (WebGL-Build).
+* Sie verfügen über die notwendigen **Schreibrechte** im Repository.
 
 > **Hinweis:**\
 > Falls noch keine Pipeline vorhanden ist, siehe Abschnitt [4.6.6 Deployment-Pipeline anlegen](#466-deployment-pipeline-anlegen-falls-nicht-vorhanden).
@@ -2429,7 +2429,7 @@ Der Build erzeugt die Dateien, die später im Browser ausgeführt werden.
 
 Stellen Sie sicher, dass Ihr Projekt korrekt konfiguriert ist.
 
-<h4>4.6.3.1 Projektkonfiguration</h4>
+#### 4.6.3.1 Projektkonfiguration
 
 - **Unity-Version**: `6000.2.7f2`
 - **Target Platform**: **WebGL**
@@ -2453,7 +2453,7 @@ Nach Abschluss finden Sie im Zielverzeichnis alle Build-Dateien, die online bere
 
 ---
 
-<h4>4.6.3.2 Struktur des Deployment-Repositories</h4>
+#### 4.6.3.2 Struktur des Deployment-Repositories
 
 Nach dem erfolgreichen Build sollten sich folgende Dateien im Deployment-Repository befinden:
 
@@ -2502,7 +2502,7 @@ Damit wird die Pipeline ausgelöst, die automatisch das Hosting aktualisiert.
 
 Nach dem Push startet automatisch die CI/CD-Pipeline.
 
-Diese führt die Befehle aus, die in der Konfigurationsdatei (`.ci-config.yml`) definiert sind.
+Diese führt die Befehle aus, die in der Konfigurationsdatei (`pages.yml`) definiert sind.
 
 <h4>Typische Branch-Struktur</h4>
 
@@ -2512,7 +2512,7 @@ Diese führt die Befehle aus, die in der Konfigurationsdatei (`.ci-config.yml`) 
 | `develop` | Vorschau oder Testversion | `/develop/` |
 | `standalone` | Isolierte Variante | `/standalone/` |
 
-<h4>Beispiel CI/CD-Konfiguration (Auszug, auf Pages-Dienst adaptiert)</h4>
+#### Beispiel CI/CD-Konfiguration (Auszug, auf Pages-Dienst adaptiert)
 
 ```yaml
 name: Deploy Web App to GitHub Pages
@@ -2541,8 +2541,7 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # 1. Öffentliche Artefaktstruktur erstellen (GitLab CI Logik)
-      # Wir erstellen den 'public' Ordner und befüllen ihn wie in Ihrer GitLab CI
+      # 1. Öffentliche Artefaktstruktur erstellen
       - name: Create Public Artifact Folder
         run: |
           rm -rf public && mkdir public
@@ -2580,7 +2579,20 @@ jobs:
           destination_dir: ${{ env.SUB_PATH }}
 ```
 
-**Kurzerklärung des Skripts:** Der Hosting-Service erwartet, dass alle veröffentlichbaren Dateien in einem Ordner namens `public/` liegen. Die Befehle unter `script:` sorgen automatisch dafür, dass alle von Unity erzeugten Dateien in diesen `public/` Ordner kopiert werden.
+#### Kurzerklärung des GitHub Actions Workflows
+
+Dieses YAML-Skript definiert den **automatisierten Bereitstellungs-Workflow (CI/CD)** der Webanwendung auf GitHub Pages.
+
+**Funktionsweise:**
+
+1.  **Trigger:** Der Workflow startet automatisch bei jedem `git push` auf den Branches `main`, `develop`, `standalone` und `lab01`.
+2.  **Artefakt-Erstellung (Schritt 1):** Die Befehle unter `# 1. Create Public Artifact Folder` kopieren die notwendigen WebGL-Build-Dateien (`index.html`, `Build/`, `StreamingAssets/`) in einen temporären Ordner namens `public/`.
+3.  **Pfadbestimmung (Schritt 2):** Es wird geprüft, auf welchem Branch der Push stattfand. Für `main` ist der Zielpfad leer (Root-URL). Für alle anderen Branches wird der Branch-Name (`develop`, `standalone` etc.) als **Unterordnerpfad** (`SUB_PATH`) festgelegt.
+4.  **Deployment (Schritt 3):** Die `peaceiris/actions-gh-pages` Action verwendet den vorbereiteten `public/` Ordner und pusht dessen Inhalt:
+    * In den speziellen Branch **`gh-pages`** des Repositorys.
+    * In das **Zielverzeichnis** (`destination_dir`), das entweder das Hauptverzeichnis (für `main`) oder den spezifischen Unterordner (z.B. `/develop`) ist.
+
+**Ziel:** Die Anwendung wird nach dem Push unter der jeweiligen URL aktualisiert.
 
 > **Achtung:** Wenn die Anwendung nicht erreichbar ist, prüfen Sie:
 >
@@ -2596,7 +2608,10 @@ Falls Ihr Repository noch keine CI/CD-Konfigurationsdatei (z. B. `.gitlab-ci.yml
 
 1. Erstellen Sie im Wurzelverzeichnis die passende Konfigurationsdatei (`pages.yml`).
 2. Fügen Sie den für Ihren Hosting-Service benötigten Inhalt ([siehe 4.6.5](#465-deployment-pipeline-prüfen)) ein.
-3. Committen und pushen Sie die Datei:
+3. **WICHTIGER HINWEIS ZUR BRANCH-STRUKTUR:**
+    * Die Workflow-Datei (`.github/workflows/pages.yml`) **muss** in jedem Branch vorhanden sein, für den ein automatisches Deployment ausgelöst werden soll.
+    * Wenn der Workflow nur auf `main` liegt, wird er bei einem Push auf `develop` nicht erkannt und nicht gestartet. Führen Sie ggf. einen Merge von `main` nach `develop` durch. 
+4. Committen und pushen Sie die Datei:
 
 ```bash
 git add .github/
