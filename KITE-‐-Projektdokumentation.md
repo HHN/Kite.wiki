@@ -3349,16 +3349,28 @@ Die **Biases** der Anwendung werden zentral in der Datei `KnowledgeBase.json` ve
 
 Ein Beispiel aus der `KnowledgeBase.json`:
 
-```json
 {
   "type": ">>Bias|AccessToFinancing<<",
   "category": "Strukturelle wirtschaftliche Barrieren",
   "headline": "Zugang zu Finanzierung",
   "bias": "Schwierigkeiten von Frauen, Kapital für ihre Unternehmen zu beschaffen.",
-  "preview": "Kapital ist der Schlüssel zum Unternehmenswachstum, doch Gründerinnen erhalten deutlich weniger Zugang zu Finanzierung als ihre männlichen Kollegen. Nur 2 % des gesamten Wagniskapitals in Deutschland fließen in rein weibliche Teams – eine markante Diskrepanz.",
-  "description": "Studien zeigen, dass Investorinnen und Investoren Frauen oft als risikoaverser wahrnehmen und ihre Geschäftsmodelle kritischer hinterfragen. Während männliche Gründer häufiger zu Wachstumsstrategien befragt werden, müssen Frauen verstärkt ihre Risikominimierung erklären. Das führt dazu, dass sie seltener an große Finanzierungsrunden kommen und langsamer skalieren können (<color=LINK_COLOR><link=\\\"https://www.ey.com/de_de/newsroom/2024/02/startup-barometer-gruenderinnen\\\">Quelle</link></color>).\\n\\nIn unseren Stories zeigt sich dieser Bias, wenn ein Familienmitglied skeptisch fragt, ob genügend Kapital vorhanden ist, um das Unternehmen langfristig zu finanzieren. Während männlichen Gründern oft automatisch zugetraut wird, die Finanzierung bereits gesichert zu haben, müssen Frauen erst beweisen, dass sie Kapital beschaffen können."
+  "preview": "Kapital ist der Schlüssel zum Unternehmenswachstum, doch Gründerinnen " +
+             "erhalten deutlich weniger Zugang zu Finanzierung als ihre männlichen " +
+             "Kollegen. Nur 2 % des gesamten Wagniskapitals in Deutschland fließen " +
+             "in rein weibliche Teams – eine markante Diskrepanz.",
+  "description": "Studien zeigen, dass Investorinnen und Investoren Frauen oft " +
+                 "als risikoaverser wahrnehmen und ihre Geschäftsmodelle kritischer " +
+                 "hinterfragen. Während männliche Gründer häufiger zu Wachstumsstrategien " +
+                 "befragt werden, müssen Frauen verstärkt ihre Risikominimierung erklären. " +
+                 "Das führt dazu, dass sie seltener an große Finanzierungsrunden kommen " +
+                 "und langsamer skalieren können " + 
+                 "(<color=LINK_COLOR><link=\\\"https://www.ey.com/de_de/newsroom/2024/02/startup-barometer-gruenderinnen\\\">Quelle</link></color>).\\n\\n" +
+                 "In unseren Stories zeigt sich dieser Bias, wenn ein Familienmitglied " +
+                 "skeptisch fragt, ob genügend Kapital vorhanden ist, um das Unternehmen " +
+                 "langfristig zu finanzieren. Während männlichen Gründern oft " +
+                 "automatisch zugetraut wird, die Finanzierung bereits gesichert zu haben, " +
+                 "müssen Frauen erst beweisen, dass sie Kapital beschaffen können."
 }
-```
 
 ---
 
