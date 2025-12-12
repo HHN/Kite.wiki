@@ -2457,7 +2457,7 @@ Nach Abschluss finden Sie im Zielverzeichnis alle Build-Dateien, die online bere
 
 Nach dem erfolgreichen Build sollten sich folgende Dateien im Deployment-Repository befinden:
 
-<img alt="KiteWeb_Repo" src="https://github.com/user-attachments/assets/c9a5ea66-1c43-41b3-a6c1-25a4491d3982" width=45% />
+<img alt="KiteWeb_Repo" src="https://github.com/user-attachments/assets/c9a5ea66-1c43-41b3-a6c1-25a4491d3982" width=25% />
 
 | Datei / Ordner | Beschreibung |
 |----------------|--------------|
