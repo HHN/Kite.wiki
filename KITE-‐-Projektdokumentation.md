@@ -558,17 +558,17 @@ Dort finden Sie eine Übersicht aller Biases.
 
 Zu jedem Eintrag gibt es eine Vorschau und eine detaillierte Erklärung.
 
-<table width="100%">
+<table>
 <tr>
-  <th style="width: 50%;">Vorschau</th>
-  <th style="width: 50%;">Detaillierte Erklärung</th>
+  <th>Vorschau</th>
+  <th>Detaillierte Erklärung</th>
 </tr>
 <tr>
   <td valign="top">
-    <img alt="Wissensbasis_2" src="https://github.com/user-attachments/assets/4688dfe4-afae-47e8-8ef2-803bda30351c" >
+    <img width="576" alt="Wissensbasis_2" src="https://github.com/user-attachments/assets/4688dfe4-afae-47e8-8ef2-803bda30351c" >
   </td>
   <td valign="top">
-    <img alt="Wissensbasis_3" src="https://github.com/user-attachments/assets/aba5590c-f9f6-4a20-8b9b-b4e3336a8d6e" >
+    <img width="576" alt="Wissensbasis_3" src="https://github.com/user-attachments/assets/aba5590c-f9f6-4a20-8b9b-b4e3336a8d6e" >
   </td>
 </tr>
 </table>
