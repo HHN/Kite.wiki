@@ -2445,7 +2445,7 @@ Stellen Sie sicher, dass Ihr Projekt korrekt konfiguriert ist.
    > * **Build and Run:** Erstellt die WebGL-Dateien **und öffnet das Ergebnis sofort im Standard-Webbrowser**. Nur für schnelle, lokale Funktionstests nützlich.
 6. **Speicherort:** Wurzelverzeichnis des Deployment-Repositories.
 
-<img width="872" height="1121" alt="BuildProfiles" src="https://github.com/user-attachments/assets/203b28e2-08b5-4a1c-b435-fd2876b71314" width=35% />
+<img alt="BuildProfiles" src="https://github.com/user-attachments/assets/203b28e2-08b5-4a1c-b435-fd2876b71314" width=50% />
 
 Nach Abschluss finden Sie im Zielverzeichnis alle Build-Dateien, die online bereitgestellt werden.
 
