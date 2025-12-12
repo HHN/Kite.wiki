@@ -1166,7 +1166,7 @@ Die .jar muss jedes Mal neu gebuildet werden, wenn sich etwas am Code geändert 
 
 ---
 
-**1. Anwendungskonfiguration: <code>/opt/kite2server/application.yml</code>**
+**1. Anwendungskonfiguration: `/opt/kite2server/application.yml`**
 
 **Datei erstellen**
 
@@ -1209,7 +1209,7 @@ openai:
 
 4. Datei speichern und Editor schließen (in `nano`: `Strg+O`, Enter, `Strg+X`).
 
-**Erklärung der Inhalte von <code>application.yml</code>**
+**Erklärung der Inhalte von `application.yml`**
 
 - `server.port`:
   - Die Anwendung läuft auf **Port 8080**.
@@ -1220,7 +1220,7 @@ openai:
 
 ---
 
-**2. Umgebungsvariablen-Datei: <code>/opt/kite2server/kite2server.env</code>**
+**2. Umgebungsvariablen-Datei: `/opt/kite2server/kite2server.env`**
 
 Diese Datei enthält alle **sensiblen Werte** (Datenbank-Passwort, API-Key, etc.) und wird später vom `systemd`-Dienst eingelesen.
 
@@ -4128,12 +4128,6 @@ Die Entwicklungsumgebung besteht aus mehreren spezialisierten Tools, die untersc
 - **Zweck**: Versionsverwaltung, Issue-Tracking, Merge Requests
 - **Installation**: **Git** ist notwendig, um das **Repository** lokal zu klonen und Änderungen zu verwalten.
     - **Windows**: Download des Installers via [https://git-scm.com/downloads](https://git-scm.com/downloads).
-    - **Linux (Ubuntu/Debian)**:
-      ```bash
-      sudo apt update
-      sudo apt install git -y
-      ```
-    - **macOS**: Installation über den Download oder via Homebrew.
 
 **Git konfigurieren:**
 
@@ -4191,12 +4185,6 @@ git config --global user.email "name@beispiel.de"
 - **Download**: https://code.visualstudio.com/
 - **Installation**:
     - **Windows**: Download des Installers von der offiziellen Webseite.
-    - **Linux (Ubuntu/Debian)**: Installation über Snap oder APT.
-      ```bash
-      # Empfohlen: Installation über Snap
-      sudo snap install code --classic
-      # Alternative: Installation über das apt-Repository (falls bevorzugt)
-      ```
 
 ---
 
@@ -4489,7 +4477,7 @@ Die Generierung erfolgt im Projekt **StandAloneKITE2**, danach werden die Ergebn
 
 ### Überblick über den Gesamtprozess
 
-#### 1. Feedback im Projekt <b>StandAloneKITE2</b> generieren
+#### 1. Feedback im Projekt **StandAloneKITE2** generieren
     - Alle relevanten Pfade der Novel werden aus dem Dialoggraphen bestimmt.
     - Für diese Pfade erzeugt ein LLM automatisch Feedback.
     - Ergebnisse werden in **pathOutput.txt** und **response.txt** gespeichert.
@@ -4508,7 +4496,7 @@ Die Generierung erfolgt im Projekt **StandAloneKITE2**, danach werden die Ergebn
     - direkt vor einem Bias-Event,
     - direkt nach einem Bias-Event,
     - oder Events, die das Bias-Event selbst enthalten.
-- Dadurch entstehen <b>Bias-relevante Sub-Pfade</b>. Abschnitte ohne Bias dienen nur der Struktur und beeinflussen nicht das Feedback.
+- Dadurch entstehen **Bias-relevante Sub-Pfade**. Abschnitte ohne Bias dienen nur der Struktur und beeinflussen nicht das Feedback.
 
 #### ID-Vergabe & Deduplizierung
 
@@ -4525,12 +4513,12 @@ Die Pfade werden anhand ihrer **Bias-/Antwort-Kombinationen** (Pfad-Signatur) de
 
 ### Ausgabedateien
 
-#### <code>pathOutput.txt</code>
+#### `pathOutput.txt`
 
 - Enthält die Bias-relevanten Teilpfade.
 - Ein Eintrag pro eindeutiger Pfad-Signatur.
 
-#### <code>response.txt</code>
+#### `response.txt`
 
 - Enthält das generierte LLM-Feedback.
 - Blöcke nach folgendem Schema:
@@ -4562,7 +4550,7 @@ Der Dialoggraph darf keine Zyklen enthalten. Es existiert keine automatische Erk
 
 ### Einrichtung im Projekt StandAloneKITE2
 
-#### 1. LLM im <code>TweePathCalculator</code> festlegen
+#### 1. LLM im `TweePathCalculator` festlegen
 
 In der Klasse `TweePathCalculator` muss das **LLM** angegeben werden, das für die Generierung des Feedbacks verwendet wird.
 
@@ -4687,7 +4675,7 @@ private const string ResponseFilePath    = @"..\..\..\{folderName}\response.txt"
 
 ---
 
-#### 4. Auswahl des <code>TweePathCalculator</code> in <code>Program.cs</code>
+#### 4. Auswahl des `TweePathCalculator` in `Program.cs`
 
 In `Program.cs` wird festgelegt, welches Tool gestartet wird:  
 
