@@ -133,6 +133,7 @@
         - [5.9.4 Blinking (unabhängige Augenbewegungen)](#594-blinking-unabh%C3%A4ngige-augenbewegungen)
         - [5.9.5 Neue Animation erstellen](#595-neue-animation-erstellen)
         - [5.9.6 Tipp](#596-tipp)
+    - [5.10 UI-Elemente und Designvorgaben](#510-ui-elemente-und-designvorgaben)
 - [6 Architektur und Implementierungsdetails](#6-architektur-und-implementierungsdetails)
     - [6.1 Erklärung des Scroll-Mechanismus in der FoundersBubble](#61-erkl%C3%A4rung-des-scroll-mechanismus-in-der-foundersbubble)
         - [6.1.1 Grundlegendes Konzept](#611-grundlegendes-konzept)
@@ -4207,6 +4208,38 @@ Assets/_Scripts/Controller/
     >   ```
     >
     >   Dadurch wird sichergestellt, dass neue Expressions vom Spiel korrekt erkannt und den entsprechenden Charakteren zugeordnet werden.
+
+---
+
+## 5.10 UI-Elemente und Designvorgaben
+
+Dieser Abschnitt definiert die grundlegenden visuellen Gestaltungsrichtlinien für die KITE-Anwendung. Ziel ist es, ein konsistentes, zugängliches und ansprechendes Benutzererlebnis sicherzustellen.
+
+### 5.10.1 Typografie
+
+Eine einheitliche Typografie ist entscheidend für die Lesbarkeit und die visuelle Hierarchie der Anwendung.
+
+#### Hauptschriftart
+
+Als primäre Schriftart wird **Lato** in verschiedenen Schnitten verwendet. Die Verwendung von SDF (Signed Distance Field) Assets sorgt für eine scharfe und skalierbare Textdarstellung in der Unity-Umgebung.
+
+- **Verwendete Schriftschnitte:**
+    - `Lato-Regular SDF`
+    - `Lato-Bold SDF`
+    - `Lato-Italic SDF`
+
+#### Schriftgrößen
+
+Die Schriftgrößen sind hierarchisch strukturiert. Die angegebenen Werte sind die Standardgrößen, die in der Anwendung verwendet werden.
+
+| Element                 | Schriftgröße (Standard) | Hinweise                               |
+| ----------------------- | ----------------------- | -------------------------------------- |
+| Überschriften           | 50px                    | z.B. Haupttitel           |     
+| Sub-Headlines           | 45px                    | z.B. Titel in der Wissensbasis         |
+| Text (Fließtext)        | 40px                    | z.B. Dialoge, Wissensbasis, Feedback   |
+| Buttons                 | 30px                    | Alle Buttons     |
+
+> **Hinweis:** Die Größe des Fließtextes kann von den Nutzer\*innen in den Einstellungen angepasst werden, wie in Abschnitt [3.7.2 Schriftgröße anpassen](#372-schriftgr%C3%B6%C3%9Fe-anpassen) beschrieben.
 
 ---
 
