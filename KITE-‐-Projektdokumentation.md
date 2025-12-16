@@ -79,7 +79,7 @@
         - [4.6.8 Ergebnis](#468-ergebnis)
 - [5 Entwickler\*innen-Dokumentation (Weiterentwicklung & Anpassung)](#5-entwicklerinnen-dokumentation-weiterentwicklung--anpassung)
     - [5.1 Novel-Erstellung mit Twine](#51-novel-erstellung-mit-twine)
-        - [5.1.1 Zweck der Dokumentation](#511-zweck-der-dokumentation)
+        - [5.1.1 Zweck des Kapitels](#511-zweck-des-kapitels)
         - [5.1.2 Technische Rahmenbedingungen](#512-technische-rahmenbedingungen)
         - [5.1.3 Didaktisch-inhaltliche Konzeption](#513-didaktisch-inhaltliche-konzeption)
         - [5.1.4 Integration von Gender Biases in die Storyline](#514-integration-von-gender-biases-in-die-storyline)
@@ -2673,9 +2673,9 @@ Dieses Kapitel richtet sich an Personen, die die laufende Anwendung betreiben, w
 
 ## 5.1 Novel-Erstellung mit Twine
 
-### 5.1.1 Zweck der Dokumentation
+### 5.1.1 Zweck des Kapitels
 
-Diese Dokumentation bietet eine systematische Anleitung zur Konzeption und Umsetzung interaktiver Novels mit der Open-Source-Software Twine. Der Fokus liegt auf der Entwicklung von Inhalten, die (potenzielle) Gründerinnen dabei unterstützen, einen reflektierten und resilienten Umgang mit diskriminierenden Erfahrungen im Gründungsprozess zu fördern. Ziel ist es, die Teilnehmenden zu befähigen, Diskriminierung als strukturelles Phänomen zu erkennen, eigene Handlungsspielräume zu identifizieren und Strategien zu entwickeln, um belastende Situationen konstruktiv zu bewältigen und das eigene Gründungshandeln selbstbestimmt fortzusetzen. Grundlage für die Inhalte bilden empirisch belegte Gender Biases, wie sie etwa im beigefügten Dokument zu geschlechtsspezifischen Verzerrungen im Gründungskontext dargestellt sind.
+Dieses Kapitel bietet eine systematische Anleitung zur Konzeption und Umsetzung interaktiver Novels mit der Open-Source-Software Twine. Der Fokus liegt auf der Entwicklung von Inhalten, die (potenzielle) Gründerinnen dabei unterstützen, einen reflektierten und resilienten Umgang mit diskriminierenden Erfahrungen im Gründungsprozess zu fördern. Ziel ist es, die Teilnehmenden zu befähigen, Diskriminierung als strukturelles Phänomen zu erkennen, eigene Handlungsspielräume zu identifizieren und Strategien zu entwickeln, um belastende Situationen konstruktiv zu bewältigen und das eigene Gründungshandeln selbstbestimmt fortzusetzen. Grundlage für die Inhalte bilden empirisch belegte Gender Biases, wie sie etwa im beigefügten Dokument zu geschlechtsspezifischen Verzerrungen im Gründungskontext dargestellt sind.
 
 ---
 
