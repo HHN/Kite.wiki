@@ -4432,7 +4432,7 @@ Die Schriftgrößen sind hierarchisch strukturiert. Die angegebenen Werte sind d
 >
 > Bitte den fetten Schnitt der Schrift verwenden, und nicht über den Button des Textemenüs in Unity künstlich fetten.
 
-![Wissensbereich.png](uploads/48dbed7bb043e291b0ba8c5eeace5c03/Wissensbereich.png){width="337" height="600"}
+<img "337" height="600" alt="grafik" src="https://github.com/user-attachments/assets/3532b398-950b-4a03-bef2-4bd2a7002fd4" />
 
 ---
 
@@ -4510,7 +4510,7 @@ Diese Farbe wird verwendet für:
 | Rot | Mehr zu KITE, Fläche | #AA1C02 |
 | Dunkelorange | Mehr zu KITE, Kontur | #D04C03 |
 
-![Farbcodes.png](uploads/3590e66099538b02e0e2017979c87874/Farbcodes.png){width="482" height="1032"}
+<img "482" height="1032" alt="grafik" src="https://github.com/user-attachments/assets/70c2ff47-2073-43ac-aaeb-760616a1e93b" />
 
 #### **Hintergrundverläufe**
 
@@ -4544,12 +4544,12 @@ Diese sind vergrößerte Versionen der Icons, die als dekoratives Element ausgea
 
 | Rubrik | Header-Grafik |
 |--------|--------------|
-| Spiel-Archiv | ![Icon-Spielarchiv.png](uploads/2de4065ac90fcd198d7c985b55d55eff/Icon-Spielarchiv.png){width="88" height="88"} |
-| Gemerkte Novels | ![Icon-Favoriten.png](uploads/e908b5f7e7da29dc4e1d473c5dc9ca53/Icon-Favoriten.png){width="89" height="89"} |
-| Weiterführende Links | ![Icon-Linkliste.png](uploads/9db23c5538b4a7622105c0586979a51b/Icon-Linkliste.png){width="90" height="90"} |
-| Wissen | ![Icon-Wissen.png](uploads/4a03f21962adcb1d1d38d5940d51f39c/Icon-Wissen.png){width="83" height="83"} |
-| Rechtliche Informationen | ![legal-icon-big.png](uploads/c642aa4ffbf54c90d73a577561e5f5bf/legal-icon-big.png){width="84" height="84"} |
-| Einstellungen | ![Icon-Settings.png](uploads/5688e769efae17683006537acd1ee25e/Icon-Settings.png){width="93" height="93"} |
+| Spiel-Archiv | <img width="88" height="88" alt="Spiel-Archiv" src="https://github.com/user-attachments/assets/5b634c80-0d43-4d3a-bafa-2eb471264401" /> |
+| Gemerkte Novels | <img width="89" height="89" alt="Icon-Favoriten" src="https://github.com/user-attachments/assets/39637418-b822-44a9-b086-f5920d0978d8" /> |
+| Weiterführende Links | <img width="90" height="90" alt="Icon-Linkliste" src="https://github.com/user-attachments/assets/4207f198-9f56-4973-8cd9-649428b9a0a3" /> |
+| Wissen | <img width="83" height="83" alt="Icon-Wissen" src="https://github.com/user-attachments/assets/cb10c18f-aab2-490c-b580-adc287cdd026" />} |
+| Rechtliche Informationen | <img width="84" height="84" alt="legal-icon-big" src="https://github.com/user-attachments/assets/2f384c2d-5563-4a01-9318-a94eebb72bc0" /> |
+| Einstellungen | <img width="93" height="93" alt="Icon-Settings" src="https://github.com/user-attachments/assets/3d3e94aa-757d-412e-9381-7ff4b683b81c" /> |
 
 ### 5.11.4 Panorama erstellen für Novel-Auswahlraum
 
