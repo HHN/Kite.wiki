@@ -3477,7 +3477,7 @@ _Abb. 5.2.2: Struktur des `VorlageCharacterPrefab` im Hierarchie-Fenster._
 
 #### Haut (Skin)
 
-![](uploads/6592f600ce6cad6157c7d17444aaefee/Character_Vorlage_Inspector_CharacterController.png){width="45%"}
+<img width="410" height="1386" alt="Character_Vorlage_Inspector_CharacterController" src="https://github.com/user-attachments/assets/b616cae9-8d86-4cfd-9d13-a6134a8fbbb9" />
 
 - **Pflichtbestandteil**
 - Vier Hautfarbgruppen: `a`, `b`, `c`, `d`
