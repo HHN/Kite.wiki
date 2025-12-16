@@ -4432,7 +4432,7 @@ Die Schriftgrößen sind hierarchisch strukturiert. Die angegebenen Werte sind d
 >
 > Bitte den fetten Schnitt der Schrift verwenden, und nicht über den Button des Textemenüs in Unity künstlich fetten.
 
-<img "337" height="600" alt="grafik" src="https://github.com/user-attachments/assets/3532b398-950b-4a03-bef2-4bd2a7002fd4" />
+<img width="337" height="600" alt="grafik" src="https://github.com/user-attachments/assets/3532b398-950b-4a03-bef2-4bd2a7002fd4" />
 
 ---
 
@@ -4510,7 +4510,7 @@ Diese Farbe wird verwendet für:
 | Rot | Mehr zu KITE, Fläche | #AA1C02 |
 | Dunkelorange | Mehr zu KITE, Kontur | #D04C03 |
 
-<img "482" height="1032" alt="grafik" src="https://github.com/user-attachments/assets/70c2ff47-2073-43ac-aaeb-760616a1e93b" />
+<img width="482" height="1032" alt="grafik" src="https://github.com/user-attachments/assets/70c2ff47-2073-43ac-aaeb-760616a1e93b" />
 
 #### **Hintergrundverläufe**
 
