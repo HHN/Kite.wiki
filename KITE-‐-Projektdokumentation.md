@@ -4570,7 +4570,7 @@ Panorama und Gebäudestruktur sind unabhängig editierbar und ermöglichen eine 
 * trennt Panorama und UI-Bereich visuell
 * Pixelmaße 5400×1920 px
 
-| <img width="5400" height="1920" alt="Panorama_5400_x_1920_gesamt" src="https://github.com/user-attachments/assets/38aa59bb-9774-4a40-a291-21297a1d4630" /> |
+| <img width="900" height="320" alt="Panorama_5400_x_1920_gesamt" src="https://github.com/user-attachments/assets/38aa59bb-9774-4a40-a291-21297a1d4630" /> |
 |--------------------------------------------------------------------------------------------------------------|
 | <img width="900" height="320" alt="Panorama_Landschaft_bearbeitet" src="https://github.com/user-attachments/assets/a2870d15-37d5-4e97-a37b-d6542259b8c1" /> |
 
