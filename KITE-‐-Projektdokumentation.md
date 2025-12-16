@@ -4547,7 +4547,7 @@ Diese sind vergrößerte Versionen der Icons, die als dekoratives Element ausgea
 | Spiel-Archiv | <img width="88" height="88" alt="Spiel-Archiv" src="https://github.com/user-attachments/assets/5b634c80-0d43-4d3a-bafa-2eb471264401" /> |
 | Gemerkte Novels | <img width="89" height="89" alt="Icon-Favoriten" src="https://github.com/user-attachments/assets/39637418-b822-44a9-b086-f5920d0978d8" /> |
 | Weiterführende Links | <img width="90" height="90" alt="Icon-Linkliste" src="https://github.com/user-attachments/assets/4207f198-9f56-4973-8cd9-649428b9a0a3" /> |
-| Wissen | <img width="83" height="83" alt="Icon-Wissen" src="https://github.com/user-attachments/assets/cb10c18f-aab2-490c-b580-adc287cdd026" />} |
+| Wissen | <img width="83" height="83" alt="Icon-Wissen" src="https://github.com/user-attachments/assets/cb10c18f-aab2-490c-b580-adc287cdd026" /> |
 | Rechtliche Informationen | <img width="84" height="84" alt="legal-icon-big" src="https://github.com/user-attachments/assets/2f384c2d-5563-4a01-9318-a94eebb72bc0" /> |
 | Einstellungen | <img width="93" height="93" alt="Icon-Settings" src="https://github.com/user-attachments/assets/3d3e94aa-757d-412e-9381-7ff4b683b81c" /> |
 
