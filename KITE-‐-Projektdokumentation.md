@@ -4533,7 +4533,7 @@ Für einige Szenen wie Wissen, Archiv oder Einstellungen gibt es helle Verläufe
 * **Inaktiv:** Weiß mit 70 % Transparenz (wirken durch dunklen Hinterund dadurch grau)
 * flächiger Stil, keine Konturen
 
-![Bildschirmfoto 2025-12-15 um 18.21.36.png](uploads/7e64540ec9d9b4fb379e96deadb84371/Bildschirmfoto_2025-12-15_um_18.21.36.png){width="374" height="57"}
+<img width="374" height="57" alt="Bildschirmfoto" src="https://github.com/user-attachments/assets/ad497cd1-181e-48c9-b836-da613e562f37" />
 
 #### Header-Grafiken für Rubriken
 
