@@ -4570,9 +4570,9 @@ Panorama und Gebäudestruktur sind unabhängig editierbar und ermöglichen eine 
 * trennt Panorama und UI-Bereich visuell
 * Pixelmaße 5400×1920 px
 
-| ![Panorama_5400_x_1920_gesamt.png](uploads/f23cfbb476cccef979bb5f2a10aa164b/Panorama_5400_x_1920_gesamt.png) |
+| <img width="5400" height="1920" alt="Panorama_5400_x_1920_gesamt" src="https://github.com/user-attachments/assets/38aa59bb-9774-4a40-a291-21297a1d4630" /> |
 |--------------------------------------------------------------------------------------------------------------|
-| ![Panorama_Landschaft_bearbeitet.jpg](uploads/4adc3029b5061f3d24691cbf9a53b628/Panorama_Landschaft_bearbeitet.jpg){width="900" height="320"} |
+| <img width="900" height="320" alt="Panorama_Landschaft_bearbeitet" src="https://github.com/user-attachments/assets/a2870d15-37d5-4e97-a37b-d6542259b8c1" /> |
 
 #### **UI-Ebene: Kachel-Buttons**
 
@@ -4602,15 +4602,15 @@ Panorama und Gebäudestruktur sind unabhängig editierbar und ermöglichen eine 
 <tr>
 <th>
 
-![Hintergrund_Novel.png](uploads/de25eb149569730f68073406fec4433f/Hintergrund_Novel.png){width="277" height="600"}
+<img width="277" height="600" alt="Hintergrund_Novel" src="https://github.com/user-attachments/assets/59daa1ee-f8cb-4843-aa89-cb54ec602720" />
 </th>
 <th>
 
-![Büro.png](uploads/6a6e30fc351fbb2d267fe8494fb7279f/Bu%CC%88ro.png){width="277" height="600"}
+<img width="277" height="600" alt="Büro" src="https://github.com/user-attachments/assets/a6a043cf-00d0-4872-845f-e516d853a07b" />
 </th>
 <td>
 
-![Wand und Fenster.png](uploads/3c11f853c2b7d84d86f4393ec509e1cd/Wand_und_Fenster.png){width="277" height="600"}
+<img width="277" height="600" alt="Wand und Fenster" src="https://github.com/user-attachments/assets/56892006-a6c4-4fb7-a884-3f85e0205070" />
 </td>
 </tr>
 <tr>
