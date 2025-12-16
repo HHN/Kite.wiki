@@ -4390,7 +4390,7 @@ Für eine Zeichen-App:
 - KITE_Character_Head1.png
 - KITE_Character_Head2.png
 
-  ![KITE Character Example Illustrator.png](uploads/8150e5cce4f853b022ce4b424598c950/KITE_Character_Example_Illustrator.png){width="493" height="600"}
+<img width="1306" height="1592" alt="grafik" src="https://github.com/user-attachments/assets/42055efd-8360-42f8-955f-0ab7fbfd6541" />
 
 _Abbildung: Adobe Illustrator Beispieldatei, Kopfform 2, Hautfarbe c für Kopf und Hände, starke Augenbrauen._
 
