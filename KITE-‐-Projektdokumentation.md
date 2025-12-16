@@ -1511,7 +1511,7 @@ der Server vergleicht mit dem **öffentlichen** Schlüssel – passt es, ist die
 
 ---
 
-<h5>Schritt 1: PuTTYgen starten</h5>
+##### Schritt 1: PuTTYgen starten
 
 1. Unter **Windows** das **PuTTY-Paket** installieren: https://putty.org/index.html
 2. **PuTTYgen** öffnen
@@ -1523,7 +1523,7 @@ der Server vergleicht mit dem **öffentlichen** Schlüssel – passt es, ist die
 
 ---
 
-<h5>Schritt 2: Key-Typ wählen</h5>
+##### Schritt 2: Key-Typ wählen
 
 - **Empfohlen:** *Ed25519* (EdDSA)
 - **Alternativ (Legacy):** *RSA* mit **3072/4096 Bit**
@@ -1538,7 +1538,7 @@ Warum RSA 3072/4096?
 
 ---
 
-<h5>Schritt 3: Schlüssel erzeugen</h5>
+##### Schritt 3: Schlüssel erzeugen
 
 In PuTTYgen:
 
@@ -1552,7 +1552,7 @@ Was passiert hier?
 
 ---
 
-<h5>Schritt 4: Kommentar & Passphrase setzen (empfohlen)</h5>
+##### Schritt 4: Kommentar & Passphrase setzen (empfohlen)
 
 In PuTTYgen:
 
@@ -1572,7 +1572,7 @@ Ohne Passphrase ist es bequemer, aber deutlich unsicherer – gerade auf Laptops
 
 ---
 
-<h5>Schritt 5: Privaten Schlüssel speichern</h5>
+##### Schritt 5: Privaten Schlüssel speichern
 
 In PuTTYgen:
 
@@ -1587,7 +1587,7 @@ Wichtig:
 
 ---
 
-<h5>Schritt 6: Öffentlichen Schlüssel kopieren/speichern</h5>
+##### Schritt 6: Öffentlichen Schlüssel kopieren/speichern
 
 In PuTTYgen sehen Sie oben ein großes Textfeld:
 
@@ -1603,7 +1603,7 @@ In PuTTYgen sehen Sie oben ein großes Textfeld:
 
 ---
 
-<h5>Schritt 7: Public Key auf dem Server hinterlegen</h5>
+##### Schritt 7: Public Key auf dem Server hinterlegen
 
 Angenommen, Sie melden sich als Benutzer\*in `user` auf dem Server an (mit Passwort oder bereits existierendem Key):
 
@@ -1653,7 +1653,7 @@ Nach diesen Schritten:
 
 ---
 
-<h5>Schritt 8: SSH-Daemon optional härten</h5>
+##### Schritt 8: SSH-Daemon optional härten
 
 In `/etc/ssh/sshd_config` (als `root`):
 
@@ -1688,7 +1688,7 @@ sudo systemctl reload sshd
 
 ---
 
-<h5>Troubleshooting</h5>
+##### Troubleshooting
 
 - **„Server refused our key“**
     - Rechte/Owner von `~/.ssh` und `authorized_keys` prüfen (`700` und `600`, Besitzer\*in = Benutzer\*in selbst).
@@ -1934,7 +1934,7 @@ WantedBy=multi-user.target
 
 ---
 
-<h5>[Unit] – Metadaten & Abhängigkeiten</h5>
+##### [Unit] – Metadaten & Abhängigkeiten
 
 ```ini
 [Unit]
@@ -1957,7 +1957,7 @@ Wants=network-online.target
 
 ---
 
-<h5>[Service] – Wie der Java-Prozess gestartet wird</h5>
+##### [Service] – Wie der Java-Prozess gestartet wird
 
 ```ini
 [Service]
@@ -2121,7 +2121,7 @@ ProtectHome=true
 
 ---
 
-<h5>[Install] – Wie der Dienst in den Boot-Prozess eingebunden wird</h5>
+##### [Install] – Wie der Dienst in den Boot-Prozess eingebunden wird
 
 ```ini
 [Install]
@@ -3732,7 +3732,7 @@ Es gibt zwei Haupttypen:
 
 #### 5.4.4.1 Aufbau der aktivierbaren Dekorationen
 
-<h5>(a) Container-/Frame-basierte Dekorationen (z. B. Pflanzen, Tassen)</h5>
+##### (a) Container-/Frame-basierte Dekorationen (z. B. Pflanzen, Tassen)
 
 <img alt="ContainerbasierteDekoration" src="https://github.com/user-attachments/assets/df6724bd-ab2c-4ae6-8473-98ddfe7168f9" width=75% />
 
@@ -3760,7 +3760,7 @@ Das eigentliche Prefab wird erst **vom `NovelImageController` in diesen Containe
 
 ---
 
-<h5>(b) Zustandsbasierte Dekorationen (z. B. Lampen)</h5>
+##### (b) Zustandsbasierte Dekorationen (z. B. Lampen)
 
 <img alt="ZustandsbasierteDekoration" src="https://github.com/user-attachments/assets/a915bc66-4fd8-44df-9391-0eb24181a410" width=75% />
 
@@ -5654,7 +5654,7 @@ Unter Windows gibt es zwei gängige Wege, die Umgebungsvariable `API_KEY` zu set
 private static readonly string apiKey = Environment.GetEnvironmentVariable("API_KEY");
 ```
 
-<h5>1. Dauerhaft über die Systemeinstellungen (empfohlen)</h5>
+##### 1. Dauerhaft über die Systemeinstellungen (empfohlen)
 
 1. Windows-Taste drücken und nach „Umgebungsvariablen“ suchen.
 2. „Umgebungsvariablen für dieses Konto bearbeiten“ oder  
@@ -5666,7 +5666,7 @@ private static readonly string apiKey = Environment.GetEnvironmentVariable("API_
 4. Mit „OK“ bestätigen.
 5. Terminals/IDEs neu starten.
 
-<h5>2. Temporär in einer Shell (nur für aktuelle Sitzung)</h5>
+##### 2. Temporär in einer Shell (nur für aktuelle Sitzung)
 
 - PowerShell:
 
