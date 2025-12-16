@@ -2821,7 +2821,7 @@ Beispiel, um mit stereotype Aussagen umzugehen, indem unterschiedliche Reaktions
 
 Eine Novel ist in klar abgegrenzte Passagen gegliedert, die die Handlung Schritt für Schritt vorantragen. Der Einstieg erfolgt über eine Startpassage, die den Kontext der jeweiligen Novel und die Rolle der Spielenden setzt.
 
-![Startpassage.png](uploads/00896469c6b88b835381e6cbbbe3f0ba/grafik.png){width="242" height="174"}
+<img width="242" height="174" alt="Startpassage" src="https://github.com/user-attachments/assets/c47cde7e-0f62-49e6-a495-c76880f22dfb" />
 
 _Abbildung 1: Beispiel einer Startpassage in Twine_
 
