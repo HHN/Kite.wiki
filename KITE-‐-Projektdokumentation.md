@@ -4628,15 +4628,15 @@ Panorama und Gebäudestruktur sind unabhängig editierbar und ermöglichen eine 
 
 Der Hintergrund im Novel-Auswahlraum (der `FoundersBubbleScene`) besteht aus zwei Ebenen, die für einen Parallax-Effekt sorgen: dem Panorama-Hintergrund und einer Gitter-Mittelebene. Beide können ausgetauscht werden, um das visuelle Thema der Anwendung zu ändern.
 
-**Vorgehen in Unity:**
+**Vorgehen in Unity:** 
 
 1. **Szene öffnen:** Navigieren Sie im **Project-Fenster** zu **Assets/_Scenes/** und öffnen Sie die Szene `FounderBubbleScene`.
 2. **Hintergrund-Objekte finden:** Suchen Sie in der **Hierarchy** der Szene die folgenden GameObjects:
-    ◦ Für das Panorama: `Canvas > ParallaxLayer > PanoramaLayerParent > PanoramaLayer`
-    ◦ Für die Gitter-Ebene: `Canvas > ParallaxLayer > MiddleLayerParent > MiddleLayer`
+    * Für das Panorama: `Canvas > ParallaxLayer > PanoramaLayerParent > PanoramaLayer`
+    * Für die Gitter-Ebene: `Canvas > ParallaxLayer > MiddleLayerParent > MiddleLayer`
 3. **Bilder austauschen:**
-    ◦ Wählen Sie das `PanoramaLayer`-Objekt aus. Ziehen Sie im **Inspector**-Fenster Ihr neues Panoramabild (als Sprite) in das Feld `Source Image` der `Image`-Komponente.
-    ◦ Wählen Sie das **MiddleLayer**-Objekt aus. Tauschen Sie hier ebenfalls das Bild im `Source Image`-Feld aus.
+    * Wählen Sie das `PanoramaLayer`-Objekt aus. Ziehen Sie im **Inspector**-Fenster Ihr neues Panoramabild (als Sprite) in das Feld `Source Image` der `Image`-Komponente.
+    * Wählen Sie das **MiddleLayer**-Objekt aus. Tauschen Sie hier ebenfalls das Bild im `Source Image`-Feld aus.
 4. **Speichern:** Speichern Sie die Szene (`File > Save`) und das Projekt (`File > Save Project`).
 
 > **Wichtiger Hinweis:** Achten Sie darauf, dass die neuen Bilder die korrekten Dimensionen haben, um Skalierungs- und Parallax-Probleme zu vermeiden. Die empfohlenen Maße (standardmäßig 5400×1920 px) finden Sie in Kapitel [5.11.4 Panorama erstellen für Novel-Auswahlraum](#5114-panorama-erstellen-f%C3%BCr-novel-auswahlraum).
