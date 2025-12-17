@@ -4697,8 +4697,6 @@ Wenn ein Novel-Button angeklickt wird (`OnNovelButton()`):
 
 ```csharp
 // Der Kern-Mechanismus:
-
-
 SnapToButton(buttonRect)
 ```
 
