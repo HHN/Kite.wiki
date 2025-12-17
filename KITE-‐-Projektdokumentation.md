@@ -4653,14 +4653,12 @@ Die neun Bereiche verhalten sich dabei wie folgt:
 * **Die 4 Ecken:** Bleiben immer in ihrer Originalgröße erhalten.
 * **Die 4 Kanten:** Werden nur in eine Richtung gestreckt (oben/unten horizontal, links/rechts vertikal).
 * **Die Mitte:** Wird in beide Richtungen gestreckt, um die Fläche zu füllen.
-Das Ergebnis ist ein UI-Element, dessen Ecken immer perfekt scharf bleiben, egal wie groß es ist. In Unity kann diese Aufteilung im Sprite Editor eingesehen und bearbeitet werden, wo sie durch grüne Linien visualisiert wird. \
-
+Das Ergebnis ist ein UI-Element, dessen Ecken immer perfekt scharf bleiben, egal wie groß es ist. In Unity kann diese Aufteilung im Sprite Editor eingesehen und bearbeitet werden, wo sie durch grüne Linien visualisiert wird. 
 
 1. **Button mit Rand (`Button(big).png`)** \
 Diese Grafik wird für Buttons verwendet, die nur einen sichtbaren Rand, aber keine eigene Hintergrundfüllung haben. 
 	* **Speicherort:** `Assets/_Images/Buttons/Button(big).png`
 	* **Technische Umsetzung:** Als **9-Sliced Sprite** sorgt diese Technik dafür, dass beim Skalieren des Buttons nur die geraden Kanten des Rahmens gestreckt werden, während die abgerundeten Ecken ihre Form perfekt beibehalten.
-
 
 2. **Gefüllte Fläche (`roundedarea.png`)** \
 Für Buttons oder Panels, die eine farbige Füllung mit abgerundeten Ecken benötigen, wird diese Grafik verwendet. 
