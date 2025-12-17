@@ -4426,9 +4426,11 @@ Die Schriftgrößen sind hierarchisch strukturiert. Die angegebenen Werte sind d
 |---------|-------------------------|----------|--|
 | Überschriften | 50px | z. B. Haupttitel | Großbuchstaben, zentriert, fett |
 | Sub-Headlines | 45px | z. B. Titel in der Wissensbasis | Gemischte Schreibweise, zentriert, fett |
-| Zwischenüberschriften | **??** | z. B. in Akkordeon-Menü oder als Abschnittsüberschrift | Gemischte Schreibweise, linksbündig, fett |
-| Text (Fließtext) | 40px | z. B. Dialoge, Wissensbasis, Feedback | linksbündig, regular |
-| Buttons | 30px | Alle Buttons | Großbuchstaben, zentriert, fett |
+| Zwischenüberschriften | 35px | z. B. in Akkordeon-Menü oder als Abschnittsüberschrift | Gemischte Schreibweise, linksbündig, fett |
+| Text (Fließtext) | 35px | z. B. Dialoge, Wissensbasis, Feedback | linksbündig, regular |
+| Buttons | 30px | Alle rechteckigen Buttons | Großbuchstaben, zentriert, fett |
+| Buttons | 38px | Novel-Kacheln | zentriert, fett |
+| Buttons | 4038px | Archiv-Dropdown| linksbündig, fett |
 
 > **Hinweis:** Die Größe des Fließtextes kann von den Nutzer\*innen in den Einstellungen angepasst werden, wie in Abschnitt [3.7.2 Schriftgröße anpassen](#372-schriftgr%C3%B6%C3%9Fe-anpassen) beschrieben.
 >
