@@ -4649,19 +4649,20 @@ Ein 9-Sliced Sprite ist eine 2D-Grafik, die in Unity in ein 3x3-Gitter unterteil
 
 Ein 9-Sliced Sprite ist eine 2D-Grafik, die in Unity in ein 3x3-Gitter unterteilt wird. Diese Technik löst das Problem, dass Bilder mit Ecken oder Rändern beim Skalieren unschön gestreckt werden.
 
-
 Die neun Bereiche verhalten sich dabei wie folgt:
 * **Die 4 Ecken:** Bleiben immer in ihrer Originalgröße erhalten.
 * **Die 4 Kanten:** Werden nur in eine Richtung gestreckt (oben/unten horizontal, links/rechts vertikal).
 * **Die Mitte:** Wird in beide Richtungen gestreckt, um die Fläche zu füllen.
-Das Ergebnis ist ein UI-Element, dessen Ecken immer perfekt scharf bleiben, egal wie groß es ist. In Unity kann diese Aufteilung im Sprite Editor eingesehen und bearbeitet werden, wo sie durch grüne Linien visualisiert wird.
+Das Ergebnis ist ein UI-Element, dessen Ecken immer perfekt scharf bleiben, egal wie groß es ist. In Unity kann diese Aufteilung im Sprite Editor eingesehen und bearbeitet werden, wo sie durch grüne Linien visualisiert wird. \
+
 
 1. **Button mit Rand (`Button(big).png`)** \
 Diese Grafik wird für Buttons verwendet, die nur einen sichtbaren Rand, aber keine eigene Hintergrundfüllung haben. 
 	* **Speicherort:** `Assets/_Images/Buttons/Button(big).png`
 	* **Technische Umsetzung:** Als **9-Sliced Sprite** sorgt diese Technik dafür, dass beim Skalieren des Buttons nur die geraden Kanten des Rahmens gestreckt werden, während die abgerundeten Ecken ihre Form perfekt beibehalten.
 
-3. **Gefüllte Fläche (`roundedarea.png`)** \
+
+2. **Gefüllte Fläche (`roundedarea.png`)** \
 Für Buttons oder Panels, die eine farbige Füllung mit abgerundeten Ecken benötigen, wird diese Grafik verwendet. 
 	* **Speicherort:** `Assets/_Images/UI/roundedarea.png`
 	* **Technische Umsetzung:** Auch hier stellt das **9-Slicing** sicher, dass die Ecken bei jeder Größe scharf bleiben und nur die Kanten sowie die Mitte der Fläche zur Skalierung gestreckt werden.
