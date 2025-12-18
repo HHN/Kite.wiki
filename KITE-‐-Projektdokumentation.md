@@ -6142,15 +6142,25 @@ Dieser Prozess stellt sicher, dass der sensible API-Schlüssel und die genaue Lo
 
 ### Verantwortliche App-Betreiberin
 
-Hochschule Heilbronn Körperschaft des öffentlichen Rechts Vertreten durch den Rektor Professor Dr.-Ing. Oliver Lenzen Max-Planck-Str. 39 74081 Heilbronn Tel.: 07131 / 504-0 E-Mail: info@hs-heilbronn.de
+Hochschule Heilbronn Körperschaft des öffentlichen Rechts Vertreten durch den Rektor Professor Dr.-Ing. Oliver Lenzen  
+Max-Planck-Str. 39  
+74081 Heilbronn  
+Tel.: 07131 / 504-0  
+E-Mail: info@hs-heilbronn.de
 
 ### Zuständige Aufsichtsbehörde
 
-Zuständige Aufsichtsbehörde ist das Ministerium für Wissenschaft, Forschung und Kunst Baden-Württemberg Königstraße 46 70173 Stuttgart
+Zuständige Aufsichtsbehörde ist das Ministerium für Wissenschaft, Forschung und Kunst Baden-Württemberg  
+Königstraße 46  
+70173 Stuttgart
 
 ### Inhaltliche Verantwortung
 
-Inhaltlich verantwortlich für redaktionelle Inhalte ist gemäß § 55 Abs. 2 Rundfunkstaatsvertrag (RSTV) Herr Professor Dr.-Ing. Oliver Lenzen Max-Planck-Str. 39 74081 Heilbronn Tel.: 07131 / 504-201 E-Mail: rektor@hs-heilbronn.de
+Inhaltlich verantwortlich für redaktionelle Inhalte ist gemäß § 55 Abs. 2 Rundfunkstaatsvertrag (RSTV) Herr Professor Dr.-Ing. Oliver Lenzen  
+Max-Planck-Str. 39  
+74081 Heilbronn  
+Tel.: 07131 / 504-201  
+E-Mail: rektor@hs-heilbronn.de
 
 ### Umsatzsteuer-Identifikationsnummer
 
@@ -6172,17 +6182,29 @@ Wir freuen uns, dass Sie KITE nutzen. Der Schutz Ihrer Daten ist uns besonders w
 
 ### 2. Verantwortliche
 
-Name und Kontaktdaten des Verantwortlichen sowie gegebenenfalls seiner Vertreter: Hochschule Heilbronn Max-Planck-Straße 39 74281 Heilbronn Deutschland
+Name und Kontaktdaten des Verantwortlichen sowie gegebenenfalls seiner Vertreter:  
+Hochschule Heilbronn  
+Max-Planck-Straße 39  
+74281 Heilbronn  
+Deutschland
 
 Die Hochschule Heilbronn wird gesetzlich vertreten durch den Rektor, Herrn Prof.-Dr. Ing. Oliver Lenzen.
 
-Tel.: 07131 / 504-0 E-Mail: info@hs-heilbronn.de Website: www.hs-heilbronn.de
+Tel.: 07131 / 504-0  
+E-Mail: info@hs-heilbronn.de  
+Website: www.hs-heilbronn.de
 
 ### 3. Datenschutzbeauftragter
 
 Wir haben an unserer Hochschule einen externen Datenschutzbeauftragten bestellt. Vertrauliche Anliegen zum Datenschutz können Sie gerne direkt an diesen richten:
 
-Deutsche Datenschutzkanzlei Maximilian Musch Richard-Wagner-Str. 2 88094 Oberteuringen Deutschland Tel: +49 (0) 7542 / 949 21 02 E-Mail: musch@ddsk.de
+Deutsche Datenschutzkanzlei  
+Maximilian Musch  
+Richard-Wagner-Str. 2  
+88094 Oberteuringen  
+Deutschland  
+Tel: +49 (0) 7542 / 949 21 02  
+E-Mail: musch@ddsk.de
 
 Internes Datenschutzbüro: Bei Fragen zum Datenschutz steht Ihnen ebenfalls das interne Datenschutzbüro der Hochschule Heilbronn zur Verfügung: dsb@hs-heilbronn.de
 
