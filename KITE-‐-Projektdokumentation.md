@@ -6050,18 +6050,18 @@ Damit können Sie gezielt sicherstellen, dass Ihre Daten:
 
 ---
 
-### A.7 Der Feedback-Prompt
+## A.7 Der Feedback-Prompt
 
 Der Feedback-Prompt ist die zentrale Anweisung, die an das Large Language Model (LLM) gesendet wird, um aus dem gewählten Dialogpfad ein qualitativ hochwertiges und hilfreiches Feedback zu generieren. Er dient als "Regieanweisung" für die KI und stellt sicher, dass die Analyse konsistent, strukturiert und im Sinne des Projekts erfolgt.
 
-#### 1. Zweck und Zielsetzung
+### 1. Zweck und Zielsetzung
 
 Der Hauptzweck des Prompts ist es, die rohen Spieldaten (den gewählten Dialogpfad) in eine strukturierte, reflektierende und bestärkende Analyse zu verwandeln. Das Feedback soll nicht nur den Dialog zusammenfassen, sondern:
 *   auf erlebte Diskriminierungsmuster (Biases) aufmerksam machen,
 *   die Reaktionen der Nutzer\*in konstruktiv einordnen,
 *   alternative Handlungsstrategien aufzeigen.
 
-#### 2. Kernkomponenten des Prompts
+### 2. Kernkomponenten des Prompts
 
 Der Prompt ist modular aufgebaut und besteht aus mehreren Teilen, die vom Backend-Server dynamisch mit den Spieldaten zusammengefügt werden.
 
@@ -6084,7 +6084,7 @@ Der Prompt ist modular aufgebaut und besteht aus mehreren Teilen, die vom Backen
     2.  **Hauptteil:** Analyse von 2-3 Schlüsselsituationen, jeweils mit Erklärung des Bias und Einordnung der Reaktion.
     3.  **Schluss:** Ein bestärkendes Fazit, das die wichtigsten Lernpunkte zusammenfasst.
 
-#### 3. Technische Einbindung
+### 3. Technische Einbindung
 
 1.  Der vollständige Prompt-Text ist auf dem **Backend-Server** hinterlegt.
 2.  Nach Abschluss einer Novel sendet die Unity-Anwendung den Dialogverlauf an das Backend.
