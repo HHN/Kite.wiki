@@ -6052,7 +6052,7 @@ Damit können Sie gezielt sicherstellen, dass Ihre Daten:
 
 ### A.7 Der Feedback-Prompt
 
-Der Feedback-Prompt ist die zentrale Anweisung, die an das Large Language Model (LLM) gesendet wird, um aus dem reinen Dialogverlauf der Nutzer\*in ein qualitativ hochwertiges und hilfreiches Feedback zu generieren. Er dient als "Regieanweisung" für die KI und stellt sicher, dass die Analyse konsistent, strukturiert und im Sinne des Projekts erfolgt.
+Der Feedback-Prompt ist die zentrale Anweisung, die an das Large Language Model (LLM) gesendet wird, um aus dem gewählten Dialogpfad ein qualitativ hochwertiges und hilfreiches Feedback zu generieren. Er dient als "Regieanweisung" für die KI und stellt sicher, dass die Analyse konsistent, strukturiert und im Sinne des Projekts erfolgt.
 
 #### 1. Zweck und Zielsetzung
 
