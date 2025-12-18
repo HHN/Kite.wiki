@@ -672,7 +672,6 @@ Diese Optionen finden Sie im [**Einstellungsmenü**](#37-einstellungen-anpassen)
 
 - **Keine In-App-Töne hörbar** → Überprüfen Sie, ob die App oder das Gerät stummgeschaltet ist.
 - **Dialoge werden nicht vorgelesen** → Aktivieren Sie die **Vorlesefunktion** in den **Einstellungen**.
-- TODO … _(weitere Probleme können ergänzt werden)_
 
 ---
 
