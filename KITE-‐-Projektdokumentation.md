@@ -333,6 +333,20 @@ Beim ersten Aufruf erscheinen die **Nutzungsbedingungen** (siehe [A.13 Nutzungsb
 - Nach dem Durchspielen erhalten die Nutzer\*innen ein Feedback, wie der von ihnen geführte Dialog interpretiert werden kann.
 - Dieses enthält Hinweise zu erlebten Diskriminierungsmustern, eine Analyse der Reaktionen der spielenden Person sowie eine Einordnung in genderspezifische Kontexte.
 
+
+
+Nach Abschluss einer Visual Novel analysiert ein **Large Language Model** den individuell durchlaufenen Dialogpfad. Die KI fokussiert auf den tatsächlich gewählten Dialogverlauf. Grundlage der Auswertung ist ein strukturierter Prompt, der Rolle, Auftrag, Szenenkontext, eine definierte Bias-Wissensbasis sowie das erwartete Ausgabeformat umfasst.
+
+**Analyseverfahren**
+
+- Das LLM vergleicht den Dialog mit einer **kuratierten Sammlung relevanter Biases**, wie sie für Gründerinnen empirisch belegt sind.  
+- Es identifiziert potenziell diskriminierende Aussagen, implizite Stereotype oder strukturelle Muster und ordnet diese inhaltlich ein.  
+- Anschließend generiert es ein **reflexionsorientiertes Feedback**, das den Gesprächsverlauf zusammenfasst, die erkannten Biases erläutert und die gewählten Reaktionen der Nutzer*in einordnet – mit Hinweis auf Stärken wie auch mögliche Grenzen.
+
+**Gestaltungsprinzip**
+
+Die Rückmeldungen sind bewusst **nicht wertend oder moralisierend**, sondern unterstützen die Reflexion. Ziel ist es, einen sicheren Raum zu schaffen, in dem Nutzer*innen eigene Reaktionsmuster erkennen und alternative Handlungsmöglichkeiten nachvollziehen können. Das LLM folgt dabei klaren Instruktionen, um die Wahrscheinlichkeit von Halluzinationen zu minimieren und die emotionale Belastung gering zu halten.
+
 ---
 
 ```mermaid
