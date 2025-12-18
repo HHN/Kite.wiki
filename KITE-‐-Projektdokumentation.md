@@ -299,7 +299,7 @@ Der typische Ablauf für Nutzer\*innen ist folgendermaßen gegliedert:
 
 ### 2.2.1 Start der Anwendung
 
-Beim ersten Aufruf erscheinen die **Nutzungsbedingungen** (siehe [A.13 Nutzungsbedingungen](#a13-nutzungsbedingungen)) und die **Datenschutzerklärung** (siehe [A.13 Datenschutzerklärung](#a13-datenschutzerkl%C3%A4rung)). Eine Zustimmung ist Voraussetzung für die Nutzung.
+Beim ersten Aufruf erscheinen die **Nutzungsbedingungen** (siehe [A.13 Nutzungsbedingungen](#a13-nutzungsbedingungen)) und die **Datenschutzerklärung** (siehe [A.12 Datenschutzerklärung](#a13-datenschutzerkl%C3%A4rung)). Eine Zustimmung ist Voraussetzung für die Nutzung.
 
 ---
 
@@ -372,7 +372,7 @@ KITE ist kein psychologisches Beratungstool. Es dient dem **Erkennen, Einordnen 
 
 Für die Auswertung der Dialoge wird ein Large Language Model verwendet. Die dafür entwickelten Prompts sind darauf ausgelegt, Halluzinationen zu minimieren und wertschätzendes, auf das tatsächliche Gespräch bezogenes Feedback zu geben (Reichert, Miftari, Herling & Marsden, 2024 [\[NM1\]](#a10-literatur); Marsden, Rothe-Wulf, Tang, Herling & Reichert, 2025 [\[NM2\]](#a10-literatur)).
 
-Die Anwendung speichert nur in sehr begrenztem Umfang Daten lokal im Browser (siehe [A.13 Datenschutzerklärung](#a13-datenschutzerkl%C3%A4rung)). Eine externe Speicherung von Nutzungsdaten findet nicht statt, um die Privatsphäre der Nutzer\*innen bestmöglich zu schützen.
+Die Anwendung speichert nur in sehr begrenztem Umfang Daten lokal im Browser (siehe [A.12 Datenschutzerklärung](#a12-datenschutzerkl%C3%A4rung)). Eine externe Speicherung von Nutzungsdaten findet nicht statt, um die Privatsphäre der Nutzer\*innen bestmöglich zu schützen.
 
 ---
 
@@ -441,7 +441,7 @@ Sie benötigen lediglich ein **Endgerät (PC, Laptop, Tablet)** sowie eine **sta
 
 Zugriff erfolgt direkt über den folgenden Link: **kite-app.de**
 
-Beim ersten Aufruf erscheint die **Startseite** mit den [Nutzungsbedingungen](#a12-nutzungsbedingungen) und der [Datenschutzerklärung](#a12-datenschutzerkl%C3%A4rung).
+Beim ersten Aufruf erscheint die **Startseite** mit den [Nutzungsbedingungen](#a13-nutzungsbedingungen) und der [Datenschutzerklärung](#a12-datenschutzerkl%C3%A4rung).
 
 Erst nach Ihrer Zustimmung können Sie die Anwendung verwenden.
 
@@ -6068,11 +6068,11 @@ Der Hauptzweck des Prompts ist es, die rohen Spieldaten (den gewählten Dialogpf
 Der Prompt ist modular aufgebaut und besteht aus mehreren Teilen, die vom Backend-Server dynamisch mit den Spieldaten zusammengefügt werden.
 
 * **Rolle und Kontext:**
-    Der KI wird eine spezifische Rolle zugewiesen, z. B.:
-    „Du bist ein erfahrener, einfühlsamer Coach, der Gründerinnen unterstützt. Dein Ton ist wertschätzend, bestärkend und immer konstruktiv. Du sprichst die Nutzerin direkt mit 'Du' an.“
+  Der KI wird eine spezifische Rolle zugewiesen, z. B.:
+  „Du bist ein erfahrener, einfühlsamer Coach, der Gründerinnen unterstützt. Dein Ton ist wertschätzend, bestärkend und immer konstruktiv. Du sprichst die Nutzerin direkt mit 'Du' an.“
 
 * **Input-Daten (Der Dialogverlauf):**
-    Der Prompt enthält einen Platzhalter, in den der exakte Dialogverlauf der gespielten Novel eingefügt wird. Dieser enthält die Aussagen der Gesprächspartner\*innen und die von der nutzenden Person gewählten Antworten.
+  Der Prompt enthält einen Platzhalter, in den der exakte Dialogverlauf der gespielten Novel eingefügt wird. Dieser enthält die Aussagen der Gesprächspartner\*innen und die von der nutzenden Person gewählten Antworten.
 
 *   **Analyse-Anweisungen:**
     Dies ist der wichtigste Teil. Hier wird die KI angewiesen, was sie analysieren soll:
@@ -6081,7 +6081,7 @@ Der Prompt ist modular aufgebaut und besteht aus mehreren Teilen, die vom Backen
     *   **Alternativen vorschlagen:** „Zeige alternative Reaktionsmöglichkeiten auf, ohne die getroffene Wahl zu verurteilen.“
 
 * **Struktur- und Formatvorgaben:**
-    Der Prompt gibt eine klare Gliederung für die Antwort vor, um ein einheitliches Format zu gewährleisten. Zum Beispiel:
+  Der Prompt gibt eine klare Gliederung für die Antwort vor, um ein einheitliches Format zu gewährleisten. Zum Beispiel:
     1.  **Einleitung:** Eine kurze, positive Zusammenfassung des Gesprächs.
     2.  **Hauptteil:** Analyse von 2-3 Schlüsselsituationen, jeweils mit Erklärung des Bias und Einordnung der Reaktion.
     3.  **Schluss:** Ein bestärkendes Fazit, das die wichtigsten Lernpunkte zusammenfasst.
