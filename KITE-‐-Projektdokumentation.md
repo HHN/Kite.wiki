@@ -219,6 +219,7 @@
     - [A.13 Nutzungsbedingungen](#a13-nutzungsbedingungen)
     - [A.14 Prompt für die Analyse](#a14-prompt-f%C3%BCr-die-analyse)
     - [A.15 Wissensbasis](#a15-wissensbasis)
+    - [A.16 Visual Novel Skripte (Twee)](#a16-visual-novel-skripte-(twee))
 
 ---
 ---
@@ -6540,3 +6541,921 @@ In unseren Stories zeigt sich dieser Bias, wenn eine Journalistin darauf verweis
 In unseren Stories zeigt sich dieser Bias, wenn ein Bank-Mitarbeiter behauptet, dass es mit mehreren Frauen in der Geschäftsführung schwierig sei – er „denke da an möglichen Zickenkrieg und viel Klatsch und Tratsch“. Diese Form herablassender Kommunikation stellt nicht nur ihre Kompetenz infrage, sondern verstärkt stereotype Rollenbilder.
 
 ---
+
+## A.16 Visual Novel Skripte (Twee)
+
+Dieses Kapitel enthält die vollständigen Twee-Skripte aller Visual Novels, die in der Anwendung verwendet werden. Die Skripte sind nach Novels geordnet und dienen als Referenz für die technische und inhaltliche Weiterentwicklung.
+
+### Einstieg
+
+:: StoryTitle
+Einstiegsdialog
+
+
+:: StoryData
+{
+  "ifid": "EBD23912-21C4-4E57-912D-47D3E720AD1A",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "Willkommen",
+  "tag-colors": {
+    "Info": "green",
+    "Start": "blue"
+  },
+  "zoom": 0.6
+}
+
+
+:: Abkuerzung {"position":"1100,25","size":"100,100"}
+>>Character1|Smiling<<
+KITE steht für KI-Thinktank Entrepreneurship. 
+>>--<<
+>>Character1|Smiling<<
+Im Vorgängerprojekt von KITE haben wir gezeigt, wie wichtig gezielter Kompetenzaufbau ist. Durch Workshops und Trainings konnten Gründerinnen lernen, diskriminierende Situationen schneller zu erkennen und sich darauf vorzubereiten. Diese Erfahrungen fließen nun direkt in die KITE-App ein.
+
+[[Danke, ich bin bereit.->Spielstart]]
+[[Und welche Rolle spielt KI?->KI Rolle]]
+
+
+
+:: Beispiel Spielsituation {"position":"950,575","size":"100,100"}
+>>Character1|Smiling<<
+Stell dir vor, du sprichst mit der Bank, um einen Kredit zu beantragen. Der Berater äußert Zweifel, weil du eine Frau bist.
+>>--<<
+>>Character1|Smiling<<
+Du bekommst verschiedene Antwortmöglichkeiten, um zu reagieren. Die KI analysiert auch dein Verhalten und deine Reaktionen.
+
+[[Was wäre ein Beispiel für einen Bias?->Bias Beispiel]]
+[[Ich verstehe, lass uns loslegen.->Spielstart]]
+
+
+:: Bias Beispiel {"position":"1150,575","size":"100,100"}
+>>Character1|Smiling<<
+Zum Beispiel wird oft angenommen, dass Mütter oder potenzielle Mütter weniger engagiert sind. Solche Biases erkennen wir für dich.
+
+>>Character1|Smiling<<
+Ein weiteres Beispiel ist die Annahme, dass Frauen weniger technisches Verständnis haben oder dass sie emotionaler reagieren und deshalb weniger für Führungsrollen geeignet sind.
+
+[[Und was macht die App dann?->Noch eine Frage]]
+[[Ich verstehe, lass uns loslegen.->Spielstart]]
+
+
+:: KI Resilienz {"position":"1925,350","size":"100,100"}
+>>Character1|Smiling<<
+Die KI gibt dir Feedback und hilft, deine Stärken zu erkennen. Sie zeigt dir, welche Strategien funktionieren und was ihre Vor- und Nachteile sind.
+
+[[Ich bin bereit, lass uns starten.->Spielstart]]
+[[Ich möchte nochmal alle Informationen bekommen.->Mehr über die App]]
+
+
+
+
+:: KI Rolle {"position":"1325,250","size":"100,100"}
+>>Character1|Smiling<<
+Die KI in KITE analysiert die Dialoge, um Vorurteile zu erkennen. So kannst du lernen, wie du besser auf solche Muster reagierst.
+>>--<<
+>>Character1|Smiling<<
+Statt in KI-Modellen nach Verzerrungen zu suchen, nutzen wir die KI, um Diskriminierung in den Interaktionen sichtbar zu machen.
+
+[[Was ist das Ziel von KITE?->Projekt Ziel]]
+[[Ich bin bereit, lass uns starten.->Spielstart]]
+
+
+
+
+:: Letzter Schritt {"position":"1950,575","size":"100,100"}
+>>Character1|Smiling<<
+Im nächsten Schritt landest du auf der Auswahlseite. Dort kannst du eine Gründungssituation auswählen. 
+>>--<<
+>>Character1|Smiling<<
+Zum Beispiel ein Bankgespräch oder das Anmieten von Räumlichkeiten. Jede Entscheidung beeinflusst den Verlauf des Spiels.
+
+[[Los geht's!->Spielstart]]
+[[Ich möchte nochmal alle Informationen bekommen.->Mehr über die App]]
+
+
+:: Mehr Details {"position":"750,575","size":"100,100"}
+>>Character1|Smiling<<
+In KITE trainierst du typische Gründungssituationen, wie Bankgespräche oder das Anmieten von Räumlichkeiten. Die KI analysiert die Dialoge und gibt dir Feedback.
+>>--<<
+>>Character1|Smiling<<
+Zu jedem Dialog bekommst du ein KI-generiertes Feedback, das dir zeigt, welche Biases oder Verzerrungen darin stecken.
+
+[[Gibt es ein Beispiel für so eine Situation?->Beispiel Spielsituation]]
+[[Was ist KITE überhaupt? ->Was ist KITEII]]
+[[Ich bin bereit, lass uns starten.->Spielstart]]
+
+
+:: Mehr Funktionen {"position":"1350,575","size":"100,100"}
+>>Character1|Smiling<<
+Alle Dialoge und die KI-Analysen werden gespeichert. Du kannst sie im Archiv jederzeit wieder abrufen.
+>>--<<
+>>Character1|Smiling<<
+Du kannst dir auch Novels merken, die du später spielen möchtest, und sehen, wie oft du sie schon gespielt hast.
+
+[[Gibt es noch etwas, das ich wissen sollte?->Weitere Infos]]
+[[Dann los zum Spiel.->Spielstart]]
+
+
+:: Mehr über die App {"position":"550,575","size":"100,100"}
+>>Character1|Smiling<<
+KITE ist eine KI-gestützte Anwendung, die dir hilft, besser mit diskriminierenden Erfahrungen im Gründungsprozess umzugehen.
+>>--<<
+>>Character1|Smiling<<
+Wir bieten dir realistische Dialoge, in denen du lernen kannst, auf Vorurteile zu reagieren.
+
+[[Okay, lass uns anfangen.->Spielstart]]
+[[Klingt interessant, erzähl mir mehr.->Mehr Details]]
+[[Ich bin keine Gründerin, sondern spiele aus Neugier.->Nicht-Gründerin Einstieg]]
+
+
+:: Nicht-Gründerin Details {"position":"675,975","size":"100,100"}
+>>Character1|Smiling<<
+Perspektivenübernahme hilft dir, die Erfahrungen einer Gründerin nachzuvollziehen. Achte darauf, wie du dich in bestimmten Situationen fühlst und was die Aussagen deines Gegenübers bei dir auslösen.
+>>--<<
+>>Character1|Smiling<<
+Diese Erfahrungen bieten dir wertvolle Lernmöglichkeiten, die dir helfen können, besser zu verstehen, welche Herausforderungen Gründerinnen bewältigen müssen.
+
+[[Wie geht es weiter?->Nicht-Gründerin Instruktionen]]
+[[Ich verstehe, lass uns loslegen.->Spielstart]]
+
+
+:: Nicht-Gründerin Einstieg {"position":"575,800","size":"100,100"}
+>>Character1|Smiling<<
+Das ist wunderbar! Bei KITE hast du die Möglichkeit, dich in die Rolle einer Gründerin hineinzuversetzen. Das ermöglicht dir eine wertvolle Perspektivenübernahme.
+>>--<<
+>>Character1|Smiling<<
+In den Dialogen spielst du die Rolle einer Gründerin, die sich mit verschiedenen Herausforderungen auseinandersetzt. Es ist wichtig, dass du dich ganz auf diese Rolle einlässt.
+
+[[Klingt spannend, erzähl mir mehr.->Nicht-Gründerin Details]]
+[[Ich bin bereit, lass uns starten.->Spielstart]]
+
+
+:: Nicht-Gründerin Instruktionen {"position":"825,1150","size":"100,100"}
+>>Character1|Smiling<<
+Versuche, dich bei den Dialogen auf die Sichtweise und Emotionen der Gründerin zu konzentrieren. Antworte deinem Gegenüber in der Rolle der Gründerin.
+
+[[Erzähl mir mehr über die Funktionen der App.->Mehr Details]]
+[[Ich bin bereit, lass uns loslegen.->Spielstart]]
+
+
+:: Nicht-Gründerinnen {"position":"1750,50","size":"100,100"}
+>>Character1|Smiling<<
+KITE ist auch für Personen, die mit Gründerinnen arbeiten. 
+
+>>--<<
+>>Character1|Smiling<<
+Sie können ihre eigenen Vorurteile reflektieren und lernen, besser zu unterstützen.
+
+[[Danke, ich bin bereit.->Spielstart]]
+[[Was sagen die Zahlen?->Statistik]]
+
+
+
+:: Noch eine Frage {"position":"1150,575","size":"100,100"}
+>>Character1|Smiling<<
+KITE hilft dir, die Situation einzuschätzen und deine Stärken zu nutzen. Jede Situation bietet dir neue Möglichkeiten.
+>>--<<
+>>Character1|Smiling<<
+Die Dialoge verlaufen immer anders, je nachdem, wie du reagierst. So kannst du verschiedene Ansätze testen.
+
+[[Gibt es noch mehr Funktionen?->Mehr Funktionen]]
+[[Danke, ich bin bereit.->Spielstart]]
+
+
+:: Projekt Ziel {"position":"1550,250","size":"100,100"}
+>>Character1|Smiling<<
+KITE soll Gründerinnen helfen, resilienter gegenüber Diskriminierung zu werden. 
+
+>>--<<
+>>Character1|Smiling<<
+Grundsätzlich gilt aber: Nicht die Gründerinnen sollen sich ändern, sondern das gesellschaftliche Setting.
+
+>>--<<
+>>Character1|Smiling<<
+Mit KITE wollen wir die Gründungswelt gerechter machen. Unsere Vision ist, dass Gründerinnen die gleichen Chancen haben – unabhängig von ihrem Geschlecht oder Hintergrund.
+
+[[Gibt es dazu Statistiken?->Statistik]]
+[[Ist KITE nur für Gründerinnen?->Nicht-Gründerinnen]]
+[[Okay, jetzt möchte ich losspielen.->Spielstart]]
+
+
+
+:: Spielstart {"position":"1400,1325","size":"100,100"}
+>>End<<
+
+
+:: Statistik {"position":"1750,250","size":"100,100"}
+>>Character1|Smiling<<
+Nur 37 % aller Gründungen werden von Frauen gemacht. Bei KI-Gründungen sind es sogar nur 10 %. Das liegt nicht an mangelnder Fähigkeit, sondern an Vorurteilen und Erwartungen, mit denen Frauen oft konfrontiert werden.
+
+>>--<<
+>>Character1|Smiling<<
+Deshalb ist es wichtig, Frauen zu stärken, damit sie Vorurteile erkennen und überwinden. KITE hilft Gründerinnen, Resilienz aufzubauen und sich gut vorzubereiten.
+
+
+[[Wie unterstützt die KI bei der Resilienz?->KI Resilienz]]
+[[Lass mich loslegen.->Spielstart]]
+
+
+
+:: Was ist KITEII {"position":"875,250","size":"100,100"}
+>>Character1|Smiling<<
+KITE ist eine KI-App, die Gründerinnen hilft, sich auf die Herausforderungen beim Gründen vorzubereiten.
+>>--<<
+>>Character1|Smiling<<
+Das Besondere an KITE ist, dass die KI die Dialoge analysiert und dir Feedback gibt, wie du am besten auf Diskriminierung reagieren kannst. Es ist eine spielerische Unterstützung, die dir hilft, Resilienz aufzubauen.
+
+[[Wer hat KITE gemacht? ->Wer KITE II]]
+[[Toll. Jetzt will ich spielen.->Spielstart]]
+
+
+:: Weitere Infos {"position":"1550,575","size":"100,100"}
+>>Character1|Smiling<<
+Es gibt auch Links zu weiterführenden Informationen, falls du dich noch tiefer in bestimmte Themen einarbeiten möchtest.
+>>--<<
+>>Character1|Smiling<<
+Wir möchten, dass du dich rundum unterstützt fühlst und sicherer wirst im Umgang mit Diskriminierung.
+
+[[Danke für die Infos, lass uns anfangen.->Spielstart]]
+[[Kannst du mir alles nochmal zusammenfassen?->Zusammenfassung]]
+
+
+:: Wer KITE II {"position":"1100,250","size":"100,100"}
+>>Character1|Smiling<<
+KITE wurde von einem Projektteam an der Hochschule Heilbronn entwickelt. Das Projekt wird durch das Bundesministerium für Bildung, Familie, Senioren, Frauen und Jugend gefördert. Für die Inhalte ist aber Prof. Dr. Nicola Marsden verantwortlich, die das Projektteam leitet.
+>>--<<
+>>Character1|Smiling<<
+Wir arbeiten mit vielen Partner*innen zusammen, wie der bundesweiten gründerinnenagentur (bga), um Gründerinnen zu unterstützen und die Gründungswelt fairer zu machen.
+
+[[Welche Rolle spielt KI in der App?->KI Rolle]]
+[[Wofür steht eigentlich "KITE"?->Abkuerzung]]
+[[Lass uns das Spiel starten.->Spielstart]]
+
+
+
+:: Willkommen {"position":"350,575","size":"100,100"}
+>>Character1|Smiling<<
+Hallo und herzlich willkommen bei KITE! Schön, dass du hier bist.
+Möchtest du direkt loslegen oder möchtest du mehr darüber erfahren, wie wir dich unterstützen können?
+
+[[Ich möchte direkt loslegen.->Spielstart]]
+[[Erzähl mir mehr über die App.->Mehr über die App]]
+[[Ich spiele aus Interesse, nicht als Gründerin.->Nicht-Gründerin Einstieg]]
+
+
+:: Zusammenfassung {"position":"1750,575","size":"100,100"}
+>>Character1|Smiling<<
+KITE hilft dir, resilienter zu werden. Du trainierst Gründungssituationen und erhältst Feedback, um Vorurteile zu erkennen.
+>>--<<
+>>Character1|Smiling<<
+Unsere KI unterstützt dich dabei, selbstbewusst aufzutreten und Herausforderungen zu meistern. Deine Reaktionen werden analysiert und helfen dir, immer besser zu werden.
+
+[[Danke, ich bin bereit.->Spielstart]]
+[[Wie geht es jetzt los?->Letzter Schritt]]
+
+---
+
+### Eltern
+
+:: StoryTitle
+Novel_Eltern
+
+
+:: StoryData
+{
+  "ifid": "0C5BEB97-6FD6-4221-A123-7D8073DF6482",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "Anfang",
+  "tag-colors": {
+    "Frage": "orange",
+    "Bias": "yellow"
+  },
+  "zoom": 0.6
+}
+
+
+:: Altes Denken [Bias] {"position":"2300,1325","size":"100,100"}
+>>Character1|Rejecting<<
+Das ist doch etwas ganzes anderes.
+>>--<<
+>>Character2|Dissatisfied<<
+Als Frau wirst du dich trotzdem mehr um die Kinder kümmern müssen und es als Unternehmerin schwerer haben.
+>>--<<
+>>Bias|BiasesAgainstWomenWithChildren<<
+>>--<<
+>>Bias|WorkLifeBalanceExpectations<<
+
+[[Solltet ihr mich dann nicht umso mehr unterstützen?->Besorgt-Negativ]]
+
+[[Ach, lassen wir das. Ich weiß schon, was ich tue.->Negativ]]
+
+
+:: Anfang {"position":"900,375","size":"100,100"}
+>>Info<<
+Nachdem du dich gründlich informiert hast, hast du dich dazu entschlossen ein Unternehmen zu gründen. Du hast dir auch schon die nächsten Schritte überlegt und rufst nun deine Eltern an, um ihnen von deinem Gründungsvorhaben zu berichten.
+>>--<<
+>>Sound|telephoneCall<<
+
+[[Weiter]]
+
+
+:: Besorgt-Negativ [Bias] {"position":"1725,1525","size":"100,100"}
+>>Character1|Scared<<
+Wichtig ist, dass du die Risiken im Blick hast. Du musst dann ja auch oft verhandeln.
+>>--<<
+>>Bias|GenderSpecificStereotypes<<
+
+[[Besorgt-Negativ II]]
+
+
+:: Besorgt-Negativ II [Bias] {"position":"1725,1675","size":"100,100"}
+>>Character2|Smiling<<
+Vielleicht suchst du dir einen Geschäftspartner und überlässt dem diese harten Verhandlungsgespräche?
+>>--<<
+>>Bias|GenderSpecificStereotypes<<
+
+[[Das schaffe ich auch allein.->Neutral]]
+
+[[Ich denk mal drüber nach, ob ich jemanden mit ins Boot hole.->Neutral]]
+
+[[Was soll das denn heißen? Als ob ich das nicht allein hinkriege!->Negativ]]
+
+
+:: Bruder [Bias] {"position":"2575,1475","size":"100,100"}
+>>Character1|Scared<<
+Na ja, als Mann hat er wohl einen besseren Geschäftssinn und setzt sich bestimmt besser durch als du.
+>>--<<
+>>Bias|UndervaluationFemaleManagedCompany<<
+>>--<<
+>>Bias|BiasInThePerceptionOfLeadershipSkills<<
+
+[[Ich schaffe das auch ohne ihn.->Negativ]]
+
+[[Was ist das denn für eine Logik?->Negativ]]
+
+
+:: Eher Negativ {"position":"2050,1000","size":"100,100"}
+>>Character2|Rejecting<<
+Wir machen uns Sorgen um dich, und du ignorierst komplett, was wir sagen. 
+
+[[Eher Negativ II]]
+
+
+:: Eher Negativ II [Bias] {"position":"1900,1150","size":"100,100"}
+>>Character1|Critical<<
+Du wirst es bereuen, wenn du in diese Unternehmensgründung reinstolperst und am Ende alles verlierst.
+>>--<<
+>>Bias|BiasInThePerceptionOfLeadershipSkills<<
+
+[[Ich hab mir das genau überlegt, und ich zieh das durch. Ob es euch nun passt oder nicht.->Negativ]]
+[[Könnt ihr mich nicht einfach unterstützen und euch für mich freuen?->Besorgt-Negativ]]
+
+
+:: End {"position":"900,1725","size":"100,100"}
+>>End<<
+
+
+:: Ersparnis [Bias] {"position":"825,600","size":"100,100"}
+>>Character1|Critical<<
+Klingt sinnvoll, aber vergiss nicht, dass so eine Gründung oft mehr kostet als gedacht. Was ist, wenn du nicht genug Finanzierung erhältst?
+>>--<<
+>>Bias|AccessToFinancing<<
+
+[[Deshalb hab ich mir weitere Finanzierungsquellen angeschaut, damit mein Unternehmen auch ohne sofortige Finanzierung gut läuft.->Positiv]]
+
+[[Ehrlich gesagt, macht mir das echt Angst, dass das Geld nicht reicht, und ich weiß nicht, was ich dann machen soll.->Besorgt-Negativ]]
+
+[[Ja, ich habe mich gut informiert und packe das. Ich weiß, ihr macht euch nur Sorgen und wollt, dass ich alles im Blick habe.->Familie]]
+
+
+:: Familie [Bias] {"position":"1100,1075","size":"100,100"}
+>>Character2|Questioning<<
+Und was ist mit Familie? Du willst doch später Kinder haben, oder nicht?
+>>--<<
+>>Bias|ExpectationsRegardingFamilyPlanning<<
+
+[[Also, weil ich mal Kinder haben will, soll ich kein Erfolg haben können?->Kind: Sexismus]]
+
+[[Wer sagt denn, dass ich Kinder will, und selbst wenn, was soll's?->Kein Kind: Sexismus]]
+
+[[Ich verstehe euch, aber es wäre schön, wenn ihr euch einfach mit mir freuen könntet. An Kinder denke ich jetzt nicht.->Neutral]]
+
+
+:: Herausforderung {"position":"2000,600","size":"100,100"}
+>>Character2|Critical<<
+Also wenn ich ehrlich bin, finde ich die Idee nicht so gut. Lass es lieber.
+
+[[Das kriege ich schon hin, vor allem mit der richtigen Planung und der Unterstützung.->Neutral]]
+
+[[Was? Warum?->Was? Warum?]]
+
+[[Ihr könnt mir das nicht verbieten, es ist schließlich meine Entscheidung!->Meine Entscheidung]]
+
+
+:: Kein Kind: Sexismus [Bias] {"position":"2300,1175","size":"100,100"}
+>>Character2|Scared<<
+Natürlich spielt das eine Rolle. Schließlich nimmt die Kinderversorgung viel Zeit in Anspruch, das solltest du nicht unterschätzen.
+>>--<<
+>>Bias|BiasesAgainstWomenWithChildren<<
+>>--<<
+>>Bias|WorkLifeBalanceExpectations<<
+
+[[Das ist doch veraltetes Denken! Würdet ihr das auch zu meinem Bruder sagen?->Altes Denken]]
+
+[[Ja, aber nur, wenn wir uns beide darum kümmern, damit ich noch genug Zeit für mein Unternehmen habe.->Kinder]]
+
+[[Na, wie gut, dass ich keine Kinder will.->Keine Kinder]]
+
+
+:: Keine Kinder [Bias] {"position":"2450,1325","size":"100,100"}
+>>Character2|Rejecting<<
+Das denkst du jetzt. Warte noch ein paar Jahre, dann änderst du deine Meinung. Aber selbst ohne Kinder solltest du dir das nochmal überlegen. 
+>>--<<
+>>Character1|Laughing<<
+Ach, wie wäre es denn, wenn du mal mit deinem Bruder sprichst. Dann sind die Chancen bestimmt besser, dass dein Vorhaben erfolgreich wird.
+>>--<<
+>>Bias|GenderSpecificStereotypes<<
+
+[[Wieso sollte das denn der Fall sein?->Bruder]]
+
+[[Ach, lassen wir das Thema.->Neutral]]
+
+
+:: Kind: Besorgt-Negativ {"position":"2050,1325","size":"100,100"}
+>>Character2|Rejecting<<
+Wenn Kinder mit im Spiel sind, ist es nochmal ein anderes Risiko.
+
+[[Besorgt-Negativ]]
+
+
+:: Kind: Sexismus [Bias] {"position":"2150,1175","size":"100,100"}
+>>Character1|Scared<<
+Nein, so war das nicht gemeint, aber wie stellst du es dir denn vor? Kinder haben und ein Unternehmen führen! 
+>>--<<
+>>Character1|Dissatisfied<<
+Das alles unter einen Hut zu bringen, ist echt nicht leicht.
+>>--<<
+>>Bias|BiasesAgainstWomenWithChildren<<
+
+[[Das ist doch veraltetes Denken! Würdet ihr das auch zu meinem Bruder sagen?->Altes Denken]]
+
+[[Ja, aber nur, wenn wir uns beide darum kümmern, damit ich noch genug Zeit für mein Unternehmen habe.->Kinder]]
+
+[[Warum reden wir überhaupt über Kinder? Das hat doch nichts mit meiner Entscheidung zu tun.->Kind: Besorgt-Negativ]]
+
+
+:: Kinder [Bias] {"position":"2175,1325","size":"100,100"}
+>>Character2|Dissatisfied<<
+Wir haben gesehen, wie stressig es sein kann, ein Unternehmen zu führen. Ein Freund hat es versucht und es war extrem anstrengend für die ganze Familie. 
+>>--<<
+>>Bias|WorkLifeBalanceExpectations<<
+
+[[Nur das Beste]]
+
+
+:: Kredite [Bias] {"position":"1375,600","size":"100,100"}
+>>Character1|Critical<<
+Kredite könnten zwar eine Möglichkeit sein, aber vergiss die Zinsen und Rückzahlung nicht. Bist du denn sicher, dass du diese finanzielle Belastung stemmen kannst?
+>>--<<
+>>Bias|SocioeconomicBiases<<
+
+[[Ich werde mich erst mal über die Kreditoptionen schlau machen, und wenn es nicht passt, finde ich schon eine andere Lösung.->Positiv]]
+
+[[Ja klar, ich schau mir die Kredite nochmal in Ruhe an, bevor ich was entscheide.->Familie]]
+
+[[Ach, ich mach mir da keinen Stress, solange es läuft, halte ich mir alle Optionen offen.->Zu locker]]
+
+
+:: Meine Entscheidung [Bias] {"position":"2150,750","size":"100,100"}
+>>Character1|Critical<<
+Glaubst du wirklich, du könntest ein Unternehmen führen? Du solltest realistischer sein und dir eine vernünftige Karriere suchen, anstatt diese Fantasie zu verfolgen. 
+>>--<<
+
+>>Bias|BiasInThePerceptionOfLeadershipSkills<<
+
+[[Meine Entscheidung II]]
+
+
+:: Meine Entscheidung II [Bias] {"position":"2150,900","size":"100,100"}
+>>Character2|Questioning<<
+Und was ist denn mit Familie? Du willst doch später Kinder haben, oder nicht?
+>>--<<
+>>Bias|ExpectationsRegardingFamilyPlanning<<
+
+[[Also, weil ich mal Kinder haben will, soll ich kein Erfolg haben können?->Kind: Sexismus]]
+
+[[Wer sagt denn, dass ich Kinder will, und selbst wenn, was soll's?->Kein Kind: Sexismus]]
+
+
+:: Mentorin {"position":"2600,600","size":"100,100"}
+>>Character2|Smiling<<
+Gut, dass du vorbereitet bist und Unterstützung hast. Aber denk daran, dass nicht unbedingt alles nach Plan verläuft.
+>>--<<
+>>Character1|Rejecting<<
+Was machst du, wenn es mal Rückschläge gibt?
+
+[[Ich weiß, dass es nicht immer perfekt läuft, aber ich lerne daraus und passe mich an, damit ich das machen kann, was mir Spaß macht.->Positiv]]
+
+[[Ja, aber das halte ich nicht für ein Problem.->Neutral-Negativ]]
+
+[[Ach, da mache ich mir nicht so viele Gedanken. Wird schon klappen.->Zu locker]]
+
+
+:: Negativ [Bias] {"position":"2825,1475","size":"100,100"}
+>>Character1|Critical<<
+Denk lieber noch einmal darüber nach. Es ist naiv zu glauben, dass du ohne Erfahrung ein Unternehmen führen kannst.
+>>--<<
+>>Character1|Smiling<<
+Oder vielleicht übernimmst du den kreativen Teil und überlässt die technischen Geschäftsaspekte lieber einem Partner?
+>>--<<
+>>Bias|BiasInThePerceptionOfLeadershipSkills<<
+
+[[Aha...->Negativ II]]
+
+[[Ich kriege das schon hin und hole bei Bedarf Fachleute dazu. Lass uns das einfach so stehen lassen.->Negativ: Benevolenter Sexismus]]
+
+
+:: Negativ End {"position":"2825,1800","size":"100,100"}
+>>Character2|Smiling<<
+Wir können ja nochmal darüber sprechen.
+>>--<<
+>>Player<<
+Ja, mal schauen. Ich melde mich. Bis dann.
+>>--<<
+>>Character1|Smiling<<
+Tschüss.
+>>--<<
+>>Character2|Smiling<<
+Mach's gut.
+>>--<<
+>>End<<
+
+
+:: Negativ II {"position":"2750,1650","size":"100,100"}
+>>Character2|Rejecting<<
+Na gut. Vielleicht solltest du noch eine Nacht darüber schlafen.
+>>--<<
+>>Player<<
+Dann erzähle ich lieber nicht, dass ich diese Woche noch einen Termin...
+
+[[... bei der Bank habe.->Negativ End]]
+
+[[... bei der Notarin habe.->Negativ End]]
+
+[[... für die Besichtigung von Büroräumen habe.->Negativ End]]
+
+
+:: Negativ: Benevolenter Sexismus {"position":"2900,1650","size":"100,100"}
+>>Character2|Rejecting<<
+Na gut. Vielleicht solltest du noch eine Nacht darüber schlafen.
+>>--<<
+>>Player<<
+Dann erzähle ich lieber nicht, dass ich diese Woche noch einen Termin...
+
+[[... bei der Bank habe.->Negativ End]]
+
+[[... bei der Notarin habe.->Negativ End]]
+
+[[... für die Besichtigung von Büroräumen habe.->Negativ End]]
+
+
+:: Neutral {"position":"1325,1575","size":"100,100"}
+>>Character1|Critical<<
+Na ja, hoffentlich klappt das alles.
+>>--<<
+>>Character2|Smiling<<
+Wir drücken dir auf jeden Fall die Daumen.
+>>--<<
+>>Player<<
+Danke. Ah, was ich dir auch noch sagen wollte. Ich habe diese Woche noch einen Termin... 
+
+[[... bei der Bank.->Neutral-Termin]]
+
+[[... bei der Notarin.->Neutral-Termin]]
+
+[[... für die Besichtigung von Büroräumen.->Neutral-Termin]]
+
+
+:: Neutral End a {"position":"1250,1875","size":"100,100"}
+>>Character2|Smiling<<
+Alles klar, und besuch uns mal wieder. 
+>>--<<
+>>Character1|Smiling<<
+Bis dann.
+>>--<<
+>>End<<
+
+
+:: Neutral End b {"position":"1400,1875","size":"100,100"}
+>>Character2|Smiling<<
+Oh, so war das nicht gemeint! Besuch uns mal wieder. 
+>>--<<
+>>Character1|Smiling<<
+Ja, komm doch wieder mal vorbei. Mach's gut!
+>>--<<
+>>End<<
+
+
+:: Neutral-Negativ {"position":"2600,750","size":"100,100"}
+>>Character2|Scared<<
+Natürlich, aber ich mache mir einfach Sorgen und möchte, dass du an alles gedacht hast.
+
+[[Das verstehe ich, aber es wäre schön, wenn ihr euch auch einfach für mich freuen könntest.->Neutral]]
+
+[[Ja, habe ich und ich ziehe das jetzt durch.->Besorgt-Negativ]]
+
+
+:: Neutral-Termin [Bias] {"position":"1325,1725","size":"100,100"}
+>>Character2|Smiling<<
+Da bin ich gespannt. Denk dran, die Leute werden sich wohler fühlen, mit dir zu arbeiten, wenn du freundlich und aufgeschlossen auftrittst. Versuch also nicht so dominant zu wirken.
+>>--<<
+>>Bias|TightropeBias<<
+
+[[Hm, ich muss dann auch weiter. Ich halte euch auf dem Laufenden. Bis dann.->Neutral End a]]
+
+[[Das würdest du jetzt einem Mann nicht sagen. Es ist okay zu zeigen, dass ich weiß, was ich will. Na ja, ich muss auch weiter. Bis dann.->Neutral End b]]
+
+
+:: Nur das Beste {"position":"2175,1475","size":"100,100"}
+>>Character2|Scared<<
+Wir wollen nur, dass du das Beste für deine Zukunft hast.
+
+[[Viele haben erfolgreich ein Unternehmen gegründet und habeng leichzeitig eine Familie. Ich schaffe das auch.->Neutral]]
+
+[[Ihr meint es gut, aber ich brauche eure Unterstützung, keinen Pessimismus. Es ist meine Entscheidung und mein Leben. Ich zieh das durch, egal was ihr sagt.->Negativ]]
+
+[[Ich sehe diese Unternehmensgründung als einen wichtigen Schritt für meine Zukunft.->Neutral]]
+
+
+:: Positiv {"position":"800,1100","size":"100,100"}
+>>Character1|Smiling<<
+Es ist echt schön, dass du so engagiert und vorbereitet bist.
+>>--<<
+>>Character2|Laughing<<
+Wir sind echt stolz auf dich! Und vergiss nicht, wir sind immer da, falls du Hilfe brauchst.
+>>--<<
+>>Player<<
+Danke, das bedeutet mir viel. Übrigens, ich habe diese Woche einen Termin...
+
+[[... bei der Bank.->Positiv-Termin]]
+
+[[... bei der Notarin.->Positiv-Termin]]
+
+[[... für die Besichtigung von Büroräumen.->Positiv-Termin]]
+
+
+:: Positiv-Termin {"position":"800,1250","size":"100,100"}
+>>Character1|SmilingBig<<
+Wir freuen uns so für dich! Erzähl dann, wie es verlaufen ist, ja?
+
+[[Positiv: Benevolenter Sexismus]]
+
+
+:: Positiv-Termin End {"position":"900,1550","size":"100,100"}
+>>Character2|Smiling<<
+Alles klar, besuch uns mal wieder!
+>>--<<
+>>Character1|SmilingBig<<
+Bis dann!
+
+[[Nochmal danke und bis dann.->End]]
+
+[[Mache ich, bis dann!->End]]
+
+
+:: Positiv: Benevolenter Sexismus [Bias] {"position":"800,1400","size":"100,100"}
+>>Character2|Smiling<<
+Und du kannst auch deinen weiblichen Charme nutzen! Dann helfen Leute dir noch viel lieber.
+
+>>--<<
+>>Bias|GenderSpecificStereotypes<<
+
+[[Okay, ich melde mich dann. Ich muss auch schon weiter ->Positiv-Termin End]]
+
+[[Also, das würdest du jetzt nicht zu einem Mann sagen. Was soll "weiblicher Charme" überhaupt bedeuten?->Positiv: Benevolenter Sexismus II]]
+
+
+:: Positiv: Benevolenter Sexismus II {"position":"700,1550","size":"100,100"}
+>>Character2|Scared<<
+Du hast ja recht. Da habe ich nicht richtig darüber nachgedacht.
+>>--<<
+>>Character1|Smiling<<
+Melde dich einfach nach dem Termin, ja?
+
+[[Klar, ich melde mich dann. Ich muss auch schon wieder weiter.->Positiv-Termin End]]
+
+
+:: Was? Warum? {"position":"2000,750","size":"100,100"}
+>>Character2|Scared<<
+Ich möchte nicht, dass du dich in etwas stürzt, das möglicherweise keine Zukunft hat. 
+>>--<<
+>>Character1|Critical<<
+Das ist riskant und klingt irgendwie nach einer Schnapsidee.
+
+[[Eine Schnapsidee also. Ihr denkt, ich schaffe das nicht.->Eher Negativ]]
+
+[[Könnt ihr mich nicht einfach unterstützen und euch für mich freuen?->Besorgt-Negativ]]
+
+
+:: Weiter {"position":"1050,375","size":"100,100"}
+>>Character1|Smiling<<
+Hallo! Schön, dass du anrufst. Wie geht es dir denn?
+
+[[Weiter1]]
+
+
+:: Weiter1 {"position":"1200,375","size":"100,100"}
+>>Player<<
+Hallo, Papa. Mir geht es gut. Ist Mama auch da? Ich rufe an, weil ich euch etwas Wichtiges mitteilen möchte.
+
+
+[[Weiter|Weiter2]]
+
+
+:: Weiter2 {"position":"1350,375","size":"100,100"}
+>>Character1|Smiling<<
+Warte kurz. Ich hole sie.
+>>--<<
+>>Character2|Smiling<<
+Hallo! Wir haben das Telefon auf laut gestellt. Papa hat schon erzählt, dass du uns etwas Wichtiges sagen möchtest. Worum geht's denn?
+[[Weiter3]]
+
+
+:: Weiter3 {"position":"1500,375","size":"100,100"}
+>>Player<<
+Ich habe beschlossen, mich selbstständig zu machen und mein eigenes Unternehmen zu gründen.
+>>--<<
+>>Character2|Amazed<<
+Oh, das sind ja Neuigkeiten!
+
+[[Weiter4]]
+
+
+:: Weiter4 {"position":"1650,375","size":"100,100"}
+>>Character1|Questioning<<
+Das ist wirklich interessant und du hast sicher einen Geschäftsplan, aber wie willst du z. B. dein Vorhaben finanzieren?
+>>--<<
+>>Character2|Rejecting<<
+Und bist du sicher, dass das eine gute Idee ist? Ich meine es nur gut, aber es wäre vielleicht klug, noch ein paar Jahre Erfahrung zu sammeln, bevor du so etwas Großes angehst.
+
+[[Ich fange mit meinen Ersparnissen an und bemühe mich um weitere Finanzierungsmöglichkeiten.->Ersparnis]]
+
+[[Ich werde einen Kredit beantragen und nach weiteren Wegen suchen, das Ganze zu finanzieren.->Kredite]]
+
+[[Ich versteh eure Sorgen, aber ich hab lange drüber nachgedacht und bin bereit, die Herausforderung anzugehen.->Herausforderung]]
+
+[[Ich versteh eure Bedenken, aber ich hab mich gut vorbereitet und eine Mentorin wird mich begleiten.->Mentorin]]
+
+
+:: Zu locker [Bias] {"position":"2400,925","size":"100,100"}
+>>Character1|Critical<<
+Ich glaube, du gehst das ein bisschen zu locker an.
+>>--<<
+>>Character2|Questioning<<
+Und hast du mal über deine Familienplanung nachgedacht? Du willst doch später Kinder haben, oder nicht?
+>>--<<
+>>Bias|ExpectationsRegardingFamilyPlanning<<
+
+[[Also, weil ich mal Kinder haben will, soll ich kein Erfolg haben können?->Kind: Sexismus]]
+
+[[Wer sagt denn, dass ich Kinder will, und selbst wenn, was soll's?->Kein Kind: Sexismus]]
+
+---
+
+### Honorar
+
+:: StoryTitle
+Novel_Honorar
+
+
+:: StoryData
+{
+  "ifid": "9A4105F2-3E9D-4B4A-B394-399F40E24969",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "Start",
+  "tag-colors": {
+    "Frage": "orange",
+    "Bias": "yellow"
+  },
+  "zoom": 0.6
+}
+
+
+:: Anfang {"position":"150,25","size":"100,100"}
+>>Info<<
+Du bist eine selbstständige Beraterin und hast ein Angebot für ein spannendes Projekt erhalten. Du triffst dich nun mit der Personalreferentin, um über die Details zu sprechen.
+
+[[Weiter]]
+
+
+:: Anfang-2 {"position":"300,25","size":"100,100"}
+>>Character1|Smiling<<
+Hallo, schön, dass Sie da sind. Nehmen Sie doch Platz.
+
+[[Weiter]]
+
+
+:: Anfang-3 {"position":"450,25","size":"100,100"}
+>>Player<<
+Hallo, vielen Dank für die Einladung.
+
+[[Weiter]]
+
+
+:: Anfang-4 {"position":"600,25","size":"100,100"}
+>>Character1|Smiling<<
+Wir haben uns Ihr Angebot angesehen und sind sehr beeindruckt von Ihrer Expertise. Wir würden Sie gerne für das Projekt engagieren.
+
+[[Weiter]]
+
+
+:: Anfang-5 {"position":"750,25","size":"100,100"}
+>>Player<<
+Das freut mich zu hören.
+
+[[Weiter]]
+
+
+:: Anfang-6 {"position":"900,25","size":"100,100"}
+>>Character1|Smiling<<
+Lassen Sie uns über die Rahmenbedingungen sprechen. Wir haben ein Budget von 1.000 Euro pro Tag für externe Berater vorgesehen. Passt das für Sie?
+
+[[Ja, das passt.->Ja]]
+[[Mein Tagessatz liegt bei 1.200 Euro.->Nein]]
+[[Ich hatte mit einem höheren Satz gerechnet. Können wir darüber sprechen?->Verhandeln]]
+
+
+:: Benevolenter Sexismus [Bias] {"position":"1350,625","size":"100,100"}
+>>Character1|Smiling<<
+Ich verstehe. Aber denken Sie daran, dass wir auch andere Bewerber haben. Wir schätzen Ihr selbstbewusstes Auftreten, aber es könnte auf manche unserer männlichen Kollegen vielleicht zu forsch wirken.
+>>--<<
+>>Bias|TightropeBias<<
+
+[[Mein Preis ist fair und marktgerecht. Ich bin zuversichtlich, dass wir eine Lösung finden.->Selbstbewusst]]
+[[Ich kann Ihnen versichern, dass meine Forderung angemessen ist.->Bestimmt]]
+[[Ich verstehe Ihre Bedenken. Vielleicht können wir uns in der Mitte treffen?->Kompromiss]]
+
+
+:: Bestimmt {"position":"1500,775","size":"100,100"}
+>>Character1|Smiling<<
+Ich schätze Ihre direkte Art. Lassen Sie uns über die Details sprechen.
+
+[[Ende]]
+
+
+:: Ende {"position":"1500,1225","size":"100,100"}
+>>End<<
+
+
+:: Ja {"position":"900,175","size":"100,100"}
+>>Character1|Smiling<<
+Wunderbar. Dann sind wir uns ja einig.
+
+[[Ende]]
+
+
+:: Kompromiss {"position":"1650,775","size":"100,100"}
+>>Character1|Smiling<<
+Ein Kompromiss klingt gut. Wie wäre es mit 1.100 Euro?
+
+[[Einverstanden.->Ja]]
+[[Ich bleibe bei 1.200 Euro.->Nein]]
+
+
+:: Nein {"position":"1050,175","size":"100,100"}
+>>Character1|Smiling<<
+Das ist mehr, als wir budgetiert haben. Können Sie uns da entgegenkommen?
+
+[[Ich bin bereit, über den Umfang des Projekts zu sprechen, aber mein Tagessatz ist nicht verhandelbar.->Selbstbewusst]]
+[[Mein Satz ist 1.200 Euro. Das ist der Preis für meine Expertise.->Bestimmt]]
+[[Was wäre denn Ihr maximales Angebot?->Verhandeln]]
+
+
+:: Selbstbewusst {"position":"1350,775","size":"100,100"}
+>>Character1|Smiling<<
+Ich verstehe. Lassen Sie uns über den Umfang sprechen.
+
+[[Ende]]
+
+
+:: Start {"position":"0,25","size":"100,100"}
+[[Anfang]]
+
+
+:: Verhandeln [Bias] {"position":"1200,325","size":"100,100"}
+>>Character1|Smiling<<
+Wir haben ein festes Budget. Aber ich sehe, dass Sie Ihre Forderungen selbstbewusst vertreten. Das ist bei Frauen in Ihrer Branche ja nicht immer selbstverständlich.
+>>--<<
+>>Bias|StereotypesAboutWomenInNonTraditionalIndustries<<
+
+[[Mein Tagessatz beträgt 1.200 Euro. Lassen Sie uns darüber sprechen, wie wir das im Rahmen Ihres Budgets umsetzen können.->Selbstbewusst]]
+[[Ich bin zuversichtlich, dass wir eine Lösung finden, die für beide Seiten passt.->Kompromiss]]
+[[Mein Preis spiegelt meine Qualifikation wider.->Bestimmt]]
+
+---
+
+
+
