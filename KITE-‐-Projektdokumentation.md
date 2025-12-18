@@ -219,7 +219,7 @@
     - [A.13 Nutzungsbedingungen](#a13-nutzungsbedingungen)
     - [A.14 Prompt für die Analyse](#a14-prompt-f%C3%BCr-die-analyse)
     - [A.15 Wissensbasis](#a15-wissensbasis)
-    - [A.16 Visual Novel Skripte (Twee)](#a16-visual-novel-skripte-twee)
+    - [A.16 Visual-Novel-Skripte (Twee)](#a16-visual-novel-skripte-twee)
 
 ---
 ---
@@ -6359,7 +6359,7 @@ Richte den Text in der Du-Form an die Spielerin. Sei wohlwollend und ermunternd.
 
 ## A.15 Wissensbasis
 
-Die Wissensbasis enthält detaillierte Erklärungen zu den verschiedenen Gender Biases, die im Gründungsprozess auftreten können. Jeder Eintrag ist nach dem gleichen Schema aufgebaut und bietet eine Definition, eine Vorschau und eine ausführliche Beschreibung mit Beispielen aus den Stories.
+Die Wissensbasis enthält detaillierte Erklärungen zu den verschiedenen Gender Biases, die im Gründungsprozess auftreten können. Jeder Eintrag ist nach dem gleichen Schema aufgebaut und bietet eine Definition, eine Vorschau und eine ausführliche Beschreibung mit Beispielen aus den Novels.
 
 ### Strukturelle wirtschaftliche Barrieren
 
@@ -6542,7 +6542,7 @@ In unseren Stories zeigt sich dieser Bias, wenn ein Bank-Mitarbeiter behauptet, 
 
 ---
 
-## A.16 Visual Novel Skripte (Twee)
+## A.16 Visual-Novel-Skripte (Twee)
 
 Dieses Kapitel enthält die vollständigen Twee-Skripte aller Visual Novels, die in der Anwendung verwendet werden. Die Skripte sind nach Novels geordnet und dienen als Referenz für die technische und inhaltliche Weiterentwicklung.
 
