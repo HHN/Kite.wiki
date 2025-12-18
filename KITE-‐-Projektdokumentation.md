@@ -218,7 +218,7 @@
     - [A.12 Datenschutzerklärung](#a12-datenschutzerkl%C3%A4rung)
     - [A.13 Nutzungsbedingungen](#a13-nutzungsbedingungen)
     - [A.14 Prompt für die Analyse](#a14-prompt-f%C3%BCr-die-analyse)
-    - [A.15 Wissensbasis](a15-wissensbasis)
+    - [A.15 Wissensbasis](#a15-wissensbasis)
 
 ---
 ---
@@ -577,7 +577,7 @@ Alle erhaltenen Rückmeldungen **sind** zusätzlich im **Archiv** gespeichert.
 
 ### 3.3.4 Wissensbasis nutzen
 
-Um Erklärungen zu Biases einzusehen, klicken Sie in dem **Novel-Auswahlraum** unten rechts den Button **„Wissen“**. Den vollständigen Inhalt der Wissensbasis finden Sie auch in [**Anhang A.15**](a15-wissensbasis).
+Um Erklärungen zu Biases einzusehen, klicken Sie in dem **Novel-Auswahlraum** unten rechts den Button **„Wissen“**. Den vollständigen Inhalt der Wissensbasis finden Sie auch in [**Anhang A.15**](#a15-wissensbasis).
 
 <img alt="Novel-Auswahlraum_Wissensbasis" src="https://github.com/user-attachments/assets/d5d5a30a-3875-4ebc-8469-fa278b003656" width=45% />
 
@@ -2708,7 +2708,7 @@ Die Integration von Gender Biases bildet den inhaltlichen Kern der Novels. Sie �
 
 #### 5.1.4.1 Auswahl und Systematisierung der Biases
 
-Geschlechtsbezogene Biases im Gründungskontext wurden definiert und in Kategorien gegliedert. Diese sind in der App im Bereich „Wissensteil“ dokumentiert (siehe auch [**Anhang A.15**](a15-wissensbasis) für den vollständigen Inhalt).
+Geschlechtsbezogene Biases im Gründungskontext wurden definiert und in Kategorien gegliedert. Diese sind in der App im Bereich „Wissensteil“ dokumentiert (siehe auch [**Anhang A.15**](#a15-wissensbasis) für den vollständigen Inhalt).
 
 Tabelle 1: Übersicht der Kategorien und Biases
 
@@ -3986,7 +3986,7 @@ Im Ordner `Assets/Resources` befinden sich folgende Dateien:
 
 ## 5.7 Biases bearbeiten/aktualisieren
 
-Die **Biases** der Anwendung werden zentral in der Datei `KnowledgeBase.json` verwaltet. Diese Datei enthält eine Liste von Einträgen, die jeweils ein Bias-Keyword, eine Kategorie, eine Überschrift (Deutsche Übersetzung) und ausführliche Beschreibungen definieren. Den vollständigen Inhalt der `KnowledgeBase.json` finden Sie zu Referenzzwecken in [**Anhang A.15**](a15-wissensbasis).
+Die **Biases** der Anwendung werden zentral in der Datei `KnowledgeBase.json` verwaltet. Diese Datei enthält eine Liste von Einträgen, die jeweils ein Bias-Keyword, eine Kategorie, eine Überschrift (Deutsche Übersetzung) und ausführliche Beschreibungen definieren. Den vollständigen Inhalt der `KnowledgeBase.json` finden Sie zu Referenzzwecken in [**Anhang A.15**](#a15-wissensbasis).
 
 ---
 
