@@ -1885,11 +1885,11 @@ sudo chown -R kite:kite /opt/kite2server
     - Mit `chown -R kite:kite /root` wird sichergestellt, dass `kite` auf alle Dateien in `/root` zugreifen darf.
 
 > **Hinweis:**  
-In vielen Umgebungen ist `/root` nur für `root` gedacht.  
-Sauberer (aber dann mit angepasster Dokumentation) wäre, ein eigenes Verzeichnis (z. B. `/opt/kite2server`) zu verwenden und dort nur die notwendigen Dateien `kite` zu übergeben.  
-Für die hier gezeigte Variante ist wichtig:
-- Entweder `WorkingDirectory=/root` und `ExecStart=... -jar Kite2Server.jar`,
-- oder es wird im `ExecStart` der **absoluten Pfad** `/opt/kite2server/Kite2Server.jar` angegeben (siehe nächster Abschnitt).
+> In vielen Umgebungen ist `/root` nur für `root` gedacht.  
+> Sauberer (aber dann mit angepasster Dokumentation) wäre, ein eigenes Verzeichnis (z. B. `/opt/kite2server`) zu verwenden und dort nur die notwendigen Dateien `kite` zu übergeben.  
+> Für die hier gezeigte Variante ist wichtig:
+> - Entweder `WorkingDirectory=/root` und `ExecStart=... -jar Kite2Server.jar`,
+> - oder es wird im `ExecStart` der **absoluten Pfad** `/opt/kite2server/Kite2Server.jar` angegeben (siehe nächster Abschnitt).
 
 ---
 
@@ -2424,7 +2424,7 @@ Bevor Sie mit dem Deployment beginnen, sollten folgende Punkte erfüllt sein:
 * Sie verfügen über die notwendigen **Schreibrechte** im Repository.
 
 > **Hinweis:**\
-Falls noch keine Pipeline vorhanden ist siehe [4.6.6 Deployment-Pipeline anlegen](#466-deployment-pipeline-anlegen-falls-nicht-vorhanden).
+> Falls noch keine Pipeline vorhanden ist siehe [4.6.6 Deployment-Pipeline anlegen](#466-deployment-pipeline-anlegen-falls-nicht-vorhanden).
 
 ---
 
@@ -2843,7 +2843,7 @@ Technisch bleibt die Geschichte wartbar durch eine saubere Benennung der Passage
 Die Novel zeigt Wege und Wirkungen, nicht das eine „richtige“ Verhalten. Auf dieser Basis lassen sich weitere Szenen modular ergänzen, Mehrfachdiskriminierungen abbilden oder alternative Schauplätze (Pitch, Mentoring, Kund\*innengespräch) andocken, ohne Brüche in Logik und Ton zu erzeugen.
 
 > **Hinweis:**
->Achten Sie darauf, dass der **Titel der Novel maximal zwei Zeilen in der Kachel**, die in dem Novel-Auswahlraum zu sehen sind, füllen. Dadurch sind das „Lesezeichen“ rechts oben an der Kachel und der „Counter“ mittig unten in der Kachel weiterhin gut zu sehen. Das „Lesezeichen“ erscheint durch das Anklicken des „Merken“-Buttons. Der „Counter“ erscheint, wenn die jeweilige Novel durchgespielt wurde.
+> Achten Sie darauf, dass der **Titel der Novel maximal zwei Zeilen in der Kachel**, die in dem Novel-Auswahlraum zu sehen sind, füllen. Dadurch sind das „Lesezeichen“ rechts oben an der Kachel und der „Counter“ mittig unten in der Kachel weiterhin gut zu sehen. Das „Lesezeichen“ erscheint durch das Anklicken des „Merken“-Buttons. Der „Counter“ erscheint, wenn die jeweilige Novel durchgespielt wurde.
 
 ---
 
