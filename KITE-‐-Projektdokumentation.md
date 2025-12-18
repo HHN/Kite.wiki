@@ -366,11 +366,9 @@ KITE bietet neben der Einstiegsnovel Dialoge an, mit denen die Spieler\*innen fo
 
 KITE ist kein psychologisches Beratungstool. Es dient dem **Erkennen, Einordnen und spielerischen Erproben** von Strategien, ersetzt jedoch nicht professionelle Beratung oder rechtliche Unterstützung.
 
-Für die Auswertung der Dialoge wird ein Large Language Model verwendet. Die dafür entwickelten Prompts sind wissenschaftlich dokumentiert und darauf ausgelegt, Halluzinationen zu minimieren und wertschätzendes, auf das tatsächliche Gespräch bezogenes Feedback zu geben (Reichert, Miftari, Herling & Marsden, 2024 [\[NM1\]](#a9-literatur); Marsden, Rothe-Wulf, Tang, Herling & Reichert, 2025 [\[NM2\]](#a9-literatur)).
+Für die Auswertung der Dialoge wird ein Large Language Model verwendet. Die dafür entwickelten Prompts sind darauf ausgelegt, Halluzinationen zu minimieren und wertschätzendes, auf das tatsächliche Gespräch bezogenes Feedback zu geben (Reichert, Miftari, Herling & Marsden, 2024 [\[NM1\]](#a9-literatur); Marsden, Rothe-Wulf, Tang, Herling & Reichert, 2025 [\[NM2\]](#a9-literatur)).
 
-Die Anwendung speichert nur in sehr begrenztem Umfang Daten lokal im Browser (siehe [A.11 Datenschutzerklärung](#a11-datenschutzerkl%C3%A4rung)).
-
-- Eine externe Speicherung von Nutzungsdaten findet nicht statt, um die Privatsphäre der Nutzer\*innen bestmöglich zu schützen.
+Die Anwendung speichert nur in sehr begrenztem Umfang Daten lokal im Browser (siehe [A.11 Datenschutzerklärung](#a11-datenschutzerkl%C3%A4rung)). Eine externe Speicherung von Nutzungsdaten findet nicht statt, um die Privatsphäre der Nutzer\*innen bestmöglich zu schützen.
 
 ---
 
