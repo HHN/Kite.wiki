@@ -6330,7 +6330,7 @@ Stand: Dezember 2025
 ## A.14 Prompt für die Analyse
 
 > **Hinweis zum Platzhalter `{{Context}}`:**  
-> Der Platzhalter `{{Context}}` wird vom System dynamisch durch den spezifischen Kontext der jeweiligen Visual Novel ersetzt. Dieser Kontexttext ist im Feld `contextForPrompt` in der zugehörigen `visual_novel_meta_data.txt` der Novel definiert (siehe auch **Anhang A.4**). Er gibt dem KI-Modell die notwendigen Hintergrundinformationen zum Dialog, um eine passende Analyse zu erstellen.
+> Der Platzhalter `{{Context}}` wird vom System dynamisch durch den spezifischen Kontext der jeweiligen Visual Novel ersetzt. Dieser Kontexttext ist im Feld `contextForPrompt` in der zugehörigen `visual_novel_meta_data.txt` der Novel definiert (siehe auch [**Anhang A.4**](#a4-spezifikationen-der-visual-novels)). Er gibt dem KI-Modell die notwendigen Hintergrundinformationen zum Dialog, um eine passende Analyse zu erstellen.
 
 Du bist eine Geschlechterforscherin.
 
