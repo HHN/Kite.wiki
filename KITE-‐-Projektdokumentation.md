@@ -270,7 +270,7 @@ Die Entwicklung von KITE erfolgte in enger Zusammenarbeit unterschiedlicher Part
 
 Das Projekt KITE ist im Rahmen der Förderrichtlinie _KI für Gemeinwohl_ entwickelt worden, mit der das BMBFSFJ Anwendungen der Künstlichen Intelligenz unterstützt, die einen gesellschaftlichen Mehrwert schaffen. Ziel dieser Linie ist es, KI-Technologien so einzusetzen, dass sie Teilhabe fördern und ethisch verantwortungsvoll gestaltet werden.
 
-Die KI-Komponente von KITE dient primär der **Analyse kuratierter Dialoge**: Ein LLM interpretiert den tatsächlich gewählten Dialogpfad innerhalb der Anwendung. Grundlage dieser Auswertung ist ein strukturierter Prompt, der Auftrag, Szenenkontext, eine definierte Bias-Wissensbasis sowie das Ausgabeformat präzise festlegt.
+Die KI-Komponente von KITE dient primär der **Analyse kuratierter Dialoge**: Ein Large Language Model (LLM) interpretiert den tatsächlich gewählten Dialogpfad innerhalb der Anwendung. Grundlage dieser Auswertung ist ein strukturierter Prompt, der Auftrag, Szenenkontext, eine definierte Bias-Wissensbasis sowie das Ausgabeformat präzise festlegt.
 
 Das eingesetzte LLM übernimmt dabei drei zentrale Aufgaben:
 
@@ -3308,7 +3308,7 @@ Die Redaktion achtete insbesondere auf:
 
 #### 5.1.8.2 Inhaltliche Validierung
 
-Damit die dargestellten Situationen nicht konstruiert wirken, sondern reale Dynamiken widerspiegeln, wurden die Szenarien mit der bundesweiten Gründerinnenagentur (bga) abgestimmt. Diese Abstimmung stellte sicher, dass die Dialoge und geschilderten Interaktionen typische Erfahrungen von Gründerinnen realistisch abbilden.
+Damit die dargestellten Situationen reale Dynamiken widerspiegeln, wurden die Szenarien in enger Zusammenarbeit mit der bundesweiten Gründerinnenagentur (bga) und mit Gründerinnen entwickelt und iterativ abgestimmt. So wurde sichergestellt, dass die Dialoge und geschilderten Interaktionen typische Erfahrungen von Gründerinnen realistisch abbilden.
 
 Im Rahmen der Zusammenarbeit wurden exemplarische Fallgeschichten und Erfahrungsberichte herangezogen, typische Kommunikationssituationen im Gründungskontext identifiziert (z. B. Gespräche mit Banken, Investor\*innen, Vermieter\*innen) und die Relevanz einzelner Bias-Kategorien empirisch geprüft.
 
@@ -3316,7 +3316,7 @@ Die Rückmeldungen der bga flossen direkt in die Textüberarbeitung ein – etwa
 
 #### 5.1.8.3 Überarbeitung und Evaluation
 
-Die Überarbeitung erfolgte iterativ: Nach jedem Testlauf wurden Rückmeldungen dokumentiert, bewertet und eingearbeitet. Entscheidungen zur Überarbeitung wurden transparent festgehalten, um die Weiterentwicklung der Stories nachvollziehbar zu machen. Dabei galt das Prinzip, didaktische Klarheit, narrative Kohärenz und eine diskriminierungssensible Haltung in Balance zu halten. Ziel der Evaluation ist nicht, „richtige“ Antworten zu ermitteln, sondern zu verstehen, wie die Spielenden die Situationen wahrnehmen und welche Reflexionsprozesse ausgelöst werden.
+Die Überarbeitung erfolgte iterativ: Nach jedem Testlauf wurden Rückmeldungen dokumentiert, bewertet und eingearbeitet. Entscheidungen zur Überarbeitung wurden transparent festgehalten, um die Weiterentwicklung der Stories nachvollziehbar zu machen. Dabei galt das Prinzip, didaktische Klarheit, narrative Kohärenz und eine diskriminierungssensible Haltung in Balance zu halten. Ziel der Evaluation war nicht, „richtige“ Antworten zu ermitteln, sondern zu verstehen, wie die Spielenden die Situationen wahrnehmen und welche Reflexionsprozesse ausgelöst werden.
 
 ---
 
