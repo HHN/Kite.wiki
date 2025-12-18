@@ -6122,7 +6122,7 @@ Dieser Prozess stellt sicher, dass der sensible API-Schlüssel und die genaue Lo
 
 ---
 
-## A.8 Alle URLs im Überblick
+## A.9 Alle URLs im Überblick
 
 - KITE-Webanwendung: [kite-app.de](kite-app.de)
 - KITE-Code-Repository: https://github.com/HHN/Kite
@@ -6131,14 +6131,14 @@ Dieser Prozess stellt sicher, dass der sensible API-Schlüssel und die genaue Lo
 
 ---
 
-## A.9 Literatur
+## A.10 Literatur
 
 - **\[NM1\]** Reichert, Tim, Miftari, Mergim, Herling, Claudia & Marsden, Nicola. (2024). Empowering Female Founders with AI and Play: Integration of a Large Language Model into a Serious Game with Player-Generated Content. HCI International, LNCS 14731, Part II, 69-83. doi:10.1007/978-3-031-60695-3_5
 - **\[NM2\]** Marsden, Nicola, Rothe-Wulf, Annelie, Tang, Yvonne, Herling, Claudia & Reichert, Tim. (2025). Navigating Bias: Using LLMs to Analyze Discrimination in Entrepreneurial Game Dialogues. HCI International, LNCS 15816, 202–219.
 
 ---
 
-## A.10 Impressum
+## A.11 Impressum
 
 ### Verantwortliche App-Betreiberin
 
@@ -6172,7 +6172,7 @@ DE 4043847
 
 ---
 
-## A.11 Datenschutzerklärung
+## A.12 Datenschutzerklärung
 
 Die nachfolgenden Bestimmungen bilden die verbindliche Datenschutzerklärung für die Nutzung dieser Anwendung. Sie regeln die Erhebung, Verarbeitung und Nutzung personenbezogener Daten und müssen in der Anwendung unverändert angezeigt werden. Änderungen an diesen Texten dürfen nur in Abstimmung mit den rechtlichen Vorgaben und dem Backend vorgenommen werden.
 
@@ -6260,7 +6260,7 @@ Unter bestimmten Voraussetzungen können Sie uns gegenüber Ihre Datenschutzrech
 
 ---
 
-## A.12 Nutzungsbedingungen
+## A.13 Nutzungsbedingungen
 
 ### 1. Allgemeines
 
