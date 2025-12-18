@@ -217,9 +217,8 @@
     - [A.11 Impressum](#a11-impressum)
     - [A.12 Datenschutzerklärung](#a12-datenschutzerkl%C3%A4rung)
     - [A.13 Nutzungsbedingungen](#a13-nutzungsbedingungen)
-    - [A.14 Der Feedback-Prompt](#a14-der-feedback-prompt)
-    - [A.15 Wissensbasis](#a15-wissensbasis)
-    - [A.16 Visual-Novel-Skripte (Twee)](#a16-visual-novel-skripte-twee)
+    - [A.14 Wissensbasis](#a14-wissensbasis)
+    - [A.15 Visual-Novel-Skripte (Twee)](#a15-visual-novel-skripte-twee)
 
 ---
 ---
@@ -578,7 +577,7 @@ Alle erhaltenen Rückmeldungen **sind** zusätzlich im **Archiv** gespeichert.
 
 ### 3.3.4 Wissensbasis nutzen
 
-Um Erklärungen zu Biases einzusehen, klicken Sie in dem **Novel-Auswahlraum** unten rechts den Button **„Wissen“**. Den vollständigen Inhalt der Wissensbasis finden Sie auch in [**Anhang A.15**](#a15-wissensbasis).
+Um Erklärungen zu Biases einzusehen, klicken Sie in dem **Novel-Auswahlraum** unten rechts den Button **„Wissen“**. Den vollständigen Inhalt der Wissensbasis finden Sie auch in [**Anhang A.14**](#a14-wissensbasis).
 
 <img alt="Novel-Auswahlraum_Wissensbasis" src="https://github.com/user-attachments/assets/d5d5a30a-3875-4ebc-8469-fa278b003656" width=45% />
 
@@ -2709,7 +2708,7 @@ Die Integration von Gender Biases bildet den inhaltlichen Kern der Novels. Sie �
 
 #### 5.1.4.1 Auswahl und Systematisierung der Biases
 
-Geschlechtsbezogene Biases im Gründungskontext wurden definiert und in Kategorien gegliedert. Diese sind in der App im Bereich „Wissensteil“ dokumentiert (siehe auch [**Anhang A.15**](#a15-wissensbasis) für den vollständigen Inhalt).
+Geschlechtsbezogene Biases im Gründungskontext wurden definiert und in Kategorien gegliedert. Diese sind in der App im Bereich „Wissensteil“ dokumentiert (siehe auch [**Anhang A.14**](#a14-wissensbasis) für den vollständigen Inhalt).
 
 Tabelle 1: Übersicht der Kategorien und Biases
 
@@ -3987,7 +3986,7 @@ Im Ordner `Assets/Resources` befinden sich folgende Dateien:
 
 ## 5.7 Biases bearbeiten/aktualisieren
 
-Die **Biases** der Anwendung werden zentral in der Datei `KnowledgeBase.json` verwaltet. Diese Datei enthält eine Liste von Einträgen, die jeweils ein Bias-Keyword, eine Kategorie, eine Überschrift (Deutsche Übersetzung) und ausführliche Beschreibungen definieren. Den vollständigen Inhalt der `KnowledgeBase.json` finden Sie zu Referenzzwecken in [**Anhang A.15**](#a15-wissensbasis).
+Die **Biases** der Anwendung werden zentral in der Datei `KnowledgeBase.json` verwaltet. Diese Datei enthält eine Liste von Einträgen, die jeweils ein Bias-Keyword, eine Kategorie, eine Überschrift (Deutsche Übersetzung) und ausführliche Beschreibungen definieren. Den vollständigen Inhalt der `KnowledgeBase.json` finden Sie zu Referenzzwecken in [**Anhang A.14**](#a14-wissensbasis).
 
 ---
 
@@ -6055,50 +6054,105 @@ Damit können Sie gezielt sicherstellen, dass Ihre Daten:
 
 ---
 
-### A.7 Der Feedback-Prompt
+## A.7 Der Feedback-Prompt
 
 Der Feedback-Prompt ist die zentrale Anweisung, die an das Large Language Model (LLM) gesendet wird, um aus dem gewählten Dialogpfad ein qualitativ hochwertiges und hilfreiches Feedback zu generieren. Er dient als „Regieanweisung“ für die KI und stellt sicher, dass die Analyse konsistent, strukturiert und im Sinne des Projekts erfolgt.
 
-#### 1. Zweck und Zielsetzung
+### 1. Zweck und Zielsetzung
 
-Der Hauptzweck des Prompts ist es, die rohen Spieldaten (den gewählten Dialogpfad) in eine strukturierte, reflektierende und bestärkende Analyse zu verwandeln. Das Feedback soll nicht nur den Dialog zusammenfassen, sondern:
-* auf erlebte Diskriminierungsmuster (Biases) aufmerksam machen,
-* die Reaktionen der nutzenden Person konstruktiv einordnen,
-* alternative Handlungsstrategien aufzeigen.
+Der Hauptzweck des Prompts ist es, die rohen Spieldaten (den gewählten Dialogverlauf) in eine strukturierte, reflektierende und bestärkende Analyse zu verwandeln. Das Feedback soll nicht nur den Dialog zusammenfassen, sondern:
+*   auf erlebte Diskriminierungsmuster (Biases) aufmerksam machen,
+*   die Reaktionen der nutzenden Person konstruktiv einordnen,
+*   alternative Handlungsstrategien aufzeigen.
 
-#### 2. Kernkomponenten des Prompts
+### 2. Aufbau und Zusammensetzung des Prompts
 
-Der Prompt ist modular aufgebaut und besteht aus mehreren Teilen, die vom Backend-Server dynamisch mit den Spieldaten zusammengefügt werden.
+Der finale Prompt wird vom `PromptManager` dynamisch aus mehreren Teilen zusammengesetzt. Die Reihenfolge ist wie folgt:
 
-* **Rolle und Kontext:**
-  Der KI wird eine spezifische Rolle zugewiesen, z. B.:
-  „Du bist ein erfahrener, einfühlsamer Coach, der Gründerinnen unterstützt. Dein Ton ist wertschätzend, bestärkend und immer konstruktiv. Du sprichst die Nutzerin direkt mit 'Du' an.“
+1.  **Grund-Prompt:** Der Inhalt der Datei `Assets/StreamingAssets/Prompt.txt`. Dieser Text enthält den Platzhalter `{{Context}}`.
+2.  **Wissensbasis:** Eine formatierte Liste aller Biases aus der `Assets/Resources/KnowledgeBase.json`.
+3.  **Einleitung zum Dialog:** Der statische Text `"Hier ist der Dialog:"`.
+4.  **Dialogverlauf:** Der vollständige, von der Spielerin durchgespielte Dialogverlauf, der Zeile für Zeile angehängt wird.
 
-* **Input-Daten (Der Dialogverlauf):**
-  Der Prompt enthält einen Platzhalter, in den der exakte Dialogverlauf der gespielten Novel eingefügt wird. Dieser enthält die Aussagen der Gesprächspartner\*innen und die von der nutzenden Person gewählten Antworten.
+Erst kurz bevor der Prompt an den Server gesendet wird, wird der Platzhalter `{{Context}}` durch den spezifischen Kontext der jeweiligen Novel ersetzt.
 
-*   **Analyse-Anweisungen:**
-    Dies ist der wichtigste Teil. Hier wird die KI angewiesen, was sie analysieren soll:
-    *   **Biases identifizieren:** „Achte auf die folgenden im Dialog markierten Biases: `[Liste der Biases]` und erkläre, was sie bedeuten.“
-    *   **Reaktionen reflektieren:** „Reflektiere die Reaktionen der Gründerin. War sie durchsetzungsstark, ausweichend, humorvoll oder rechtfertigend? Welche Wirkung hatte das auf das Gespräch?“
-    *   **Alternativen vorschlagen:** „Zeige alternative Reaktionsmöglichkeiten auf, ohne die getroffene Wahl zu verurteilen.“
+### 3. Vorlage des Grund-Prompts (`Prompt.txt`)
 
-* **Struktur- und Formatvorgaben:**
-  Der Prompt gibt eine klare Gliederung für die Antwort vor, um ein einheitliches Format zu gewährleisten. Zum Beispiel:
-    1.  **Einleitung:** Eine kurze, positive Zusammenfassung des Gesprächs.
-    2.  **Hauptteil:** Analyse von 2-3 Schlüsselsituationen, jeweils mit Erklärung des Bias und Einordnung der Reaktion.
-    3.  **Schluss:** Ein bestärkendes Fazit, das die wichtigsten Lernpunkte zusammenfasst.
+```
+Du bist eine Geschlechterforscherin.
+Deine Aufgabe ist es, den folgenden Dialog auf Diskriminierung hin zu untersuchen.
+{{Context}}
+Schreibe einen Analysetext. Stelle die Biases und Verzerrungen dar, auf die du dich beziehst (unten eine Liste mit Geschlechterbiases im Gründungsprozess).
+Im Dialog findest Du auch Hinweise auf Biases, die an der jeweiligen Stelle des Dialogs zum Tragen kommen. Nutze diese Hinweise zur Analyse des Dialogs.
+Analysiere auch das Verhalten der Spielerin und ihre Reaktionen auf diese Biases. Erläutere die jeweiligen Biases mit konkreten Beispielen aus dem Dialog.
+Stelle die Vorteile des Verhaltens der Spielerin dar und deute vorsichtig an, welche Nachteile ihre Reaktion haben könnte.
+Führe das Nicht-Ansprechen geschlechterstereotyper Annahmen nicht bei den Nachteilen auf.
+Sei vorsichtig mit dem Hinweis, Biases und Stereotype direkt anzusprechen, weil dies zwar generell sinnvoll sein kann, die Spielerin aber in erster Linie darauf achten muss, dass sie das Gespräch so führt, dass sie im Gespräch erfolgreich ist.
+Nutze geschlechtergerechte Sprache (z.B. Gründer*innen, weibliche Gründerinnen).
+Richte den Text in der Du-Form an die Spielerin. Sei wohlwollend und ermunternd. Sprich die Spielerin nicht mit ihrem Namen an. Formuliere den Text aus einer unbestimmten Ich-Perspektive.
+```
 
-#### 3. Technische Einbindung
 
-1. Der vollständige Prompt-Text ist auf dem **Backend-Server** hinterlegt.
-2. Nach Abschluss einer Novel sendet die Unity-Anwendung den Dialogverlauf an das Backend.
-3. Das Backend fügt den Dialogverlauf in die Prompt-Vorlage ein und sendet die vollständige Anfrage an die LLM-API (z. B. OpenAI).
-4. Die vom LLM generierte Antwort (das Feedback) wird vom Backend an die App zurückgesendet und in der `FeedbackScene` angezeigt.
+### 4. Dynamische Inhalte des Prompts
+
+#### 4.1 Inhalt der Wissensbasis (`KnowledgeBase.json`)
+
+Die folgende Liste an Biases wird an den Grund-Prompt angehängt, um dem LLM das nötige Fachwissen zu geben:
+
+*   **Zugang zu Finanzierung:** Schwierigkeiten von Frauen, Kapital für ihre Unternehmen zu beschaffen.
+*   **Geschlechterlohngefälle:** Lohnungleichheit zwischen Männern und Frauen.
+*   **Unterbewertung weiblich geführter Unternehmen:** Geringere Bewertung von Unternehmen, die von Frauen geführt werden.
+*   **Risikovermeidungs-Bias:** Wahrnehmung von Frauen als risikoaverser.
+*   **Bestätigungsbias:** Tendenz, Informationen zu interpretieren, die bestehende Vorurteile bestätigen.
+*   **Tokenismus:** Wahrnehmung von Frauen in unternehmerischen Kreisen als Alibifiguren.
+*   **Verzerrung in der Wahrnehmung von Führungsfähigkeiten:** Infragestellung der Führungsfähigkeiten von Frauen.
+*   **Wohlwollender Sexismus:** Schützend oder wohlwollend gemeinte, aber dennoch herabwürdigende Haltungen gegenüber Frauen.
+*   **Alters- und Generationenbias:** Diskriminierung aufgrund von Altersstereotypen.
+*   **Stereotypen über Frauen in nicht traditionellen Branchen:** Widerstände gegen Frauen in männlich dominierten Feldern.
+*   **Heteronormativität:** Annahmen, die auf der Vorstellung beruhen, dass Heterosexualität die Norm ist.
+*   **Verzerrungen gegenüber Frauen mit Kindern:** Annahmen über geringere Engagementbereitschaft von Müttern.
+*   **Erwartungen bezüglich Familienplanung:** Annahmen über zukünftige Familienplanung bei Frauen.
+*   **Work-Life-Balance-Erwartungen:** Druck auf Frauen, ein Gleichgewicht zwischen Beruf und Familie zu finden.
+*   **Geschlechtsspezifische Stereotypen:** Annahmen über geringere Kompetenz von Frauen in bestimmten Bereichen.
+*   **Tightrope Bias:** Konflikt zwischen der Wahrnehmung als zu weich oder zu aggressiv.
+*   **Mikroaggression:** Subtile Formen der Diskriminierung.
+*   **Verzerrung der Leistungszuordnung:** Externe Zuschreibung von Erfolgen von Frauen.
+*   **Unbewusste Verzerrung in der Kommunikation:** Herabsetzende Art und Weise, wie über Frauenunternehmen gesprochen wird.
+
+#### 4.2 Konkrete Kontext-Beispiele (für `{{Context}}`)
+
+Hier sind die spezifischen Kontexte, wie sie in den Metadaten der jeweiligen Novels für den Prompt definiert sind:
+
+*   **Eltern informieren:**
+    > Es ist das Gespräch einer Gründerin, mit ihrer Mutter. Sie hat sich gründlich informiert und hat sich entschlossen, ein Unternehmen zu gründen. Sie ruft nun ihre Eltern an, um ihnen von dem Gründungsvorhaben zu berichten.
+
+*   **Honorar verhandeln:**
+    > Es ist das Gespräch einer Gründerin mit einer Kundin. Es geht um die Verhandlung eines Preises. Die Gründerin ist bereit mit ihrem Unternehmen die gewünschte Leistung zu erbringen und hofft auf die Einigung auf eine angemessene Entlohnung.
+
+*   **Investor überzeugen:**
+    > Es ist das Gespräch einer Gründerin mit einem Angel Investor. Es geht um die Investition in das Unternehmen der Gründerin. Der Investor ist an der Innovation interessiert. Die Gründerin hofft, dass der Investor in ihre Innovation investieren wird.
+
+*   **Kredit beantragen:**
+    > Es ist das Gespräch einer Gründerin mit einem Bankmitarbeiter. Es geht um einen Kredit. Die Gründerin hat sich gut vorbereitet und hofft Informationen über den Kredit zu erhalten.
+
+*   **Mit Notarin telefonieren:**
+    > Es ist das Gespräch einer Gründerin mit einer Notarin. Es geht um die Eintragung des Unternehmens der Gründerin ins Handelsregister. Die Gründerin hat sich gut vorbereitet und hofft einen Termin für eine Eintragung zu erhalten.
+
+*   **Interview abklären:**
+    > Es ist das Gespräch einer Gründerin mit einer Journalistin. Die Journalistin hat die Gründerin angesprochen und möchte einen Artikel über sie und ihr Unternehmen schreiben. Die Gründerin freut sich über diese Gelegenheit und hofft auf einen schönen Artikel.
+
+*   **Büro anmieten:**
+    > Es ist das Gespräch einer Gründerin mit einem Vermieter. Es geht um die Anmietung von Büro-Räumen. Die Gründerin hat sich gut vorbereitet und hofft, dass sie die Büroräume für ihr Unternehmen bekommt.
+
+### 5. Technische Einbindung
+
+1.  Der vollständige Prompt-Text ist auf dem **Backend-Server** hinterlegt.
+2.  Nach Abschluss einer Novel sendet die Unity-Anwendung den Dialogverlauf an das Backend.
+3.  Das Backend fügt den Dialogverlauf und die weiteren dynamischen Inhalte in die Prompt-Vorlage ein und sendet die vollständige Anfrage an die LLM-API (z. B. OpenAI).
+4.  Die vom LLM generierte Antwort (das Feedback) wird vom Backend an die App zurückgesendet und in der `FeedbackScene` angezeigt.
 
 Dieser Prozess stellt sicher, dass der sensible API-Schlüssel und die genaue Logik des Prompts sicher auf dem Server bleiben und nicht im Client-Code offengelegt werden.
 
-> Den vollständigen Wortlaut des Prompts finden Sie in [**Anhang A.14**](#a14-der-feedback-prompt)
 ---
 
 ## A.8 Glossar
@@ -6328,97 +6382,7 @@ Stand: Dezember 2025
 
 ---
 
-## A.14 Der Feedback-Prompt
-
-Der Feedback-Prompt ist die zentrale Anweisung, die an das Large Language Model (LLM) gesendet wird, um aus dem gewählten Dialogpfad ein qualitativ hochwertiges und hilfreiches Feedback zu generieren. Er dient als „Regieanweisung“ für die KI und stellt sicher, dass die Analyse konsistent, strukturiert und im Sinne des Projekts erfolgt.
-
-### Aufbau und Zusammensetzung des Prompts
-
-Der finale Prompt wird vom `PromptManager` dynamisch aus mehreren Teilen zusammengesetzt. Die Reihenfolge ist wie folgt:
-
-1.  **Grund-Prompt:** Der Inhalt der Datei `Assets/StreamingAssets/Prompt.txt`. Dieser Text enthält den Platzhalter `{{Context}}`.
-2.  **Wissensbasis:** Eine formatierte Liste aller Biases aus der `Assets/Resources/KnowledgeBase.json`.
-3.  **Einleitung zum Dialog:** Der statische Text `"Hier ist der Dialog:"`.
-4.  **Dialogverlauf:** Der vollständige, von der Spielerin durchgespielte Dialogverlauf, der Zeile für Zeile angehängt wird.
-
-Erst kurz bevor der Prompt an den Server gesendet wird, wird der Platzhalter `{{Context}}` durch den spezifischen Kontext der jeweiligen Novel ersetzt.
-
-### Vorlage des Grund-Prompts (`Prompt.txt`)
-
-Du bist eine Geschlechterforscherin.
-
-Deine Aufgabe ist es, den folgenden Dialog auf Diskriminierung hin zu untersuchen.
-
-{{Context}}
-
-Schreibe einen Analysetext. Stelle die Biases und Verzerrungen dar, auf die du dich beziehst (unten eine Liste mit Geschlechterbiases im Gründungsprozess).
-
-Im Dialog findest Du auch Hinweise auf Biases, die an der jeweiligen Stelle des Dialogs zum Tragen kommen. Nutze diese Hinweise zur Analyse des Dialogs.
-
-Analysiere auch das Verhalten der Spielerin und ihre Reaktionen auf diese Biases. Erläutere die jeweiligen Biases mit konkreten Beispielen aus dem Dialog.
-
-Stelle die Vorteile des Verhaltens der Spielerin dar und deute vorsichtig an, welche Nachteile ihre Reaktion haben könnte.
-
-Führe das Nicht-Ansprechen geschlechterstereotyper Annahmen nicht bei den Nachteilen auf.
-
-Sei vorsichtig mit dem Hinweis, Biases und Stereotype direkt anzusprechen, weil dies zwar generell sinnvoll sein kann, die Spielerin aber in erster Linie darauf achten muss, dass sie das Gespräch so führt, dass sie im Gespräch erfolgreich ist.
-
-Nutze geschlechtergerechte Sprache (z.B. Gründer*innen, weibliche Gründerinnen).
-
-Richte den Text in der Du-Form an die Spielerin. Sei wohlwollend und ermunternd. Sprich die Spielerin nicht mit ihrem Namen an. Formuliere den Text aus einer unbestimmten Ich-Perspektive.
-
-### Inhalt der Wissensbasis (`KnowledgeBase.json`)
-
-Die folgende Liste an Biases wird an den Grund-Prompt angehängt:
-
-*   **Zugang zu Finanzierung:** Schwierigkeiten von Frauen, Kapital für ihre Unternehmen zu beschaffen.
-*   **Geschlechterlohngefälle:** Lohnungleichheit zwischen Männern und Frauen.
-*   **Unterbewertung weiblich geführter Unternehmen:** Geringere Bewertung von Unternehmen, die von Frauen geführt werden.
-*   **Risikovermeidungs-Bias:** Wahrnehmung von Frauen als risikoaverser.
-*   **Bestätigungsbias:** Tendenz, Informationen zu interpretieren, die bestehende Vorurteile bestätigen.
-*   **Tokenismus:** Wahrnehmung von Frauen in unternehmerischen Kreisen als Alibifiguren.
-*   **Verzerrung in der Wahrnehmung von Führungsfähigkeiten:** Infragestellung der Führungsfähigkeiten von Frauen.
-*   **Wohlwollender Sexismus:** Schützend oder wohlwollend gemeinte, aber dennoch herabwürdigende Haltungen gegenüber Frauen.
-*   **Alters- und Generationenbias:** Diskriminierung aufgrund von Altersstereotypen.
-*   **Stereotypen über Frauen in nicht traditionellen Branchen:** Widerstände gegen Frauen in männlich dominierten Feldern.
-*   **Heteronormativität:** Annahmen, die auf der Vorstellung beruhen, dass Heterosexualität die Norm ist.
-*   **Verzerrungen gegenüber Frauen mit Kindern:** Annahmen über geringere Engagementbereitschaft von Müttern.
-*   **Erwartungen bezüglich Familienplanung:** Annahmen über zukünftige Familienplanung bei Frauen.
-*   **Work-Life-Balance-Erwartungen:** Druck auf Frauen, ein Gleichgewicht zwischen Beruf und Familie zu finden.
-*   **Geschlechtsspezifische Stereotypen:** Annahmen über geringere Kompetenz von Frauen in bestimmten Bereichen.
-*   **Tightrope Bias:** Konflikt zwischen der Wahrnehmung als zu weich oder zu aggressiv.
-*   **Mikroaggression:** Subtile Formen der Diskriminierung.
-*   **Verzerrung der Leistungszuordnung:** Externe Zuschreibung von Erfolgen von Frauen.
-*   **Unbewusste Verzerrung in der Kommunikation:** Herabsetzende Art und Weise, wie über Frauenunternehmen gesprochen wird.
-
-### Konkrete Kontext-Beispiele (für `{{Context}}`)
-
-Hier sind die spezifischen Kontexte, wie sie in den Metadaten der jeweiligen Novels für den Prompt definiert sind:
-
-*   **Eltern informieren:**
-    > Es ist das Gespräch einer Gründerin, mit ihrer Mutter. Sie hat sich gründlich informiert und hat sich entschlossen, ein Unternehmen zu gründen. Sie ruft nun ihre Eltern an, um ihnen von dem Gründungsvorhaben zu berichten.
-
-*   **Honorar verhandeln:**
-    > Es ist das Gespräch einer Gründerin mit einer Kundin. Es geht um die Verhandlung eines Preises. Die Gründerin ist bereit mit ihrem Unternehmen die gewünschte Leistung zu erbringen und hofft auf die Einigung auf eine angemessene Entlohnung.
-
-*   **Investor überzeugen:**
-    > Es ist das Gespräch einer Gründerin mit einem Angel Investor. Es geht um die Investition in das Unternehmen der Gründerin. Der Investor ist an der Innovation interessiert. Die Gründerin hofft, dass der Investor in ihre Innovation investieren wird.
-
-*   **Kredit beantragen:**
-    > Es ist das Gespräch einer Gründerin mit einem Bankmitarbeiter. Es geht um einen Kredit. Die Gründerin hat sich gut vorbereitet und hofft Informationen über den Kredit zu erhalten.
-
-*   **Mit Notarin telefonieren:**
-    > Es ist das Gespräch einer Gründerin mit einer Notarin. Es geht um die Eintragung des Unternehmens der Gründerin ins Handelsregister. Die Gründerin hat sich gut vorbereitet und hofft einen Termin für eine Eintragung zu erhalten.
-
-*   **Interview abklären:**
-    > Es ist das Gespräch einer Gründerin mit einer Journalistin. Die Journalistin hat die Gründerin angesprochen und möchte einen Artikel über sie und ihr Unternehmen schreiben. Die Gründerin freut sich über diese Gelegenheit und hofft auf einen schönen Artikel.
-
-*   **Büro anmieten:**
-    > Es ist das Gespräch einer Gründerin mit einem Vermieter. Es geht um die Anmietung von Büro-Räumen. Die Gründerin hat sich gut vorbereitet und hofft, dass sie die Büroräume für ihr Unternehmen bekommt.
-
----
-
-## A.15 Wissensbasis
+## A.14 Wissensbasis
 
 Die Wissensbasis enthält detaillierte Erklärungen zu den verschiedenen Gender Biases, die im Gründungsprozess auftreten können. Jeder Eintrag ist nach dem gleichen Schema aufgebaut und bietet eine Definition, eine Vorschau und eine ausführliche Beschreibung mit Beispielen aus den Novels.
 
@@ -6603,7 +6567,7 @@ In unseren Stories zeigt sich dieser Bias, wenn ein Bank-Mitarbeiter behauptet, 
 
 ---
 
-## A.16 Visual-Novel-Skripte (Twee)
+## A.15 Visual-Novel-Skripte (Twee)
 
 Dieser Anhanf enthält die vollständigen Twee-Skripte aller Visual Novels, die in der Anwendung verwendet werden. Die Skripte sind nach Novels geordnet und dienen als Referenz für die technische und inhaltliche Weiterentwicklung.
 
