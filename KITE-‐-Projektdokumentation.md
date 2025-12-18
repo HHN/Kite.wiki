@@ -480,7 +480,7 @@ Die Benutzer\*innenoberfläche ist übersichtlich aufgebaut und bietet:
 - **Einstellungen** (z. B. Barrierefreiheit, Daten löschen),
 - sowie **Navigationsleisten** innerhalb der Szenen.
 
-Eine detaillierte Beschreibung der Hauptfunktionen finden Sie in Abschnitt [3.3 Kernfunktionen](#33-kernfunktionen).
+Eine detaillierte Beschreibung der Hauptfunktionen finden Sie in [3.3 Kernfunktionen](#33-kernfunktionen).
 
 ---
 
@@ -645,7 +645,7 @@ Hier finden Sie die statischen Dokumente zur Anwendung:
 
 <img alt="Rechtliches" src="https://github.com/user-attachments/assets/624b6ee4-1959-4017-9205-994dcfa917f2" width=45% />
 
-> **Hinweis zur Datenlöschung:** Die Funktion **„App zurücksetzen“** zur vollständigen Löschung aller lokal gespeicherten Daten finden Sie im Bereich **Datenschutz**. Eine genaue Anleitung dazu finden Sie im vorherigen Abschnitt [**3.3.5 Anwendung zurücksetzen / Daten löschen**](#335-anwendung-zur%C3%BCcksetzen--daten-l%C3%B6schen).
+> **Hinweis zur Datenlöschung:** Die Funktion **„App zurücksetzen“** zur vollständigen Löschung aller lokal gespeicherten Daten finden Sie im Bereich **Datenschutz**. Eine genaue Anleitung dazu finden Sie in [**3.3.5 Anwendung zurücksetzen / Daten löschen**](#335-anwendung-zur%C3%BCcksetzen--daten-l%C3%B6schen).
 
 ---
 
@@ -3583,7 +3583,7 @@ CharacterPrefab
 ```
 
 > **Tipp:**\
-> Für Accessoires mit eigener Animation (z. B. dampfende Tasse) kann die Struktur aus Kapitel [**5.3.4 Aktivierbare Dekorationen**](#534-aktivierbare-dekorationen) übernommen werden.
+> Für Accessoires mit eigener Animation (z. B. dampfende Tasse) kann die Struktur aus [**5.3.4 Aktivierbare Dekorationen**](#534-aktivierbare-dekorationen) übernommen werden.
 
 ---
 
@@ -3625,7 +3625,7 @@ Nachdem alle grafischen Assets ausgetauscht und die Komponenten gemäß den vorh
 
 **Nächste Schritte:**
 
-Wenn das `CharacterPrefab` alle Prüfungen besteht, ist es als eigenständiger Baustein fertig. Es kann nun im nächsten Schritt in ein `NovelImagePrefab` (dem visuellen Container für die Szene) integriert werden, wie in [Kapitel 5.3](#53-erstellen-eines-neuen-hintergrundes-novel-image) beschrieben.
+Wenn das `CharacterPrefab` alle Prüfungen besteht, ist es als eigenständiger Baustein fertig. Es kann nun im nächsten Schritt in ein `NovelImagePrefab` (dem visuellen Container für die Szene) integriert werden, wie in [5.3 Neuen Character erstellen und hinzufügen](#53-erstellen-eines-neuen-hintergrundes-novel-image) beschrieben.
 
 ---
 
@@ -3689,7 +3689,7 @@ Wenn neue Bilder (z. B. Räume, Möbel, Lichtquellen) hinzugefügt werden, müss
 #### 5.4.1.3 Character Container
 
 - Für jeden Character, der in der Szene sichtbar sein soll, wird ein eigener **CharacterContainer** verwendet.
-- **Anleitung:** Um einen Character in der Szene zu platzieren, ziehen Sie das entsprechende `CharacterPrefab` (erstellt nach ([Kapitel 5.2](#52-neuen-character-erstellen-und-hinzuf%C3%BCgen)) aus dem Projektordner direkt in das `CharacterContainer`-GameObject innerhalb der Hierarchie Ihres neuen `NovelImagePrefab`.
+- **Anleitung:** Um einen Character in der Szene zu platzieren, ziehen Sie das entsprechende `CharacterPrefab` (erstellt nach ([5.2 Eine Visual Novel importieren](#52-neuen-character-erstellen-und-hinzuf%C3%BCgen)) aus dem Projektordner direkt in das `CharacterContainer`-GameObject innerhalb der Hierarchie Ihres neuen `NovelImagePrefab`.
 - Die Container werden anschließend im `NovelImageController` referenziert, damit dieser die Characters steuern kann.
 
 ---
@@ -4438,7 +4438,7 @@ Die Schriftgrößen sind hierarchisch strukturiert. Die angegebenen Werte sind d
 | Buttons | 38px | Novel-Kacheln | zentriert, fett |
 | Buttons | 4038px | Archiv-Dropdown| linksbündig, fett |
 
-> **Hinweis:** Die Größe des Fließtextes kann von den Nutzer\*innen in den Einstellungen angepasst werden, wie in Abschnitt [3.7.2 Schriftgröße anpassen](#372-schriftgr%C3%B6%C3%9Fe-anpassen) beschrieben.
+> **Hinweis:** Die Größe des Fließtextes kann von den Nutzer\*innen in den Einstellungen angepasst werden, wie in [3.7.2 Schriftgröße anpassen](#372-schriftgr%C3%B6%C3%9Fe-anpassen) beschrieben.
 >
 > Bitte den fetten Schnitt der Schrift verwenden, und nicht über den Button des Textemenüs in Unity künstlich fetten.
 
@@ -4564,7 +4564,7 @@ Diese sind vergrößerte Versionen der Icons, die als dekoratives Element ausgea
 ### 5.11.4 Panorama erstellen für Novel-Auswahlraum
 
 Der Novel-Auswahlraum ist der zentrale Navigations-Hub der Anwendung.\
-Die technische Umsetzung findet sich in Kapitel **[6.4 Die `FoundersBubbleScene`: Der Novel-Auswahlraum](#64-die-foundersbubblescene-der-novel-auswahlraum)**.
+Die technische Umsetzung findet sich in **[6.4 Die `FoundersBubbleScene`: Der Novel-Auswahlraum](#64-die-foundersbubblescene-der-novel-auswahlraum)**.
 
 Panorama und Gebäudestruktur sind unabhängig editierbar und ermöglichen eine deutliche Anpassung von Stil, Atmosphäre und thematischem Kontext der App. Panorama und Mittelebene müssen gleich groß sein. Je nach Menge der Novels im Novel-Auswahlraum braucht es ein längeres Panorama.
 
@@ -4645,7 +4645,7 @@ Der Hintergrund im Novel-Auswahlraum (der `FoundersBubbleScene`) besteht aus zwe
     * Wählen Sie das **MiddleLayer**-Objekt aus. Tauschen Sie hier ebenfalls das Bild im `Source Image`-Feld aus.
 4. **Speichern:** Speichern Sie die Szene (`File > Save`) und das Projekt (`File > Save Project`).
 
-> **Wichtiger Hinweis:** Achten Sie darauf, dass die neuen Bilder die korrekten Dimensionen haben, um Skalierungs- und Parallax-Probleme zu vermeiden. Die empfohlenen Maße (standardmäßig 5400×1920 px) finden Sie in Kapitel [5.11.4 Panorama erstellen für Novel-Auswahlraum](#5114-panorama-erstellen-f%C3%BCr-novel-auswahlraum).
+> **Wichtiger Hinweis:** Achten Sie darauf, dass die neuen Bilder die korrekten Dimensionen haben, um Skalierungs- und Parallax-Probleme zu vermeiden. Die empfohlenen Maße (standardmäßig 5400×1920 px) finden Sie in [5.11.4 Panorama erstellen für Novel-Auswahlraum](#5114-panorama-erstellen-f%C3%BCr-novel-auswahlraum).
 
 ### 5.11.7 Button-Grafiken und 9-Slicing
 
@@ -5019,7 +5019,7 @@ Der `FounderBubbleSceneController` ist das Herzstück dieser Szene und steuert d
         *   **Klick-Event:** Dem Button wird eine Funktion zugewiesen, die beim Anklicken die entsprechende Novel startet.
 
 3.  **Steuerung des Scroll-Verhaltens:**
-    *   Der Controller orchestriert den komplexen Scroll- und „Snap-to-Button“-Mechanismus, der in Kapitel 6.1 detailliert beschrieben ist. Er sorgt für die initiale Scroll-Animation und das Zentrieren des ausgewählten Buttons.
+    *   Der Controller orchestriert den komplexen Scroll- und „Snap-to-Button“-Mechanismus, der in 6.1 Erklärung des Scroll-Mechanismus in dem Novel-Auswahlraum detailliert beschrieben ist. Er sorgt für die initiale Scroll-Animation und das Zentrieren des ausgewählten Buttons.
 
 ### 6.4.2 Aufbau der UI-Komponenten
 
@@ -6544,7 +6544,7 @@ In unseren Stories zeigt sich dieser Bias, wenn ein Bank-Mitarbeiter behauptet, 
 
 ## A.16 Visual-Novel-Skripte (Twee)
 
-Dieses Kapitel enthält die vollständigen Twee-Skripte aller Visual Novels, die in der Anwendung verwendet werden. Die Skripte sind nach Novels geordnet und dienen als Referenz für die technische und inhaltliche Weiterentwicklung.
+Dieser Anhanf enthält die vollständigen Twee-Skripte aller Visual Novels, die in der Anwendung verwendet werden. Die Skripte sind nach Novels geordnet und dienen als Referenz für die technische und inhaltliche Weiterentwicklung.
 
 ### Einstieg
 
