@@ -262,14 +262,14 @@ Die Entwicklung von KITE erfolgte in enger Zusammenarbeit unterschiedlicher Part
 
 - **Hochschule Heilbronn** – Projektleitung und wissenschaftliche Federführung (Prof. Dr. Nicola Marsden, Sozioinformatik).
 - **Bundesweite Gründerinnenagentur (bga)** – Praxispartnerin für Transfer, Sichtbarkeit und Anbindung an die Zielgruppe.
-- **Bundesministerium für Bildung, Familie, Senioren, Frauen und Jugend (BMFSFJ)** – Fördergeber im Rahmen des Programms _KI für Gemeinwohl_.
+- **Bundesministerium für Bildung, Familie, Senioren, Frauen und Jugend (BMBFSFJ)** – Fördergeber im Rahmen des Programms _KI für Gemeinwohl_.
 - **KITE-Beirat** – Expert\*innen aus den Bereichen Entrepreneurship, Gender Equality und digitale Kommunikation, die beratend eingebunden wurden.
 
 ---
 
 ## 1.4 Förderkontext „KI für Gemeinwohl“
 
-Das Projekt KITE ist Teil der Förderlinie _KI für Gemeinwohl_, mit der das BMFSFJ Anwendungen der Künstlichen Intelligenz unterstützt, die einen gesellschaftlichen Mehrwert schaffen. Ziel dieser Linie ist es, KI-Technologien so einzusetzen, dass sie insbesondere marginalisierte Gruppen stärken, Teilhabe fördern und ethisch verantwortungsvoll gestaltet werden.
+Das Projekt KITE ist Teil der Förderlinie _KI für Gemeinwohl_, mit der das BMBFSFJ Anwendungen der Künstlichen Intelligenz unterstützt, die einen gesellschaftlichen Mehrwert schaffen. Ziel dieser Linie ist es, KI-Technologien so einzusetzen, dass sie insbesondere marginalisierte Gruppen stärken, Teilhabe fördern und ethisch verantwortungsvoll gestaltet werden.
 
 KITE trägt hierzu bei, indem die Anwendung Gründerinnen in diskriminierenden Situationen durch **spielerische Szenarien und KI-gestützte Rückmeldungen** Handlungsspielräume aufzeigt und ihre Resilienz stärkt.
 
