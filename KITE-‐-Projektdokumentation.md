@@ -268,9 +268,13 @@ Die Entwicklung von KITE erfolgte in enger Zusammenarbeit unterschiedlicher Part
 
 ## 1.4 Förderkontext „KI für Gemeinwohl“
 
-Das Projekt KITE ist Teil der Förderlinie _KI für Gemeinwohl_, mit der das BMBFSFJ Anwendungen der Künstlichen Intelligenz unterstützt, die einen gesellschaftlichen Mehrwert schaffen. Ziel dieser Linie ist es, KI-Technologien so einzusetzen, dass sie insbesondere marginalisierte Gruppen stärken, Teilhabe fördern und ethisch verantwortungsvoll gestaltet werden.
+Das Projekt KITE ist Teil der Förderlinie _KI für Gemeinwohl_, mit der das BMBFSFJ Anwendungen der Künstlichen Intelligenz unterstützt, die einen gesellschaftlichen Mehrwert schaffen. Ziel dieser Linie ist es, KI-Technologien so einzusetzen, dass sie Teilhabe fördern und ethisch verantwortungsvoll gestaltet werden.
 
-KITE trägt hierzu bei, indem die Anwendung Gründerinnen in diskriminierenden Situationen durch **spielerische Szenarien und KI-gestützte Rückmeldungen** Handlungsspielräume aufzeigt und ihre Resilienz stärkt.
+KITE trägt hierzu bei, indem die Anwendung Gründerinnen in diskriminierenden Situationen durch **spielerische Szenarien und KI-gestützte Rückmeldungen** Handlungsspielräume aufzeigt und ihre Resilienz stärkt. KITE nutzt KI nicht zur Generierung offener Inhalte, sondern zur **analytischen Unterstützung**, um Biases ausfindig zu machen.
+
+Die Anwendung integriert ein **Large Language Model (LLM)**, das kuratierte Dialoge auswertet und auf Basis einer wissenschaftlich entwickelten Bias-Wissensbasis typische Muster geschlechtsbezogener Benachteiligung sichtbar macht. Dazu gehören u. a. Attribution Bias, Maternal Bias, Risikostereotype oder Prove-it-again-Mechanismen, wie sie in der Forschung zu Gründerinnen beschrieben werden. 
+
+Mit dieser Funktionsweise trägt KITE unmittelbar zur Zielsetzung der Förderlinie bei: KI so zu gestalten, dass sie Diskriminierung erkennbar macht, Reflexion ermöglicht und Gründerinnen in ihren Handlungsspielräumen stärkt.
 
 ---
 
