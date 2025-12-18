@@ -207,12 +207,16 @@
         - [Einbindung der generierten Feedbacks in die Unity-App](#einbindung-der-generierten-feedbacks-in-die-unity-app)
         - [Zusammenfassung](#zusammenfassung)
         - [Validierung der generierten Pfade und Feedbacks](#validierung-der-generierten-pfade-und-feedbacks)
-    - [A.7 Glossar](#a7-glossar)
-    - [A.8 Alle URLs im Überblick](#a8-alle-urls-im-%C3%BCberblick)
-    - [A.9 Literatur](#a9-literatur)
-    - [A.10 Impressum](#a10-impressum)
-    - [A.11 Datenschutzerklärung](#a11-datenschutzerkl%C3%A4rung)
-    - [A.12 Nutzungsbedingungen](#a12-nutzungsbedingungen)
+    - [A.7 Der Feedback-Prompt](#a7-der-feedback-prompt)
+        - [1. Zweck und Zielsetzung](#1-zweck-und-zielsetzung)
+        - [2. Kernkomponenten des Prompts](#2-kernkomponenten-des-prompts)
+        - [3. Technische Einbindung](#3-technische-einbindung)
+    - [A.8 Glossar](#a8-glossar)
+    - [A.9 Alle URLs im Überblick](#a9-alle-urls-im-%C3%BCberblick)
+    - [A.10 Literatur](#a10-literatur)
+    - [A.11 Impressum](#a11-impressum)
+    - [A.12 Datenschutzerklärung](#a12-datenschutzerkl%C3%A4rung)
+    - [A.13 Nutzungsbedingungen](#a13-nutzungsbedingungen)
 
 ---
 ---
@@ -295,7 +299,7 @@ Der typische Ablauf für Nutzer\*innen ist folgendermaßen gegliedert:
 
 ### 2.2.1 Start der Anwendung
 
-Beim ersten Aufruf erscheinen die **Nutzungsbedingungen** (siehe [A.12 Nutzungsbedingungen](#a12-nutzungsbedingungen)) und die **Datenschutzerklärung** (siehe [A.11 Datenschutzerklärung](#a11-datenschutzerkl%C3%A4rung)). Eine Zustimmung ist Voraussetzung für die Nutzung.
+Beim ersten Aufruf erscheinen die **Nutzungsbedingungen** (siehe [A.13 Nutzungsbedingungen](#a13-nutzungsbedingungen)) und die **Datenschutzerklärung** (siehe [A.13 Datenschutzerklärung](#a13-datenschutzerkl%C3%A4rung)). Eine Zustimmung ist Voraussetzung für die Nutzung.
 
 ---
 
@@ -366,9 +370,9 @@ KITE bietet neben der Einstiegsnovel Dialoge an, mit denen die Spieler\*innen fo
 
 KITE ist kein psychologisches Beratungstool. Es dient dem **Erkennen, Einordnen und spielerischen Erproben** von Strategien, ersetzt jedoch nicht professionelle Beratung oder rechtliche Unterstützung.
 
-Für die Auswertung der Dialoge wird ein Large Language Model verwendet. Die dafür entwickelten Prompts sind darauf ausgelegt, Halluzinationen zu minimieren und wertschätzendes, auf das tatsächliche Gespräch bezogenes Feedback zu geben (Reichert, Miftari, Herling & Marsden, 2024 [\[NM1\]](#a9-literatur); Marsden, Rothe-Wulf, Tang, Herling & Reichert, 2025 [\[NM2\]](#a9-literatur)).
+Für die Auswertung der Dialoge wird ein Large Language Model verwendet. Die dafür entwickelten Prompts sind darauf ausgelegt, Halluzinationen zu minimieren und wertschätzendes, auf das tatsächliche Gespräch bezogenes Feedback zu geben (Reichert, Miftari, Herling & Marsden, 2024 [\[NM1\]](#a10-literatur); Marsden, Rothe-Wulf, Tang, Herling & Reichert, 2025 [\[NM2\]](#a10-literatur)).
 
-Die Anwendung speichert nur in sehr begrenztem Umfang Daten lokal im Browser (siehe [A.11 Datenschutzerklärung](#a11-datenschutzerkl%C3%A4rung)). Eine externe Speicherung von Nutzungsdaten findet nicht statt, um die Privatsphäre der Nutzer\*innen bestmöglich zu schützen.
+Die Anwendung speichert nur in sehr begrenztem Umfang Daten lokal im Browser (siehe [A.13 Datenschutzerklärung](#a13-datenschutzerkl%C3%A4rung)). Eine externe Speicherung von Nutzungsdaten findet nicht statt, um die Privatsphäre der Nutzer\*innen bestmöglich zu schützen.
 
 ---
 
@@ -437,7 +441,7 @@ Sie benötigen lediglich ein **Endgerät (PC, Laptop, Tablet)** sowie eine **sta
 
 Zugriff erfolgt direkt über den folgenden Link: **kite-app.de**
 
-Beim ersten Aufruf erscheint die **Startseite** mit den [Nutzungsbedingungen](#a12-nutzungsbedingungen) und der [Datenschutzerklärung](#a11-datenschutzerkl%C3%A4rung).
+Beim ersten Aufruf erscheint die **Startseite** mit den [Nutzungsbedingungen](#a12-nutzungsbedingungen) und der [Datenschutzerklärung](#a12-datenschutzerkl%C3%A4rung).
 
 Erst nach Ihrer Zustimmung können Sie die Anwendung verwenden.
 
@@ -1857,8 +1861,8 @@ sudo chown -R kite:kite /opt/kite2server
    > **Hinweis zur `.env`:**
    > - Die `.env` selbst wird **nicht vom JAR gelesen**, sondern vom **systemd-Service** (siehe unten).
    > - Spring Boot bekommt die Werte, weil systemd die Variablen ins **Umgebungs-Environment** des Java-Prozesses legt.  
-      → In Ihrer (internen oder externen) `application.yml` müssen Sie dafür Platzhalter wie `${VARIABLENNAME:default}` verwenden.  
-      → Spring Boot liest dann ENV-Werte, die systemd gesetzt hat.
+       → In Ihrer (internen oder externen) `application.yml` müssen Sie dafür Platzhalter wie `${VARIABLENNAME:default}` verwenden.  
+       → Spring Boot liest dann ENV-Werte, die systemd gesetzt hat.
 
 3. **Besitzrechte auf `/root` anpassen**
 
@@ -1880,12 +1884,12 @@ sudo chown -R kite:kite /opt/kite2server
     - Wenn das JAR unter `/root` liegt, braucht Benutzer\*in `kite` dort **Leserechte**, sonst kann die Datei nicht gestartet werden.
     - Mit `chown -R kite:kite /root` wird sichergestellt, dass `kite` auf alle Dateien in `/root` zugreifen darf.
 
-  > **Hinweis:**  
-   In vielen Umgebungen ist `/root` nur für `root` gedacht.  
-   Sauberer (aber dann mit angepasster Dokumentation) wäre, ein eigenes Verzeichnis (z. B. `/opt/kite2server`) zu verwenden und dort nur die notwendigen Dateien `kite` zu übergeben.  
-   Für die hier gezeigte Variante ist wichtig:
-    - Entweder `WorkingDirectory=/root` und `ExecStart=... -jar Kite2Server.jar`,
-    - oder es wird im `ExecStart` der **absoluten Pfad** `/opt/kite2server/Kite2Server.jar` angegeben (siehe nächster Abschnitt).
+> **Hinweis:**  
+In vielen Umgebungen ist `/root` nur für `root` gedacht.  
+Sauberer (aber dann mit angepasster Dokumentation) wäre, ein eigenes Verzeichnis (z. B. `/opt/kite2server`) zu verwenden und dort nur die notwendigen Dateien `kite` zu übergeben.  
+Für die hier gezeigte Variante ist wichtig:
+- Entweder `WorkingDirectory=/root` und `ExecStart=... -jar Kite2Server.jar`,
+- oder es wird im `ExecStart` der **absoluten Pfad** `/opt/kite2server/Kite2Server.jar` angegeben (siehe nächster Abschnitt).
 
 ---
 
@@ -2420,7 +2424,7 @@ Bevor Sie mit dem Deployment beginnen, sollten folgende Punkte erfüllt sein:
 * Sie verfügen über die notwendigen **Schreibrechte** im Repository.
 
 > **Hinweis:**\
- Falls noch keine Pipeline vorhanden ist siehe [4.6.6 Deployment-Pipeline anlegen](#466-deployment-pipeline-anlegen-falls-nicht-vorhanden).
+Falls noch keine Pipeline vorhanden ist siehe [4.6.6 Deployment-Pipeline anlegen](#466-deployment-pipeline-anlegen-falls-nicht-vorhanden).
 
 ---
 
@@ -2838,7 +2842,7 @@ Technisch bleibt die Geschichte wartbar durch eine saubere Benennung der Passage
 
 Die Novel zeigt Wege und Wirkungen, nicht das eine „richtige“ Verhalten. Auf dieser Basis lassen sich weitere Szenen modular ergänzen, Mehrfachdiskriminierungen abbilden oder alternative Schauplätze (Pitch, Mentoring, Kund\*innengespräch) andocken, ohne Brüche in Logik und Ton zu erzeugen.
 
-> **Hinweis:** 
+> **Hinweis:**
 >Achten Sie darauf, dass der **Titel der Novel maximal zwei Zeilen in der Kachel**, die in dem Novel-Auswahlraum zu sehen sind, füllen. Dadurch sind das „Lesezeichen“ rechts oben an der Kachel und der „Counter“ mittig unten in der Kachel weiterhin gut zu sehen. Das „Lesezeichen“ erscheint durch das Anklicken des „Merken“-Buttons. Der „Counter“ erscheint, wenn die jeweilige Novel durchgespielt wurde.
 
 ---
@@ -3167,12 +3171,12 @@ Ich entscheide mich für …
 [[Option 2->Szene2]]
 ```
 
-   > **Hinweise**
-   > - `PassageName` muss exakt einer existierenden Passage entsprechen.
-   > - Der Teil vor `->` ist Anzeige-Text; die Zielpassage wird in dem rechten Teil definiert.
-   > - Links bilden einen gerichteten Graphen von Passagen.
-   > - Zyklen (A → B → C → A) sind syntaktisch zulässig.
-   > - Inhaltlich sollte klar sein, ob Schleifen gewollt sind (z. B. „Endlos-Räume“) oder aus Versehen entstehen.
+> **Hinweise**
+> - `PassageName` muss exakt einer existierenden Passage entsprechen.
+> - Der Teil vor `->` ist Anzeige-Text; die Zielpassage wird in dem rechten Teil definiert.
+> - Links bilden einen gerichteten Graphen von Passagen.
+> - Zyklen (A → B → C → A) sind syntaktisch zulässig.
+> - Inhaltlich sollte klar sein, ob Schleifen gewollt sind (z. B. „Endlos-Räume“) oder aus Versehen entstehen.
 
 #### 5.1.7.7 Ende von Passagen
 
@@ -4340,9 +4344,9 @@ Diese Richtlinien dienen der einheitlichen Darstellung über alle Novels hinweg.
 - ausreichende Kontraste
 - Konturen für Personen immer schwarz
 - Objektkonturen:
-  * keine Konturen bei entfernten Objekten
-  * dunklere Variante der Füllfarbe für nähere Objekte
-  * nie schwarz (damit Figuren sich klar vom Hintergrund unterscheiden)
+    * keine Konturen bei entfernten Objekten
+    * dunklere Variante der Füllfarbe für nähere Objekte
+    * nie schwarz (damit Figuren sich klar vom Hintergrund unterscheiden)
 
 ---
 
@@ -4408,9 +4412,9 @@ Eine einheitliche Typografie ist entscheidend für die Lesbarkeit und die visuel
 Als primäre Schriftart wird **Lato** in verschiedenen Schnitten verwendet. Die Verwendung von SDF (Signed Distance Field) Assets sorgt für eine scharfe und skalierbare Textdarstellung in der Unity-Umgebung.
 
 - **Verwendete Schriftschnitte:**
-  - `Lato-Regular SDF`
-  - `Lato-Bold SDF`
-  - `Lato-Italic SDF`
+    - `Lato-Regular SDF`
+    - `Lato-Bold SDF`
+    - `Lato-Italic SDF`
 
 Download:\
 https://fonts.google.com/specimen/Lato
@@ -4625,7 +4629,7 @@ Panorama und Gebäudestruktur sind unabhängig editierbar und ermöglichen eine 
 
 Der Hintergrund im Novel-Auswahlraum (der `FoundersBubbleScene`) besteht aus zwei Ebenen, die für einen Parallax-Effekt sorgen: dem Panorama-Hintergrund und einer Gitter-Mittelebene. Beide können ausgetauscht werden, um das visuelle Thema der Anwendung zu ändern.
 
-**Vorgehen in Unity:** 
+**Vorgehen in Unity:**
 
 1. **Szene öffnen:** Navigieren Sie im **Project-Fenster** zu **Assets/_Scenes/** und öffnen Sie die Szene `FounderBubbleScene`.
 2. **Hintergrund-Objekte finden:** Suchen Sie in der **Hierarchy** der Szene die folgenden GameObjects:
@@ -4650,17 +4654,17 @@ Die neun Bereiche verhalten sich dabei wie folgt:
 * **Die 4 Ecken:** Bleiben immer in ihrer Originalgröße erhalten.
 * **Die 4 Kanten:** Werden nur in eine Richtung gestreckt (oben/unten horizontal, links/rechts vertikal).
 * **Die Mitte:** Wird in beide Richtungen gestreckt, um die Fläche zu füllen.
-Das Ergebnis ist ein UI-Element, dessen Ecken immer perfekt scharf bleiben, egal wie groß es ist. In Unity kann diese Aufteilung im Sprite Editor eingesehen und bearbeitet werden, wo sie durch grüne Linien visualisiert wird. 
+  Das Ergebnis ist ein UI-Element, dessen Ecken immer perfekt scharf bleiben, egal wie groß es ist. In Unity kann diese Aufteilung im Sprite Editor eingesehen und bearbeitet werden, wo sie durch grüne Linien visualisiert wird.
 
 1. **Button mit Rand (`Button(big).png`)** \
-Diese Grafik wird für Buttons verwendet, die nur einen sichtbaren Rand, aber keine eigene Hintergrundfüllung haben. 
-	* **Speicherort:** `Assets/_Images/Buttons/Button(big).png`
-	* **Technische Umsetzung:** Als **9-Sliced Sprite** sorgt diese Technik dafür, dass beim Skalieren des Buttons nur die geraden Kanten des Rahmens gestreckt werden, während die abgerundeten Ecken ihre Form perfekt beibehalten.
+   Diese Grafik wird für Buttons verwendet, die nur einen sichtbaren Rand, aber keine eigene Hintergrundfüllung haben.
+    * **Speicherort:** `Assets/_Images/Buttons/Button(big).png`
+    * **Technische Umsetzung:** Als **9-Sliced Sprite** sorgt diese Technik dafür, dass beim Skalieren des Buttons nur die geraden Kanten des Rahmens gestreckt werden, während die abgerundeten Ecken ihre Form perfekt beibehalten.
 
 2. **Gefüllte Fläche (`roundedarea.png`)** \
-Für Buttons oder Panels, die eine farbige Füllung mit abgerundeten Ecken benötigen, wird diese Grafik verwendet. 
-	* **Speicherort:** `Assets/_Images/UI/roundedarea.png`
-	* **Technische Umsetzung:** Auch hier stellt das **9-Slicing** sicher, dass die Ecken bei jeder Größe scharf bleiben und nur die Kanten sowie die Mitte der Fläche zur Skalierung gestreckt werden.
+   Für Buttons oder Panels, die eine farbige Füllung mit abgerundeten Ecken benötigen, wird diese Grafik verwendet.
+    * **Speicherort:** `Assets/_Images/UI/roundedarea.png`
+    * **Technische Umsetzung:** Auch hier stellt das **9-Slicing** sicher, dass die Ecken bei jeder Größe scharf bleiben und nur die Kanten sowie die Mitte der Fläche zur Skalierung gestreckt werden.
 
 ---
 
@@ -6046,7 +6050,52 @@ Damit können Sie gezielt sicherstellen, dass Ihre Daten:
 
 ---
 
-## A.7 Glossar
+### A.7 Der Feedback-Prompt
+
+Der Feedback-Prompt ist die zentrale Anweisung, die an das Large Language Model (LLM) gesendet wird, um aus dem reinen Dialogverlauf der Nutzer\*in ein qualitativ hochwertiges und hilfreiches Feedback zu generieren. Er dient als "Regieanweisung" für die KI und stellt sicher, dass die Analyse konsistent, strukturiert und im Sinne des Projekts erfolgt.
+
+#### 1. Zweck und Zielsetzung
+
+Der Hauptzweck des Prompts ist es, die rohen Spieldaten (den gewählten Dialogpfad) in eine strukturierte, reflektierende und bestärkende Analyse zu verwandeln. Das Feedback soll nicht nur den Dialog zusammenfassen, sondern:
+*   auf erlebte Diskriminierungsmuster (Biases) aufmerksam machen,
+*   die Reaktionen der Nutzer\*in konstruktiv einordnen,
+*   alternative Handlungsstrategien aufzeigen.
+
+#### 2. Kernkomponenten des Prompts
+
+Der Prompt ist modular aufgebaut und besteht aus mehreren Teilen, die vom Backend-Server dynamisch mit den Spieldaten zusammengefügt werden.
+
+*   **Rolle und Kontext:**
+    Der KI wird eine spezifische Rolle zugewiesen, z. B.:
+    "Du bist ein erfahrener, einfühlsamer Coach, der Gründerinnen unterstützt. Dein Ton ist wertschätzend, bestärkend und immer konstruktiv. Du sprichst die Nutzerin direkt mit 'Du' an."
+
+*   **Input-Daten (Der Dialogverlauf):**
+    Der Prompt enthält einen Platzhalter, in den der exakte Dialogverlauf der gespielten Novel eingefügt wird. Dieser enthält die Aussagen der Gesprächspartner\*innen und die von der Nutzer\*in gewählten Antworten.
+
+*   **Analyse-Anweisungen:**
+    Dies ist der wichtigste Teil. Hier wird die KI angewiesen, was sie analysieren soll:
+    *   **Biases identifizieren:** "Achte auf die folgenden im Dialog markierten Biases: `[Liste der Biases]` und erkläre, was sie bedeuten."
+    *   **Reaktionen bewerten:** "Analysiere die Reaktionen der Gründerin. War sie durchsetzungsstark, ausweichend, humorvoll oder rechtfertigend? Welche Wirkung hatte das auf das Gespräch?"
+    *   **Alternativen vorschlagen:** "Zeige alternative Reaktionsmöglichkeiten auf, ohne die getroffene Wahl zu verurteilen."
+
+*   **Struktur- und Formatvorgaben:**
+    Der Prompt gibt eine klare Gliederung für die Antwort vor, um ein einheitliches Format zu gewährleisten. Zum Beispiel:
+    1.  **Einleitung:** Eine kurze, positive Zusammenfassung des Gesprächs.
+    2.  **Hauptteil:** Analyse von 2-3 Schlüsselsituationen, jeweils mit Erklärung des Bias und Einordnung der Reaktion.
+    3.  **Schluss:** Ein bestärkendes Fazit, das die wichtigsten Lernpunkte zusammenfasst.
+
+#### 3. Technische Einbindung
+
+1.  Der vollständige Prompt-Text ist auf dem **Backend-Server** hinterlegt.
+2.  Nach Abschluss einer Novel sendet die Unity-Anwendung den Dialogverlauf an das Backend.
+3.  Das Backend fügt den Dialogverlauf in die Prompt-Vorlage ein und sendet die vollständige Anfrage an die LLM-API (z. B. OpenAI).
+4.  Die vom LLM generierte Antwort (das Feedback) wird vom Backend an die App zurückgesendet und in der `FeedbackScene` angezeigt.
+
+Dieser Prozess stellt sicher, dass der sensible API-Schlüssel und die genaue Logik des Prompts sicher auf dem Server bleiben und nicht im Client-Code offengelegt werden.
+
+---
+
+## A.8 Glossar
 
 | Begriff | Definition |
 | :--- | :--- |
@@ -6184,8 +6233,8 @@ Unter bestimmten Voraussetzungen können Sie uns gegenüber Ihre Datenschutzrech
 - Ferner können Sie gegen die Verarbeitung Ihrer Daten Widerspruch nach Art. 21 DSGVO einlegen, aufgrund dessen wir die Verarbeitung Ihrer Daten beenden. Dieses Widerspruchsrecht gilt nur bei Vorliegen besonderer Umstände Ihrer persönlichen Situation, wobei Rechte unseres Hauses Ihrem Widerspruchsrecht ggf. entgegenstehen können.
 - Auch haben Sie das Recht, Ihre Daten unter den Voraussetzungen von Art. 20 DSGVO in einem strukturierten, gängigen und maschinenlesbaren Format zu erhalten oder sie einem Dritten zu übermitteln.
 - Darüber hinaus haben Sie das Recht, eine erteilte Einwilligung in die Verarbeitung personenbezogener Daten jederzeit uns gegenüber mit Wirkung für die Zukunft zu widerrufen. Ferner steht Ihnen ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde zu (Art. 77 DSGVO). Die zuständige Aufsichtsbehörde im Land Baden-Württemberg: Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg. \
-E-Mail: poststelle@lfdi.bwl.de \
-Internet: https://www.baden-wuerttemberg.datenschutz.de
+  E-Mail: poststelle@lfdi.bwl.de \
+  Internet: https://www.baden-wuerttemberg.datenschutz.de
 
 ---
 
