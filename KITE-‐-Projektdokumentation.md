@@ -217,6 +217,7 @@
     - [A.11 Impressum](#a11-impressum)
     - [A.12 Datenschutzerklärung](#a12-datenschutzerkl%C3%A4rung)
     - [A.13 Nutzungsbedingungen](#a13-nutzungsbedingungen)
+    - [A.14 Prompt für die Analyse](#a14-prompt-f%C3%BCr-die-analyse)
 
 ---
 ---
@@ -370,7 +371,7 @@ KITE bietet neben der Einstiegsnovel Dialoge an, mit denen die Spieler\*innen fo
 
 KITE ist kein psychologisches Beratungstool. Es dient dem **Erkennen, Einordnen und spielerischen Erproben** von Strategien, ersetzt jedoch nicht professionelle Beratung oder rechtliche Unterstützung.
 
-Für die Auswertung der Dialoge wird ein Large Language Model verwendet. Die dafür entwickelten Prompts (siehe [**Anhang A.14**](#a14-prompt-für-die-analyse)) sind darauf ausgelegt, Halluzinationen zu minimieren und wertschätzendes, auf das tatsächliche Gespräch bezogenes Feedback zu geben (Reichert, Miftari, Herling & Marsden, 2024 [\[NM1\]](#a10-literatur); Marsden, Rothe-Wulf, Tang, Herling & Reichert, 2025 [\[NM2\]](#a10-literatur)).
+Für die Auswertung der Dialoge wird ein Large Language Model verwendet. Die dafür entwickelten Prompts (siehe [**Anhang A.14**](#a14-prompt-f%C3%BCr-die-analyse)) sind darauf ausgelegt, Halluzinationen zu minimieren und wertschätzendes, auf das tatsächliche Gespräch bezogenes Feedback zu geben (Reichert, Miftari, Herling & Marsden, 2024 [\[NM1\]](#a10-literatur); Marsden, Rothe-Wulf, Tang, Herling & Reichert, 2025 [\[NM2\]](#a10-literatur)).
 
 Die Anwendung speichert nur in sehr begrenztem Umfang Daten lokal im Browser (siehe [A.12 Datenschutzerklärung](#a12-datenschutzerkl%C3%A4rung)). Eine externe Speicherung von Nutzungsdaten findet nicht statt, um die Privatsphäre der Nutzer\*innen bestmöglich zu schützen.
 
@@ -560,7 +561,7 @@ Es hebt besondere Situationen hervor, bewertet Ihre Entscheidungen und zeigt alt
 
 Feedback-Varianten
 
-1. **Online-Version (mit LLM-Anbindung)** In der Online-Version werden nach Abschluss der **Novel** die relevanten Spieldaten an ein **Language Model (LLM)** übermittelt. Dieses wertet die Daten anhand eines vordefinierten Prompts (siehe [**Anhang A.14**](#a14-prompt-für-die-analyse)) aus und generiert darauf basierend ein individuelles Feedback. Das Ergebnis wird an die Anwendung zurückgesendet und in der **FeedbackScene** angezeigt.
+1. **Online-Version (mit LLM-Anbindung)** In der Online-Version werden nach Abschluss der **Novel** die relevanten Spieldaten an ein **Language Model (LLM)** übermittelt. Dieses wertet die Daten anhand eines vordefinierten Prompts (siehe [**Anhang A.14**](#a14-prompt-f%C3%BCr-die-analyse)) aus und generiert darauf basierend ein individuelles Feedback. Das Ergebnis wird an die Anwendung zurückgesendet und in der **FeedbackScene** angezeigt.
 2. **Standalone-Version (ohne LLM)** In der Standalone-Variante ist kein externer Server notwendig. Stattdessen wurde für jede existierende **Novel** und für alle möglichen Handlungsverläufe bereits im Vorfeld ein passendes Feedback erstellt – ebenfalls auf Grundlage des definierten Prompts. Nach Abschluss der **Novel** wird das entsprechende Feedback direkt aus den gespeicherten Daten abgerufen und angezeigt.
 
 <img alt="Feedback_2" src="https://github.com/user-attachments/assets/2b85f1b0-7d5e-4a0d-80ba-4228e58189d6" width=45% />
@@ -6095,7 +6096,7 @@ Der Prompt ist modular aufgebaut und besteht aus mehreren Teilen, die vom Backen
 
 Dieser Prozess stellt sicher, dass der sensible API-Schlüssel und die genaue Logik des Prompts sicher auf dem Server bleiben und nicht im Client-Code offengelegt werden.
 
-> Den vollständigen Wortlaut des Prompts finden Sie in [**Anhang A.14**](#a14-prompt-für-die-analyse)
+> Den vollständigen Wortlaut des Prompts finden Sie in [**Anhang A.14**](#a14-prompt-f%C3%BCr-die-analyse)
 ---
 
 ## A.8 Glossar
