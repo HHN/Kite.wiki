@@ -233,7 +233,7 @@ Die vorliegende Dokumentation stellt die zentrale Wissensbasis für die Nutzung,
 - **Entwickler\*innen und Administrator\*innen befähigen**, die Software zu warten, anzupassen und weiterzuentwickeln.
 - **Transparenz sicherstellen** gegenüber Fördergeber\*innen, Partner\*innen und der Öffentlichkeit durch nachvollziehbare Angaben zu Zielen, Architektur, Lizenzen und rechtlichen Rahmenbedingungen.
 
-Damit dient die Dokumentation zugleich als Handbuch, Projektnachweis und Grundlage für den nachhaltigen Einsatz der entwickelten Lösung.
+Diese Dokumentation bündelt alle relevanten Informationen, damit KITE sicher betrieben, fachlich eingeordnet und langfristig weiterentwickelt werden kann.
 
 > **Hinweis zur Systemumgebung:**\
 > Diese Dokumentation wurde überwiegend auf **Windows 10 / 11** erstellt und getestet.\
