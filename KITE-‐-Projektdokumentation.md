@@ -217,7 +217,7 @@
     - [A.11 Impressum](#a11-impressum)
     - [A.12 Datenschutzerklärung](#a12-datenschutzerkl%C3%A4rung)
     - [A.13 Nutzungsbedingungen](#a13-nutzungsbedingungen)
-    - [A.14 Prompt für die Analyse](#a14-prompt-f%C3%BCr-die-analyse)
+    - [A.14 Der Feedback-Prompt](#a14-der-feedback-prompt)
     - [A.15 Wissensbasis](#a15-wissensbasis)
     - [A.16 Visual-Novel-Skripte (Twee)](#a16-visual-novel-skripte-twee)
 
@@ -373,7 +373,7 @@ KITE bietet neben der Einstiegsnovel Dialoge an, mit denen die Spieler\*innen fo
 
 KITE ist kein psychologisches Beratungstool. Es dient dem **Erkennen, Einordnen und spielerischen Erproben** von Strategien, ersetzt jedoch nicht professionelle Beratung oder rechtliche Unterstützung.
 
-Für die Auswertung der Dialoge wird ein Large Language Model verwendet. Die dafür entwickelten Prompts (siehe [**Anhang A.14**](#a14-prompt-f%C3%BCr-die-analyse)) sind darauf ausgelegt, Halluzinationen zu minimieren und wertschätzendes, auf das tatsächliche Gespräch bezogenes Feedback zu geben (Reichert, Miftari, Herling & Marsden, 2024 [\[NM1\]](#a10-literatur); Marsden, Rothe-Wulf, Tang, Herling & Reichert, 2025 [\[NM2\]](#a10-literatur)).
+Für die Auswertung der Dialoge wird ein Large Language Model verwendet. Die dafür entwickelten Prompts (siehe [**Anhang A.14**](#a14-der-feedback-prompt) sind darauf ausgelegt, Halluzinationen zu minimieren und wertschätzendes, auf das tatsächliche Gespräch bezogenes Feedback zu geben (Reichert, Miftari, Herling & Marsden, 2024 [\[NM1\]](#a10-literatur); Marsden, Rothe-Wulf, Tang, Herling & Reichert, 2025 [\[NM2\]](#a10-literatur)).
 
 Die Anwendung speichert nur in sehr begrenztem Umfang Daten lokal im Browser (siehe [A.12 Datenschutzerklärung](#a12-datenschutzerkl%C3%A4rung)). Eine externe Speicherung von Nutzungsdaten findet nicht statt, um die Privatsphäre der Nutzer\*innen bestmöglich zu schützen.
 
@@ -563,7 +563,7 @@ Es hebt besondere Situationen hervor, bewertet Ihre Entscheidungen und zeigt alt
 
 Feedback-Varianten
 
-1. **Online-Version (mit LLM-Anbindung)** In der Online-Version werden nach Abschluss der **Novel** die relevanten Spieldaten an ein **Language Model (LLM)** übermittelt. Dieses wertet die Daten anhand eines vordefinierten Prompts (siehe [**Anhang A.14**](#a14-prompt-f%C3%BCr-die-analyse)) aus und generiert darauf basierend ein individuelles Feedback. Das Ergebnis wird an die Anwendung zurückgesendet und in der **FeedbackScene** angezeigt.
+1. **Online-Version (mit LLM-Anbindung)** In der Online-Version werden nach Abschluss der **Novel** die relevanten Spieldaten an ein **Language Model (LLM)** übermittelt. Dieses wertet die Daten anhand eines vordefinierten Prompts (siehe [**Anhang A.14**](#a14-der-feedback-prompt)) aus und generiert darauf basierend ein individuelles Feedback. Das Ergebnis wird an die Anwendung zurückgesendet und in der **FeedbackScene** angezeigt.
 2. **Standalone-Version (ohne LLM)** In der Standalone-Variante ist kein externer Server notwendig. Stattdessen wurde für jede existierende **Novel** und für alle möglichen Handlungsverläufe bereits im Vorfeld ein passendes Feedback erstellt – ebenfalls auf Grundlage des definierten Prompts. Nach Abschluss der **Novel** wird das entsprechende Feedback direkt aus den gespeicherten Daten abgerufen und angezeigt.
 
 <img alt="Feedback_2" src="https://github.com/user-attachments/assets/2b85f1b0-7d5e-4a0d-80ba-4228e58189d6" width=45% />
@@ -6098,7 +6098,7 @@ Der Prompt ist modular aufgebaut und besteht aus mehreren Teilen, die vom Backen
 
 Dieser Prozess stellt sicher, dass der sensible API-Schlüssel und die genaue Logik des Prompts sicher auf dem Server bleiben und nicht im Client-Code offengelegt werden.
 
-> Den vollständigen Wortlaut des Prompts finden Sie in [**Anhang A.14**](#a14-prompt-f%C3%BCr-die-analyse)
+> Den vollständigen Wortlaut des Prompts finden Sie in [**Anhang A.14**](#a14-der-feedback-prompt)
 ---
 
 ## A.8 Glossar
@@ -6328,10 +6328,22 @@ Stand: Dezember 2025
 
 ---
 
-## A.14 Prompt für die Analyse
+## A.14 Der Feedback-Prompt
 
-> **Hinweis zum Platzhalter `{{Context}}`:**  
-> Der Platzhalter `{{Context}}` wird vom System dynamisch durch den spezifischen Kontext der jeweiligen Visual Novel ersetzt. Dieser Kontexttext ist im Feld `contextForPrompt` in der zugehörigen `visual_novel_meta_data.txt` der Novel definiert (siehe auch [**Anhang A.4**](#a4-spezifikationen-der-visual-novels)). Er gibt dem KI-Modell die notwendigen Hintergrundinformationen zum Dialog, um eine passende Analyse zu erstellen.
+Der Feedback-Prompt ist die zentrale Anweisung, die an das Large Language Model (LLM) gesendet wird, um aus dem gewählten Dialogpfad ein qualitativ hochwertiges und hilfreiches Feedback zu generieren. Er dient als „Regieanweisung“ für die KI und stellt sicher, dass die Analyse konsistent, strukturiert und im Sinne des Projekts erfolgt.
+
+### Aufbau und Zusammensetzung des Prompts
+
+Der finale Prompt wird vom `PromptManager` dynamisch aus mehreren Teilen zusammengesetzt. Die Reihenfolge ist wie folgt:
+
+1.  **Grund-Prompt:** Der Inhalt der Datei `Assets/StreamingAssets/Prompt.txt`. Dieser Text enthält den Platzhalter `{{Context}}`.
+2.  **Wissensbasis:** Eine formatierte Liste aller Biases aus der `Assets/Resources/KnowledgeBase.json`.
+3.  **Einleitung zum Dialog:** Der statische Text `"Hier ist der Dialog:"`.
+4.  **Dialogverlauf:** Der vollständige, von der Spielerin durchgespielte Dialogverlauf, der Zeile für Zeile angehängt wird.
+
+Erst kurz bevor der Prompt an den Server gesendet wird, wird der Platzhalter `{{Context}}` durch den spezifischen Kontext der jeweiligen Novel ersetzt.
+
+### Vorlage des Grund-Prompts (`Prompt.txt`)
 
 Du bist eine Geschlechterforscherin.
 
@@ -6354,6 +6366,55 @@ Sei vorsichtig mit dem Hinweis, Biases und Stereotype direkt anzusprechen, weil 
 Nutze geschlechtergerechte Sprache (z.B. Gründer*innen, weibliche Gründerinnen).
 
 Richte den Text in der Du-Form an die Spielerin. Sei wohlwollend und ermunternd. Sprich die Spielerin nicht mit ihrem Namen an. Formuliere den Text aus einer unbestimmten Ich-Perspektive.
+
+### Inhalt der Wissensbasis (`KnowledgeBase.json`)
+
+Die folgende Liste an Biases wird an den Grund-Prompt angehängt:
+
+*   **Zugang zu Finanzierung:** Schwierigkeiten von Frauen, Kapital für ihre Unternehmen zu beschaffen.
+*   **Geschlechterlohngefälle:** Lohnungleichheit zwischen Männern und Frauen.
+*   **Unterbewertung weiblich geführter Unternehmen:** Geringere Bewertung von Unternehmen, die von Frauen geführt werden.
+*   **Risikovermeidungs-Bias:** Wahrnehmung von Frauen als risikoaverser.
+*   **Bestätigungsbias:** Tendenz, Informationen zu interpretieren, die bestehende Vorurteile bestätigen.
+*   **Tokenismus:** Wahrnehmung von Frauen in unternehmerischen Kreisen als Alibifiguren.
+*   **Verzerrung in der Wahrnehmung von Führungsfähigkeiten:** Infragestellung der Führungsfähigkeiten von Frauen.
+*   **Wohlwollender Sexismus:** Schützend oder wohlwollend gemeinte, aber dennoch herabwürdigende Haltungen gegenüber Frauen.
+*   **Alters- und Generationenbias:** Diskriminierung aufgrund von Altersstereotypen.
+*   **Stereotypen über Frauen in nicht traditionellen Branchen:** Widerstände gegen Frauen in männlich dominierten Feldern.
+*   **Heteronormativität:** Annahmen, die auf der Vorstellung beruhen, dass Heterosexualität die Norm ist.
+*   **Verzerrungen gegenüber Frauen mit Kindern:** Annahmen über geringere Engagementbereitschaft von Müttern.
+*   **Erwartungen bezüglich Familienplanung:** Annahmen über zukünftige Familienplanung bei Frauen.
+*   **Work-Life-Balance-Erwartungen:** Druck auf Frauen, ein Gleichgewicht zwischen Beruf und Familie zu finden.
+*   **Geschlechtsspezifische Stereotypen:** Annahmen über geringere Kompetenz von Frauen in bestimmten Bereichen.
+*   **Tightrope Bias:** Konflikt zwischen der Wahrnehmung als zu weich oder zu aggressiv.
+*   **Mikroaggression:** Subtile Formen der Diskriminierung.
+*   **Verzerrung der Leistungszuordnung:** Externe Zuschreibung von Erfolgen von Frauen.
+*   **Unbewusste Verzerrung in der Kommunikation:** Herabsetzende Art und Weise, wie über Frauenunternehmen gesprochen wird.
+
+### Konkrete Kontext-Beispiele (für `{{Context}}`)
+
+Hier sind die spezifischen Kontexte, wie sie in den Metadaten der jeweiligen Novels für den Prompt definiert sind:
+
+*   **Eltern informieren:**
+    > Es ist das Gespräch einer Gründerin, mit ihrer Mutter. Sie hat sich gründlich informiert und hat sich entschlossen, ein Unternehmen zu gründen. Sie ruft nun ihre Eltern an, um ihnen von dem Gründungsvorhaben zu berichten.
+
+*   **Honorar verhandeln:**
+    > Es ist das Gespräch einer Gründerin mit einer Kundin. Es geht um die Verhandlung eines Preises. Die Gründerin ist bereit mit ihrem Unternehmen die gewünschte Leistung zu erbringen und hofft auf die Einigung auf eine angemessene Entlohnung.
+
+*   **Investor überzeugen:**
+    > Es ist das Gespräch einer Gründerin mit einem Angel Investor. Es geht um die Investition in das Unternehmen der Gründerin. Der Investor ist an der Innovation interessiert. Die Gründerin hofft, dass der Investor in ihre Innovation investieren wird.
+
+*   **Kredit beantragen:**
+    > Es ist das Gespräch einer Gründerin mit einem Bankmitarbeiter. Es geht um einen Kredit. Die Gründerin hat sich gut vorbereitet und hofft Informationen über den Kredit zu erhalten.
+
+*   **Mit Notarin telefonieren:**
+    > Es ist das Gespräch einer Gründerin mit einer Notarin. Es geht um die Eintragung des Unternehmens der Gründerin ins Handelsregister. Die Gründerin hat sich gut vorbereitet und hofft einen Termin für eine Eintragung zu erhalten.
+
+*   **Interview abklären:**
+    > Es ist das Gespräch einer Gründerin mit einer Journalistin. Die Journalistin hat die Gründerin angesprochen und möchte einen Artikel über sie und ihr Unternehmen schreiben. Die Gründerin freut sich über diese Gelegenheit und hofft auf einen schönen Artikel.
+
+*   **Büro anmieten:**
+    > Es ist das Gespräch einer Gründerin mit einem Vermieter. Es geht um die Anmietung von Büro-Räumen. Die Gründerin hat sich gut vorbereitet und hofft, dass sie die Büroräume für ihr Unternehmen bekommt.
 
 ---
 
