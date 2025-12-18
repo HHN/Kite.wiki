@@ -2845,6 +2845,8 @@ Die Novel zeigt Wege und Wirkungen, nicht das eine „richtige“ Verhalten. Auf
 > **Hinweis:**
 > Achten Sie darauf, dass der **Titel der Novel maximal zwei Zeilen in der Kachel**, die in dem Novel-Auswahlraum zu sehen sind, füllen. Dadurch sind das „Lesezeichen“ rechts oben an der Kachel und der „Counter“ mittig unten in der Kachel weiterhin gut zu sehen. Das „Lesezeichen“ erscheint durch das Anklicken des „Merken“-Buttons. Der „Counter“ erscheint, wenn die jeweilige Novel durchgespielt wurde.
 
+<img alt="Kachel" src="https://github.com/user-attachments/assets/47f54a05-648b-499d-9ccc-90e2df2fc2a6" width=45% />
+
 ---
 
 ### 5.1.7 Syntax-Dokumentation für Visual-Novel-Twee-Dateien
