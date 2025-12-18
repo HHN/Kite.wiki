@@ -4900,7 +4900,6 @@ Die Dialoge werden als **Chat-Nachrichten** dargestellt:
 
 #### KI-Integration (GPT-Events)
 
-- Spieler\*in kann freie Texteingaben machen
 - GPT generiert Antworten basierend auf Prompts
 - Antworten werden in die Novel integriert
 
