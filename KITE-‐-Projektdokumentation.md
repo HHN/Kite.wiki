@@ -261,20 +261,35 @@ Die Entwicklung von KITE erfolgte in enger Zusammenarbeit unterschiedlicher Part
 
 - **Hochschule Heilbronn** – Projektleitung und wissenschaftliche Federführung (Prof. Dr. Nicola Marsden, Sozioinformatik).
 - **Bundesweite Gründerinnenagentur (bga)** – Praxispartnerin für Transfer, Sichtbarkeit und Anbindung an die Zielgruppe.
-- **Bundesministerium für Bildung, Familie, Senioren, Frauen und Jugend (BMBFSFJ)** – Fördergeber im Rahmen des Programms _KI für Gemeinwohl_.
+- **Bundesministerium für Bildung, Familie, Senioren, Frauen und Jugend (BMBFSFJ)** – Fördergeber im Rahmen des Förderrichtlinie _KI für Gemeinwohl_.
 - **KITE-Beirat** – Expert\*innen aus den Bereichen Entrepreneurship, Gender Equality und digitale Kommunikation, die beratend eingebunden wurden.
 
 ---
 
 ## 1.4 Förderkontext „KI für Gemeinwohl“
 
-Das Projekt KITE ist Teil der Förderlinie _KI für Gemeinwohl_, mit der das BMBFSFJ Anwendungen der Künstlichen Intelligenz unterstützt, die einen gesellschaftlichen Mehrwert schaffen. Ziel dieser Linie ist es, KI-Technologien so einzusetzen, dass sie Teilhabe fördern und ethisch verantwortungsvoll gestaltet werden.
+Das Projekt KITE ist im Rahmen der Förderrichtlinie _KI für Gemeinwohl_ entwickelt worden, mit der das BMBFSFJ Anwendungen der Künstlichen Intelligenz unterstützt, die einen gesellschaftlichen Mehrwert schaffen. Ziel dieser Linie ist es, KI-Technologien so einzusetzen, dass sie Teilhabe fördern und ethisch verantwortungsvoll gestaltet werden.
 
-KITE trägt hierzu bei, indem die Anwendung Gründerinnen in diskriminierenden Situationen durch **spielerische Szenarien und KI-gestützte Rückmeldungen** Handlungsspielräume aufzeigt und ihre Resilienz stärkt. KITE nutzt KI nicht zur Generierung offener Inhalte, sondern zur **analytischen Unterstützung**, um Biases ausfindig zu machen.
+Die KI-Komponente von KITE dient primär der **Analyse kuratierter Dialoge**: Ein LLM interpretiert den tatsächlich gewählten Dialogpfad innerhalb der Anwendung. Grundlage dieser Auswertung ist ein strukturierter Prompt, der Auftrag, Szenenkontext, eine definierte Bias-Wissensbasis sowie das Ausgabeformat präzise festlegt.
 
-Die Anwendung integriert ein **Large Language Model (LLM)**, das kuratierte Dialoge auswertet und auf Basis einer wissenschaftlich entwickelten Bias-Wissensbasis typische Muster geschlechtsbezogener Benachteiligung sichtbar macht. Dazu gehören u. a. Attribution Bias, Maternal Bias, Risikostereotype oder Prove-it-again-Mechanismen, wie sie in der Forschung zu Gründerinnen beschrieben werden. 
+Das eingesetzte LLM übernimmt dabei drei zentrale Aufgaben:
 
-Mit dieser Funktionsweise trägt KITE unmittelbar zur Zielsetzung der Förderlinie bei: KI so zu gestalten, dass sie Diskriminierung erkennbar macht, Reflexion ermöglicht und Gründerinnen in ihren Handlungsspielräumen stärkt.
+1. **Einordnung des Dialogs**  
+   Der durchlaufene Dialogpfad wird ausgewertet und mit typischen Mustern geschlechtsbezogener Benachteiligungen abgeglichen, wie sie für Gründerinnen empirisch beschrieben sind.
+
+2. **Erkennen von Biases**  
+   Die KI identifiziert potenziell diskriminierende Aussagen, stereotype Zuschreibungen oder strukturelle Muster und ordnet diese der wissenschaftlich kuratierten Bias-Wissensbasis zu.
+
+3. **Reflexionsorientiertes Feedback**  
+   Auf Basis der Analyse erzeugt das LLM eine Rückmeldung, die den Gesprächsverlauf zusammenfasst, die erkannten Biases erläutert und mögliche Handlungsspielräume aufzeigt. Die Rückmeldung ist bewusst nicht moralisierend gestaltet und soll einen sicheren Reflexionsraum unterstützen.
+
+Die KI folgt festgelegten Sicherheitsmechanismen, um Halluzinationen zu minimieren und die emotionale Belastung gering zu halten. Analysiert werden ausschließlich die vorbereiteten Dialoge innerhalb der Anwendung; Nutzer*innen geben keine eigenen persönlichen Informationen ein.
+
+**Weiterführende Abschnitte zur KI:**  
+– Einsatz im Nutzungskontext: Abschnitt 2.2.4  
+– Ethische Rahmenbedingungen: Abschnitt 2.4  
+– Technische Einbindung: Abschnitt 4.6  
+– Prompt-Design und interne Logik: Anhang A.7
 
 ---
 
