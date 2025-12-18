@@ -6050,46 +6050,46 @@ Damit können Sie gezielt sicherstellen, dass Ihre Daten:
 
 ---
 
-## A.7 Der Feedback-Prompt
+### A.7 Der Feedback-Prompt
 
-Der Feedback-Prompt ist die zentrale Anweisung, die an das Large Language Model (LLM) gesendet wird, um aus dem gewählten Dialogpfad ein qualitativ hochwertiges und hilfreiches Feedback zu generieren. Er dient als "Regieanweisung" für die KI und stellt sicher, dass die Analyse konsistent, strukturiert und im Sinne des Projekts erfolgt.
+Der Feedback-Prompt ist die zentrale Anweisung, die an das Large Language Model (LLM) gesendet wird, um aus dem gewählten Dialogpfad ein qualitativ hochwertiges und hilfreiches Feedback zu generieren. Er dient als „Regieanweisung“ für die KI und stellt sicher, dass die Analyse konsistent, strukturiert und im Sinne des Projekts erfolgt.
 
-### 1. Zweck und Zielsetzung
+#### 1. Zweck und Zielsetzung
 
 Der Hauptzweck des Prompts ist es, die rohen Spieldaten (den gewählten Dialogpfad) in eine strukturierte, reflektierende und bestärkende Analyse zu verwandeln. Das Feedback soll nicht nur den Dialog zusammenfassen, sondern:
-*   auf erlebte Diskriminierungsmuster (Biases) aufmerksam machen,
-*   die Reaktionen der Nutzer\*in konstruktiv einordnen,
-*   alternative Handlungsstrategien aufzeigen.
+* auf erlebte Diskriminierungsmuster (Biases) aufmerksam machen,
+* die Reaktionen der nutzenden Person konstruktiv einordnen,
+* alternative Handlungsstrategien aufzeigen.
 
-### 2. Kernkomponenten des Prompts
+#### 2. Kernkomponenten des Prompts
 
 Der Prompt ist modular aufgebaut und besteht aus mehreren Teilen, die vom Backend-Server dynamisch mit den Spieldaten zusammengefügt werden.
 
-*   **Rolle und Kontext:**
+* **Rolle und Kontext:**
     Der KI wird eine spezifische Rolle zugewiesen, z. B.:
-    "Du bist ein erfahrener, einfühlsamer Coach, der Gründerinnen unterstützt. Dein Ton ist wertschätzend, bestärkend und immer konstruktiv. Du sprichst die Nutzerin direkt mit 'Du' an."
+    „Du bist ein erfahrener, einfühlsamer Coach, der Gründerinnen unterstützt. Dein Ton ist wertschätzend, bestärkend und immer konstruktiv. Du sprichst die Nutzerin direkt mit 'Du' an.“
 
-*   **Input-Daten (Der Dialogverlauf):**
-    Der Prompt enthält einen Platzhalter, in den der exakte Dialogverlauf der gespielten Novel eingefügt wird. Dieser enthält die Aussagen der Gesprächspartner\*innen und die von der Nutzer\*in gewählten Antworten.
+* **Input-Daten (Der Dialogverlauf):**
+    Der Prompt enthält einen Platzhalter, in den der exakte Dialogverlauf der gespielten Novel eingefügt wird. Dieser enthält die Aussagen der Gesprächspartner\*innen und die von der nutzenden Person gewählten Antworten.
 
 *   **Analyse-Anweisungen:**
     Dies ist der wichtigste Teil. Hier wird die KI angewiesen, was sie analysieren soll:
-    *   **Biases identifizieren:** "Achte auf die folgenden im Dialog markierten Biases: `[Liste der Biases]` und erkläre, was sie bedeuten."
-    *   **Reaktionen bewerten:** "Analysiere die Reaktionen der Gründerin. War sie durchsetzungsstark, ausweichend, humorvoll oder rechtfertigend? Welche Wirkung hatte das auf das Gespräch?"
-    *   **Alternativen vorschlagen:** "Zeige alternative Reaktionsmöglichkeiten auf, ohne die getroffene Wahl zu verurteilen."
+    *   **Biases identifizieren:** „Achte auf die folgenden im Dialog markierten Biases: `[Liste der Biases]` und erkläre, was sie bedeuten.“
+    *   **Reaktionen reflektieren:** „Reflektiere die Reaktionen der Gründerin. War sie durchsetzungsstark, ausweichend, humorvoll oder rechtfertigend? Welche Wirkung hatte das auf das Gespräch?“
+    *   **Alternativen vorschlagen:** „Zeige alternative Reaktionsmöglichkeiten auf, ohne die getroffene Wahl zu verurteilen.“
 
-*   **Struktur- und Formatvorgaben:**
+* **Struktur- und Formatvorgaben:**
     Der Prompt gibt eine klare Gliederung für die Antwort vor, um ein einheitliches Format zu gewährleisten. Zum Beispiel:
     1.  **Einleitung:** Eine kurze, positive Zusammenfassung des Gesprächs.
     2.  **Hauptteil:** Analyse von 2-3 Schlüsselsituationen, jeweils mit Erklärung des Bias und Einordnung der Reaktion.
     3.  **Schluss:** Ein bestärkendes Fazit, das die wichtigsten Lernpunkte zusammenfasst.
 
-### 3. Technische Einbindung
+#### 3. Technische Einbindung
 
-1.  Der vollständige Prompt-Text ist auf dem **Backend-Server** hinterlegt.
-2.  Nach Abschluss einer Novel sendet die Unity-Anwendung den Dialogverlauf an das Backend.
-3.  Das Backend fügt den Dialogverlauf in die Prompt-Vorlage ein und sendet die vollständige Anfrage an die LLM-API (z. B. OpenAI).
-4.  Die vom LLM generierte Antwort (das Feedback) wird vom Backend an die App zurückgesendet und in der `FeedbackScene` angezeigt.
+1. Der vollständige Prompt-Text ist auf dem **Backend-Server** hinterlegt.
+2. Nach Abschluss einer Novel sendet die Unity-Anwendung den Dialogverlauf an das Backend.
+3. Das Backend fügt den Dialogverlauf in die Prompt-Vorlage ein und sendet die vollständige Anfrage an die LLM-API (z. B. OpenAI).
+4. Die vom LLM generierte Antwort (das Feedback) wird vom Backend an die App zurückgesendet und in der `FeedbackScene` angezeigt.
 
 Dieser Prozess stellt sicher, dass der sensible API-Schlüssel und die genaue Logik des Prompts sicher auf dem Server bleiben und nicht im Client-Code offengelegt werden.
 
