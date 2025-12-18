@@ -35,48 +35,48 @@
         - [3.7.1 Audio-Optionen](#371-audio-optionen)
         - [3.7.2 Schriftgröße anpassen](#372-schriftgr%C3%B6%C3%9Fe-anpassen)
 - [4 Systemdokumentation (Betrieb & Wartung)](#4-systemdokumentation-betrieb--wartung)
-    - [4.0 Voraussetzungen & Installationen](#40-voraussetzungen--installationen)
-        - [4.0.1 Git installieren](#401-git-installieren)
-        - [4.0.2 Unity installieren](#402-unity-installieren)
-        - [4.0.3 Weitere Tools (optional)](#403-weitere-tools-optional)
-    - [4.1 Systemkontext & Architektur](#41-systemkontext--architektur)
+    - [4.1 Voraussetzungen & Installationen](#41-voraussetzungen--installationen)
+        - [4.1.1 Git installieren](#411-git-installieren)
+        - [4.1.2 Unity installieren](#412-unity-installieren)
+        - [4.1.3 Weitere Tools (optional)](#413-weitere-tools-optional)
+    - [4.2 Systemkontext & Architektur](#42-systemkontext--architektur)
         - [Level 1: System Context Diagram](#level-1-system-context-diagram)
         - [Level 2: Container Diagram](#level-2-container-diagram)
         - [Level 3: Component Diagram](#level-3-component-diagram)
-    - [4.2 Repositories klonen](#42-repositories-klonen)
-    - [4.3 In Unity öffnen](#43-in-unity-%C3%B6ffnen)
-        - [4.3.1 Unity Hub starten](#431-unity-hub-starten)
-        - [4.3.2 Projekt hinzufügen](#432-projekt-hinzuf%C3%BCgen)
-        - [4.3.3 Projekt öffnen](#433-projekt-%C3%B6ffnen)
-        - [4.3.4 Erste Überprüfung](#434-erste-%C3%BCberpr%C3%BCfung)
-    - [4.4 Herunterladen und in Betrieb nehmen des Backends](#44-herunterladen-und-in-betrieb-nehmen-des-backends)
-        - [4.4.1 Überblick](#441-%C3%BCberblick)
-        - [4.4.2 Voraussetzungen](#442-voraussetzungen)
-        - [4.4.3 Repository herunterladen](#443-repository-herunterladen)
-        - [4.4.4 IDE-Empfehlung: IntelliJ IDEA mit Maven](#444-ide-empfehlung-intellij-idea-mit-maven)
-        - [4.4.5 Linux-Server vorbereiten (Spring Boot + PostgreSQL)](#445-linux-server-vorbereiten-spring-boot--postgresql)
-        - [4.4.6 Build (JAR) mittels IntelliJ erstellen](#446-build-jar-mittels-intellij-erstellen)
-        - [4.4.7 Konfigurationsdateien erstellen (Server)](#447-konfigurationsdateien-erstellen-server)
-        - [4.4.8 Artefakte auf den Server übertragen](#448-artefakte-auf-den-server-%C3%BCbertragen)
-        - [4.4.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-zugriff--dateiverwaltung-putty--filezilla)
-        - [4.4.10 Deployment & Inbetriebnahme (systemd)](#4410-deployment--inbetriebnahme-systemd)
-        - [4.4.11 Laufzeitprüfung & Endpunkte](#4411-laufzeitpr%C3%BCfung--endpunkte)
-        - [4.4.12 Wartung & Betrieb](#4412-wartung--betrieb)
-        - [4.4.13 Anhang: Schnelle Kurzanleitung](#4413-anhang-schnelle-kurzanleitung)
-        - [4.4.14 Platzhalter & Hinweise](#4414-platzhalter--hinweise)
-    - [4.5 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)](#45-an-eine-llm-api-anbinden-beispiel-openai-chatgpt)
-        - [4.5.1 API-Schlüssel erstellen](#451-api-schl%C3%BCssel-erstellen)
-        - [4.5.2 API-Schlüssel sicher im Backend einbinden](#452-api-schl%C3%BCssel-sicher-im-backend-einbinden)
-        - [4.5.3 Backend neu deployen](#453-backend-neu-deployen)
-    - [4.6 Deployment der KITE-Webanwendung](#46-deployment-der-kite-webanwendung)
-        - [4.6.1 Voraussetzungen](#461-voraussetzungen)
-        - [4.6.2 Ziel-Repository und Branch auswählen](#462-ziel-repository-und-branch-ausw%C3%A4hlen)
-        - [4.6.3 Unity-Projekt vorbereiten und Build erstellen](#463-unity-projekt-vorbereiten-und-build-erstellen)
-        - [4.6.4 Deployment durchführen](#464-deployment-durchf%C3%BChren)
-        - [4.6.5 Deployment-Pipeline prüfen](#465-deployment-pipeline-pr%C3%BCfen)
-        - [4.6.6 Deployment-Pipeline anlegen (falls nicht vorhanden)](#466-deployment-pipeline-anlegen-falls-nicht-vorhanden)
-        - [4.6.7 Fehlerbehebung](#467-fehlerbehebung)
-        - [4.6.8 Ergebnis](#468-ergebnis)
+    - [4.3 Repositories klonen](#43-repositories-klonen)
+    - [4.4 In Unity öffnen](#44-in-unity-%C3%B6ffnen)
+        - [4.4.1 Unity Hub starten](#441-unity-hub-starten)
+        - [4.4.2 Projekt hinzufügen](#442-projekt-hinzuf%C3%BCgen)
+        - [4.4.3 Projekt öffnen](#443-projekt-%C3%B6ffnen)
+        - [4.4.4 Erste Überprüfung](#444-erste-%C3%BCberpr%C3%BCfung)
+    - [4.5 Herunterladen und in Betrieb nehmen des Backends](#45-herunterladen-und-in-betrieb-nehmen-des-backends)
+        - [4.5.1 Überblick](#451-%C3%BCberblick)
+        - [4.5.2 Voraussetzungen](#452-voraussetzungen)
+        - [4.5.3 Repository herunterladen](#453-repository-herunterladen)
+        - [4.5.4 IDE-Empfehlung: IntelliJ IDEA mit Maven](#454-ide-empfehlung-intellij-idea-mit-maven)
+        - [4.5.5 Linux-Server vorbereiten (Spring Boot + PostgreSQL)](#455-linux-server-vorbereiten-spring-boot--postgresql)
+        - [4.5.6 Build (JAR) mittels IntelliJ erstellen](#456-build-jar-mittels-intellij-erstellen)
+        - [4.5.7 Konfigurationsdateien erstellen (Server)](#457-konfigurationsdateien-erstellen-server)
+        - [4.5.8 Artefakte auf den Server übertragen](#458-artefakte-auf-den-server-%C3%BCbertragen)
+        - [4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#459-ssh-zugriff--dateiverwaltung-putty--filezilla)
+        - [4.5.10 Deployment & Inbetriebnahme (systemd)](#4510-deployment--inbetriebnahme-systemd)
+        - [4.5.11 Laufzeitprüfung & Endpunkte](#4511-laufzeitpr%C3%BCfung--endpunkte)
+        - [4.5.12 Wartung & Betrieb](#4512-wartung--betrieb)
+        - [4.5.13 Anhang: Schnelle Kurzanleitung](#4513-anhang-schnelle-kurzanleitung)
+        - [4.5.14 Platzhalter & Hinweise](#4514-platzhalter--hinweise)
+    - [4.6 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)](#46-an-eine-llm-api-anbinden-beispiel-openai-chatgpt)
+        - [4.6.1 API-Schlüssel erstellen](#461-api-schl%C3%BCssel-erstellen)
+        - [4.6.2 API-Schlüssel sicher im Backend einbinden](#462-api-schl%C3%BCssel-sicher-im-backend-einbinden)
+        - [4.6.3 Backend neu deployen](#463-backend-neu-deployen)
+    - [4.7 Deployment der KITE-Webanwendung](#47-deployment-der-kite-webanwendung)
+        - [4.7.1 Voraussetzungen](#471-voraussetzungen)
+        - [4.7.2 Ziel-Repository und Branch auswählen](#472-ziel-repository-und-branch-ausw%C3%A4hlen)
+        - [4.7.3 Unity-Projekt vorbereiten und Build erstellen](#473-unity-projekt-vorbereiten-und-build-erstellen)
+        - [4.7.4 Deployment durchführen](#474-deployment-durchf%C3%BChren)
+        - [4.7.5 Deployment-Pipeline prüfen](#475-deployment-pipeline-pr%C3%BCfen)
+        - [4.7.6 Deployment-Pipeline anlegen (falls nicht vorhanden)](#476-deployment-pipeline-anlegen-falls-nicht-vorhanden)
+        - [4.7.7 Fehlerbehebung](#477-fehlerbehebung)
+        - [4.7.8 Ergebnis](#478-ergebnis)
 - [5 Entwickler\*innen-Dokumentation (Weiterentwicklung & Anpassung)](#5-entwicklerinnen-dokumentation-weiterentwicklung--anpassung)
     - [5.1 Novel-Erstellung mit Twine](#51-novel-erstellung-mit-twine)
         - [5.1.1 Zweck des Kapitels](#511-zweck-des-kapitels)
@@ -721,13 +721,13 @@ Hier können Sie die Textgröße aller Texte (außer mancher Buttons oder Menüp
 
 # 4 Systemdokumentation (Betrieb & Wartung)
 
-## 4.0 Voraussetzungen & Installationen
+## 4.1 Voraussetzungen & Installationen
 
 Bevor das Projekt geklont und in **Unity** geöffnet werden kann, müssen einige grundlegende Programme installiert sein. Dies betrifft insbesondere **Git** (für die Versionsverwaltung) und **Unity** (für die Ausführung und Weiterentwicklung der Anwendung).
 
 ---
 
-### 4.0.1 Git installieren
+### 4.1.1 Git installieren
 
 **Git** ist notwendig, um das **Repository** lokal zu klonen und Änderungen zu verwalten. Überprüfen Sie, ob Git bereits installiert ist:
 
@@ -740,7 +740,7 @@ Eine detaillierte Installationsanleitung für verschiedene Betriebssysteme finde
 
 ---
 
-### 4.0.2 Unity installieren
+### 4.1.2 Unity installieren
 
 Die Anwendung basiert auf **Unity**. Für den Betrieb und die Weiterentwicklung wird die Version `6000.2.7f2` empfohlen.
 
@@ -755,14 +755,14 @@ Die Anwendung basiert auf **Unity**. Für den Betrieb und die Weiterentwicklung 
 
 ---
 
-### 4.0.3 Weitere Tools (optional)
+### 4.1.3 Weitere Tools (optional)
 
 Je nach Einsatzzweck können weitere Tools sinnvoll sein (z. B. **JetBrains Rider**, **Twinery** oder **PuTTY**).\
 Eine Übersicht sowie Installationshinweise finden Sie in [**Anhang A.2**](#a2-entwicklungsumgebung-und-verwendete-tools).
 
 ---
 
-## 4.1 Systemkontext & Architektur
+## 4.2 Systemkontext & Architektur
 
 ### Level 1: System Context Diagram
 
@@ -823,7 +823,7 @@ Eine Übersicht sowie Installationshinweise finden Sie in [**Anhang A.2**](#a2-e
 
 ---
 
-## 4.2 Repositories klonen
+## 4.3 Repositories klonen
 
 Hier finden Sie eine Übersicht der Repositories. Im Rahmen des Projekts werden drei zentrale Git-Repositories verwendet.\
 Sie trennen die Bereiche **Frontend (Unity-Anwendung)**, **Backend (Server)** und **Web-Deployment (GitHub Pages)**, um eine klare Verantwortungsstruktur und einfaches Deployment zu gewährleisten.
@@ -840,20 +840,20 @@ Sie trennen die Bereiche **Frontend (Unity-Anwendung)**, **Backend (Server)** un
 
 ---
 
-## 4.3 In Unity öffnen
+## 4.4 In Unity öffnen
 
 <img alt="Unity Hub" src="https://github.com/user-attachments/assets/81d018b1-5e8f-4d41-9a95-724888ceda69" width=95%/>
 
 Um das geklonte **Repository** als **Unity**-Projekt starten zu können, gehen Sie wie folgt vor:
 
-### 4.3.1 Unity Hub starten
+### 4.4.1 Unity Hub starten
 
 1. **Öffnen Sie** den **Unity Hub** auf Ihrem Computer.
 2. **Stellen Sie** sicher, dass die richtige **Unity-Version** installiert ist (für **KITE**: `6000.2.7f2`). _Falls diese Version fehlt, können Sie sie über den Unity Hub unter **„Installs“** nachinstallieren._
 
 ---
 
-### 4.3.2 Projekt hinzufügen
+### 4.4.2 Projekt hinzufügen
 
 1. Klicken Sie im **Unity Hub** auf **„Add“**.
 2. **Navigieren Sie** zu dem Ordner, in den Sie das Repository geklont haben. → Dort sollte sich der Unterordner `ProjectSettings` befinden – daran erkennt **Unity**, dass es sich um ein gültiges Projekt handelt.
@@ -861,7 +861,7 @@ Um das geklonte **Repository** als **Unity**-Projekt starten zu können, gehen S
 
 ---
 
-### 4.3.3 Projekt öffnen
+### 4.4.3 Projekt öffnen
 
 1. Das Projekt erscheint nun in Ihrer Projektliste im **Unity Hub**.
 2. **Klicken Sie** auf den Projektnamen, um es zu öffnen.
@@ -869,7 +869,7 @@ Um das geklonte **Repository** als **Unity**-Projekt starten zu können, gehen S
 
 ---
 
-### 4.3.4 Erste Überprüfung
+### 4.4.4 Erste Überprüfung
 
 <img alt="Unity" src="https://github.com/user-attachments/assets/1abdca5c-c185-4fcd-818d-caaee2b8fec2" />
 
@@ -903,13 +903,13 @@ Das Projekt ist nun erfolgreich in **Unity** geöffnet, richtig konfiguriert und
 
 ---
 
-## 4.4 Herunterladen und in Betrieb nehmen des Backends
+## 4.5 Herunterladen und in Betrieb nehmen des Backends
 
 Dieses Kapitel beschreibt den **Betrieb des Backends auf einem Linux-Server**, inkl. Download des **Repositories**, **IDE**-Empfehlungen (**IntelliJ** + **Maven**), **Server**-Vorbereitung, **Build** (**JAR**), Konfiguration, **Deployment**, Betrieb (**systemd**) sowie den Einsatz von **PuTTY** und **FileZilla** zur Verwaltung.
 
 ---
 
-### 4.4.1 Überblick
+### 4.5.1 Überblick
 
 - **Technologien**: Java 17, **Spring Boot**, **Maven** (Wrapper vorhanden), **PostgreSQL**
 - **Artefakt**: `Kite2Server.jar` (unter `target/`)
@@ -918,7 +918,7 @@ Dieses Kapitel beschreibt den **Betrieb des Backends auf einem Linux-Server**, i
 
 ---
 
-### 4.4.2 Voraussetzungen
+### 4.5.2 Voraussetzungen
 
 - Linux-Server mit **Shell**-Zugriff
 - **OpenJDK 17** (oder kompatibel)
@@ -930,7 +930,7 @@ Dieses Kapitel beschreibt den **Betrieb des Backends auf einem Linux-Server**, i
 
 ---
 
-### 4.4.3 Repository herunterladen
+### 4.5.3 Repository herunterladen
 
 Das benötigte **Repository** wird heruntergeladen (geklont), um lokal mit dem Projekt arbeiten zu können. Die detaillierte Anleitung zum Klonen (URL kopieren, **HTTPS / SSH**, **Terminalbefehle**) finden Sie in der [Anlage A.1 Repository klonen](#a1-repository-klonen).
 
@@ -938,7 +938,7 @@ Nach dem erfolgreichen Klonen steht das **Repository** lokal zur Verfügung und 
 
 ---
 
-### 4.4.4 IDE-Empfehlung: IntelliJ IDEA mit Maven
+### 4.5.4 IDE-Empfehlung: IntelliJ IDEA mit Maven
 
 **IntelliJ IDEA** bietet eine sehr gute Integration für **Spring Boot** und **Maven**:
 - Automatische Erkennung von Maven-Projekten und dem Maven-Wrapper
@@ -1077,7 +1077,7 @@ Wenn die Anwendung fehlerfrei startet, erscheint im Log u. a. eine Zeile, die an
 
 ---
 
-### 4.4.5 Linux-Server vorbereiten (Spring Boot + PostgreSQL)
+### 4.5.5 Linux-Server vorbereiten (Spring Boot + PostgreSQL)
 
 > Beispielhaft für **Debian/Ubuntu**. Für andere Distributionen die passenden Paketnamen/Kommandos verwenden.  
 > Für die folgenden Befehle ist `sudo` erforderlich.
@@ -1175,7 +1175,7 @@ spring.datasource.password=GEHEIMES_PASSWORT
 
 ---
 
-### 4.4.6 Build (JAR) mittels IntelliJ erstellen
+### 4.5.6 Build (JAR) mittels IntelliJ erstellen
 
 1. **Maven Tool Window** → _Lifecycle_ → **clean** → **package**
 2. Das **Artefakt** entsteht unter: `target/Kite2Server.jar`
@@ -1184,7 +1184,7 @@ Die .jar muss jedes Mal neu gebuildet werden, wenn sich etwas am Code geändert 
 
 ---
 
-### 4.4.7 Konfigurationsdateien erstellen (Server)
+### 4.5.7 Konfigurationsdateien erstellen (Server)
 
 > **Ziel:** Konfiguration (insbesondere Passwörter / API-Keys) von der Anwendung trennen und **nicht** ins JAR packen. Stattdessen liegen Konfigurationsdateien neben dem JAR und Werte können per **Umgebungsvariablen** überschrieben werden.
 
@@ -1305,7 +1305,7 @@ sudo chmod 640 /opt/kite2server/kite2server.env
 
 ---
 
-### 4.4.8 Artefakte auf den Server übertragen
+### 4.5.8 Artefakte auf den Server übertragen
 
 > Das lokal erzeugte JAR-File (z. B. `Kite2Server.jar`) muss auf den Linux-Server kopiert werden, damit es dort ausgeführt werden kann.  
 > Bisher existiert das Artefakt nur auf dem Entwicklerrechner (im `target/`-Ordner).  
@@ -1313,7 +1313,7 @@ sudo chmod 640 /opt/kite2server/kite2server.env
 
 ---
 
-#### 4.4.8.1 Über `scp` (CLI)
+#### 4.5.8.1 Über `scp` (CLI)
 
 
 - `scp` (secure copy) ist ein Kommandozeilen-Tool, um Dateien **verschlüsselt** über das Netzwerk zu kopieren.
@@ -1392,7 +1392,7 @@ scp target/Kite2Server.jar user@server:/opt/kite2server/
 
 ---
 
-#### 4.4.8.2 Mit FileZilla (GUI)
+#### 4.5.8.2 Mit FileZilla (GUI)
 
 - Nicht jede\*r arbeitet gerne auf der Kommandozeile.
 - **FileZilla** bietet eine grafische Oberfläche, um Dateien komfortabel per Drag-&-Drop zu übertragen.
@@ -1468,7 +1468,7 @@ SFTP läuft über **Port 22** und verwendet dieselben Zugangsdaten wie `ssh`.
 
 ---
 
-#### 4.4.8.3 Zusammenfassung
+#### 4.5.8.3 Zusammenfassung
 
 - **Warum diese Schritte?**
     - Um das lokal gebaute JAR (`Kite2Server.jar`) sicher auf den Linux-Server zu kopieren, damit es dort **gestartet** werden kann.
@@ -1495,14 +1495,14 @@ Die neue Version der Anwendung liegt als JAR auf dem Server im vorgesehenen Inst
 
 ---
 
-### 4.4.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla
+### 4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla
 
 > **Ziel:** Sichere Anmeldung per **SSH-Schlüssel** statt Passwort  
 > – weniger tippen, besser automatisierbar und bietet einen deutlich höheren Schutz vor unbefugtem Zugriff.
 
 ---
 
-#### 4.4.9.1 SSH-Schlüsselpaar mit PuTTYgen erzeugen und auf dem Server hinterlegen
+#### 4.5.9.1 SSH-Schlüsselpaar mit PuTTYgen erzeugen und auf dem Server hinterlegen
 
 Hier geht es darum, ein **Schlüsselpaar** zu erzeugen:
 
@@ -1708,7 +1708,7 @@ sudo systemctl reload sshd
 
 ---
 
-#### 4.4.9.2 PuTTY (SSH)
+#### 4.5.9.2 PuTTY (SSH)
 
 PuTTY ist der eigentliche **SSH-Client** unter Windows – damit bekommt man ein Terminal auf dem Server.
 
@@ -1754,7 +1754,7 @@ Wichtige Felder in der Sitzungskonfiguration:
 
 ---
 
-#### 4.4.9.3 FileZilla (SFTP) mit Schlüssel
+#### 4.5.9.3 FileZilla (SFTP) mit Schlüssel
 
 FileZilla nutzt für SFTP denselben SSH-Mechanismus – nur eben für **Dateiübertragungen** statt interaktiver Shell.
 
@@ -1806,7 +1806,7 @@ Ergebnis:
 
 ---
 
-### 4.4.10 Deployment & Inbetriebnahme (systemd)
+### 4.5.10 Deployment & Inbetriebnahme (systemd)
 
 
 > Das bereits gebaute JAR (inkl. eingebundener `application.yml`) soll auf dem Server als **Linux-Dienst** laufen.  
@@ -1814,7 +1814,7 @@ Ergebnis:
 
 ---
 
-#### 4.4.10.1 Dateien in Arbeitsverzeichnis kopieren
+#### 4.5.10.1 Dateien in Arbeitsverzeichnis kopieren
 
 ```bash
 sudo cp /pfad/zu/Kite2Server.jar /opt/kite2server/
@@ -1893,7 +1893,7 @@ sudo chown -R kite:kite /opt/kite2server
 
 ---
 
-#### 4.4.10.2 systemd-Service anlegen: `/etc/systemd/system/kite2server.service`
+#### 4.5.10.2 systemd-Service anlegen: `/etc/systemd/system/kite2server.service`
 
 ```bash
 sudo nano /etc/systemd/system/kite2server.service
@@ -2193,7 +2193,7 @@ journalctl -u kite2server.service -f
 
 ---
 
-### 4.4.11 Laufzeitprüfung & Endpunkte
+### 4.5.11 Laufzeitprüfung & Endpunkte
 
 - Standardport (Beispiel): `8080` → `http://SERVER:8080/`
 - API-Endpunkt (aus **Readme**): `POST /ai` mit **JSON**-Feld `prompt`
@@ -2201,7 +2201,7 @@ journalctl -u kite2server.service -f
 
 ---
 
-### 4.4.12 Wartung & Betrieb
+### 4.5.12 Wartung & Betrieb
 
 - **Konfiguration anpassen**: Variablen in `/opt/kite2server/kite2server.env` oder `application.yml` ändern →
 
@@ -2214,7 +2214,7 @@ journalctl -u kite2server.service -f
 
 ---
 
-### 4.4.13 Anhang: Schnelle Kurzanleitung
+### 4.5.13 Anhang: Schnelle Kurzanleitung
 
 1. **Build lokal/Server**
 
@@ -2247,7 +2247,7 @@ journalctl -u kite2server.service -f
 
 ---
 
-### 4.4.14 Platzhalter & Hinweise
+### 4.5.14 Platzhalter & Hinweise
 
 - **Ersetzen Sie** alle **Platzhalter** (`GEHEIMES_PASSWORT`, `sk-...`, Hostnamen, Ports) durch die realen Werte.
 - **Hosten Sie** die DB **lokal** oder **extern**; **passen Sie** die `SPRING_DATASOURCE_URL` entsprechend an.
@@ -2255,9 +2255,9 @@ journalctl -u kite2server.service -f
 
 ---
 
-## 4.5 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)
+## 4.6 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)
 
-### 4.5.1 API-Schlüssel erstellen
+### 4.6.1 API-Schlüssel erstellen
 
 1. **Legen** Sie einen **Account** bei [OpenAI](https://platform.openai.com/) an.
 2. **Gehen** Sie in Ihrem **Account** auf den Bereich **API Keys**:\
@@ -2268,7 +2268,7 @@ journalctl -u kite2server.service -f
 
 ---
 
-### 4.5.2 API-Schlüssel sicher im Backend einbinden
+### 4.6.2 API-Schlüssel sicher im Backend einbinden
 
 Der **API-Key** darf **niemals direkt im Client** (z. B. **Browser** oder **Unity**-Code) stehen, da er dort leicht ausgelesen und missbraucht werden könnte. Stattdessen sollte er über ein **Backend** auf einem sicheren **Server** genutzt werden.
 
@@ -2306,7 +2306,7 @@ Wenn Sie ein **Versionsverwaltungssystem** wie **Git** (z. B. über **GitHub** o
 
 ---
 
-### 4.5.3 Backend neu deployen
+### 4.6.3 Backend neu deployen
 
 Für die vollständige Anleitung zur Konfiguration eines Linux-Servers für das Hosting des Backends sowie zur Anpassung der Unity-App und des Spring-Boot-Backends (siehe [4.4.5 Linux-Server vorbereiten](#445-linux-server-vorbereiten-spring-boot--postgresql))
 
@@ -2401,7 +2401,7 @@ Siehe hierzu [4.4.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-z
 
 ---
 
-## 4.6 Deployment der KITE-Webanwendung
+## 4.7 Deployment der KITE-Webanwendung
 
 Dieses Kapitel beschreibt den vollständigen Ablauf, um die **KITE-Webanwendung** (WebGL-Build aus Unity) **online bereitzustellen**.
 
@@ -2414,7 +2414,7 @@ Die Anwendung wird über ein **Versionsverwaltungssystem mit automatischer Berei
 
 ---
 
-### 4.6.1 Voraussetzungen
+### 4.7.1 Voraussetzungen
 
 Bevor Sie mit dem Deployment beginnen, sollten folgende Punkte erfüllt sein:
 
@@ -2428,7 +2428,7 @@ Bevor Sie mit dem Deployment beginnen, sollten folgende Punkte erfüllt sein:
 
 ---
 
-### 4.6.2 Ziel-Repository und Branch auswählen
+### 4.7.2 Ziel-Repository und Branch auswählen
 
 Das Deployment erfolgt aus einem **eigenen Repository**, das die Webbuilds enthält. Wechseln Sie im Terminal in das Repository und wählen Sie den Ziel-Branch aus:
 
@@ -2447,13 +2447,13 @@ git pull
 
 ---
 
-### 4.6.3 Unity-Projekt vorbereiten und Build erstellen
+### 4.7.3 Unity-Projekt vorbereiten und Build erstellen
 
 Der Build erzeugt die Dateien, die später im Browser ausgeführt werden.
 
 Stellen Sie sicher, dass Ihr Projekt korrekt konfiguriert ist.
 
-#### 4.6.3.1 Projektkonfiguration
+#### 4.7.3.1 Projektkonfiguration
 
 - **Unity-Version**: `6000.2.7f2`
 - **Target Platform**: **WebGL**
@@ -2477,7 +2477,7 @@ Nach Abschluss finden Sie im Zielverzeichnis alle Build-Dateien, die online bere
 
 ---
 
-#### 4.6.3.2 Struktur des Deployment-Repositorys
+#### 4.7.3.2 Struktur des Deployment-Repositorys
 
 Nach dem erfolgreichen Build sollten sich folgende Dateien im Deployment-Repository befinden:
 
@@ -2494,7 +2494,7 @@ Nach dem erfolgreichen Build sollten sich folgende Dateien im Deployment-Reposit
 
 ---
 
-### 4.6.4 Deployment durchführen
+### 4.7.4 Deployment durchführen
 
 Sobald der Build erfolgreich erstellt wurde und alle Dateien im Repository liegen, kann das Deployment gestartet werden.
 
@@ -2522,7 +2522,7 @@ Damit wird die Pipeline ausgelöst, die automatisch das Hosting aktualisiert.
 
 ---
 
-### 4.6.5 Deployment-Pipeline prüfen
+### 4.7.5 Deployment-Pipeline prüfen
 
 Nach dem Push startet automatisch die CI/CD-Pipeline.
 
@@ -2626,7 +2626,7 @@ Dieses YAML-Skript definiert den **automatisierten Bereitstellungs-Workflow (CI/
 
 ---
 
-### 4.6.6 Deployment-Pipeline anlegen (falls nicht vorhanden)
+### 4.7.6 Deployment-Pipeline anlegen (falls nicht vorhanden)
 
 Falls Ihr Repository noch keine CI/CD-Konfigurationsdatei (z. B. `.gitlab-ci.yml`, `.github/workflows/...`) besitzt, müssen Sie diese manuell hinzufügen.
 
@@ -2647,7 +2647,7 @@ Falls Ihr Repository noch keine CI/CD-Konfigurationsdatei (z. B. `.gitlab-ci.yml
 
 ---
 
-### 4.6.7 Fehlerbehebung
+### 4.7.7 Fehlerbehebung
 
 | Problem | Mögliche Ursache | Lösung |
 |---------|------------------|--------|
@@ -2658,7 +2658,7 @@ Falls Ihr Repository noch keine CI/CD-Konfigurationsdatei (z. B. `.gitlab-ci.yml
 
 ---
 
-### 4.6.8 Ergebnis
+### 4.7.8 Ergebnis
 
 Nach erfolgreicher Ausführung der Pipeline ist die aktuelle Version der KITE-Webanwendung online verfügbar.
 
