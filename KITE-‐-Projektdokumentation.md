@@ -1,4 +1,4 @@
-- [1 Einleitung & Überblick](#1-einleitung--%C3%BCberblick)
+- [1 Einleitung und Überblick](#1-einleitung--%C3%BCberblick)
     - [1.1 Zweck der Dokumentation](#11-zweck-der-dokumentation)
     - [1.2 Zielgruppen](#12-zielgruppen)
     - [1.3 Stakeholder](#13-stakeholder)
@@ -223,7 +223,7 @@
 ---
 ---
 
-# 1 Einleitung & Überblick
+# 1 Einleitung und Überblick
 
 ## 1.1 Zweck der Dokumentation
 
