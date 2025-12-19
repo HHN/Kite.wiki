@@ -3336,7 +3336,7 @@ Folgende Dateien müssen vorhanden sein:
 Diese beiden Dateien müssen **in einem gemeinsamen Unterordner** innerhalb des folgenden Verzeichnisses liegen:
 
 ```
-Assets/_novels_twee
+[Assets/_novels_twee](https://github.com/HHN/Kite/blob/main/Assets/_novels_twee)
 ```
 
 Beispiel:
@@ -3420,14 +3420,14 @@ Diese Datei ist im **JSON-Format** aufgebaut und sollte folgendem Schema entspre
 Nach erfolgreichem Import befindet sich die Novel in folgender Datei:
 
 ```
-Assets/StreamingAssets/novels.json
+[Assets/StreamingAssets/novels.json](https://github.com/HHN/Kite/blob/main/Assets/StreamingAssets/novels.json)
 ```
 
 Sie kann nun innerhalb der Anwendung aufgerufen und verwendet werden.
 
 > **Hinweis:**
 >
-> - Wenn die Novel **neue Gesprächspartner\*innen (Characters)** enthält, müssen diese zusätzlich unter folgendem Pfad eingetragen werden: `Assets/StreamingAssets/CharacterMapping`.\
+> - Wenn die Novel **neue Gesprächspartner\*innen (Characters)** enthält, müssen diese zusätzlich unter folgendem Pfad eingetragen werden: [`Assets/StreamingAssets/CharacterMapping`](https://github.com/HHN/Kite/blob/main/Assets/StreamingAssets/CharacterMapping.txt).\
     Dadurch wird sichergestellt, dass alle Characters korrekt erkannt und mit ihrem entsprechenden Sprite-Set geladen werden.
 
 ---
@@ -3701,7 +3701,7 @@ Damit stellen Sie sicher, dass alle notwendigen Komponenten (z. B. CharacterCont
 
 Alle Hintergrund- und Dekorationsgrafiken, die in einem NovelImage verwendet werden, liegen zentral unter folgendem Pfad:
 
-`Assets/_Images`
+[`Assets/_Images`](https://github.com/HHN/Kite/blob/main/Assets/Images)
 
 Wenn neue Bilder (z. B. Räume, Möbel, Lichtquellen) hinzugefügt werden, müssen diese **ebenfalls in diesem Ordner** an der **entsprechenden Stelle innerhalb der bestehenden Struktur** abgelegt werden. Dadurch bleiben die Referenzen konsistent und die Prefabs lassen sich einfacher pflegen.
 
@@ -3938,7 +3938,7 @@ Dieser Prozess besteht aus vier Schritten, die den **Character-Namen** als zentr
 
 Jeder Character benötigt eine eindeutige numerische ID für die interne Story-Logik.
 
-1.  Öffnen Sie die Datei `Assets/StreamingAssets/CharacterMapping.txt`.
+1.  Öffnen Sie die Datei [`Assets/StreamingAssets/CharacterMapping.txt`](https://github.com/HHN/Kite/blob/main/Assets/StreamingAssets/CharacterMapping.txt).
 2.  Fügen Sie eine neue Zeile für den neuen Character hinzu. Wähle eine ID, die noch nicht vergeben ist.
     *   **Format:** `CharacterName: ID`
     *   **Beispiel:** `Sozialarbeiter: 13`
@@ -3949,7 +3949,7 @@ Jeder Character benötigt eine eindeutige numerische ID für die interne Story-L
 
 Jede Novel muss explizit deklarieren, welche Characters in ihr auftreten, indem sie einem der `talkingPartner`-Felder zugewiesen werden.
 
-1.  Öffnen Sie die `visual_novel_meta_data.txt` der entsprechenden Novel (z. B. unter `Assets/_novels_twee/Eltern/`).
+1.  Öffnen Sie die `visual_novel_meta_data.txt` der entsprechenden Novel (z. B. unter [`Assets/_novels_twee/Eltern/`](https://github.com/HHN/Kite/tree/main/Assets/_novels_twee/Eltern)).
 2.  Fügen Sie den `CharacterName` aus Schritt 1 einem der verfügbaren` talkingPartnerXX`-Felder hinzu.
 
 **Beispiel:**
@@ -3983,7 +3983,7 @@ Dieser Schritt verknüpft den logischen Character mit seiner visuellen Darstellu
 
 ## 5.6 Rechtliche Texte bearbeiten
 
-Im Ordner `Assets/Resources` befinden sich folgende Dateien:
+Im Ordner [`Assets/Resources`](https://github.com/HHN/Kite/blob/main/Assets/Resources) befinden sich folgende Dateien:
 
 - `LegalNotice.txt` – Impressum
 - `PrivacyPolicy.txt` – Datenschutzerklärung
@@ -4061,7 +4061,7 @@ Ein Beispiel aus der `KnowledgeBase.json`:
 
 ### 5.7.3 Bias hinzufügen oder ändern
 
-1. Öffnen Sie die Datei `Assets\Resources\KnowledgeBase.json`.
+1. Öffnen Sie die Datei [`Assets\Resources\KnowledgeBase.json`](https://github.com/HHN/Kite/blob/main/Assets/Resources/KnowledgeBase.json).
 2. Fügen Sie einen neuen Eintrag im gleichen Schema wie oben hinzu **oder** passen Sie einen bestehenden an.
     - Achten Sie darauf, dass `type` genau dem Keyword in der Novel entspricht.
     - Halten Sie sich an die vorhandene Struktur (geschweifte Klammern, Kommata, keine doppelten Keys).
@@ -4086,7 +4086,7 @@ Die Sounds in den Novels werden in der Datei `SoundMapping.txt` verwaltet. Diese
 
 ### 5.8.1 Ablage der Sound-Dateien
 
-1. Alle Sound-Dateien müssen in `Assets/Resources/_AudioResources` gespeichert werden.
+1. Alle Sound-Dateien müssen in [`Assets/Resources/_AudioResources`](https://github.com/HHN/Kite/tree/main/Assets/Resources/_AudioResources) gespeichert werden.
 2. **Dateiformat:** nur `.wav`. Andere Formate werden nicht automatisch erkannt.
 3. **Dateinamen:** keine Sonderzeichen oder Leerzeichen, nur alphanumerische Zeichen und Unterstriche.
 
@@ -4113,7 +4113,7 @@ WaterPouring:0
 
 ### 5.8.3 Sound hinzufügen
 
-1. Kopieren Sie die `.wav`-Datei in `Assets/Resources/_AudioResources`.
+1. Kopieren Sie die `.wav`-Datei in [`Assets/Resources/_AudioResources`](https://github.com/HHN/Kite/tree/main/Assets/Resources/_AudioResources).
 2. Öffnen Sie `SoundMapping.txt` in einem Editor.
 3. Fügen Sie einen neuen Eintrag im oben beschriebenen Format hinzu.
 4. Speicheren Sie die Datei.
@@ -4222,7 +4222,7 @@ Assets/_Scripts/Controller/
 > - Verwenden Sie das Namensschema konsequent (`Fine_Expression` / `Fine_Expression_Speaking`), damit alle Clips automatisch erkennbar und konsistent bleiben.
 > - Für **statische Expressions** nur einen Keyframe verwenden.
 > - Für **animierte Varianten** (`_Speaking`) mehrere Keyframes anlegen, z. B. Mundbewegungen.
-> - Wenn **neue Gesichtsausdrücke** erstellt werden, müssen diese zusätzlich im folgenden Verzeichnis eingetragen werden: \> \> `  >   Assets/StreamingAssets/FaceExpressionMapping     >`\> \> Dadurch wird sichergestellt, dass neue Expressions vom Spiel korrekt erkannt und den entsprechenden Charakteren zugeordnet werden.
+> - Wenn **neue Gesichtsausdrücke** erstellt werden, müssen diese zusätzlich im folgenden Verzeichnis eingetragen werden: \> \> `  >   [Assets/StreamingAssets/FaceExpressionMapping](https://github.com/HHN/Kite/blob/main/Assets/StreamingAssets/FaceExpressionMapping.txt)     >`\> \> Dadurch wird sichergestellt, dass neue Expressions vom Spiel korrekt erkannt und den entsprechenden Charakteren zugeordnet werden.
 
 ---
 
@@ -4680,12 +4680,12 @@ Die neun Bereiche verhalten sich dabei wie folgt:
 
 1. **Button mit Rand (`Button(big).png`)** \
    Diese Grafik wird für Buttons verwendet, die nur einen sichtbaren Rand, aber keine eigene Hintergrundfüllung haben.
-    * **Speicherort:** `Assets/_Images/Buttons/Button(big).png`
+    * **Speicherort:** [`Assets/_Images/Buttons/Button(big).png`](https://github.com/HHN/Kite/blob/main/Assets/_Images/Buttons/Button(big).png)
     * **Technische Umsetzung:** Als **9-Sliced Sprite** sorgt diese Technik dafür, dass beim Skalieren des Buttons nur die geraden Kanten des Rahmens gestreckt werden, während die abgerundeten Ecken ihre Form perfekt beibehalten.
 
 2. **Gefüllte Fläche (`roundedarea.png`)** \
    Für Buttons oder Panels, die eine farbige Füllung mit abgerundeten Ecken benötigen, wird diese Grafik verwendet.
-    * **Speicherort:** `Assets/_Images/UI/roundedarea.png`
+    * **Speicherort:** [`Assets/_Images/Buttons/roundedarea.png`](https://github.com/HHN/Kite/blob/main/Assets/_Images/Buttons/roundedarea.png)
     * **Technische Umsetzung:** Auch hier stellt das **9-Slicing** sicher, dass die Ecken bei jeder Größe scharf bleiben und nur die Kanten sowie die Mitte der Fläche zur Skalierung gestreckt werden.
 
 ---
@@ -5025,7 +5025,7 @@ Der Novel-Auswahlraum heißt im Code `FoundersBubbleScene` und ist die Hauptszen
 Der `FounderBubbleSceneController` ist das Herzstück dieser Szene und steuert die gesamte Logik:
 
 1.  **Laden der Novels:**
-    *   Beim Start der Szene liest der Controller die Datei `Assets/_novels_twee/list_of_novels.txt`.
+    *   Beim Start der Szene liest der Controller die Datei [`Assets/_novels_twee/list_of_novels.txt`](https://github.com/HHN/Kite/blob/main/Assets/_novels_twee/list_of_novels.txt).
     *   Für jeden Eintrag in dieser Liste lädt er die zugehörigen Metadaten aus der `novels.json` (die beim Importprozess erstellt wurde).
 
 2.  **Instanziierung der Novel-Buttons:**
@@ -5069,7 +5069,7 @@ Die `MainMenuScene` ist die erste Szene, die ein\*e Nutzer\*in beim ersten Start
 Der `MainMenuSceneController` steuert den gesamten Onboarding-Prozess:
 
 1.  **Laden der Rechtstexte:**
-    *   Der Controller lädt die Inhalte für die Nutzungsbedingungen und die Datenschutzerklärung aus den Textdateien im `Assets/Resources`-Ordner (`TermsOfUse.txt`, `PrivacyPolicy.txt`).
+    *   Der Controller lädt die Inhalte für die Nutzungsbedingungen und die Datenschutzerklärung aus den Textdateien im [`Assets/Resources`](https://github.com/HHN/Kite/tree/main/Assets/Resources)-Ordner (`TermsOfUse.txt`, `PrivacyPolicy.txt`).
     *   Diese Texte werden in den dafür vorgesehenen UI-Textfeldern der Szene angezeigt.
 
 2.  **Verwaltung der Zustimmung:**
@@ -5312,7 +5312,7 @@ git config --global user.email "name@beispiel.de"
     4. Über das Menü „Build → Export As Twee“ \
        → Es wird eine Datei im Format .twee erzeugt (z. B. Eltern.twee)
 
-Ablage unter `Assets/_novels_twee/[NovelName]/`
+Ablage unter `[Assets/_novels_twee/](https://github.com/HHN/Kite/tree/main/Assets/_novels_twee)[NovelName]/`
 
 ---
 
@@ -5816,7 +5816,7 @@ Nachdem die Feedbacks in `StandAloneKITE2` generiert wurden, müssen sie in das 
 
 Im Unity-Repoditory den Standalone-Branch verwenden und folgendes Verzeichnis öffnen:
 
-    ...\Assets\StreamingAssets\feedbacks
+    [...\Assets\StreamingAssets\feedbacks](https://github.com/HHN/Kite/tree/standalone_test/Assets/StreamingAssets/feedbacks)
 
 #### 2. Ordner für die Novel anlegen
 
@@ -5837,7 +5837,7 @@ Die Unity-App liest für die jeweilige Novel die Datei `generated_feedback.txt` 
 - Die Pfadgenerierung streamt zunächst alle Pfade, reduziert diese aber auf **eindeutige Bias-/Antwort-Kombinationen** (Pfad-Signaturen).
 - Nur für diese eindeutigen Signaturen werden IDs vergeben und Feedbacks erzeugt.
 - Der Resume-Mechanismus nutzt sowohl den **höchsten Index** als auch alle bereits bekannten **Pfad-Signaturen**, um bei einem Neustart nur tatsächlich neue Pfade zu verarbeiten.
-- Die Einbindung in Unity erfolgt über `generated_feedback.txt` im Ordner der jeweiligen Novel unter `Assets/StreamingAssets/feedbacks`.
+- Die Einbindung in Unity erfolgt über `generated_feedback.txt` im Ordner der jeweiligen Novel unter [`Assets/StreamingAssets/feedbacks`](https://github.com/HHN/Kite/tree/standalone_test/Assets/StreamingAssets/feedbacks).
 
 ---
 
@@ -6087,8 +6087,8 @@ Der Hauptzweck des Prompts ist es, die rohen Spieldaten (den gewählten Dialogve
 
 Der finale Prompt wird vom `PromptManager` dynamisch aus mehreren Teilen zusammengesetzt. Die Reihenfolge ist wie folgt:
 
-1.  **Grund-Prompt:** Der Inhalt der Datei `Assets/StreamingAssets/Prompt.txt`. Dieser Text enthält den Platzhalter `{{Context}}`.
-2.  **Wissensbasis:** Eine formatierte Liste aller Biases aus der `Assets/Resources/KnowledgeBase.json`.
+1.  **Grund-Prompt:** Der Inhalt der Datei [`Assets/StreamingAssets/Prompt.txt`](https://github.com/HHN/Kite/blob/main/Assets/StreamingAssets/Prompt.txt). Dieser Text enthält den Platzhalter `{{Context}}`.
+2.  **Wissensbasis:** Eine formatierte Liste aller Biases aus der [`Assets/Resources/KnowledgeBase.json`](https://github.com/HHN/Kite/blob/main/Assets/Resources/KnowledgeBase.json).
 3.  **Einleitung zum Dialog:** Der statische Text `"Hier ist der Dialog:"`.
 4.  **Dialogverlauf:** Der vollständige, von der Spielerin durchgespielte Dialogverlauf, der Zeile für Zeile angehängt wird.
 
@@ -6189,7 +6189,7 @@ Dieser Prozess stellt sicher, dass der sensible API-Schlüssel und die genaue Lo
 | **MappingManager** | Eine zentrale Unity/C#-Klasse, die für die Verwaltung und Bereitstellung aller Zuordnungen (Mappings) zuständig ist, z. B. von Bias-Typen, Character-Namen oder Novel-Titeln zu deren numerischen IDs. |
 | **MonoBehaviour** | Die Basisklasse, von der fast alle Unity-Skripte (wie der `MappingManager`) erben. Sie ermöglicht es Skripten, an GameObjects angehängt zu werden und auf die Lebenszyklen und Funktionen der Unity-Engine zuzugreifen. |
 | **Novel / Visual Novel** | Das Format des Spiels: Eine interaktive, erzählende Anwendung, die typischerweise Story-Text, Characters und Entscheidungen kombiniert. |
-| **Resource Folder** | Ein spezieller Ordner in Unity-Projekten (`Assets/Resources`), dessen Inhalt immer in den Build aufgenommen wird und über `Resources.Load()` zur Laufzeit geladen werden kann. |
+| **Resource Folder** | Ein spezieller Ordner in Unity-Projekten ([`Assets/Resources`](https://github.com/HHN/Kite/tree/main/Assets/Resources)), dessen Inhalt immer in den Build aufgenommen wird und über `Resources.Load()` zur Laufzeit geladen werden kann. |
 | **SCP** (Secure Copy Protocol) | Ein Befehlszeilenprogramm zur sicheren Dateiübertragung über eine verschlüsselte SSH-Verbindung zwischen zwei Computern. |
 | **SFTP** (SSH File Transfer Protocol) | Ein Netzwerkprotokoll, das Dateizugriff, Dateiübertragung und Dateiverwaltung über jeden zuverlässigen Datenstrom ermöglicht und meist über SSH gesichert wird (z. B. in Tools wie FileZilla verwendet). |
 | **SSH** (Secure Shell) | Ein kryptografisches Netzwerkprotokoll, das eine sichere verschlüsselte Verbindung für die Remote-Steuerung von und Datenübertragung zu einem Server bereitstellt. |
