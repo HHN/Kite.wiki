@@ -14,7 +14,7 @@
     - [2.3 Anwendungsfelder](#23-anwendungsfelder)
     - [2.4 Abgrenzung und ethische Hinweise](#24-abgrenzung-und-ethische-hinweise)
     - [2.5 Systemvoraussetzungen](#25-systemvoraussetzungen)
-    - [2.6 Bezug zum Pilotprojekt](#26-bezug-zum-pilotprojekt)
+    - [2.6 Online-Version und Standalone-Version](#26-bezug-zum-pilotprojekt)
     - [2.7 Barrierefreiheit](#27-barrierefreiheit)
 - [3 Nutzer\*innen-Dokumentation](#3-nutzerinnen-dokumentation)
     - [3.1 Erste Schritte](#31-erste-schritte)
@@ -231,7 +231,7 @@ Die vorliegende Dokumentation stellt die zentrale Wissensbasis für die Nutzung,
 
 - **Nutzer\*innen unterstützen** bei der Anwendung im Alltag durch leicht verständliche Anleitungen und Erklärungen.
 - **Entwickler\*innen und Administrator\*innen befähigen**, die Software zu warten, anzupassen und weiterzuentwickeln.
-- **Transparenz sicherstellen** gegenüber Fördergeber\*innen, Partner\*innen und der Öffentlichkeit durch nachvollziehbare Angaben zu Zielen, Architektur, Lizenzen und rechtlichen Rahmenbedingungen.
+- **Transparenz sicherstellen** gegenüber Partner\*innen und der Öffentlichkeit durch nachvollziehbare Angaben zu Zielen, Architektur, Lizenzen und rechtlichen Rahmenbedingungen.
 
 Diese Dokumentation bündelt alle relevanten Informationen, damit KITE sicher betrieben, fachlich eingeordnet und langfristig weiterentwickelt werden kann.
 
@@ -412,9 +412,13 @@ Die Anwendung speichert nur in sehr begrenztem Umfang Daten lokal im Browser (si
 
 ---
 
-## 2.6 Bezug zum Pilotprojekt
+## 2.6 Online-Version und Standalone-Version
 
-KITE baut auf den Erfahrungen eines Vorgängerprojekts auf, das erste Prototypen interaktiver Dialoge zur Reflexion von Biases entwickelte. In der KITE-Anwendung wird dieser Ansatz technisch umgesetzt, inhaltlich erweitert und mit einer Analyse der kuratierten Dialoge per Large Language Model umgesetzt.
+KITE ist in einer Online- und einer Standalone-Variante verfügbar, die sich vor allem in der Art der Feedbackgenerierung unterscheiden.
+
+In der **Online-Version** wird der gewählte Dialogpfad an ein Large Language Model übermittelt, das anhand eines strukturierten Prompts und der Bias-Wissensbasis ein dynamisches, individuell generiertes Feedback erstellt.
+
+Die **Standalone-Version** arbeitet vollständig offline. Sie nutzt vorab über ein LLM erzeugte Feedbacktexte, die ebenfalls dialogpfadbezogen sind, sich jedoch ausschließlich auf die im jeweiligen Verlauf tatsächlich vorkommenden Biases beziehen.
 
 ---
 
