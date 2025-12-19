@@ -62,7 +62,7 @@
         - [4.5.10 Deployment & Inbetriebnahme (systemd)](#4510-deployment--inbetriebnahme-systemd)
         - [4.5.11 Laufzeitprüfung & Endpunkte](#4511-laufzeitpr%C3%BCfung--endpunkte)
         - [4.5.12 Wartung & Betrieb](#4512-wartung--betrieb)
-        - [4.5.13 Anhang: Schnelle Kurzanleitung](#4513-anhang-schnelle-kurzanleitung)
+        - [4.5.13 Kurzanleitung](#4513-kurzanleitung)
         - [4.5.14 Platzhalter & Hinweise](#4514-platzhalter--hinweise)
     - [4.6 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)](#46-an-eine-llm-api-anbinden-beispiel-openai-chatgpt)
         - [4.6.1 API-Schlüssel erstellen](#461-api-schl%C3%BCssel-erstellen)
@@ -2242,7 +2242,7 @@ journalctl -u kite2server.service -f
 
 ---
 
-### 4.5.13 Anhang: Schnelle Kurzanleitung
+### 4.5.13 Kurzanleitung
 
 1. **Build lokal/Server**
 
