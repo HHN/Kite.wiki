@@ -3487,7 +3487,7 @@ Dieses befindet sich unter folgendem Pfad:
 
 Alle Bilddateien (z. B. Haut, Haare, Kleidung, Accessoires) für Characters liegen zentral unter folgendem Pfad:
 
-`Assets/_Images_Character`
+[`Assets/_Images_Character`](https://github.com/HHN/Kite/tree/main/Assets/_Images/Character)
 
 Wenn neue Grafiken hinzugefügt werden sollen, müssen diese **ebenfalls in diesem Ordner** an der **entsprechenden Stelle innerhalb der bestehenden Struktur** abgelegt werden. So bleiben die Referenzen übersichtlich und die Wiederverwendung zwischen verschiedenen Characters ist gewährleistet.
 
