@@ -346,7 +346,7 @@ Beim ersten Aufruf erscheinen die **Nutzungsbedingungen** (siehe [A.13 Nutzungsb
 ### 2.2.4 Feedback und Reflexion
 
 - Nach Abschluss einer Visual Novel analysiert ein **Large Language Model** den individuell durchlaufenen Dialogpfad. Die KI fokussiert auf den tatsächlich gewählten Dialogverlauf. Grundlage der Auswertung ist ein strukturierter Prompt, der Rolle, Auftrag, Szenenkontext, eine definierte Bias-Wissensbasis sowie das erwartete Ausgabeformat umfasst.
-- Das LLM vergleicht den Dialog mit einer **kuratierten Sammlung relevanter Biases**, wie sie für Gründerinnen empirisch belegt sind.  
+- Das LLM vergleicht den Dialog mit einer **kuratierten Sammlung relevanter Biases**.  
 - Es identifiziert potenziell diskriminierende Aussagen, implizite Stereotype oder strukturelle Muster und ordnet diese inhaltlich ein.  
 - Anschließend generiert es ein **reflexionsorientiertes Feedback**, das den Gesprächsverlauf zusammenfasst, die erkannten Biases erläutert und die gewählten Reaktionen der Nutzer*in einordnet – mit Hinweis auf Stärken wie auch mögliche Grenzen.
 - Die Rückmeldungen sind bewusst **nicht wertend oder moralisierend**, sondern unterstützen die Reflexion. Ziel ist es, einen sicheren Raum zu schaffen, in dem Nutzer*innen eigene Reaktionsmuster erkennen und alternative Handlungsmöglichkeiten nachvollziehen können. Das LLM folgt dabei klaren Instruktionen, um die Wahrscheinlichkeit von Halluzinationen zu minimieren und die emotionale Belastung gering zu halten.
@@ -4218,18 +4218,10 @@ Assets/_Scripts/Controller/
     - Vergewissern Sie sich, dass der Clip mit dem richtigen **Animator** (Fine oder Strong) verbunden ist.
     - Ziehen Sie den neuen Clip ggf. manuell in das **Animator-Fenster**, um einen neuen State zu erstellen.
 
----
-
-### 5.9.6 Tipp
-
-- Verwenden Sie das Namensschema konsequent (`Fine_Expression` / `Fine_Expression_Speaking`), damit alle Clips automatisch erkennbar und konsistent bleiben.
-- Für **statische Expressions** nur einen Keyframe verwenden.
-- Für **animierte Varianten** (`_Speaking`) mehrere Keyframes anlegen, z. B. Mundbewegungen.
-
----
-
-> **Hinweis:**
->
+> **Tipp:**\
+> - Verwenden Sie das Namensschema konsequent (`Fine_Expression` / `Fine_Expression_Speaking`), damit alle Clips automatisch erkennbar und konsistent bleiben.
+> - Für **statische Expressions** nur einen Keyframe verwenden.
+> - Für **animierte Varianten** (`_Speaking`) mehrere Keyframes anlegen, z. B. Mundbewegungen.
 > - Wenn **neue Gesichtsausdrücke** erstellt werden, müssen diese zusätzlich im folgenden Verzeichnis eingetragen werden: \> \> `  >   Assets/StreamingAssets/FaceExpressionMapping     >`\> \> Dadurch wird sichergestellt, dass neue Expressions vom Spiel korrekt erkannt und den entsprechenden Charakteren zugeordnet werden.
 
 ---
