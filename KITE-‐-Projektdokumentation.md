@@ -236,7 +236,7 @@ Die vorliegende Dokumentation stellt die zentrale Wissensbasis für die Nutzung,
 Diese Dokumentation bündelt alle relevanten Informationen, damit KITE sicher betrieben, fachlich eingeordnet und langfristig weiterentwickelt werden kann.
 
 > **Hinweis zur Systemumgebung:**\
-> Diese Dokumentation wurde überwiegend auf **Windows 10 / 11** erstellt und getestet.\
+> Die Anwendung KITE sowie die in dieser Dokumentation beschriebenen Workflows wurden unter Windows 10 / 11 entwickelt und verifiziert.\
 > Pfadangaben, Befehle und Screenshots beziehen sich daher auf die **Windows-Umgebung**.\
 > Nutzer\*innen anderer Betriebssysteme (z. B. **macOS** oder **Linux**) können die beschriebenen Schritte in der Regel sinngemäß ausführen; einzelne Befehle und Dateipfade können jedoch abweichen.
 
