@@ -259,17 +259,13 @@ Damit wird sowohl eine technische als auch inhaltliche Weiterentwicklung durch D
 
 Der Mehrwert von KITE besteht darin, reale Herausforderungen im Gründungskontext erfahrbar zu machen und zugleich in einem geschützten Raum zu üben, wie Gründerinnen in diskriminierenden Situationen reagieren können. Durch das spielerische Setting werden Lernprozesse gefördert, die sowohl emotionale Betroffenheit adressieren als auch analytische Reflexion ermöglichen.
 
----
-
 ## 2.2 Nutzungsfluss
 
 Der typische Ablauf für Nutzer\*innen ist folgendermaßen gegliedert:
 
 ### 2.2.1 Start der Anwendung
 
-Beim ersten Aufruf erscheinen die **Nutzungsbedingungen** (siehe [A.13 Nutzungsbedingungen](#a13-nutzungsbedingungen)) und die **Datenschutzerklärung** (siehe [A.12 Datenschutzerklärung](#a13-datenschutzerkl%C3%A4rung)). Eine Zustimmung ist Voraussetzung für die Nutzung.
-
----
+Beim ersten Aufruf erscheinen die **Datenschutzerklärung** (siehe Anlage 12 Datenschutzerklärung) und die **Nutzungsbedingungen** (siehe Anlage 13 Nutzungsbedingungen). Eine Zustimmung ist Voraussetzung für die Nutzung.
 
 ### 2.2.2 Einstiegsnovel
 
@@ -280,15 +276,11 @@ Beim ersten Aufruf erscheinen die **Nutzungsbedingungen** (siehe [A.13 Nutzungsb
     - als interessierte Person, die sich über Biases informieren möchte.
 - Die Einstiegsnovel verdeutlicht die spielerische Herangehensweise (Lernen durch interaktive Dialoge, begleitet von Reflexion und Feedback) und führt in das Prinzip der Perspektivenübernahme ein.
 
----
-
 ### 2.2.3 Visual Novels zu Gründungsgesprächen
 
 - Nach der Einstiegsnovel stehen thematische Visual Novels zur Auswahl, die typische Situationen im Gründungskontext abbilden.
 - Nutzer\*innen führen Dialoge entlang von vordefinierten Gesprächsgraphen. Diskriminierende Aussagen sind markiert und werden im Anschluss analysiert.
 - Jede Novel behandelt spezifische Biases oder strukturelle Hürden (z. B. Investor\*innengespräche, Banktermine, Beratungssituationen).
-
----
 
 ### 2.2.4 Feedback und Reflexion
 
