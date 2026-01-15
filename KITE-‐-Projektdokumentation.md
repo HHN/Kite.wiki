@@ -30,7 +30,7 @@
         - [3.3.6 Rechtliche Informationen](#336-rechtliche-informationen)
     - [3.4 Barrierefreiheit](#34-barrierefreiheit)
     - [3.5 Datenspeicherung](#35-datenspeicherung)
-    - [3.6 Häufige Probleme & Lösungen](#36-h%C3%A4ufige-probleme--l%C3%B6sungen)
+    - [3.6 Häufige Probleme und Lösungen](#36-h%C3%A4ufige-probleme-und-l%C3%B6sungen)
     - [3.7 Einstellungen anpassen](#37-einstellungen-anpassen)
         - [3.7.1 Audio-Optionen](#371-audio-optionen)
         - [3.7.2 Schriftgröße anpassen](#372-schriftgr%C3%B6%C3%9Fe-anpassen)
@@ -698,7 +698,7 @@ Diese Optionen finden Sie im [**Einstellungsmenü**](#37-einstellungen-anpassen)
 
 ---
 
-## 3.6 Häufige Probleme & Lösungen
+## 3.6 Häufige Probleme und Lösungen
 
 - **Keine In-App-Töne hörbar** → Überprüfen Sie, ob die App oder das Gerät stummgeschaltet ist.
 - **Dialoge werden nicht vorgelesen** → Aktivieren Sie die **Vorlesefunktion** in den **Einstellungen**.
