@@ -109,7 +109,6 @@
     - [5.5 Logische Integration und Verwendung des Characters](#55-logische-integration-und-verwendung-des-characters)
         - [5.5.1 Definition der Character-ID](#551-definition-der-character-id)
         - [5.5.2 Deklaration in den Novel-Metadaten](#552-deklaration-in-den-novel-metadaten)
-        - [5.5.3 Zuweisung der visuellen Szene](#553-zuweisung-der-visuellen-szene)
     - [5.6 Rechtliche Texte bearbeiten](#56-rechtliche-texte-bearbeiten)
         - [5.6.1 Bearbeitung](#561-bearbeitung)
         - [5.6.2 Hinweise zur Zeichencodierung und Textdarstellung](#562-hinweise-zur-zeichencodierung-und-textdarstellung)
@@ -3968,7 +3967,7 @@ Jede Novel muss explizit deklarieren, welche Characters in ihr auftreten, indem 
 }
 ```
 
-### 5.5.3 Zuweisung der visuellen Szene
+Zuweisung der visuellen Szene
 
 Dieser Schritt verknüpft den logischen Character mit seiner visuellen Darstellung (`NovelImagePrefab`).
 
