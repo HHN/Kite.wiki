@@ -39,7 +39,7 @@
         - [4.1.1 Git installieren](#411-git-installieren)
         - [4.1.2 Unity installieren](#412-unity-installieren)
         - [4.1.3 Optionale weitere Tools](#413-optionale-weitere-tools)
-    - [4.2 Systemkontext & Architektur](#42-systemkontext--architektur)
+    - [4.2 Systemkontext und Architektur](#42-systemkontext-und-architektur)
         - [Level 1: System Context Diagram](#level-1-system-context-diagram)
         - [Level 2: Container Diagram](#level-2-container-diagram)
         - [Level 3: Component Diagram](#level-3-component-diagram)
@@ -790,7 +790,7 @@ Eine Übersicht sowie Installationshinweise finden Sie in [**Anhang A.2**](#a2-e
 
 ---
 
-## 4.2 Systemkontext & Architektur
+## 4.2 Systemkontext und Architektur
 
 ### Level 1: System Context Diagram
 
