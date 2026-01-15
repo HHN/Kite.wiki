@@ -99,7 +99,7 @@
         - [5.3.4 Animator (abhängig von FaceImage)](#534-animator-abh%C3%A4ngig-von-faceimage)
         - [5.3.5 Finalisierung und Überprüfung des Prefabs](#535-finalisierung-und-%C3%BCberpr%C3%BCfung-des-prefabs)
     - [5.4 Erstellen eines neuen Hintergrundes (Novel Image)](#54-erstellen-eines-neuen-hintergrundes-novel-image)
-        - [5.4.1 Aufbau & Hierarchie](#541-aufbau--hierarchie)
+        - [5.4.1 Aufbau und Hierarchie](#541-aufbau-und-hierarchie)
         - [5.4.2 Statische Dekorationen](#542-statische-dekorationen)
         - [5.4.3 Der NovelImageController](#543-der-novelimagecontroller)
         - [5.4.4 Aktivierbare Dekorationen](#544-aktivierbare-dekorationen)
@@ -3667,7 +3667,7 @@ Ziel ist eine konsistente und modulare Struktur, damit neue Szenen leicht ergän
 
 ---
 
-### 5.4.1 Aufbau & Hierarchie
+### 5.4.1 Aufbau und Hierarchie
 
 <img alt="VorlageNovelImagesPrefab_Hierarchy" src="https://github.com/user-attachments/assets/f939cf0a-99ed-45fc-9257-b2875879deca" width=45% />
 
