@@ -26,7 +26,7 @@
         - [3.3.2 Novel spielen](#332-novel-spielen)
         - [3.3.3 Feedback erhalten](#333-feedback-erhalten)
         - [3.3.4 Wissensbasis nutzen](#334-wissensbasis-nutzen)
-        - [3.3.5 Anwendung zurücksetzen / Daten löschen](#335-anwendung-zur%C3%BCcksetzen--daten-l%C3%B6schen)
+        - [3.3.5 Anwendung zurücksetzen und Daten löschen](#335-anwendung-zur%C3%BCcksetzen-und-daten-l%C3%B6schen)
         - [3.3.6 Rechtliche Informationen](#336-rechtliche-informationen)
     - [3.4 Barrierefreiheit](#34-barrierefreiheit)
     - [3.5 Datenspeicherung](#35-datenspeicherung)
@@ -630,7 +630,7 @@ Zu jedem Eintrag gibt es eine Vorschau und eine detaillierte Erklärung.
 
 ---
 
-### 3.3.5 Anwendung zurücksetzen / Daten löschen
+### 3.3.5 Anwendung zurücksetzen und Daten löschen
 
 KITE ist datensparsam konzipiert und speichert keine personenbezogenen Daten auf Servern.
 
