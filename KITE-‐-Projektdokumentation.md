@@ -171,52 +171,7 @@
     - [6.6 Die `FeedbackScene`: Darstellung der Analyse](#66-die-feedbackscene-darstellung-der-analyse)
         - [6.6.1 Verantwortlichkeiten des `FeedbackSceneController`](#661-verantwortlichkeiten-des-feedbackscenecontroller)
         - [6.6.2 Aufbau der Szene](#662-aufbau-der-szene)
-- [Anlage](#anlage)
-    - [A.1 Repository klonen](#a1-repository-klonen)
-        - [Voraussetzungen](#voraussetzungen)
-        - [Repository-URL kopieren](#repository-url-kopieren)
-        - [Repository klonen](#repository-klonen)
-        - [In das Repository wechseln](#in-das-repository-wechseln)
-        - [Überprüfen der Remote-URL](#%C3%BCberpr%C3%BCfen-der-remote-url)
-        - [Branches ansehen und wechseln](#branches-ansehen-und-wechseln)
-        - [Branch-Übersicht und Hinweise zum Deployment](#branch-%C3%BCbersicht-und-hinweise-zum-deployment)
-    - [A.2 Entwicklungsumgebung und verwendete Tools](#a2-entwicklungsumgebung-und-verwendete-tools)
-        - [Überblick](#%C3%BCberblick)
-        - [Installation & Setup](#installation--setup)
-    - [A.3 Servereinrichtung und Konfigurierung von Backend und App](#a3-servereinrichtung-und-konfigurierung-von-backend-und-app)
-        - [Systemvorbereitung und Installation](#systemvorbereitung-und-installation)
-    - [A.4 Spezifikationen der Visual Novels](#a4-spezifikationen-der-visual-novels)
-        - [Formatvorgaben für Visual Novels (Twee + Meta)](#formatvorgaben-f%C3%BCr-visual-novels-twee--meta)
-        - [Meta-File – Spezifikation (visual_novel_meta_data.txt)](#meta-file--spezifikation-visual_novel_meta_datatxt)
-        - [Twee-File – Spezifikation (visual_novel_event_list.txt)](#twee-file--spezifikation-visual_novel_event_listtxt)
-        - [Export aus Twinery](#export-aus-twinery)
-    - [A.5 Keywords](#a5-keywords)
-        - [Basis-Keywords](#basis-keywords)
-        - [Sounds](#sounds)
-        - [Biases](#biases)
-        - [Character Actions](#character-actions)
-    - [A.6 Vorgeneriertes Feedback für bestehende Novels](#a6-vorgeneriertes-feedback-f%C3%BCr-bestehende-novels)
-        - [Ziel](#ziel)
-        - [Überblick über den Gesamtprozess](#%C3%BCberblick-%C3%BCber-den-gesamtprozess)
-        - [Funktionsweise der Feedback-Generierung](#funktionsweise-der-feedback-generierung)
-        - [Ausgabedateien](#ausgabedateien)
-        - [Resume-Mechanismus (Wiederaufnahme nach Abbruch)](#resume-mechanismus-wiederaufnahme-nach-abbruch)
-        - [Einrichtung im Projekt StandAloneKITE2](#einrichtung-im-projekt-standalonekite2)
-        - [Einbindung der generierten Feedbacks in die Unity-App](#einbindung-der-generierten-feedbacks-in-die-unity-app)
-        - [Zusammenfassung](#zusammenfassung)
-        - [Validierung der generierten Pfade und Feedbacks](#validierung-der-generierten-pfade-und-feedbacks)
-    - [A.7 Der Feedback-Prompt](#a7-der-feedback-prompt)
-        - [1. Zweck und Zielsetzung](#1-zweck-und-zielsetzung)
-        - [2. Kernkomponenten des Prompts](#2-kernkomponenten-des-prompts)
-        - [3. Technische Einbindung](#3-technische-einbindung)
-    - [A.8 Glossar](#a8-glossar)
-    - [A.9 Alle URLs im Überblick](#a9-alle-urls-im-%C3%BCberblick)
-    - [A.10 Literatur](#a10-literatur)
-    - [A.11 Impressum](#a11-impressum)
-    - [A.12 Datenschutzerklärung](#a12-datenschutzerkl%C3%A4rung)
-    - [A.13 Nutzungsbedingungen](#a13-nutzungsbedingungen)
-    - [A.14 Wissensbasis](#a14-wissensbasis)
-    - [A.15 Visual-Novel-Skripte (Twee)](#a15-visual-novel-skripte-twee)
+- [Anlagen](#anlagen)
 
 ---
 ---
@@ -5122,7 +5077,7 @@ Die Szene ist bewusst minimalistisch gestaltet, um den Fokus vollständig auf de
 
 ---
 
-# Anlage
+# Anlagen
 
 ## A.1 Repository klonen
 
