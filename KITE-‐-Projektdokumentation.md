@@ -34,8 +34,8 @@
     - [3.7 Einstellungen anpassen](#37-einstellungen-anpassen)
         - [3.7.1 Audio-Optionen](#371-audio-optionen)
         - [3.7.2 Schriftgröße anpassen](#372-schriftgr%C3%B6%C3%9Fe-anpassen)
-- [4 Systemdokumentation (Betrieb & Wartung)](#4-systemdokumentation-betrieb--wartung)
-    - [4.1 Voraussetzungen & Installationen](#41-voraussetzungen--installationen)
+- [4 Systemdokumentation für Betrieb und Wartung](#4-systemdokumentation-für-betrieb-und-wartung)
+    - [4.1 Voraussetzungen und Installationen](#41-voraussetzungen-und-installationen)
         - [4.1.1 Git installieren](#411-git-installieren)
         - [4.1.2 Unity installieren](#412-unity-installieren)
         - [4.1.3 Weitere Tools (optional)](#413-weitere-tools-optional)
@@ -747,9 +747,9 @@ Hier können Sie die Textgröße aller Texte (außer mancher Buttons oder Menüp
 
 ---
 
-# 4 Systemdokumentation (Betrieb & Wartung)
+# 4 Systemdokumentation für Betrieb und Wartung
 
-## 4.1 Voraussetzungen & Installationen
+## 4.1 Voraussetzungen und Installationen
 
 Bevor das Projekt geklont und in **Unity** geöffnet werden kann, müssen einige grundlegende Programme installiert sein. Dies betrifft insbesondere **Git** (für die Versionsverwaltung) und **Unity** (für die Ausführung und Weiterentwicklung der Anwendung).
 
