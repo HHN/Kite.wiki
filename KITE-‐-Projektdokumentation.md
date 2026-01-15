@@ -127,7 +127,6 @@
         - [5.9.3 Typen von Animationen](#593-typen-von-animationen)
         - [5.9.4 Blinking (unabhängige Augenbewegungen)](#594-blinking-unabh%C3%A4ngige-augenbewegungen)
         - [5.9.5 Neue Animation erstellen](#595-neue-animation-erstellen)
-        - [5.9.6 Tipp](#596-tipp)
     - [5.10 Neue Character-Illustrationen in einem Grafikprogramm erstellen](#510-neue-character-illustrationen-in-einem-grafikprogramm-erstellen)
         - [5.10.1 Welche Tools eignen sich zur Erstellung der Illustrationen?](#5101-welche-tools-eignen-sich-zur-erstellung-der-illustrationen)
         - [5.10.2 Dateigrößen und Formate für Characters](#5102-dateigrößen-und-formate-f%C3%BCr-characters)
