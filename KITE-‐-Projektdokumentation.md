@@ -59,11 +59,11 @@
         - [4.5.7 Konfigurationsdateien erstellen (Server)](#457-konfigurationsdateien-erstellen-server)
         - [4.5.8 Artefakte auf den Server übertragen](#458-artefakte-auf-den-server-%C3%BCbertragen)
         - [4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#459-ssh-zugriff--dateiverwaltung-putty--filezilla)
-        - [4.5.10 Deployment & Inbetriebnahme (systemd)](#4510-deployment--inbetriebnahme-systemd)
-        - [4.5.11 Laufzeitprüfung & Endpunkte](#4511-laufzeitpr%C3%BCfung--endpunkte)
-        - [4.5.12 Wartung & Betrieb](#4512-wartung--betrieb)
+        - [4.5.10 Deployment & Inbetriebnahme](#4510-deployment--inbetriebnahme)
+        - [4.5.11 Laufzeitprüfung und Endpunkte](#4511-laufzeitpr%C3%BCfung-und-endpunkte)
+        - [4.5.12 Wartung und Betrieb](#4512-wartung-und-betrieb)
         - [4.5.13 Kurzanleitung](#4513-kurzanleitung)
-        - [4.5.14 Platzhalter & Hinweise](#4514-platzhalter--hinweise)
+        - [4.5.14 Platzhalter und Hinweise](#4514-platzhalter-und-hinweise)
     - [4.6 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)](#46-an-eine-llm-api-anbinden-beispiel-openai-chatgpt)
         - [4.6.1 API-Schlüssel erstellen](#461-api-schl%C3%BCssel-erstellen)
         - [4.6.2 API-Schlüssel sicher im Backend einbinden](#462-api-schl%C3%BCssel-sicher-im-backend-einbinden)
@@ -1834,7 +1834,7 @@ Ergebnis:
 
 ---
 
-### 4.5.10 Deployment & Inbetriebnahme (systemd)
+### 4.5.10 Deployment & Inbetriebnahme
 
 
 > Das bereits gebaute JAR (inkl. eingebundener `application.yml`) soll auf dem Server als **Linux-Dienst** laufen.  
@@ -2221,7 +2221,7 @@ journalctl -u kite2server.service -f
 
 ---
 
-### 4.5.11 Laufzeitprüfung & Endpunkte
+### 4.5.11 Laufzeitprüfung und Endpunkte
 
 - Standardport (Beispiel): `8080` → `http://SERVER:8080/`
 - API-Endpunkt (aus **Readme**): `POST /ai` mit **JSON**-Feld `prompt`
@@ -2229,7 +2229,7 @@ journalctl -u kite2server.service -f
 
 ---
 
-### 4.5.12 Wartung & Betrieb
+### 4.5.12 Wartung und Betrieb
 
 - **Konfiguration anpassen**: Variablen in `/opt/kite2server/kite2server.env` oder `application.yml` ändern →
 
@@ -2275,7 +2275,7 @@ journalctl -u kite2server.service -f
 
 ---
 
-### 4.5.14 Platzhalter & Hinweise
+### 4.5.14 Platzhalter und Hinweise
 
 - **Ersetzen Sie** alle **Platzhalter** (`GEHEIMES_PASSWORT`, `sk-...`, Hostnamen, Ports) durch die realen Werte.
 - **Hosten Sie** die DB **lokal** oder **extern**; **passen Sie** die `SPRING_DATASOURCE_URL` entsprechend an.
