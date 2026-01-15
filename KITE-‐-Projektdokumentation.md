@@ -189,11 +189,9 @@ Die vorliegende Dokumentation stellt die zentrale Wissensbasis für die Nutzung,
 Diese Dokumentation bündelt alle relevanten Informationen, damit KITE sicher betrieben, fachlich eingeordnet und langfristig weiterentwickelt werden kann.
 
 > **Hinweis zur Systemumgebung:**\
-> Die Anwendung KITE sowie die in dieser Dokumentation beschriebenen Workflows wurden unter Windows 10 / 11 entwickelt und verifiziert.\
+> Die Anwendung **KITE** sowie die in dieser Dokumentation beschriebenen Workflows wurden unter **Windows 10 / 11** entwickelt und verifiziert.\
 > Pfadangaben, Befehle und Screenshots beziehen sich daher auf die **Windows-Umgebung**.\
 > Nutzer\*innen anderer Betriebssysteme (z. B. **macOS** oder **Linux**) können die beschriebenen Schritte in der Regel sinngemäß ausführen; einzelne Befehle und Dateipfade können jedoch abweichen.
-
----
 
 ## 1.2 Zielgruppen
 
@@ -205,8 +203,7 @@ Die Dokumentation richtet sich an mehrere Zielgruppen mit unterschiedlichen Inte
 - **Systembetreuer\*innen und Administrator\*innen** – Personen, die die bestehende Anwendung betreiben, warten und an veränderte Rahmenbedingungen (z. B. Serverumgebung, Updates) anpassen.
 - **Entwickler\*innen und Weiterentwickler\*innen** – Personen oder Organisationen, die den Quellcode und die bereitgestellten Assets (unter MIT- bzw. CC BY-SA-Lizenz) herunterladen, die Anwendung eigenständig installieren und für eigene Kontexte oder Themenfelder anpassen oder weiterentwickeln möchten.
 - **Fördergeber und wissenschaftliche Community** – Akteur\*innen, die die Nachvollziehbarkeit, methodische Fundierung und Übertragbarkeit der entwickelten Lösung nachvollziehen möchten.
-
----
+- **Forscher\*innen und Wissenschaftler\*innen** - interessierte Personen finden in Anlage 10 die im Rahmen des Vorhabens entstandenen wissenschaftlichen Veröffentlichungen (Reichert, Miftari, Herling & Marsden [NM1], Marsden, Rothe-Wulf, Tang, Herling & Reichert [NM2], Leidel, Reichert & Marsden [NM3], Marsden &Rothe-Wulf [NM4], Marsden, Herling, & Reichert [NM5].
 
 ## 1.3 Stakeholder
 
@@ -214,10 +211,8 @@ Die Entwicklung von KITE erfolgte in enger Zusammenarbeit unterschiedlicher Part
 
 - **Hochschule Heilbronn** – Projektleitung und wissenschaftliche Federführung (Prof. Dr. Nicola Marsden, Sozioinformatik).
 - **Bundesweite Gründerinnenagentur (bga)** – Praxispartnerin für Transfer, Sichtbarkeit und Anbindung an die Zielgruppe.
-- **Bundesministerium für Bildung, Familie, Senioren, Frauen und Jugend (BMBFSFJ)** – Fördergeber im Rahmen des Förderrichtlinie _KI für Gemeinwohl_.
+- **Bundesministerium für Bildung, Familie, Senioren, Frauen und Jugend (BMBFSFJ)** – Fördergeber im Rahmen des Förderrichtlinie **KI für Gemeinwohl**.
 - **KITE-Beirat** – Expert\*innen aus den Bereichen Entrepreneurship, Gender Equality und digitale Kommunikation, die beratend eingebunden wurden.
-
----
 
 ## 1.4 Förderkontext „KI für Gemeinwohl“
 
@@ -227,13 +222,13 @@ Die KI-Komponente von KITE dient primär der **Analyse kuratierter Dialoge**: Ei
 
 Das eingesetzte LLM übernimmt dabei drei zentrale Aufgaben:
 
-1. **Einordnung des Dialogs**  
+1. Einordnung des Dialogs  
    Der durchlaufene Dialogpfad wird ausgewertet und mit typischen Mustern geschlechtsbezogener Benachteiligungen abgeglichen, wie sie für Gründerinnen empirisch beschrieben sind.
 
-2. **Erkennen von Biases**  
+2. Erkennen von Biases  
    Die KI identifiziert potenziell diskriminierende Aussagen, stereotype Zuschreibungen oder strukturelle Muster und ordnet diese der wissenschaftlich kuratierten Bias-Wissensbasis zu.
 
-3. **Reflexionsorientiertes Feedback**  
+3. Reflexionsorientiertes Feedback  
    Auf Basis der Analyse erzeugt das LLM eine Rückmeldung, die den Gesprächsverlauf zusammenfasst, die erkannten Biases erläutert und mögliche Handlungsspielräume aufzeigt. Die Rückmeldung ist bewusst nicht moralisierend gestaltet und soll einen sicheren Reflexionsraum unterstützen.
 
 Die KI folgt festgelegten Sicherheitsmechanismen, um Halluzinationen zu minimieren und die emotionale Belastung gering zu halten. Analysiert werden ausschließlich die vorbereiteten Dialoge innerhalb der Anwendung; Nutzer*innen geben keine eigenen persönlichen Informationen ein.
@@ -242,9 +237,8 @@ Die KI folgt festgelegten Sicherheitsmechanismen, um Halluzinationen zu minimier
 – Einsatz im Nutzungskontext: Abschnitt 2.2.4  
 – Ethische Rahmenbedingungen: Abschnitt 2.4  
 – Technische Einbindung: Abschnitt 4.6  
-– Prompt-Design und interne Logik: Anhang A.7
-
----
+– Prompt-Design und interne Logik: Anlage A.7
+- Wissenschaftliche Publikationen im Rahmen von KITE: Anlage 10
 
 ## 1.5 Lizenzierung
 
