@@ -77,7 +77,7 @@
         - [4.7.6 Deployment-Pipeline anlegen (falls nicht vorhanden)](#476-deployment-pipeline-anlegen-falls-nicht-vorhanden)
         - [4.7.7 Fehlerbehebung](#477-fehlerbehebung)
         - [4.7.8 Ergebnis](#478-ergebnis)
-- [5 Entwickler\*innen-Dokumentation (Weiterentwicklung & Anpassung)](#5-entwicklerinnen-dokumentation-weiterentwicklung--anpassung)
+- [5 Entwickler\*innen-Dokumentation für Weiterentwicklung und Anpassung)](#5-entwicklerinnen-dokumentation-weiterentwicklung--anpassung)
     - [5.1 Novel-Erstellung mit Twine](#51-novel-erstellung-mit-twine)
         - [5.1.1 Zweck des Kapitels](#511-zweck-des-kapitels)
         - [5.1.2 Technische Rahmenbedingungen](#512-technische-rahmenbedingungen)
@@ -2698,7 +2698,7 @@ Nach erfolgreicher Ausführung der Pipeline ist die aktuelle Version der KITE-We
 
 ---
 
-# 5 Entwickler\*innen-Dokumentation (Weiterentwicklung & Anpassung)
+# 5 Entwickler\*innen-Dokumentation für Weiterentwicklung und Anpassung
 
 Dieses Kapitel richtet sich an Personen, die die laufende Anwendung betreiben, warten und aktualisieren (Systembetreuung/Administration).
 
