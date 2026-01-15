@@ -38,7 +38,7 @@
     - [4.1 Voraussetzungen und Installationen](#41-voraussetzungen-und-installationen)
         - [4.1.1 Git installieren](#411-git-installieren)
         - [4.1.2 Unity installieren](#412-unity-installieren)
-        - [4.1.3 Weitere Tools (optional)](#413-weitere-tools-optional)
+        - [4.1.3 Optionale weitere Tools](#413-optionale-weitere-tools)
     - [4.2 Systemkontext & Architektur](#42-systemkontext--architektur)
         - [Level 1: System Context Diagram](#level-1-system-context-diagram)
         - [Level 2: Container Diagram](#level-2-container-diagram)
@@ -783,7 +783,7 @@ Die Anwendung basiert auf **Unity**. Für den Betrieb und die Weiterentwicklung 
 
 ---
 
-### 4.1.3 Weitere Tools (optional)
+### 4.1.3 Optionale weitere Tools
 
 Je nach Einsatzzweck können weitere Tools sinnvoll sein (z. B. **JetBrains Rider**, **Twinery** oder **PuTTY**).\
 Eine Übersicht sowie Installationshinweise finden Sie in [**Anhang A.2**](#a2-entwicklungsumgebung-und-verwendete-tools).
