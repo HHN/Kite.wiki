@@ -290,8 +290,6 @@ Beim ersten Aufruf erscheinen die **Datenschutzerklärung** (siehe Anlage 12 Dat
 - Anschließend generiert es ein **reflexionsorientiertes Feedback**, das den Gesprächsverlauf zusammenfasst, die erkannten Biases erläutert und die gewählten Reaktionen der Nutzer*in einordnet – mit Hinweis auf Stärken wie auch mögliche Grenzen.
 - Die Rückmeldungen sind bewusst **nicht wertend oder moralisierend**, sondern unterstützen die Reflexion. Ziel ist es, einen sicheren Raum zu schaffen, in dem Nutzer*innen eigene Reaktionsmuster erkennen und alternative Handlungsmöglichkeiten nachvollziehen können. Das LLM folgt dabei klaren Instruktionen, um die Wahrscheinlichkeit von Halluzinationen zu minimieren und die emotionale Belastung gering zu halten.
 
----
-
 ```mermaid
 flowchart TD
     A["Start der Anwendung 
@@ -306,8 +304,6 @@ flowchart TD
 ```
 
 _Abb. 2.2.1: Ablauf des typischen Nutzungsszenarios_
-
----
 
 ## 2.3 Anwendungsfelder
 
@@ -327,29 +323,25 @@ KITE bietet neben der Einstiegsnovel Dialoge an, mit denen die Spieler\*innen fo
 - Kredit beantragen
 - Mit Notarin telefonieren
 
----
-
 ## 2.4 Abgrenzung und ethische Hinweise
 
 KITE ist kein psychologisches Beratungstool. Es dient dem **Erkennen, Einordnen und spielerischen Erproben** von Strategien, ersetzt jedoch nicht professionelle Beratung oder rechtliche Unterstützung.
 
-Für die Auswertung der Dialoge wird ein Large Language Model verwendet. Die dafür entwickelten Prompts (siehe [**Anhang A.14**](#a14-der-feedback-prompt) sind darauf ausgelegt, Halluzinationen zu minimieren und wertschätzendes, auf das tatsächliche Gespräch bezogenes Feedback zu geben (Reichert, Miftari, Herling & Marsden, 2024 [\[NM1\]](#a10-literatur); Marsden, Rothe-Wulf, Tang, Herling & Reichert, 2025 [\[NM2\]](#a10-literatur)).
+Für die Auswertung der Dialoge wird ein Large Language Model verwendet. Die dafür entwickelten Prompts (siehe Anlage 14 Wissensbasis) sind darauf ausgelegt, Halluzinationen zu minimieren und wertschätzendes, auf das tatsächliche Gespräch bezogenes Feedback zu geben (Reichert, Miftari, Herling & Marsden, 2024 [\[NM1\]](#a10-literatur); Marsden, Rothe-Wulf, Tang, Herling & Reichert, 2025 [\[NM2\]](#a10-literatur)).
 
-Die Anwendung speichert nur in sehr begrenztem Umfang Daten lokal im Browser (siehe [A.12 Datenschutzerklärung](#a12-datenschutzerkl%C3%A4rung)). Eine externe Speicherung von Nutzungsdaten findet nicht statt, um die Privatsphäre der Nutzer\*innen bestmöglich zu schützen.
-
----
+Die Anwendung speichert nur in sehr begrenztem Umfang Daten lokal im Browser (siehe Anlage 12
+Datenschutzerklärung). Eine externe Speicherung von Nutzungsdaten findet nicht statt, um die Privatsphäre der Nutzer\*innen bestmöglich zu schützen.
 
 ## 2.5 Systemvoraussetzungen
 
 - **Browser**: keine speziellen Anforderungen
+- **Betriebssystem**: keine speziellen Anforderungen
+- **Hardware**: keine speziellen Anforderungen
+- **Netzwerk**: stabile Internetverbindung; Einschränkungen in restriktiven Netzwerken (z. B. Unternehmensfirewalls) möglich
+
 > **Hinweise:**
 > - Für die Nutzung der **Vorlesefunktion** empfiehlt sich **Microsoft Edge** (bessere Sprachqualität).
 > - Von der Nutzung mit **Mozilla Firefox** wird abgeraten, da die Qualität der Vorlesestimme stark schwanken kann.
-- **Betriebssystem**: keine
-- **Hardware**: keine
-- **Netzwerk**: stabile Internetverbindung; Einschränkungen in restriktiven Netzwerken (z. B. Unternehmensfirewalls) möglich
-
----
 
 ## 2.6 Online-Version und Standalone-Version
 
@@ -358,8 +350,6 @@ KITE ist in einer Online- und einer Standalone-Variante verfügbar, die sich vor
 In der **Online-Version** wird der gewählte Dialogpfad an ein Large Language Model übermittelt, das anhand eines strukturierten Prompts und der Bias-Wissensbasis ein dynamisches, individuell generiertes Feedback erstellt.
 
 Die **Standalone-Version** arbeitet vollständig offline. Sie nutzt vorab über ein LLM erzeugte Feedbacktexte, die ebenfalls dialogpfadbezogen sind, sich jedoch ausschließlich auf die im jeweiligen Verlauf tatsächlich vorkommenden Biases beziehen.
-
----
 
 ## 2.7 Barrierefreiheit
 
@@ -385,20 +375,14 @@ Die Visual Novels bestehen aus animierten Dialogen, in denen Sie aus verschieden
 
 <img alt="Notarin" src="https://github.com/user-attachments/assets/6f3a5373-78ab-45d0-9c69-a6b7ca68b99e" width=45% />
 
----
-
 Nach jedem Dialog **wertet** eine **KI** Ihren Spielverlauf **aus**. Sie erhalten Feedback, das Ihr Gespräch reflektiert und aufzeigt, welche **Biases und Stereotypen** Gründerinnen häufig begegnen.
 
 <img alt="Feedback_2" src="https://github.com/user-attachments/assets/5647ef8d-0e0f-47b6-8ef8-2917eabc4477" width=45% />
-
----
 
 Um mehr über diese Biases zu erfahren, können Sie die integrierte **Wissensbasis** nutzen.\
 Dort finden Sie weiterführende Informationen zu allen in der Anwendung auftretenden Biases – so lernen Sie, sie künftig schneller zu erkennen und die eigenen Reaktionen zu reflektieren.
 
 <img alt="Novel-Auswahlraum_Wissensbasis" src="https://github.com/user-attachments/assets/6040ea95-cf39-4784-9b08-b31b39976787" width=45% />
-
----
 
 ### 3.1.1 Installation und Zugriff
 
@@ -408,13 +392,9 @@ Sie benötigen lediglich ein **Endgerät (PC, Laptop, Tablet)** sowie eine **sta
 
 Zugriff erfolgt direkt über den folgenden Link: **kite-app.de**
 
-Beim ersten Aufruf erscheint die **Startseite** mit den [Nutzungsbedingungen](#a13-nutzungsbedingungen) und der [Datenschutzerklärung](#a12-datenschutzerkl%C3%A4rung).
-
-Erst nach Ihrer Zustimmung können Sie die Anwendung verwenden.
+Beim ersten Aufruf erscheint die **Startseite** mit den Nutzungsbedingungen und der Datenschutzerklärung (siehe Anlage 13 Nutzungsbedingungen und Anlage 12 Datenschutzerklärung). Erst nach Ihrer Zustimmung können Sie die Anwendung verwenden.
 
 <img alt="MainMenu" src="https://github.com/user-attachments/assets/aa3e6997-d4a6-41a4-8f3c-cefa72c0c293" width=45% />
-
----
 
 ### 3.1.2 Einstiegsnovel
 
@@ -422,18 +402,16 @@ Bei jedem Start öffnet sich automatisch die **Einstiegsnovel**:
 
 <img alt="Einstiegsnovel" src="https://github.com/user-attachments/assets/898a0b04-9c0a-4644-9eea-fcedf728785c" width=45% />
 
-In dieser Einführung …
+Die Einstiegsnovel ist die Einführung in die Anwendung. Hier:
 
 - lernen Sie eine virtuelle Gesprächspartnerin kennen, die die Grundidee von KITE erklärt,
-- erfahren Sie, wie die Anwendung genutzt werden kann –
+- erfahren Sie, wie die Anwendung genutzt werden kann
     - als Gründerin mit eigenen Erfahrungen,
     - als Multiplikator\*in oder Berater\*in,
     - oder als interessierte Person, die Biases kennenlernen möchte.
 - und bekommen das Spielprinzip erklärt: Lernen durch kuratierte Dialoge mit anschließender Reflexion und Feedback.
 
 Die **Einstiegsnovel** vermittelt damit den inhaltlichen und methodischen Rahmen, bevor Sie zu den thematischen **Visual Novels** gelangen.
-
----
 
 ## 3.2 Navigation in der Anwendung
 
@@ -446,19 +424,13 @@ Die Benutzer\*innenoberfläche ist übersichtlich aufgebaut und bietet:
 
 Eine detaillierte Beschreibung der Hauptfunktionen finden Sie in [3.3 Kernfunktionen](#33-kernfunktionen).
 
----
-
 ## 3.3 Kernfunktionen
 
 ### 3.3.1 Novel auswählen
 
-Sie können verschiedene Wege nutzen, um eine **Visual Novel** zu finden, zu merken oder direkt zu starten.
-
-Innerhalb des **Novel-Auswahlraums** können Sie durch Wischen nach rechts oder links zwischen den verfügbaren **Novels** wechseln.
+Sie können verschiedene Wege nutzen, um eine **Visual Novel** zu finden, zu merken oder direkt zu starten. Innerhalb des **Novel-Auswahlraums** können Sie durch Wischen nach rechts oder links zwischen den verfügbaren **Novels** wechseln.
 
 <img alt="Novel-Auswahlraum" src="https://github.com/user-attachments/assets/a0a9119c-9fd8-4b8c-a85c-93654df14775" width=45% />
-
----
 
 Tippen Sie auf eine **Novel**, um eine kurze Inhaltsbeschreibung zu sehen.
 
@@ -468,19 +440,13 @@ Von dort aus können Sie sie **direkt starten** oder **für später merken**.
 
 <img alt="Novel-Auswahlraum_NovelAuswaehlen" src="https://github.com/user-attachments/assets/265481db-4fd8-4255-9092-2f760d0f2e73" width=45% />
 
----
-
 Alternativ können Sie über das **Burgermenü** (oben links) eine vollständige Liste aller **Novels** anzeigen lassen.
 
 <img alt="BurgerMenu" src="https://github.com/user-attachments/assets/cc4f1f44-d2f0-441a-ba1f-c081ec57c3f5" width=45% />
 
----
-
 Unter dem Menüpunkt **„Gemerkt“** finden Sie alle gespeicherten **Novels** und können sie direkt starten.
 
 <img alt="GemerkteNovels_alleNovels" src="https://github.com/user-attachments/assets/1c055bf5-f192-4be9-9bf3-2e39d58b90f0" width=45% />
-
----
 
 ### 3.3.2 Novel spielen
 
@@ -515,8 +481,6 @@ Beim Klick auf **„Zurück“** erscheint ein Menü mit folgenden Optionen:
 
 Nach Abschluss oder vorzeitigem Beenden mit Feedback öffnet sich automatisch die **FeedbackScene**.
 
----
-
 ### 3.3.3 Feedback erhalten
 
 Nach jeder abgeschlossenen **Novel** erhalten Sie ein **individuelles Feedback** zu Ihrem Gesprächsverlauf.
@@ -527,7 +491,7 @@ Es hebt besondere Situationen hervor, bewertet Ihre Entscheidungen und zeigt alt
 
 Feedback-Varianten
 
-1. **Online-Version (mit LLM-Anbindung)** In der Online-Version werden nach Abschluss der **Novel** die relevanten Spieldaten an ein **Language Model (LLM)** übermittelt. Dieses wertet die Daten anhand eines vordefinierten Prompts (siehe [**Anhang A.14**](#a14-der-feedback-prompt)) aus und generiert darauf basierend ein individuelles Feedback. Das Ergebnis wird an die Anwendung zurückgesendet und in der **FeedbackScene** angezeigt.
+1. **Online-Version (mit LLM-Anbindung)** In der Online-Version werden nach Abschluss der **Novel** die relevanten Spieldaten an ein **Language Model (LLM)** übermittelt. Dieses wertet die Daten anhand eines vordefinierten Prompts (siehe Anlage 14 Wissensbasis) aus und generiert darauf basierend ein individuelles Feedback. Das Ergebnis wird an die Anwendung zurückgesendet und in der **FeedbackScene** angezeigt.
 2. **Standalone-Version (ohne LLM)** In der Standalone-Variante ist kein externer Server notwendig. Stattdessen wurde für jede existierende **Novel** und für alle möglichen Handlungsverläufe bereits im Vorfeld ein passendes Feedback erstellt – ebenfalls auf Grundlage des definierten Prompts. Nach Abschluss der **Novel** wird das entsprechende Feedback direkt aus den gespeicherten Daten abgerufen und angezeigt.
 
 <img alt="Feedback_2" src="https://github.com/user-attachments/assets/2b85f1b0-7d5e-4a0d-80ba-4228e58189d6" width=45% />
@@ -538,11 +502,9 @@ Alle erhaltenen Rückmeldungen **sind** zusätzlich im **Archiv** gespeichert.
 
 <img alt="ArchivFeedback" src="https://github.com/user-attachments/assets/c0477870-9f23-48e3-a7ad-c7e7716d4ef7" width=45% />
 
----
-
 ### 3.3.4 Wissensbasis nutzen
 
-Um Erklärungen zu Biases einzusehen, klicken Sie in dem **Novel-Auswahlraum** unten rechts den Button **„Wissen“**. Den vollständigen Inhalt der Wissensbasis finden Sie auch in [**Anhang A.14**](#a14-wissensbasis).
+Um Erklärungen zu Biases einzusehen, klicken Sie in dem **Novel-Auswahlraum** unten rechts den Button **„Wissen“**. Den vollständigen Inhalt der Wissensbasis finden Sie auch in Anlage 14.
 
 <img alt="Novel-Auswahlraum_Wissensbasis" src="https://github.com/user-attachments/assets/d5d5a30a-3875-4ebc-8469-fa278b003656" width=45% />
 
@@ -567,15 +529,11 @@ Zu jedem Eintrag gibt es eine Vorschau und eine detaillierte Erklärung.
 </tr>
 </table>
 
----
-
 ### 3.3.5 Anwendung zurücksetzen und Daten löschen
 
 KITE ist datensparsam konzipiert und speichert keine personenbezogenen Daten auf Servern.
 
-Alle Daten – Spielstände, Feedbacks, Favoriten – werden ausschließlich lokal im Browser gespeichert.
-
-Sie können sie jederzeit über den Button **„App zurücksetzen“** löschen.
+Alle Daten – Spielstände, Feedbacks, Favoriten – werden ausschließlich lokal im Browser gespeichert. Sie können sie jederzeit über den Button **„App zurücksetzen“** löschen.
 
 Löschvorgang:
 
@@ -593,25 +551,21 @@ Löschvorgang:
 
 > **Hinweis:** Gelöschte Daten können nicht wiederhergestellt werden.
 
----
-
 ### 3.3.6 Rechtliche Informationen
 
-Das **Paragrafensymbol** oben rechts führt zu den **Rechtlichen Informationen**.
+Das Paragrafensymbol oben rechts führt zu den Rechtlichen Informationen.
 
 <img alt="FoundersBubble_Rechtliches" src="https://github.com/user-attachments/assets/d304b38e-373c-4ee5-b6a6-9aa325e200a0" width=45% />
 
 Hier finden Sie die statischen Dokumente zur Anwendung:
 
-- **Impressum**
-- **Datenschutzerklärung**
-- **Nutzungsbedingungen**
+- Impressum
+- Datenschutzerklärung
+- Nutzungsbedingungen
 
 <img alt="Rechtliches" src="https://github.com/user-attachments/assets/624b6ee4-1959-4017-9205-994dcfa917f2" width=45% />
 
-> **Hinweis zur Datenlöschung:** Die Funktion **„App zurücksetzen“** zur vollständigen Löschung aller lokal gespeicherten Daten finden Sie im Bereich **Datenschutz**. Eine genaue Anleitung dazu finden Sie in [**3.3.5 Anwendung zurücksetzen / Daten löschen**](#335-anwendung-zur%C3%BCcksetzen--daten-l%C3%B6schen).
-
----
+> **Hinweis zur Datenlöschung:** Die Funktion **„App zurücksetzen“** zur vollständigen Löschung aller lokal gespeicherten Daten finden Sie im Bereich **Datenschutz**. Eine genaue Anleitung dazu finden Sie in [**3.3.5 Anwendung zurücksetzen und Daten löschen**](#335-anwendung-zur%C3%BCcksetzen-und-daten-l%C3%B6schen).
 
 ## 3.4 Barrierefreiheit
 
@@ -627,49 +581,42 @@ KITE wurde barrierearm gestaltet und bietet Funktionen zur individuellen Anpassu
 
 Diese Optionen finden Sie im [**Einstellungsmenü**](#37-einstellungen-anpassen).
 
----
-
 ## 3.5 Datenspeicherung
 
 - KITE speichert Daten ausschließlich lokal im **Browser-Cache**.
 - Es erfolgt **keine externe Speicherung oder Weitergabe**.
 - Nutzer\*innen können die App jederzeit **zurücksetzen**, um alle Daten zu löschen.
 
----
-
 ## 3.6 Häufige Probleme und Lösungen
 
 - **Keine In-App-Töne hörbar** → Überprüfen Sie, ob die App oder das Gerät stummgeschaltet ist.
 - **Dialoge werden nicht vorgelesen** → Aktivieren Sie die **Vorlesefunktion** in den **Einstellungen**.
 
----
-
 ## 3.7 Einstellungen anpassen
-
-<img alt="Novel-Auswahlraum_Einstellungen" src="https://github.com/user-attachments/assets/c1b57272-654d-4d0d-87a7-cbb25bcaa3b4" width=45% />
 
 Das Einstellungsmenü kann von fast allen Szenen aus geöffnet werden, indem oben rechts auf das **Zahnradsymbol** geklickt wird.
 
----
+<img alt="Novel-Auswahlraum_Einstellungen" src="https://github.com/user-attachments/assets/c1b57272-654d-4d0d-87a7-cbb25bcaa3b4" width=45% />
 
 ### 3.7.1 Audio-Optionen
 
-<img alt="Einstellungen_1" src="https://github.com/user-attachments/assets/12e1ffa3-5258-4e51-80dd-7f373df18180" width=45%/>
-
 In den Audio-Optionen können Sie folgende Einstellungen vornehmen:
 
-- **Vorlesefunktion (Text-to-Speech)**\
-  Aktiviert oder deaktiviert die automatische Sprachausgabe der Texte.\
-  Diese Funktion nutzt die Sprachausgabe Ihres **Browsers** – die Qualität kann daher je nach Browser variieren.\
-  Für die beste Qualität empfehlen wir **Microsoft Edge**, von **Mozilla Firefox** wird abgeraten.
+**Vorlesefunktion (Text-to-Speech)  
+Aktiviert oder deaktiviert die automatische Sprachausgabe der Texte.
+
+<img alt="Einstellungen_1" src="https://github.com/user-attachments/assets/12e1ffa3-5258-4e51-80dd-7f373df18180" width=45%/>
+
+Diese Funktion nutzt die Sprachausgabe Ihres **Browsers** – die Qualität kann daher je nach Browser variieren.  
+
+Für die beste Qualität empfehlen wir **Microsoft Edge**, von **Mozilla Firefox** wird abgeraten.
 
   > **Hinweis:**\
   > Da die Vorlesefunktion über den Browser läuft, kann ihre Lautstärke **nur über die Systemlautstärke** angepasst werden.
-- **Sound-Effekte**\
-  Steuern die Lautstärke aller App-eigenen Sounds.\
-  Ziehen Sie den Regler auf die gewünschte Position – beim Verstellen wird ein kurzer **Referenzton** abgespielt.
 
----
+**Sound-Effekte**\
+Steuern die Lautstärke aller App-eigenen Sounds.\
+Ziehen Sie den Regler auf die gewünschte Position – beim Verstellen wird ein kurzer **Referenzton** abgespielt.
 
 ### 3.7.2 Schriftgröße anpassen
 
@@ -690,9 +637,7 @@ Hier können Sie die Textgröße aller Texte (außer mancher Buttons oder Menüp
 
 ## 4.1 Voraussetzungen und Installationen
 
-Bevor das Projekt geklont und in **Unity** geöffnet werden kann, müssen einige grundlegende Programme installiert sein. Dies betrifft insbesondere **Git** (für die Versionsverwaltung) und **Unity** (für die Ausführung und Weiterentwicklung der Anwendung).
-
----
+Bevor das Projekt geklont und in Unity geöffnet werden kann, müssen einige grundlegende Programme installiert sein. Dies betrifft insbesondere Git (für die Versionsverwaltung) und Unity (für die Ausführung und Weiterentwicklung der Anwendung).
 
 ### 4.1.1 Git installieren
 
@@ -704,8 +649,6 @@ git --version
 
 Falls **Git** nicht installiert ist, [Git herunterladen und installieren](https://git-scm.com/downloads).\
 Eine detaillierte Installationsanleitung für verschiedene Betriebssysteme finden Sie in [**Anhang A.2**](#a2-entwicklungsumgebung-und-verwendete-tools).
-
----
 
 ### 4.1.2 Unity installieren
 
@@ -720,18 +663,14 @@ Die Anwendung basiert auf **Unity**. Für den Betrieb und die Weiterentwicklung 
 3. **Module prüfen:**\
    **WebGL Build Support** ist für das Deployment über den Browser erforderlich.
 
----
-
 ### 4.1.3 Optionale weitere Tools
 
 Je nach Einsatzzweck können weitere Tools sinnvoll sein (z. B. **JetBrains Rider**, **Twinery** oder **PuTTY**).\
-Eine Übersicht sowie Installationshinweise finden Sie in [**Anhang A.2**](#a2-entwicklungsumgebung-und-verwendete-tools).
-
----
+Eine Übersicht sowie Installationshinweise finden Sie in Anlage 2.
 
 ## 4.2 Systemkontext und Architektur
 
-### Level 1: System Context Diagram
+### 4.2.1 Level 1: System Context Diagram
 
 <table>
 <tr>
@@ -750,9 +689,7 @@ Eine Übersicht sowie Installationshinweise finden Sie in [**Anhang A.2**](#a2-e
 </tr>
 </table>
 
----
-
-### Level 2: Container Diagram
+### 4.2.2 Level 2: Container Diagram
 
 <table>
 <tr>
@@ -771,29 +708,20 @@ Eine Übersicht sowie Installationshinweise finden Sie in [**Anhang A.2**](#a2-e
 </tr>
 </table>
 
----
-
-### Level 3: Component Diagram
+### 4.2.3 Level 3: Component Diagram
 
 #### Core-Spielablauf
 <img alt="Core-GameFlow" src="https://github.com/user-attachments/assets/7da935c2-b267-49e9-a19e-182f59d3dd94" />
 
----
-
 #### Header-bezogene Komponenten und Beziehungen
 <img alt="Diagrams-5" src="https://github.com/user-attachments/assets/5ff0fa1c-4c4e-4265-82e2-fbf3bb28d5bb" />
-
----
 
 #### Footer-bezogene Komponenten und Beziehungen
 <img alt="Footer-related Components and Relationships" src="https://github.com/user-attachments/assets/e1fe1287-36eb-474c-8ea5-bf0e2f96a09d" />
 
----
-
 ## 4.3 Repositories klonen
 
-Hier finden Sie eine Übersicht der Repositories. Im Rahmen des Projekts werden drei zentrale Git-Repositories verwendet.\
-Sie trennen die Bereiche **Frontend (Unity-Anwendung)**, **Backend (Server)** und **Web-Deployment (GitHub Pages)**, um eine klare Verantwortungsstruktur und einfaches Deployment zu gewährleisten.
+Hier finden Sie eine Übersicht der Repositories. Im Rahmen des Projekts werden drei zentrale Git-Repositories verwendet. Sie trennen die Bereiche **Frontend (Unity-Anwendung)**, **Backend (Server)** und **Web-Deployment (GitHub Pages)**, um eine klare Verantwortungsstruktur und einfaches Deployment zu gewährleisten.
 
 | Repository | Zweck | Hauptinhalt | Sprache / Framework | Hinweise |
 |------------|-------|-------------|---------------------|----------|
@@ -802,10 +730,7 @@ Sie trennen die Bereiche **Frontend (Unity-Anwendung)**, **Backend (Server)** un
 | **KITE-Web** | Statische Website für Deployment über GitHub Pages | HTML, CSS, `index.html`, Konfigurationsdateien | HTML / JavaScript | Dient zur Veröffentlichung der WebGL-Builds. Siehe [4.6 Deployment der KITE-Webanwendung](#46-deployment-der-kite-webanwendung). |
 
 > **Hinweis:**\
-> Alle Repositories können mit den jeweiligen Zugriffsrechten über HTTPS oder SSH geklont werden.\
-> Details zum Klonen siehe [Anlage A.1 Repository klonen](#a1-repository-klonen).
-
----
+> Alle Repositories können mit den jeweiligen Zugriffsrechten über HTTPS oder SSH geklont werden. Details zum Klonen siehe [Anlage A.1 Repository klonen](#a1-repository-klonen).
 
 ## 4.4 In Unity öffnen
 
@@ -818,23 +743,17 @@ Um das geklonte **Repository** als **Unity**-Projekt starten zu können, gehen S
 1. **Öffnen Sie** den **Unity Hub** auf Ihrem Computer.
 2. **Stellen Sie** sicher, dass die richtige **Unity-Version** installiert ist (für **KITE**: `6000.2.7f2`). _Falls diese Version fehlt, können Sie sie über den Unity Hub unter **„Installs“** nachinstallieren._
 
----
-
 ### 4.4.2 Projekt hinzufügen
 
 1. Klicken Sie im **Unity Hub** auf **„Add“**.
 2. **Navigieren Sie** zu dem Ordner, in den Sie das Repository geklont haben. → Dort sollte sich der Unterordner `ProjectSettings` befinden – daran erkennt **Unity**, dass es sich um ein gültiges Projekt handelt.
 3. **Wählen Sie** den Projektordner aus und **bestätigen Sie**.
 
----
-
 ### 4.4.3 Projekt öffnen
 
 1. Das Projekt erscheint nun in Ihrer Projektliste im **Unity Hub**.
 2. **Klicken Sie** auf den Projektnamen, um es zu öffnen.
 3. **Unity** importiert beim ersten Start alle **Assets**. Dieser Vorgang kann je nach Rechnerleistung einige Minuten dauern.
-
----
 
 ### 4.4.4 Erste Überprüfung
 
@@ -845,8 +764,7 @@ Nach dem Öffnen sollten Sie einige Grundeinstellungen überprüfen, um sicherzu
 1. **Szene prüfen:**
     - Öffnen Sie im **Project-Fenster** den Ordner `Assets/_Scenes/MainMenu/` und doppelklicken Sie auf die **MainMenuScene**.
 
-      > Nur in dieser Szene funktioniert der **Play Mode** korrekt.\
-      > Wird eine andere Szene geöffnet, startet die Anwendung nicht richtig.
+      > Nur in dieser Szene funktioniert der **Play Mode** korrekt. Wird eine andere Szene geöffnet, startet die Anwendung nicht richtig.
 2. **Target Platform kontrollieren:**
     - Menü: `File > Build Profiles > WebDeployment` auswählen
     - Falls nötig, auf **„Switch Platform“** klicken, um WebGL zu aktivieren.
@@ -863,27 +781,19 @@ Nach dem Öffnen sollten Sie einige Grundeinstellungen überprüfen, um sicherzu
     - Starten Sie das Projekt über den **Play-Button** in der oberen Menüleiste.
     - Prüfen Sie, ob das Hauptmenü korrekt geladen und bedienbar ist.
 
----
-
 **Ergebnis:**\
 Das Projekt ist nun erfolgreich in **Unity** geöffnet, richtig konfiguriert und kann im **Play Mode** getestet oder für den **WebGL-Build** vorbereitet werden.
-
----
 
 ## 4.5 Herunterladen und in Betrieb nehmen des Backends
 
 Dieses Kapitel beschreibt den **Betrieb des Backends auf einem Linux-Server**, inkl. Download des **Repositories**, **IDE**-Empfehlungen (**IntelliJ** + **Maven**), **Server**-Vorbereitung, **Build** (**JAR**), Konfiguration, **Deployment**, Betrieb (**systemd**) sowie den Einsatz von **PuTTY** und **FileZilla** zur Verwaltung.
 
----
-
 ### 4.5.1 Überblick
 
-- **Technologien**: Java 17, **Spring Boot**, **Maven** (Wrapper vorhanden), **PostgreSQL**
-- **Artefakt**: `Kite2Server.jar` (unter `target/`)
+- **Technologien**: Java 17, Spring Boot, Maven (Wrapper vorhanden), PostgreSQL
+- **Artefakt**: Kite2Server.jar (unter `target/`)
 - **Konfiguration**: per `application.yml` und/oder Umgebungsvariablen / `.env`
 - **Zielsystem**: Linux-Server mit **systemd**
-
----
 
 ### 4.5.2 Voraussetzungen
 
@@ -893,7 +803,7 @@ Dieses Kapitel beschreibt den **Betrieb des Backends auf einem Linux-Server**, i
 - (Optional) **Maven** lokal – **oder Maven Wrapper** `./mvnw`
 - **OpenAI-API-Schlüssel** (`OPENAI_API_KEY`) und ggf. weitere Parameter (`OPENAI_MODEL`, `OPENAI_TEMPERATURE`, `OPENAI_MAX_TOKENS`)
 - (Optional) **Basic-Auth** via `API_USERNAME` / `API_PASSWORD`
-- **Empfohlen: SSH-Schlüsselbasierte Anmeldung** – erzeugen mit **PuTTYgen** (siehe [4.4.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-zugriff--dateiverwaltung-putty--filezilla))
+- **Empfohlen: SSH-Schlüsselbasierte Anmeldung** – erzeugen mit **PuTTYgen** (siehe [4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-zugriff--dateiverwaltung-putty--filezilla))
 
 ---
 
@@ -1291,7 +1201,7 @@ sudo chmod 640 /opt/kite2server/kite2server.env
 
 **Voraussetzungen:**
 
-- Sie haben bereits eine SSH-Verbindung zum Server. (Siehe [4.4.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-zugriff--dateiverwaltung-putty--filezilla) für eine entsprechende Anleitung)
+- Sie haben bereits eine SSH-Verbindung zum Server. (Siehe [4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-zugriff--dateiverwaltung-putty--filezilla) für eine entsprechende Anleitung)
 
 
 **Kommando:**
@@ -2199,7 +2109,7 @@ journalctl -u kite2server.service -f
    sudo nano /opt/kite2server/kite2server.env                     # Variablen setzen
    ```
 3. **SSH-Key einrichten (empfohlen)**
-    - **PuTTYgen** verwenden (siehe [4.4.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-zugriff--dateiverwaltung-putty--filezilla)) und **Public Key** in `~/.ssh/authorized_keys` hinterlegen.
+    - **PuTTYgen** verwenden (siehe [4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-zugriff--dateiverwaltung-putty--filezilla)) und **Public Key** in `~/.ssh/authorized_keys` hinterlegen.
 4. **systemd-Service** anlegen (siehe oben) → aktivieren/starten:
 
    ```bash
