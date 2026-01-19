@@ -803,7 +803,7 @@ Dieses Kapitel beschreibt den **Betrieb des Backends auf einem Linux-Server**, i
 - (Optional) **Maven** lokal – **oder Maven Wrapper** `./mvnw`
 - **OpenAI-API-Schlüssel** (`OPENAI_API_KEY`) und ggf. weitere Parameter (`OPENAI_MODEL`, `OPENAI_TEMPERATURE`, `OPENAI_MAX_TOKENS`)
 - (Optional) **Basic-Auth** via `API_USERNAME` / `API_PASSWORD`
-- **Empfohlen: SSH-Schlüsselbasierte Anmeldung** – erzeugen mit **PuTTYgen** (siehe [4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-zugriff--dateiverwaltung-putty--filezilla))
+- **Empfohlen: SSH-Schlüsselbasierte Anmeldung** – erzeugen mit **PuTTYgen** (siehe [4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#459-ssh-zugriff--dateiverwaltung-putty--filezilla))
 
 ---
 
@@ -1201,7 +1201,7 @@ sudo chmod 640 /opt/kite2server/kite2server.env
 
 **Voraussetzungen:**
 
-- Sie haben bereits eine SSH-Verbindung zum Server. (Siehe [4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-zugriff--dateiverwaltung-putty--filezilla) für eine entsprechende Anleitung)
+- Sie haben bereits eine SSH-Verbindung zum Server. (Siehe [4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#459-ssh-zugriff--dateiverwaltung-putty--filezilla) für eine entsprechende Anleitung)
 
 
 **Kommando:**
@@ -2109,7 +2109,7 @@ journalctl -u kite2server.service -f
    sudo nano /opt/kite2server/kite2server.env                     # Variablen setzen
    ```
 3. **SSH-Key einrichten (empfohlen)**
-    - **PuTTYgen** verwenden (siehe [4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-zugriff--dateiverwaltung-putty--filezilla)) und **Public Key** in `~/.ssh/authorized_keys` hinterlegen.
+    - **PuTTYgen** verwenden (siehe [4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#459-ssh-zugriff--dateiverwaltung-putty--filezilla)) und **Public Key** in `~/.ssh/authorized_keys` hinterlegen.
 4. **systemd-Service** anlegen (siehe oben) → aktivieren/starten:
 
    ```bash
