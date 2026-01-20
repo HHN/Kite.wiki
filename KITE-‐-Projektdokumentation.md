@@ -805,15 +805,11 @@ Dieses Kapitel beschreibt den **Betrieb des Backends auf einem Linux-Server**, i
 - (Optional) **Basic-Auth** via `API_USERNAME` / `API_PASSWORD`
 - **Empfohlen: SSH-Schlüsselbasierte Anmeldung** – erzeugen mit **PuTTYgen** (siehe [4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#459-ssh-zugriff--dateiverwaltung-putty--filezilla))
 
----
-
 ### 4.5.3 Repository herunterladen
 
 Das benötigte **Repository** wird heruntergeladen (geklont), um lokal mit dem Projekt arbeiten zu können. Die detaillierte Anleitung zum Klonen (URL kopieren, **HTTPS / SSH**, **Terminalbefehle**) finden Sie in der [Anlage A.1 Repository klonen](#a1-repository-klonen).
 
 Nach dem erfolgreichen Klonen steht das **Repository** lokal zur Verfügung und kann für die folgenden Konfigurations- und **Deployment**-Schritte verwendet werden.
-
----
 
 ### 4.5.4 IDE-Empfehlung: IntelliJ IDEA mit Maven
 
@@ -952,14 +948,10 @@ Wenn die Anwendung fehlerfrei startet, erscheint im Log u. a. eine Zeile, die an
         - Beim Starten Fehlermeldung, dass der Port (z. B. `8080`) bereits in Verwendung ist.
     - **Lösung**: Den anderen Service auf diesem Port stoppen oder den Port in `application.yml` ändern (z. B. `server.port=8081`).
 
----
-
 ### 4.5.5 Linux-Server vorbereiten (Spring Boot + PostgreSQL)
 
 > Beispielhaft für **Debian/Ubuntu**. Für andere Distributionen die passenden Paketnamen/Kommandos verwenden.  
 > Für die folgenden Befehle ist `sudo` erforderlich.
-
----
 
 **1. System aktualisieren & Grundpakete installieren**
 
@@ -978,8 +970,6 @@ Erläuterung der Befehle:
   Die Option `-y` bestätigt alle Rückfragen automatisch mit „Ja“, damit der Befehl ohne Nachfragen durchläuft.
 - `sudo apt install -y curl unzip`: Installiert **curl** (für Downloads/API-Tests) und **unzip** (zum Entpacken von ZIP-Archiven).
 
----
-
 **2. Java 17 installieren**
 
 Die Spring-Boot-Anwendung wird mit **Java 17** betrieben, daher muss ein passendes JDK installiert sein.
@@ -993,8 +983,6 @@ Erläuterung der Befehle:
 
 - `sudo apt install -y openjdk-17-jdk`: Installiert das OpenJDK 17 (Java Development Kit).
 - `java -version`: Prüft, ob die Installation korrekt war. Die Ausgabe sollte `openjdk version "17..."` anzeigen.
-
----
 
 **3. PostgreSQL installieren und einrichten**
 
@@ -1050,8 +1038,6 @@ spring.datasource.username=kite
 spring.datasource.password=GEHEIMES_PASSWORT
 ```
 
----
-
 ### 4.5.6 Build (JAR) mittels IntelliJ erstellen
 
 1. **Maven Tool Window** → _Lifecycle_ → **clean** → **package**
@@ -1059,13 +1045,9 @@ spring.datasource.password=GEHEIMES_PASSWORT
 
 Die .jar muss jedes Mal neu gebuildet werden, wenn sich etwas am Code geändert hat.
 
----
-
 ### 4.5.7 Konfigurationsdateien erstellen (Server)
 
 > **Ziel:** Konfiguration (insbesondere Passwörter / API-Keys) von der Anwendung trennen und **nicht** ins JAR packen. Stattdessen liegen Konfigurationsdateien neben dem JAR und Werte können per **Umgebungsvariablen** überschrieben werden.
-
----
 
 **1. Anwendungskonfiguration: `/opt/kite2server/application.yml`**
 
@@ -1119,8 +1101,6 @@ openai:
 - `jpa.hibernate.*`: Konfiguriert Hibernate, das Werkzeug für die Datenbank-Interaktion. `ddl-auto: update` sorgt dafür, dass die Tabellenstruktur automatisch an das Datenmodell angepasst wird.
 - `openai.*`: Einstellungen für den Zugriff auf OpenAI-API. Die eigentlichen Secrets (wie der API-Key) werden nicht hier, sondern in der .env-Datei hinterlegt.
 
----
-
 **2. Umgebungsvariablen-Datei: `/opt/kite2server/kite2server.env`**
 
 Diese Datei enthält alle **sensiblen Werte** (Datenbank-Passwort, API-Key, etc.) und wird später vom `systemd`-Dienst eingelesen.
@@ -1158,8 +1138,6 @@ API_PASSWORD=sehrGeheim
 - `SPRING_DATASOURCE_PASSWORD`: Muss das **geheime Passwort** sein, das Sie bei der PostgreSQL-Einrichtung vergeben haben.
 - `OPENAI_API_KEY`: Ihr persönlicher API-Key von OpenAI. **Niemals** in Git oder öffentliche Dokumentationen einchecken!
 
----
-
 **3. Dateirechte einschränken**
 
 Zum Schutz der Secrets (API-Keys, Passwörter) sollten die Konfigurationsdateien nur für die technischen Benutzer\*innen lesbar sein, unter dem der Dienst läuft (hier beispielhaft `kite`).
@@ -1180,18 +1158,13 @@ sudo chmod 640 /opt/kite2server/kite2server.env
     - Dadurch ist die Datei nicht für „alle“ sichtbar.  
       → Sehr wichtig, weil hierin Passwörter und API-Keys stehen.
 
----
-
 ### 4.5.8 Artefakte auf den Server übertragen
 
 > Das lokal erzeugte JAR-File (z. B. `Kite2Server.jar`) muss auf den Linux-Server kopiert werden, damit es dort ausgeführt werden kann.  
 > Bisher existiert das Artefakt nur auf dem Entwicklerrechner (im `target/`-Ordner).  
 > Mit [**SCP**](#4481-%C3%BCber-scp-cli) oder [**SFTP (z. B. FileZilla)**](#4482-mit-filezilla-gui) wird diese Datei sicher über **SSH** auf den Server übertragen.
 
----
-
 #### 4.5.8.1 Über `scp` (CLI)
-
 
 - `scp` (secure copy) ist ein Kommandozeilen-Tool, um Dateien **verschlüsselt** über das Netzwerk zu kopieren.
 - Es nutzt denselben Kanal wie `ssh` (SSH-Protokoll), d. h.:
@@ -1202,7 +1175,6 @@ sudo chmod 640 /opt/kite2server/kite2server.env
 **Voraussetzungen:**
 
 - Sie haben bereits eine SSH-Verbindung zum Server. (Siehe [4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#459-ssh-zugriff--dateiverwaltung-putty--filezilla) für eine entsprechende Anleitung)
-
 
 **Kommando:**
 
@@ -1266,8 +1238,6 @@ scp target/Kite2Server.jar user@server:/opt/kite2server/
 
     - `-P 2222`  
       (Großes P) gibt den SSH-Port an, hier `2222`.
-
----
 
 #### 4.5.8.2 Mit FileZilla (GUI)
 
@@ -1343,8 +1313,6 @@ SFTP läuft über **Port 22** und verwendet dieselben Zugangsdaten wie `ssh`.
 - Die Datei wird verschlüsselt übertragen,
 - im Zielverzeichnis `/opt/kite2server/` abgelegt (mit den Rechten des verbundenen Accounts).
 
----
-
 #### 4.5.8.3 Zusammenfassung
 
 - **Warum diese Schritte?**
@@ -1369,15 +1337,10 @@ SFTP läuft über **Port 22** und verwendet dieselben Zugangsdaten wie `ssh`.
 In beiden Fällen ist das Ergebnis identisch:  
 Die neue Version der Anwendung liegt als JAR auf dem Server im vorgesehenen Installationsverzeichnis und kann dort im nächsten Schritt (z. B. per `systemd`-Service) gestartet werden.
 
-
----
-
 ### 4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla
 
 > **Ziel:** Sichere Anmeldung per **SSH-Schlüssel** statt Passwort  
 > – weniger tippen, besser automatisierbar und bietet einen deutlich höheren Schutz vor unbefugtem Zugriff.
-
----
 
 #### 4.5.9.1 SSH-Schlüsselpaar mit PuTTYgen erzeugen und auf dem Server hinterlegen
 
@@ -1389,8 +1352,6 @@ Hier geht es darum, ein **Schlüsselpaar** zu erzeugen:
 Danach meldet sich Ihr SSH-Client (PuTTY, FileZilla) mit dem **privaten** Schlüssel beim Server an,  
 der Server vergleicht mit dem **öffentlichen** Schlüssel – passt es, ist die Anmeldung erlaubt.
 
----
-
 ##### Schritt 1: PuTTYgen starten
 
 1. Unter **Windows** das **PuTTY-Paket** installieren: https://putty.org/index.html
@@ -1400,8 +1361,6 @@ der Server vergleicht mit dem **öffentlichen** Schlüssel – passt es, ist die
 - Das Ergebnis ist:
     - ein privater Schlüssel im **.ppk-Format** (PuTTY Private Key),
     - ein öffentlicher Schlüssel im Textformat für den Server.
-
----
 
 ##### Schritt 2: Key-Typ wählen
 
@@ -1416,8 +1375,6 @@ Warum RSA 3072/4096?
 - Falls der Server oder alte Tools **Ed25519** nicht unterstützen.
 - Längere Schlüssel (z. B. 4096 Bit) bieten ausreichend Sicherheit, sind aber etwas „schwergewichtiger“.
 
----
-
 ##### Schritt 3: Schlüssel erzeugen
 
 In PuTTYgen:
@@ -1429,8 +1386,6 @@ In PuTTYgen:
 Was passiert hier?
 - PuTTYgen sammelt **Entropie** (Zufälligkeit), indem Sie die Maus bewegen.
 - Daraus wird ein **kryptographisch sicherer Schlüssel** erzeugt, der nicht erraten werden kann.
-
----
 
 ##### Schritt 4: Kommentar & Passphrase setzen (empfohlen)
 
@@ -1450,8 +1405,6 @@ Warum?
 
 Ohne Passphrase ist es bequemer, aber deutlich unsicherer – gerade auf Laptops nicht zu empfehlen.
 
----
-
 ##### Schritt 5: Privaten Schlüssel speichern
 
 In PuTTYgen:
@@ -1464,8 +1417,6 @@ Wichtig:
 - Die Datei `*.ppk` ist Ihr **privater Schlüssel**
 - Sie bleibt **auf Ihrem Windows-Rechner**
 - **Nie per Mail oder Messenger verschicken**, nicht in Git, nicht auf Netzlaufwerke legen, die alle lesen können.
-
----
 
 ##### Schritt 6: Öffentlichen Schlüssel kopieren/speichern
 
@@ -1480,8 +1431,6 @@ In PuTTYgen sehen Sie oben ein großes Textfeld:
 
 - Genau dieser Text muss später in die Datei `~/.ssh/authorized_keys` des Ziel-Users auf dem Server.
 - Nur dieser **öffentliche** Teil wird verteilt – er ist **nicht geheim**.
-
----
 
 ##### Schritt 7: Public Key auf dem Server hinterlegen
 
@@ -1531,8 +1480,6 @@ Nach diesen Schritten:
 - kennt der Server Ihren **öffentlichen Schlüssel**
 - und akzeptiert Verbindungen, die mit dem passenden **privaten Schlüssel** signiert sind.
 
----
-
 ##### Schritt 8: SSH-Daemon optional härten
 
 In `/etc/ssh/sshd_config` (als `root`):
@@ -1566,8 +1513,6 @@ sudo systemctl reload sshd
 - Lädt die Konfiguration neu, ohne laufende Verbindungen hart zu trennen.
 - Bei Fehlern in der Konfiguration kann der Dienst evtl. nicht neu starten – daher mit Vorsicht ändern.
 
----
-
 ##### Troubleshooting
 
 - **„Server refused our key“**
@@ -1582,8 +1527,6 @@ sudo systemctl reload sshd
 - **FileZilla akzeptiert Key nicht**
     - Unter Windows wollen viele Programme (inkl. FileZilla) das **PPK-Format** von PuTTY.
     - Wenn Sie einen OpenSSH-Key haben, können Sie ihn in PuTTYgen importieren und als `.ppk` speichern.
-
----
 
 #### 4.5.9.2 PuTTY (SSH)
 
@@ -1628,8 +1571,6 @@ Wichtige Felder in der Sitzungskonfiguration:
         - **Save** klicken.
     - Beim nächsten Mal:
         - Auf den gespeicherten Eintrag doppelklicken → alle Einstellungen (Host, Benutzer\*in, Key) werden wiederverwendet.
-
----
 
 #### 4.5.9.3 FileZilla (SFTP) mit Schlüssel
 
@@ -1680,16 +1621,10 @@ Ergebnis:
     - **FileZilla** für Dateiübertragungen via SFTP,
 - beide nutzen denselben **privaten Schlüssel**, den Sie **PuTTYgen** erzeugt haben.
 
-
----
-
 ### 4.5.10 Deployment & Inbetriebnahme
-
 
 > Das bereits gebaute JAR (inkl. eingebundener `application.yml`) soll auf dem Server als **Linux-Dienst** laufen.  
 > systemd startet den Dienst beim Booten, lädt die Variablen aus der `.env` und überwacht den Prozess.
-
----
 
 #### 4.5.10.1 Dateien in Arbeitsverzeichnis kopieren
 
@@ -1768,8 +1703,6 @@ sudo chown -R kite:kite /opt/kite2server
 > - Entweder `WorkingDirectory=/root` und `ExecStart=... -jar Kite2Server.jar`,
 > - oder es wird im `ExecStart` der **absoluten Pfad** `/opt/kite2server/Kite2Server.jar` angegeben (siehe nächster Abschnitt).
 
----
-
 #### 4.5.10.2 systemd-Service anlegen: `/etc/systemd/system/kite2server.service`
 
 ```bash
@@ -1812,8 +1745,6 @@ WantedBy=multi-user.target
     - startet später den Java-Prozess mit allen definierten Parametern,
     - sorgt für automatischen Neustart bei Fehlern.
 
----
-
 ##### [Unit] – Metadaten & Abhängigkeiten
 
 ```ini
@@ -1834,8 +1765,6 @@ Wants=network-online.target
 - `Wants=network-online.target`
     - systemd soll versuchen, `network-online.target` mit zu starten, wenn `kite2server` gestartet wird.
     - „Wants“ ist eine „lose“ Abhängigkeit (Fehlschlag ist nicht fatal), im Gegensatz zu „Requires“.
-
----
 
 ##### [Service] – Wie der Java-Prozess gestartet wird
 
@@ -1999,8 +1928,6 @@ ProtectHome=true
     - Verhindert (oder schränkt) Zugriffe auf Home-Verzeichnisse anderer Benutzer\*innen ein.
     - Schutz, damit ein kompromittierter Dienst nicht einfach in andere Home-Verzeichnisse schaut.
 
----
-
 ##### [Install] – Wie der Dienst in den Boot-Prozess eingebunden wird
 
 ```ini
@@ -2011,8 +1938,6 @@ WantedBy=multi-user.target
 - Sagt systemd:  
   „Wenn das System in den **multi-user**-Modus hochfährt, soll dieser Dienst mitgestartet werden.“
 - Wird in Kombination mit `systemctl enable` verwendet.
-
----
 
 #### Dienst aktivieren & starten
 
@@ -2036,8 +1961,6 @@ sudo systemctl enable --now kite2server.service
     - Zusammengenommen:
         - Dienst wird jetzt gestartet
         - und auch beim nächsten Systemstart automatisch mit hochgefahren.
-
----
 
 #### Logs prüfen
 
@@ -2067,16 +1990,11 @@ journalctl -u kite2server.service -f
     - Wenn eine erwartete Umgebungsvariable nicht gesetzt ist, meldet Spring Boot oft beim Start Konfigurationsfehler.
     - Diese Meldungen tauchen hier im Log auf.
 
-
----
-
 ### 4.5.11 Laufzeitprüfung und Endpunkte
 
 - Standardport (Beispiel): `8080` → `http://SERVER:8080/`
 - API-Endpunkt (aus **Readme**): `POST /ai` mit **JSON**-Feld `prompt`
 - Health-Check (falls vorhanden, alternativ eigener **Endpoint**): z. B. `/actuator/health`
-
----
 
 ### 4.5.12 Wartung und Betrieb
 
@@ -2088,8 +2006,6 @@ journalctl -u kite2server.service -f
 - **Update**: neue JAR nach `/opt/kite2server/` kopieren → **Service** neu starten.
 - **Logs**: `journalctl -u kite2server.service -f`
 - **Backup**: **DB**-Backups via `pg_dump` und sichere Ablage von `*.env`/`application.yml`.
-
----
 
 ### 4.5.13 Kurzanleitung
 
@@ -2122,15 +2038,11 @@ journalctl -u kite2server.service -f
    journalctl -u kite2server.service -f
    ```
 
----
-
 ### 4.5.14 Platzhalter und Hinweise
 
 - **Ersetzen Sie** alle **Platzhalter** (`GEHEIMES_PASSWORT`, `sk-...`, Hostnamen, Ports) durch die realen Werte.
 - **Hosten Sie** die DB **lokal** oder **extern**; **passen Sie** die `SPRING_DATASOURCE_URL` entsprechend an.
 - Für produktive Umgebungen sind **Reverse Proxy (TLS)**, **Secrets-Management**, **Log**-Rotation, **Monitoring (Prometheus/Grafana)**, **DB**-Backups einzuplanen.
-
----
 
 ## 4.6 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)
 
@@ -2142,8 +2054,6 @@ journalctl -u kite2server.service -f
 3. **Klicken** Sie auf **„Create new secret key“** und **kopieren** Sie den angezeigten Schlüssel an einen sicheren Ort.
     - Der Schlüssel wird **nur einmal** angezeigt.
     - Jede Person, die Zugriff auf diesen Schlüssel hat, kann in Ihrem Namen API-Anfragen senden – diese sind in der Regel kostenpflichtig.
-
----
 
 ### 4.6.2 API-Schlüssel sicher im Backend einbinden
 
@@ -2170,8 +2080,6 @@ OPENAI_MAX_TOKENS=2000
 
 _(Ersetzen Sie `Ihr_api_key` durch den zuvor generierten Schlüssel)_
 
----
-
 #### Schritt 2: .gitignore anpassen
 
 Wenn Sie ein **Versionsverwaltungssystem** wie **Git** (z. B. über **GitHub** oder **GitLab**) nutzen, muss die `.env`-Datei unbedingt in der `.gitignore` stehen. So verhindern Sie, dass Ihr **API-Key** versehentlich im **Repository** veröffentlicht wird:
@@ -2181,13 +2089,9 @@ Wenn Sie ein **Versionsverwaltungssystem** wie **Git** (z. B. über **GitHub** o
 .env
 ```
 
----
-
 ### 4.6.3 Backend neu deployen
 
 Für die vollständige Anleitung zur Konfiguration eines Linux-Servers für das Hosting des Backends sowie zur Anpassung der Unity-App und des Spring-Boot-Backends (siehe [4.4.5 Linux-Server vorbereiten](#445-linux-server-vorbereiten-spring-boot--postgresql))
-
----
 
 #### Schritt 1: Backend neu bauen
 
@@ -2217,8 +2121,6 @@ Für die vollständige Anleitung zur Konfiguration eines Linux-Servers für das 
 
 > Falls der Ordner `target` noch nicht existiert, wird er automatisch erstellt.
 
----
-
 #### Schritt 2: Verbindung mit dem Linux-Server herstellen
 
 Für den Zugriff und Dateitransfer werden folgende Programme empfohlen:
@@ -2229,8 +2131,6 @@ Für den Zugriff und Dateitransfer werden folgende Programme empfohlen:
 | Dateiübertragung | **FileZilla** | Hoch- und Herunterladen von Dateien |
 
 Siehe hierzu [4.4.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-zugriff-dateiverwaltung-putty-filezilla).
-
----
 
 #### Schritt 3: Bestehendes Backend ersetzen
 
@@ -2243,8 +2143,6 @@ Siehe hierzu [4.4.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-z
 3. **Laden Sie** über **FileZilla** Ihre neu erstellte `Kite2Server.jar` an denselben Speicherort hoch.
 
 > Der Pfad kann abweichen, solange die **Systemkonfiguration** entsprechend angepasst ist.
-
----
 
 #### Schritt 4: Backend neu starten
 
@@ -2276,8 +2174,6 @@ Siehe hierzu [4.4.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-z
 - `> logs.txt` → schreibt **Log**-Ausgaben in die Datei _logs.txt_
 - `2>&1 &` → leitet **Fehlerausgaben** um und startet im **Hintergrund**
 
----
-
 ## 4.7 Deployment der KITE-Webanwendung
 
 Dieses Kapitel beschreibt den vollständigen Ablauf, um die **KITE-Webanwendung** (WebGL-Build aus Unity) **online bereitzustellen**.
@@ -2288,8 +2184,6 @@ Die Anwendung wird über ein **Versionsverwaltungssystem mit automatischer Berei
 > Es ist ein **automatisierter Prozess** (Continuous Integration / Continuous Delivery). Statt die Dateien manuell per FTP hochzuladen, senden Sie die Änderungen an das Versionsverwaltungssystem (z. B. per `git push`). Das CI/CD-System übernimmt dann selbstständig das Bauen und Veröffentlichen auf dem Ziel-Host. Dadurch kann das Team Änderungen schnell und reproduzierbar deployen, ohne manuelle Uploads.
 
 > **Ziel:** Nach Abschluss dieses Prozesses ist die aktuelle Version der KITE-Webanwendung unter einer öffentlich zugänglichen URL erreichbar.
-
----
 
 ### 4.7.1 Voraussetzungen
 
@@ -2302,8 +2196,6 @@ Bevor Sie mit dem Deployment beginnen, sollten folgende Punkte erfüllt sein:
 
 > **Hinweis:**\
 > Falls noch keine Pipeline vorhanden ist siehe [4.6.6 Deployment-Pipeline anlegen](#466-deployment-pipeline-anlegen-falls-nicht-vorhanden).
-
----
 
 ### 4.7.2 Ziel-Repository und Branch auswählen
 
@@ -2321,8 +2213,6 @@ git pull
 
 > **Tipp:**\
 > Nutzen Sie für Tests und Zwischenstände eigene Branches (z. B. `develop`), um das Live-System (`main`) stabil zu halten.
-
----
 
 ### 4.7.3 Unity-Projekt vorbereiten und Build erstellen
 
@@ -2352,8 +2242,6 @@ Nach Abschluss finden Sie im Zielverzeichnis alle Build-Dateien, die online bere
 
 > **Hinweis:** Die Option „Code Optimization“ in den Build-Einstellungen beeinflusst Ladezeit und Größe der Anwendung.
 
----
-
 #### 4.7.3.2 Struktur des Deployment-Repositorys
 
 Nach dem erfolgreichen Build sollten sich folgende Dateien im Deployment-Repository befinden:
@@ -2368,8 +2256,6 @@ Nach dem erfolgreichen Build sollten sich folgende Dateien im Deployment-Reposit
 | `.github/workflows/pages.yml` | Definition der Pipeline für das automatische Deployment (z. B. `.gitlab-ci.yml`, `.github/workflows/...`, etc.). |
 
 > Wenn eine dieser Dateien fehlt, prüfen Sie, ob Unity den Build in das richtige Verzeichnis exportiert hat.
-
----
 
 ### 4.7.4 Deployment durchführen
 
@@ -2396,8 +2282,6 @@ git push
 Damit wird die Pipeline ausgelöst, die automatisch das Hosting aktualisiert.
 
 > Tipp: Verwenden Sie sprechende Commit-Nachrichten („Deploy Beta-Version für Testumgebung“).
-
----
 
 ### 4.7.5 Deployment-Pipeline prüfen
 
@@ -2501,8 +2385,6 @@ Dieses YAML-Skript definiert den **automatisierten Bereitstellungs-Workflow (CI/
 > - ob `index.html` im vom Hosting-Service erwarteten Verzeichnis liegt (oft `public/` oder `docs/`).
 > - ob die Pipeline-Logs Fehler enthalten.
 
----
-
 ### 4.7.6 Deployment-Pipeline anlegen (falls nicht vorhanden)
 
 Falls Ihr Repository noch keine CI/CD-Konfigurationsdatei (z. B. `.gitlab-ci.yml`, `.github/workflows/...`) besitzt, müssen Sie diese manuell hinzufügen.
@@ -2522,8 +2404,6 @@ Falls Ihr Repository noch keine CI/CD-Konfigurationsdatei (z. B. `.gitlab-ci.yml
 
 **Ergebnis:** Nach dem erfolgreichen Pipeline-Lauf sollte Ihre Anwendung automatisch unter der Projekt-URL erreichbar sein.
 
----
-
 ### 4.7.7 Fehlerbehebung
 
 | Problem | Mögliche Ursache | Lösung |
@@ -2532,8 +2412,6 @@ Falls Ihr Repository noch keine CI/CD-Konfigurationsdatei (z. B. `.gitlab-ci.yml
 | „404 Not Found“ | Keine `index.html` im Zielverzeichnis | Überprüfen, ob Unity-Build richtig exportiert wurde. |
 | Pipeline schlägt fehl | Schreibfehler in der Konfiguration oder fehlende Rechte | Syntax prüfen, Berechtigungen im Versionsverwaltungssystem verifizieren. |
 | Alte Version wird angezeigt | Browser-Cache oder CI-Cache | Browser-Cache leeren oder den CI-Job neu starten. |
-
----
 
 ### 4.7.8 Ergebnis
 
