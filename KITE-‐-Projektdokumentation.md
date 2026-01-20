@@ -2435,15 +2435,11 @@ Dieses Kapitel richtet sich an Personen, die die laufende Anwendung betreiben, w
 
 Dieses Kapitel bietet eine systematische Anleitung zur Konzeption und Umsetzung interaktiver Novels mit der Open-Source-Software Twine. Der Fokus liegt auf der Entwicklung von Inhalten, die (potenzielle) Gründerinnen dabei unterstützen, einen reflektierten und resilienten Umgang mit diskriminierenden Erfahrungen im Gründungsprozess zu fördern. Ziel ist es, die Teilnehmenden zu befähigen, Diskriminierung als strukturelles Phänomen zu erkennen, eigene Handlungsspielräume zu identifizieren und Strategien zu entwickeln, um belastende Situationen konstruktiv zu bewältigen und das eigene Gründungshandeln selbstbestimmt fortzusetzen. Grundlage für die Inhalte bilden empirisch belegte Gender Biases, wie sie etwa im beigefügten Dokument zu geschlechtsspezifischen Verzerrungen im Gründungskontext dargestellt sind.
 
----
-
 ### 5.1.2 Technische Rahmenbedingungen
 
 Twine ist ein Open-Source-Tool zur Erstellung interaktiver, nichtlinearer Geschichten. Es kann als Webanwendung über twinery.org oder als Desktop-Version für Windows, macOS und Linux genutzt werden. Für die Projektarbeit empfiehlt sich die Desktop-Version, da sie eine lokale Datenspeicherung erlaubt.
 
 Beim Format fiel die Wahl auf Harlowe. Es ist das Standard-Storyformat für Twine 2 und bietet eine einfache Syntax für Text, Variablen und Bedingungen, ohne HTML-, JavaScript- oder CSS-Kenntnisse zu erfordern.
-
----
 
 ### 5.1.3 Didaktisch-inhaltliche Konzeption
 
@@ -2452,8 +2448,6 @@ Die interaktiven Novels dienen der Sensibilisierung für strukturelle Ungleichhe
 Die narrative Struktur folgt dem Prinzip des interaktiven Storytellings. Die Handlung ist in einzelne Passagen gegliedert, zwischen denen die Nutzer\*innen durch eigene Entscheidungen navigieren. Diese Entscheidungen führen zu unterschiedlichen Pfaden und Enden, wodurch die Auswirkungen individueller und struktureller Faktoren erlebbar werden. Informationen werden nicht nur vermittelt, denn darüber hinaus werden über narrative Identifikation und Interaktivität Lernprozesse und Reflexion angeregt.
 
 Die Characters – z. B. Eltern, Vermieter, Journalistin – sprechen mit festgelegten Aussagen, während ausschließlich die Spielenden Entscheidungsmöglichkeiten erhalten. Dadurch wird für sie erfahrbar, wie unterschiedlich Kommunikationsstrategien wirken und welche mögliche Konsequenzen sie im sozialen Kontext haben können.
-
----
 
 ### 5.1.4 Integration von Gender Biases in die Storyline
 
@@ -2541,8 +2535,6 @@ Biases werden idealerweise nicht isoliert, sondern in Beziehung zueinander erzä
 * **Konsequenz:** Entscheidungen müssen erkennbar Einfluss auf den weiteren Verlauf haben. Z. B. auf Beziehungsebene (Vertrauen, Konflikt), Chancen (Investition, Kooperation) oder Selbstwahrnehmung des Characters.
 * **Verflechtung:** Bias-Erfahrungen sollten Teil einer übergeordneten Erzählung bleiben und nicht als isolierte Episoden erscheinen.
 
----
-
 ### 5.1.5 Schreibweise und sprachliche Gestaltung
 
 **Diskriminierungssensible Sprache**
@@ -2573,8 +2565,6 @@ Beispiel, um mit stereotype Aussagen umzugehen, indem unterschiedliche Reaktions
 >
 > Antwort C: „Vielen Dank für das Angebot. Für geschäftliche Entscheidungen bin ich eigenverantwortlich.“
 
----
-
 ### 5.1.6 Aufbau einer Novel
 
 Eine Novel ist in klar abgegrenzte Passagen gegliedert, die die Handlung Schritt für Schritt vorantragen. Der Einstieg erfolgt über eine Startpassage, die den Kontext der jeweiligen Novel und die Rolle der Spielenden setzt.
@@ -2601,8 +2591,6 @@ Die Novel zeigt Wege und Wirkungen, nicht das eine „richtige“ Verhalten. Auf
 > Achten Sie darauf, dass der **Titel der Novel maximal zwei Zeilen in der Kachel**, die in dem Novel-Auswahlraum zu sehen sind, füllen. Dadurch sind das „Lesezeichen“ rechts oben an der Kachel und der „Counter“ mittig unten in der Kachel weiterhin gut zu sehen. Das „Lesezeichen“ erscheint durch das Anklicken des „Merken“-Buttons. Der „Counter“ erscheint, wenn die jeweilige Novel durchgespielt wurde.
 
 <img alt="Kachel" src="https://github.com/user-attachments/assets/47f54a05-648b-499d-9ccc-90e2df2fc2a6" width=45% />
-
----
 
 ### 5.1.7 Syntax-Dokumentation für Visual-Novel-Twee-Dateien
 
@@ -3020,8 +3008,6 @@ Beim Erstellen/Überprüfen einer Novel ist auf Folgendes zu achten:
 
 Wenn all diese Punkte erfüllt sind, sollte die Syntax der Novel stimmen.
 
----
-
 ### 5.1.8 Qualitätssicherung und Evaluation
 
 Die Qualitätssicherung der Novels umfasst sowohl technische als auch inhaltlich-sprachliche Aspekte. Ziel ist, dass die Geschichten nicht nur technisch funktionieren, sondern glaubwürdig, sprachlich zugänglich und inhaltlich fundiert sind.
@@ -3048,8 +3034,6 @@ Die Rückmeldungen der bga flossen direkt in die Textüberarbeitung ein – etwa
 #### 5.1.8.3 Überarbeitung und Evaluation
 
 Die Überarbeitung erfolgte iterativ: Nach jedem Testlauf wurden Rückmeldungen dokumentiert, bewertet und eingearbeitet. Entscheidungen zur Überarbeitung wurden transparent festgehalten, um die Weiterentwicklung der Stories nachvollziehbar zu machen. Dabei galt das Prinzip, didaktische Klarheit, narrative Kohärenz und eine diskriminierungssensible Haltung in Balance zu halten. Ziel der Evaluation war nicht, „richtige“ Antworten zu ermitteln, sondern zu verstehen, wie die Spielenden die Situationen wahrnehmen und welche Reflexionsprozesse ausgelöst werden.
-
----
 
 ## 5.2 Eine Visual Novel importieren
 
@@ -3086,15 +3070,11 @@ Dort muss die zu importierende Novel nach folgendem Schema eingetragen werden:
 
 > **Hinweis:** Achten Sie auf doppelte Backslashes `\\` und das abschließende Komma am Ende des Eintrags. Diese Eintragung teilt dem System mit, dass eine weitere Novel im angegebenen Unterordner importiert werden soll.
 
----
-
 #### Erstellung der Dateien
 
 - Die Datei `visual_novel_event_list.txt` wird in **Twinery** erstellt.\
   Sie enthält die eigentliche Geschichte – also alle Dialoge, Verzweigungen und Entscheidungen der Novel – in der von Twinery exportierten Textstruktur.
 - Die Datei `visual_novel_meta_data.txt` beschreibt ergänzende Informationen zur Novel, die für die Darstellung und Funktion innerhalb von KITE relevant sind (z. B. Titel, Farben, Characters, Beschreibungstext).
-
----
 
 #### Aufbau der visual_novel_meta_data.txt
 
@@ -3126,8 +3106,6 @@ Diese Datei ist im **JSON-Format** aufgebaut und sollte folgendem Schema entspre
 > Achten Sie darauf, dass beide Dateien im selben Unterordner liegen, da das System die Zuordnung zwischen meta_data und event_list automatisch anhand des Verzeichnisnamens vornimmt.\
 > Änderungen an der Struktur oder an Dateinamen können dazu führen, dass die Novel nicht erkannt oder fehlerhaft geladen wird.
 
----
-
 ### 5.2.2 Import in Unity starten
 
 <img alt="TestRunner" src="https://github.com/user-attachments/assets/2ae39251-70c9-4be6-926c-4a9d3a5b3f27" width=95%/>
@@ -3139,8 +3117,6 @@ Diese Datei ist im **JSON-Format** aufgebaut und sollte folgendem Schema entspre
    `Window > General > Test Runner`
 3. Wählen Sie den Reiter `PlayMode`.
 4. Starten Sie den Import mit dem Test **`ImportNovel`**.
-
----
 
 ### 5.2.3 Ergebnis
 
@@ -3156,8 +3132,6 @@ Sie kann nun innerhalb der Anwendung aufgerufen und verwendet werden.
 >
 > - Wenn die Novel **neue Gesprächspartner\*innen (Characters)** enthält, müssen diese zusätzlich unter folgendem Pfad eingetragen werden: [`Assets/StreamingAssets/CharacterMapping`](https://github.com/HHN/Kite/blob/main/Assets/StreamingAssets/CharacterMapping.txt).\
     Dadurch wird sichergestellt, dass alle Characters korrekt erkannt und mit ihrem entsprechenden Sprite-Set geladen werden.
-
----
 
 ### 5.2.4 Löschen einer Novel aus der novels.json
 
@@ -3176,9 +3150,7 @@ Im Test Runner → PlayMode die Methode "RemoveNovelListedInFileFromNovelsJson" 
 Danach wurden die entsprechenden Novels aus der novels.json entfernt und werden in der Unity-App nicht länger angezeigt.
 
 > **Hinweis**\
-> Details zum Aufbau der beiden Quelldateien finden Sie in den [Spezifikationen der Visual Novels](#a4-spezifikationen-der-visual-novels).
-
----
+> Details zum Aufbau der beiden Quelldateien finden Sie in den Spezifikationen der Visual Novels.
 
 ## 5.3 Neuen Character erstellen und hinzufügen
 
@@ -3195,8 +3167,6 @@ Wichtig ist, dass:
 - die Prefab-Struktur im Unity-Hierarchie- und Inspector-Fenster nachvollziehbar bleibt,
 - Abhängigkeiten (z. B. zwischen **Animator** und **FaceImage**) klar dokumentiert sind.
 
----
-
 #### 5.3.1.1 Vorlage-Prefab
 
 Zur Erstellung neuer Characters wird empfohlen, das bestehende **VorlageCharacterPrefab** zu duplizieren und anzupassen.\
@@ -3207,8 +3177,6 @@ Dieses befindet sich unter folgendem Pfad:
 > **Tipp:**\
 > Erstellen Sie eine Kopie dieser Vorlage (Rechtsklick → Duplicate) und benennen Sie sie entsprechend des neuen Characters um, z. B. `CharacterPrefabSozialarbeiter.prefab` oder `CharacterPrefabPersonalreferentin.prefab`.\
 > So bleiben alle benötigten Komponenten und Referenzen korrekt erhalten.
-
----
 
 #### 5.3.1.2 Grafische Assets (Images)
 
@@ -3221,8 +3189,6 @@ Wenn neue Grafiken hinzugefügt werden sollen, müssen diese **ebenfalls in dies
 > **Hinweis:**\
 > Achten Sie darauf, dass neue PNGs dieselbe Auflösung, Perspektive und Ausrichtung haben wie die bestehenden Assets. Dadurch bleiben Animationen, Positionen und der Gesamteindruck im Spiel konsistent.
 
----
-
 ### 5.3.2 Benötigte Komponenten
 
 <img alt="Character_Vorlage_Inspector_Overview" src="https://github.com/user-attachments/assets/88c1f7b8-971c-4758-9cd9-6a16eeac9198" width=45% />
@@ -3232,8 +3198,6 @@ _Abb. 5.2.1: Übersicht der Unity-Komponenten im Character-Prefab (Inspector)._
 <img alt="Character_Vorlage_Hierarchy" src="https://github.com/user-attachments/assets/49c6b5f4-8671-4f0f-a054-151b665f34c1" width=45%/>
 
 _Abb. 5.2.2: Struktur des `VorlageCharacterPrefab` im Hierarchie-Fenster._
-
----
 
 #### Haut (Skin)
 
@@ -3256,15 +3220,11 @@ SkinTone_3_c.png
 SkinTone_4_d.png
 ```
 
----
-
 #### Brillen (Glasses) (optional)
 
 - PNGs mit Transparenz
 - Klare Bezeichnungen empfohlen (z. B. `Glasses_Round.png`, `Glasses_Square.png`)
 - Keine feste Namenskonvention notwendig
-
----
 
 #### Haare (Hair)
 
@@ -3272,8 +3232,6 @@ SkinTone_4_d.png
 - PNGs mit Transparenz
 - Einheitliche Perspektive und Position
 - Sinnvolle Bezeichnungen für unterschiedliche Stile (z. B. `Hair_Long.png`, `Hair_Short.png`)
-
----
 
 #### Kleidung (Clothes)
 
@@ -3286,8 +3244,6 @@ Bank_Outfit_1.png
 Bank_Outfit_2.png
 Bank_Outfit_3.png
 ```
-
----
 
 #### Hände (Hand) (optional, abhängig von Hautfarbe)
 
@@ -3302,8 +3258,6 @@ Bank_Outfit_3.png
 | `d` | HandColorD |
 
 - Namensschema innerhalb der Gruppen: z. B. `Hand_1_a.png`, `Hand_2_a.png`, ...
-
----
 
 #### Weitere Accessoires (optional)
 
@@ -3337,8 +3291,6 @@ CharacterPrefab
 > **Tipp:**\
 > Für Accessoires mit eigener Animation (z. B. dampfende Tasse) kann die Struktur aus [**5.3.4 Aktivierbare Dekorationen**](#534-aktivierbare-dekorationen) übernommen werden.
 
----
-
 ### 5.3.3 Checkliste
 
 | Komponente | Pflicht | Namensschema | Ordnerstruktur |
@@ -3350,8 +3302,6 @@ CharacterPrefab
 | Hände | Nein | `Hand_1.png` usw. | Ja (nach Hautfarbe) |
 | Accessoires | Nein | frei wählbar | Nein |
 
----
-
 ### 5.3.4 Animator (abhängig von FaceImage)
 
 <img alt="Character_Vorlage_Inspector_Animator" src="https://github.com/user-attachments/assets/418c1c4b-405b-427e-9423-13ed1a818d4f" width=50% />
@@ -3362,8 +3312,6 @@ CharacterPrefab
     - Dicke Augenbrauen
     - Dünne Augenbrauen
 - Der passende Animator muss im Prefab im Feld **Animator Controller** eingetragen werden
-
----
 
 ### 5.3.5 Finalisierung und Überprüfung des Prefabs
 
@@ -3379,8 +3327,6 @@ Nachdem alle grafischen Assets ausgetauscht und die Komponenten gemäß den vorh
 
 Wenn das `CharacterPrefab` alle Prüfungen besteht, ist es als eigenständiger Baustein fertig. Es kann nun im nächsten Schritt in ein `NovelImagePrefab` (dem visuellen Container für die Szene) integriert werden, wie in [5.3 Neuen Character erstellen und hinzufügen](#53-erstellen-eines-neuen-hintergrundes-novel-image) beschrieben.
 
----
-
 ## 5.4 Erstellen eines neuen Hintergrundes (Novel Image)
 
 <img alt="VorlageNovelImagesPrefab" src="https://github.com/user-attachments/assets/ec0078e8-657c-481a-8465-95c4a31654ea" width=25% />
@@ -3391,8 +3337,6 @@ Das **NovelImage-Prefab** bildet die visuelle Szene einer Novel.\
 Es enthält die Hintergrundgrafik sowie optionale **Dekorationen** (statisch oder animiert) und **CharacterContainer**, in denen die Character-Prefabs platziert werden.
 
 Ziel ist eine konsistente und modulare Struktur, damit neue Szenen leicht ergänzt oder bestehende erweitert werden können.
-
----
 
 ### 5.4.1 Aufbau und Hierarchie
 
@@ -3407,8 +3351,6 @@ Das `NovelImage` besteht typischerweise aus folgenden Komponenten:
 - Optionalen **Deko-Containern** (z. B. Lampen, Pflanzen)
 - Dem Steuer-Skript `NovelImageController`
 
----
-
 #### 5.4.1.1 Vorlage-Prefab
 
 Zur Erstellung neuer Szenen wird empfohlen, das bestehende **VorlageNovelImagesPrefab** zu duplizieren und anzupassen.\
@@ -3422,8 +3364,6 @@ Dieses befindet sich unter folgendem Pfad:
 
 Damit stellen Sie sicher, dass alle notwendigen Komponenten (z. B. CharacterContainer, Decorations, Controller) korrekt angelegt und verknüpft sind.
 
----
-
 #### 5.4.1.2 Grafische Assets (Images)
 
 Alle Hintergrund- und Dekorationsgrafiken, die in einem NovelImage verwendet werden, liegen zentral unter folgendem Pfad:
@@ -3436,15 +3376,11 @@ Wenn neue Bilder (z. B. Räume, Möbel, Lichtquellen) hinzugefügt werden, müss
 > Verwenden Sie einheitliche Dateiformate (PNG mit Transparenz, falls erforderlich) und benennen Sie neue Dateien eindeutig, z. B.\
 > `Office_Background_01.png`, `CafeTable.png`, `Lamp_Deco_01.png`.
 
----
-
 #### 5.4.1.3 Character Container
 
 - Für jeden Character, der in der Szene sichtbar sein soll, wird ein eigener **CharacterContainer** verwendet.
 - **Anleitung:** Um einen Character in der Szene zu platzieren, ziehen Sie das entsprechende `CharacterPrefab` (erstellt nach ([5.2 Eine Visual Novel importieren](#52-neuen-character-erstellen-und-hinzuf%C3%BCgen)) aus dem Projektordner direkt in das `CharacterContainer`-GameObject innerhalb der Hierarchie Ihres neuen `NovelImagePrefab`.
 - Die Container werden anschließend im `NovelImageController` referenziert, damit dieser die Characters steuern kann.
-
----
 
 ### 5.4.2 Statische Dekorationen
 
@@ -3461,8 +3397,6 @@ Statische Dekorationen sind **rein visuelle Elemente** des Hintergrunds, die kei
 
 > **Hinweis:** Statische Dekorationen benötigen kein Skript.
 
----
-
 ### 5.4.3 Der NovelImageController
 
 Der `NovelImageController` ist das Gehirn **innerhalb eines jeden `NovelImagePrefab`**. Er dient als lokale Verwaltungseinheit, die alle interaktiven Elemente (Characters und Dekorationen) dieser spezifischen Szene steuert. Dadurch wird der globale `PlayNovelSceneController` entlastet, der nur wissen muss, welches `NovelImagePrefab` er laden soll, aber nicht, wie dessen interne Details funktionieren.
@@ -3472,8 +3406,6 @@ Der `NovelImageController` ist das Gehirn **innerhalb eines jeden `NovelImagePre
 - Er verwaltet alle Characters und Dekorationen über Referenzen in seinen Arrays (`characters[]`, `decorations[]`).
 - Er erkennt Klick- oder Touch-Events auf die ihm bekannten Container.
 - Er ruft automatisch die Interaktionslogik des verknüpften Prefabs auf (z. B. `PlayInteraction()` bei Dekorationen).
-
----
 
 ### 5.4.4 Aktivierbare Dekorationen
 
@@ -3487,8 +3419,6 @@ Es gibt zwei Haupttypen:
 |-----|----------|--------|-----------|
 | **Frame-basierte (Container-basierte)** | Pflanzen, Tassen | Separater Container mit Image | Prefab wird über `NovelImageController` in Container geladen |
 | **Zustandsbasierte (direkt platzierte)** | Lampen | Direkt im `NovelImage`, ohne Container | Prefab wird direkt im `NovelImage` referenziert |
-
----
 
 #### 5.4.4.1 Aufbau der aktivierbaren Dekorationen
 
@@ -3518,8 +3448,6 @@ Das eigentliche Prefab wird erst **vom `NovelImageController` in diesen Containe
 - Wird über den Controller mit dem Container verknüpft
 - Steuert Animation, Sound und visuelle Effekte
 
----
-
 ##### (b) Zustandsbasierte Dekorationen (z. B. Lampen)
 
 <img alt="ZustandsbasierteDekoration" src="https://github.com/user-attachments/assets/a915bc66-4fd8-44df-9391-0eb24181a410" width=75% />
@@ -3534,14 +3462,10 @@ Das eigentliche Prefab wird erst **vom `NovelImageController` in diesen Containe
 - Wird im `NovelImageController` **bei Prefab und Container auf dasselbe Objekt gesetzt**
 - Verwaltet eigenständig den Zustand (z. B. „an“/„aus“) und spielt passende Sounds ab
 
----
-
 > **Zusammenfassung:**
 >
 > - **Container-/Frame-basiert** → Prefab wird im Controller an Container gebunden (z. B. Pflanzen, Tassen)
 > - **Zustandsbasiert** → Prefab liegt im NovelImage und ist gleichzeitig Container (z. B. Lampen)
-
----
 
 ### 5.4.5 Schnittstelle: IDecorationInteraction
 
@@ -3556,8 +3480,6 @@ public interface IDecorationInteraction
 
 - Einheitliche Schnittstelle für alle Deko-Objekte
 - Der `NovelImageController` ruft `PlayInteraction()` automatisch auf, sobald eine Interaktion erkannt wird
-
----
 
 ### 5.4.6 Beispielimplementierungen
 
@@ -3601,9 +3523,8 @@ public class PlantInteraction : MonoBehaviour, IDecorationInteraction
 }
 ```
 
----
-
 #### 5.4.6.2 Zustandsbasierte Dekoration (z. B. Lampen)
+
 <img alt="DecoLampPrefab" src="https://github.com/user-attachments/assets/6ca83efc-c558-4130-a620-618b1f97208c" width=75% />
 
 - **Prefab**: `DecoLampPrefab`
@@ -3640,8 +3561,6 @@ public class LampInteraction : MonoBehaviour, IDecorationInteraction
 }
 ```
 
----
-
 ### 5.4.7 Verwendung im NovelImageController
 
 1. Öffnen Sie das `NovelImage` in der Szene.
@@ -3652,8 +3571,6 @@ public class LampInteraction : MonoBehaviour, IDecorationInteraction
 4. Im Play-Modus:
     - Klicks oder Touches auf den Container starten automatisch `PlayInteraction()`
     - Animation, Sound oder Sprite-Wechsel werden ausgeführt
-
----
 
 ## 5.5 Logische Integration und Verwendung des Characters
 
@@ -3706,8 +3623,6 @@ Dieser Schritt verknüpft den logischen Character mit seiner visuellen Darstellu
 
 > Nachdem alle Registrierungen abgeschlossen sind, kann der Character im Twee-Skript verwendet werden.
 
----
-
 ## 5.6 Rechtliche Texte bearbeiten
 
 Im Ordner [`Assets/Resources`](https://github.com/HHN/Kite/blob/main/Assets/Resources) befinden sich folgende Dateien:
@@ -3728,20 +3643,14 @@ Im Ordner [`Assets/Resources`](https://github.com/HHN/Kite/blob/main/Assets/Reso
 > - Änderungen an diesen Dateien wirken sich direkt auf die Darstellung in der Anwendung aus.\
 > - Bitte beachten Sie, dass die Dokumentation stets den finalen Stand der Rechtstexte widerspiegeln muss.
 
----
-
 ### 5.6.2 Hinweise zur Zeichencodierung und Textdarstellung
 
 - Verwenden Sie nach Möglichkeit Editoren, die UTF-8 unterstützen, um Sonderzeichen korrekt anzuzeigen.
 - Testen Sie die Darstellung der Texte in der Unity-Anwendung nach jeder Änderung, um Formatierungsfehler frühzeitig zu erkennen.
 
----
-
 ## 5.7 Biases bearbeiten/aktualisieren
 
 Die **Biases** der Anwendung werden zentral in der Datei `KnowledgeBase.json` verwaltet. Diese Datei enthält eine Liste von Einträgen, die jeweils ein Bias-Keyword, eine Kategorie, eine Überschrift (Deutsche Übersetzung) und ausführliche Beschreibungen definieren. Den vollständigen Inhalt der `KnowledgeBase.json` finden Sie zu Referenzzwecken in [**Anhang A.14**](#a14-wissensbasis).
-
----
 
 ### 5.7.1 Aufbau eines Bias-Eintrags
 
@@ -3769,8 +3678,6 @@ Ein Beispiel aus der `KnowledgeBase.json`:
 }
 ```
 
----
-
 ### 5.7.2 Erklärung der Felder
 
 - `type` - Bias-Keyword (siehe [A.5 Keywords](#a5-keywords)), **muss exakt mit den in der Novel verwendeten Keywords übereinstimmen** (inkl. Groß-/Kleinschreibung).
@@ -3784,8 +3691,6 @@ Ein Beispiel aus der `KnowledgeBase.json`:
 <color=LINK_COLOR><link="https://...">Quelle</link></color>
 ```
 
----
-
 ### 5.7.3 Bias hinzufügen oder ändern
 
 1. Öffnen Sie die Datei [`Assets\Resources\KnowledgeBase.json`](https://github.com/HHN/Kite/blob/main/Assets/Resources/KnowledgeBase.json).
@@ -3795,29 +3700,21 @@ Ein Beispiel aus der `KnowledgeBase.json`:
 3. Speichern Sie die Datei.
 4. Deployen Sie die Anwendung neu, damit die Änderung wirksam wird.
 
----
-
 ### 5.7.4 Hinweise zur Verknüpfungen zwischen Novel und Wissensbasis
 
 - Das Feld `type` ist das Bindeglied zwischen Novel und `KnowledgeBase.json`.
 - Kategorien (`category`) dienen nur der Gruppierung und können beliebig erweitert werden.
 - Quellen in `description` können in Unity Rich Text eingebettet werden.
 
----
-
 ## 5.8 Sounds hinzufügen
 
 Die Sounds in den Novels werden in der Datei `SoundMapping.txt` verwaltet. Diese Datei ordnet jedem Sound eine eindeutige **SOUND_ID** zu, die in der Anwendung referenziert wird.
-
----
 
 ### 5.8.1 Ablage der Sound-Dateien
 
 1. Alle Sound-Dateien müssen in [`Assets/Resources/_AudioResources`](https://github.com/HHN/Kite/tree/main/Assets/Resources/_AudioResources) gespeichert werden.
 2. **Dateiformat:** nur `.wav`. Andere Formate werden nicht automatisch erkannt.
 3. **Dateinamen:** keine Sonderzeichen oder Leerzeichen, nur alphanumerische Zeichen und Unterstriche.
-
----
 
 ### 5.8.2 Format in SoundMapping.txt
 
