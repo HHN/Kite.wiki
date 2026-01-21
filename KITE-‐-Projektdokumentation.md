@@ -3733,8 +3733,6 @@ Dateiname:SOUND_ID
 WaterPouring:0
 ```
 
----
-
 ### 5.8.3 Sound hinzufügen
 
 1. Kopieren Sie die `.wav`-Datei in [`Assets/Resources/_AudioResources`](https://github.com/HHN/Kite/tree/main/Assets/Resources/_AudioResources).
@@ -3748,13 +3746,9 @@ WaterPouring:0
 > - Jede `SOUND_ID` muss einzigartig sein.
 > - Änderungen wirken sich **direkt auf die Anwendung** aus.
 
----
-
 ## 5.9 Face Expressions / Animationen hinzufügen
 
 Die **Gesichtsanimationen** sind im Projekt nach der **Art der Augenbrauen** getrennt. Jede Art besitzt ihren eigenen **Animator** und die dazugehörigen `.anim`-Dateien.
-
----
 
 ### 5.9.1 Verzeichnisstruktur
 
@@ -3772,8 +3766,6 @@ Assets/_Animations/FacialExpressions/
 - `Strong/` -\> alle Animationen mit starken Augenbrauen
 - Jeder Ordner enthält **einen Animator** und alle zugehörigen Gesichtsanimationen.
 
----
-
 ### 5.9.2 Namenskonvention
 
 **Schema:**
@@ -3788,8 +3780,6 @@ Assets/_Animations/FacialExpressions/
 | **Expression** | Gesichtsausdruck (z. B. `Happy`, `Amazed`, `Angry`) |
 | **Variation** | Erweiterung für animierte Variante (`Speaking`) |
 
----
-
 ### 5.9.3 Typen von Animationen
 
 | Typ | Beispiel | Beschreibung |
@@ -3800,8 +3790,6 @@ Assets/_Animations/FacialExpressions/
 | Statische Expression | Animierte Expression |
 |----------------------|----------------------|
 | <img alt="StatischeGesichtsausdrücke" src="https://github.com/user-attachments/assets/69d23d2e-5f38-41d4-ba26-14fe38a39715" /> | <img alt="AnimierteGesichtsausdrücke" src="https://github.com/user-attachments/assets/b2d9688d-130e-47e0-be50-18ce7a992190" /> |
-
----
 
 ### 5.9.4 Blinking (unabhängige Augenbewegungen)
 
@@ -3821,8 +3809,6 @@ Assets/_Scripts/Controller/
 - Der Animator (`Blinking_Animator`) steuert die Übergänge zwischen Eyes_Open und Blinking und liegt ebenfalls auf dem EyeImage des Characters.
 - Das Skript sorgt dafür, dass Blinzeln automatisch ausgelöst wird (z. B. zufällige Intervalle, Dauer).
 - Blinzeln läuft **parallel zu Facial Expressions** und ist unabhängig von Fine/Strong.
-
----
 
 ### 5.9.5 Neue Animation erstellen
 
@@ -3848,15 +3834,11 @@ Assets/_Scripts/Controller/
 > - Für **animierte Varianten** (`_Speaking`) mehrere Keyframes anlegen, z. B. Mundbewegungen.
 > - Wenn **neue Gesichtsausdrücke** erstellt werden, müssen diese zusätzlich im folgenden Verzeichnis eingetragen werden: \> \> `  >   [Assets/StreamingAssets/FaceExpressionMapping](https://github.com/HHN/Kite/blob/main/Assets/StreamingAssets/FaceExpressionMapping.txt)     >`\> \> Dadurch wird sichergestellt, dass neue Expressions vom Spiel korrekt erkannt und den entsprechenden Charakteren zugeordnet werden.
 
----
-
 ## 5.10 Neue Character-Illustrationen in einem Grafikprogramm erstellen
 
 Dieses Kapitel beschreibt die Erstellung und Bereitstellung der Character-Illustrationen der KITE-Anwendung. Es ergänzt die technischen Kapitel zu Characters, Ziel ist eine konsistente Gestaltung über alle Visual Novels hinweg, die sich in neue Instanzen übertragen lässt.
 
 Die Character-Illustrationen visualisieren die Gesprächspartner\*innen in den Visual Novels. Sie sind modular aufgebaut, damit viele unterschiedliche Characters entstehen können, ohne dass jeder Character komplett neu gezeichnet werden muss. Gleichzeitig soll der modulare Aufbau helfen, Stereotype zu vermeiden und Variation zu ermöglichen. Die technische Integration erfolgt über das Character-Prefab (siehe [5.2 Eine Visual Novel importieren](#52-eine-visual-novel-importieren)).
-
----
 
 ### 5.10.1 Welche Tools eignen sich zur Erstellung der Illustrationen?
 
@@ -3869,8 +3851,6 @@ Bevorzugte Programme
 - Adobe Illustrator für iPad
 - Procreate
 
----
-
 ### 5.10.2 Dateigrößen und Formate für Characters
 
 - Arbeitsfläche: 1000 px Breite × 2800 px Höhe, 72 dpi
@@ -3879,13 +3859,9 @@ Bevorzugte Programme
 
 > **Hinweis zum PNG-Export:** Alle Elemente müssen immer mit der vollständigen Arbeitsfläche und umgebender Transparenz exportiert werden. Dadurch haben alle Dateien identische Pixelmaße und können später in Unity exakt übereinandergelegt und ausgerichtet werden.
 
----
-
 ### 5.10.3 Modularer Aufbau: Varianten und Kombinationsregeln
 
 Die Characters einer Novel werden aus modularen Teilen zusammengesetzt. So können aus wenigen Grundbausteinen viele verschiedene Personen entstehen.
-
----
 
 ### 5.10.4 Module einer Character-Illustration
 
@@ -3894,8 +3870,6 @@ Die Characters einer Novel werden aus modularen Teilen zusammengesetzt. So könn
 - mehrere Frisuren pro Novel
 - mehrere Kleidungsvarianten pro Novel
 - Accessoires (optional)
-
----
 
 ### 5.10.5 Regeln zur Character-Gestaltung für eine Novel
 
@@ -3909,12 +3883,9 @@ Jede Novel soll eine sichtbare Vielfalt enthalten. Dafür gelten folgende Mindes
 - Stereotype vermeiden (z. B. geschlechtsbezogene Zuweisungen über Augenbrauenformen)
 
 > **Hinweis zu zufälligen Kombinationen:** Das System kombiniert die einzelnen Bausteine der Characters zum Teil automatisch und per Zufall. Deshalb müssen alle Varianten eines Characters vollständig vorliegen, insbesondere:
-
-- Hände (in allen vier Hauttönen)
-- Accessoires
-- Haare und Kleidung passend für beide Kopfformen
-
----
+> - Hände (in allen vier Hauttönen)
+> - Accessoires
+> - Haare und Kleidung passend für beide Kopfformen
 
 ### 5.10.6 Wie baue ich einen neuen Character auf?
 
@@ -3971,8 +3942,6 @@ Typische Ebenenstruktur (Reihenfolge von hinten nach vorn)
 
 > Hinweis: Wenn für eine Novel kurzärmelige Kleidung gestaltet wird, muss dies für alle Character-Varianten dieser Novel einheitlich umgesetzt werden. Nur so ist gewährleistet, dass die zugehörigen Hände und Arme in allen Kombinationen korrekt anschließen.
 
----
-
 ### 5.10.7 Generelle gestalterische Richtlinien für Illustrationen
 
 Diese Richtlinien dienen der einheitlichen Darstellung über alle Novels hinweg.
@@ -3993,8 +3962,6 @@ Diese Richtlinien dienen der einheitlichen Darstellung über alle Novels hinweg.
     * keine Konturen bei entfernten Objekten
     * dunklere Variante der Füllfarbe für nähere Objekte
     * nie schwarz (damit Figuren sich klar vom Hintergrund unterscheiden)
-
----
 
 ### 5.10.8 Workflow-Beispiele
 
@@ -4020,8 +3987,6 @@ Workflow in einem iPad-Zeichenprogramm
 
 > **Allgemeiner wichtiger Hinweis:** Auch beim Export aus iPad-Apps muss immer die komplette Arbeitsfläche mit transparenter Umgebung exportiert werden, damit jede PNG-Ebene dieselben Maße hat.
 
----
-
 ### 5.10.9 Bereitgestellte Beispieldateien
 
 Für Adobe Illustrator:
@@ -4042,8 +4007,6 @@ Für eine Zeichen-App:
 <img width="493" height="600" alt="grafik" src="https://github.com/user-attachments/assets/42055efd-8360-42f8-955f-0ab7fbfd6541" />
 
 _Abbildung: Adobe Illustrator Beispieldatei, Kopfform 2, Hautfarbe c für Kopf und Hände, starke Augenbrauen._
-
----
 
 ## 5.11 UI-Elemente und Designvorgaben
 
@@ -4084,8 +4047,6 @@ Die Schriftgrößen sind hierarchisch strukturiert. Die angegebenen Werte sind d
 > Bitte den fetten Schnitt der Schrift verwenden, und nicht über den Button des Textemenüs in Unity künstlich fetten.
 
 <img width="337" height="600" alt="grafik" src="https://github.com/user-attachments/assets/3532b398-950b-4a03-bef2-4bd2a7002fd4" />
-
----
 
 ### 5.11.2 Farben
 
@@ -4311,8 +4272,6 @@ Die neun Bereiche verhalten sich dabei wie folgt:
    Für Buttons oder Panels, die eine farbige Füllung mit abgerundeten Ecken benötigen, wird diese Grafik verwendet.
     * **Speicherort:** [`Assets/_Images/Buttons/roundedarea.png`](https://github.com/HHN/Kite/blob/main/Assets/_Images/Buttons/roundedarea.png)
     * **Technische Umsetzung:** Auch hier stellt das **9-Slicing** sicher, dass die Ecken bei jeder Größe scharf bleiben und nur die Kanten sowie die Mitte der Fläche zur Skalierung gestreckt werden.
-
----
 
 # 6 Architektur und Implementierungsdetails
 
