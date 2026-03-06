@@ -5376,7 +5376,7 @@ Interactive Dialogues: Insights from a Pilot Study. HCI International 2026.
 
 ## 11 Impressum
 
-### 11.1.1 Verantwortliche App-Betreiberin
+### 11.1 Verantwortliche App-Betreiberin
 
 Hochschule Heilbronn Körperschaft des öffentlichen Rechts Vertreten durch den Rektor Professor Dr.-Ing. Oliver Lenzen  
 Max-Planck-Str. 39  
@@ -5384,13 +5384,13 @@ Max-Planck-Str. 39
 Tel.: 07131 / 504-0  
 E-Mail: info@hs-heilbronn.de
 
-### 11.1.2 Zuständige Aufsichtsbehörde
+### 11.2 Zuständige Aufsichtsbehörde
 
 Zuständige Aufsichtsbehörde ist das Ministerium für Wissenschaft, Forschung und Kunst Baden-Württemberg  
 Königstraße 46  
 70173 Stuttgart
 
-### 11.1.3 Inhaltliche Verantwortung
+### 11.3 Inhaltliche Verantwortung
 
 Inhaltlich verantwortlich für redaktionelle Inhalte ist gemäß § 55 Abs. 2 Rundfunkstaatsvertrag (RSTV) Herr Professor Dr.-Ing. Oliver Lenzen  
 Max-Planck-Str. 39  
@@ -5398,11 +5398,11 @@ Max-Planck-Str. 39
 Tel.: 07131 / 504-201  
 E-Mail: rektor@hs-heilbronn.de
 
-### 11.1.4 Umsatzsteuer-Identifikationsnummer
+### 11.4 Umsatzsteuer-Identifikationsnummer
 
 DE 811 275 936
 
-### 11.1.4 EORI-Nummer
+### 11.4 EORI-Nummer
 
 DE 4043847
 
