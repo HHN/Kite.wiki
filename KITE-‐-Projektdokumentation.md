@@ -1,176 +1,178 @@
-- [1 Einleitung und Überblick](#1-einleitung-und-%C3%BCberblick)
-    - [1.1 Zweck der Dokumentation](#11-zweck-der-dokumentation)
-    - [1.2 Zielgruppen](#12-zielgruppen)
-    - [1.3 Stakeholder](#13-stakeholder)
-    - [1.4 Förderkontext „KI für Gemeinwohl“](#14-f%C3%B6rderkontext-ki-f%C3%BCr-gemeinwohl)
-    - [1.5 Lizenzierung](#15-lizenzierung)
-- [2 Produktüberblick](#2-produkt%C3%BCberblick)
-    - [2.1 Grundidee und Mehrwert](#21-grundidee-und-mehrwert)
-    - [2.2 Nutzungsfluss](#22-nutzungsfluss)
-        - [2.2.1 Start der Anwendung](#221-start-der-anwendung)
-        - [2.2.2 Einstiegsnovel](#222-einstiegsnovel)
-        - [2.2.3 Visual Novels zu Gründungsgesprächen](#223-visual-novels-zu-gr%C3%BCndungsgespr%C3%A4chen)
-        - [2.2.4 Feedback und Reflexion](#224-feedback-und-reflexion)
-    - [2.3 Anwendungsfelder](#23-anwendungsfelder)
-    - [2.4 Abgrenzung und ethische Hinweise](#24-abgrenzung-und-ethische-hinweise)
-    - [2.5 Systemvoraussetzungen](#25-systemvoraussetzungen)
-    - [2.6 Online-Version und Standalone-Version](#26-online-version-und-standalone-version)
-    - [2.7 Barrierefreiheit](#27-barrierefreiheit)
-- [3 Nutzer\*innen-Dokumentation](#3-nutzerinnen-dokumentation)
-    - [3.1 Erste Schritte](#31-erste-schritte)
-        - [3.1.1 Installation und Zugriff](#311-installation-und-zugriff)
-        - [3.1.2 Einstiegsnovel](#312-einstiegsnovel)
-    - [3.2 Navigation in der Anwendung](#32-navigation-in-der-anwendung)
-    - [3.3 Kernfunktionen](#33-kernfunktionen)
-        - [3.3.1 Novel auswählen](#331-novel-ausw%C3%A4hlen)
-        - [3.3.2 Novel spielen](#332-novel-spielen)
-        - [3.3.3 Feedback erhalten](#333-feedback-erhalten)
-        - [3.3.4 Wissensbasis nutzen](#334-wissensbasis-nutzen)
-        - [3.3.5 Anwendung zurücksetzen und Daten löschen](#335-anwendung-zur%C3%BCcksetzen-und-daten-l%C3%B6schen)
-        - [3.3.6 Rechtliche Informationen](#336-rechtliche-informationen)
-    - [3.4 Barrierefreiheit](#34-barrierefreiheit)
-    - [3.5 Datenspeicherung](#35-datenspeicherung)
-    - [3.6 Häufige Probleme und Lösungen](#36-h%C3%A4ufige-probleme-und-l%C3%B6sungen)
-    - [3.7 Einstellungen anpassen](#37-einstellungen-anpassen)
-        - [3.7.1 Audio-Optionen](#371-audio-optionen)
-        - [3.7.2 Schriftgröße anpassen](#372-schriftgr%C3%B6%C3%9Fe-anpassen)
-- [4 Systemdokumentation für Betrieb und Wartung](#4-systemdokumentation-f%C3%BCr-betrieb-und-wartung)
-    - [4.1 Voraussetzungen und Installationen](#41-voraussetzungen-und-installationen)
-        - [4.1.1 Git installieren](#411-git-installieren)
-        - [4.1.2 Unity installieren](#412-unity-installieren)
-        - [4.1.3 Optionale weitere Tools](#413-optionale-weitere-tools)
-    - [4.2 Systemkontext und Architektur](#42-systemkontext-und-architektur)
-        - [Level 1: System Context Diagram](#level-1-system-context-diagram)
-        - [Level 2: Container Diagram](#level-2-container-diagram)
-        - [Level 3: Component Diagram](#level-3-component-diagram)
-    - [4.3 Repositories klonen](#43-repositories-klonen)
-    - [4.4 In Unity öffnen](#44-in-unity-%C3%B6ffnen)
-        - [4.4.1 Unity Hub starten](#441-unity-hub-starten)
-        - [4.4.2 Projekt hinzufügen](#442-projekt-hinzuf%C3%BCgen)
-        - [4.4.3 Projekt öffnen](#443-projekt-%C3%B6ffnen)
-        - [4.4.4 Erste Überprüfung](#444-erste-%C3%BCberpr%C3%BCfung)
-    - [4.5 Herunterladen und in Betrieb nehmen des Backends](#45-herunterladen-und-in-betrieb-nehmen-des-backends)
-        - [4.5.1 Überblick](#451-%C3%BCberblick)
-        - [4.5.2 Voraussetzungen](#452-voraussetzungen)
-        - [4.5.3 Repository herunterladen](#453-repository-herunterladen)
-        - [4.5.4 IDE-Empfehlung: IntelliJ IDEA mit Maven](#454-ide-empfehlung-intellij-idea-mit-maven)
-        - [4.5.5 Linux-Server vorbereiten (Spring Boot + PostgreSQL)](#455-linux-server-vorbereiten-spring-boot--postgresql)
-        - [4.5.6 Build (JAR) mittels IntelliJ erstellen](#456-build-jar-mittels-intellij-erstellen)
-        - [4.5.7 Konfigurationsdateien erstellen (Server)](#457-konfigurationsdateien-erstellen-server)
-        - [4.5.8 Artefakte auf den Server übertragen](#458-artefakte-auf-den-server-%C3%BCbertragen)
-        - [4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#459-ssh-zugriff--dateiverwaltung-putty--filezilla)
-        - [4.5.10 Deployment & Inbetriebnahme](#4510-deployment--inbetriebnahme)
-        - [4.5.11 Laufzeitprüfung und Endpunkte](#4511-laufzeitpr%C3%BCfung-und-endpunkte)
-        - [4.5.12 Wartung und Betrieb](#4512-wartung-und-betrieb)
-        - [4.5.13 Kurzanleitung](#4513-kurzanleitung)
-        - [4.5.14 Platzhalter und Hinweise](#4514-platzhalter-und-hinweise)
-    - [4.6 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)](#46-an-eine-llm-api-anbinden-beispiel-openai-chatgpt)
-        - [4.6.1 API-Schlüssel erstellen](#461-api-schl%C3%BCssel-erstellen)
-        - [4.6.2 API-Schlüssel sicher im Backend einbinden](#462-api-schl%C3%BCssel-sicher-im-backend-einbinden)
-        - [4.6.3 Backend neu deployen](#463-backend-neu-deployen)
-    - [4.7 Deployment der KITE-Webanwendung](#47-deployment-der-kite-webanwendung)
-        - [4.7.1 Voraussetzungen](#471-voraussetzungen)
-        - [4.7.2 Ziel-Repository und Branch auswählen](#472-ziel-repository-und-branch-ausw%C3%A4hlen)
-        - [4.7.3 Unity-Projekt vorbereiten und Build erstellen](#473-unity-projekt-vorbereiten-und-build-erstellen)
-        - [4.7.4 Deployment durchführen](#474-deployment-durchf%C3%BChren)
-        - [4.7.5 Deployment-Pipeline prüfen](#475-deployment-pipeline-pr%C3%BCfen)
-        - [4.7.6 Deployment-Pipeline anlegen (falls nicht vorhanden)](#476-deployment-pipeline-anlegen-falls-nicht-vorhanden)
-        - [4.7.7 Fehlerbehebung](#477-fehlerbehebung)
-        - [4.7.8 Ergebnis](#478-ergebnis)
-- [5 Entwickler\*innen-Dokumentation für Weiterentwicklung und Anpassung)](#5-entwicklerinnen-dokumentation-f%C3%BCr-weiterentwicklung-und-anpassung)
-    - [5.1 Novel-Erstellung mit Twine](#51-novel-erstellung-mit-twine)
-        - [5.1.1 Zweck des Kapitels](#511-zweck-des-kapitels)
-        - [5.1.2 Technische Rahmenbedingungen](#512-technische-rahmenbedingungen)
-        - [5.1.3 Didaktisch-inhaltliche Konzeption](#513-didaktisch-inhaltliche-konzeption)
-        - [5.1.4 Integration von Gender Biases in die Storyline](#514-integration-von-gender-biases-in-die-storyline)
-        - [5.1.5 Schreibweise und sprachliche Gestaltung](#515-schreibweise-und-sprachliche-gestaltung)
-        - [5.1.6 Aufbau einer Novel](#516-aufbau-einer-novel)
-        - [5.1.7 Syntax-Dokumentation für Visual-Novel-Twee-Dateien](#517-syntax-dokumentation-f%C3%BCr-visual-novel-twee-dateien)
-        - [5.1.8 Qualitätssicherung und Evaluation](#518-qualit%C3%A4tssicherung-und-evaluation)
-    - [5.2 Eine Visual Novel importieren](#52-eine-visual-novel-importieren)
-        - [5.2.1 Benötigte Dateien](#521-ben%C3%B6tigte-dateien)
-        - [5.2.2 Import in Unity starten](#522-import-in-unity-starten)
-        - [5.2.3 Ergebnis](#523-ergebnis)
-        - [5.2.4 Löschen einer Novel aus der novels.json](#524-l%C3%B6schen-einer-novel-aus-der-novelsjson)
-    - [5.3 Neuen Character erstellen und hinzufügen](#53-neuen-character-erstellen-und-hinzuf%C3%BCgen)
-        - [5.3.1 Überblick: Aufbau des Character-Prefabs](#531-%C3%BCberblick-aufbau-des-character-prefabs)
-        - [5.3.2 Benötigte Komponenten](#532-ben%C3%B6tigte-komponenten)
-        - [5.3.3 Checkliste](#533-checkliste)
-        - [5.3.4 Animator (abhängig von FaceImage)](#534-animator-abh%C3%A4ngig-von-faceimage)
-        - [5.3.5 Finalisierung und Überprüfung des Prefabs](#535-finalisierung-und-%C3%BCberpr%C3%BCfung-des-prefabs)
-    - [5.4 Erstellen eines neuen Hintergrundes (Novel Image)](#54-erstellen-eines-neuen-hintergrundes-novel-image)
-        - [5.4.1 Aufbau und Hierarchie](#541-aufbau-und-hierarchie)
-        - [5.4.2 Statische Dekorationen](#542-statische-dekorationen)
-        - [5.4.3 Der NovelImageController](#543-der-novelimagecontroller)
-        - [5.4.4 Aktivierbare Dekorationen](#544-aktivierbare-dekorationen)
-        - [5.4.5 Schnittstelle: IDecorationInteraction](#545-schnittstelle-idecorationinteraction)
-        - [5.4.6 Beispielimplementierungen](#546-beispielimplementierungen)
-        - [5.4.7 Verwendung im NovelImageController](#547-verwendung-im-novelimagecontroller)
-    - [5.5 Logische Integration und Verwendung des Characters](#55-logische-integration-und-verwendung-des-characters)
-        - [5.5.1 Definition der Character-ID](#551-definition-der-character-id)
-        - [5.5.2 Deklaration in den Novel-Metadaten](#552-deklaration-in-den-novel-metadaten)
-    - [5.6 Rechtliche Texte bearbeiten](#56-rechtliche-texte-bearbeiten)
-        - [5.6.1 Bearbeitung](#561-bearbeitung)
-        - [5.6.2 Hinweise zur Zeichencodierung und Textdarstellung](#562-hinweise-zur-zeichencodierung-und-textdarstellung)
-    - [5.7 Biases bearbeiten / aktualisieren](#57-biases-bearbeiten--aktualisieren)
-        - [5.7.1 Aufbau eines Bias-Eintrags](#571-aufbau-eines-bias-eintrags)
-        - [5.7.2 Erklärung der Felder](#572-erkl%C3%A4rung-der-felder)
-        - [5.7.3 Bias hinzufügen oder ändern](#573-bias-hinzuf%C3%BCgen-oder-%C3%A4ndern)
-        - [5.7.4 Hinweise zur Verknüpfungen zwischen Novel und Wissensbasis](#574-hinweise-zur-verkn%C3%BCpfungen-zwischen-novel-und-wissensbasis)
-    - [5.8 Sounds hinzufügen](#58-sounds-hinzuf%C3%BCgen)
-        - [5.8.1 Ablage der Sound-Dateien](#581-ablage-der-sound-dateien)
-        - [5.8.2 Format in SoundMapping.txt](#582-format-in-soundmappingtxt)
-        - [5.8.3 Sound hinzufügen](#583-sound-hinzuf%C3%BCgen)
-    - [5.9 Face Expressions / Animationen hinzufügen](#59-face-expressions--animationen-hinzuf%C3%BCgen)
-        - [5.9.1 Verzeichnisstruktur](#591-verzeichnisstruktur)
-        - [5.9.2 Namenskonvention](#592-namenskonvention)
-        - [5.9.3 Typen von Animationen](#593-typen-von-animationen)
-        - [5.9.4 Blinking (unabhängige Augenbewegungen)](#594-blinking-unabh%C3%A4ngige-augenbewegungen)
-        - [5.9.5 Neue Animation erstellen](#595-neue-animation-erstellen)
-    - [5.10 Neue Character-Illustrationen in einem Grafikprogramm erstellen](#510-neue-character-illustrationen-in-einem-grafikprogramm-erstellen)
-        - [5.10.1 Welche Tools eignen sich zur Erstellung der Illustrationen?](#5101-welche-tools-eignen-sich-zur-erstellung-der-illustrationen)
-        - [5.10.2 Dateigrößen und Formate für Characters](#5102-dateigrößen-und-formate-f%C3%BCr-characters)
-        - [5.10.3 Modularer Aufbau: Varianten und Kombinationsregeln](#5103-modularer-aufbau-varianten-und-kombinationsregeln)
-        - [5.10.4 Module einer Character-Illustration](#5104-module-einer-character-illustration)
-        - [5.10.5 Regeln zur Character-Gestaltung für eine Novel](#5105-regeln-zur-character-gestaltung-f%C3%BCr-eine-novel)
-        - [5.10.6 Wie baue ich einen neuen Character auf?](#5106-wie-baue-ich-einen-neuen-character-auf)
-        - [5.10.7 Generelle gestalterische Richtlinien für Illustrationen](#5107-generelle-gestalterische-richtlinien-f%C3%BCr-illustrationen)
-        - [5.10.8 Workflow-Beispiele](#5108-workflow-beispiele)
-        - [5.10.9 Bereitgestellte Beispieldateien](#5109-bereitgestellte-beispieldateien)
-    - [5.11 UI-Elemente und Designvorgaben](#511-ui-elemente-und-designvorgaben)
-        - [5.11.1 Typografie](#5111-typografie)
-        - [5.11.2 Farben](#5112-farben)
-        - [5.11.3 Icons und Grafiken](#5113-icons-und-grafiken)
-        - [5.11.4 Panorama erstellen für Novel-Auswahlraum](#5114-panorama-erstellen-f%C3%BCr-novel-auswahlraum)
-        - [5.11.5 Hintergründe für Novels erstellen](#5115-hintergr%C3%BCnde-f%C3%BCr-novels-erstellen)
-        - [5.11.6 Hintergrund der FoundersBubbleScene tauschen](#5116-hintergrund-der-foundersbubblescene-tauschen)
-        - [5.11.7 Button-Grafiken und 9-Slicing](#5117-button-grafiken-und-9-slicing)
-- [6 Architektur und Implementierungsdetails](#6-architektur-und-implementierungsdetails)
-    - [6.1 Erklärung des Scroll-Mechanismus in dem Novel-Auuswahlraum](#61-erkl%C3%A4rung-des-scroll-mechanismus-in-dem-novel-auswahlraum)
-        - [6.1.1 Grundlegendes Konzept](#611-grundlegendes-konzept)
-        - [6.1.2 Hauptkomponenten des Scroll-Systems](#612-hauptkomponenten-des-scroll-systems)
-        - [6.1.3 Visuelle Effekte](#613-visuelle-effekte)
-        - [6.1.4 Zusammenfassung](#614-zusammenfassung)
-    - [6.2 Wie funktioniert das Spielen einer Visual Novel?](#62-wie-funktioniert-das-spielen-einer-visual-novel)
-        - [6.2.1 Übersicht](#621-%C3%BCbersicht)
-        - [6.2.2 Hauptkomponenten](#622-hauptkomponenten)
-        - [6.2.3 Der Spielablauf](#623-der-spielablauf)
-        - [6.2.4 Zusammenfassung des Ablaufs](#624-zusammenfassung-des-ablaufs)
-        - [6.2.5 Besondere Features](#625-besondere-features)
-    - [6.3 Wie funktioniert das Speichern und Laden?](#63-wie-funktioniert-das-speichern-und-laden)
-        - [6.3.1 Der Speicherprozess](#631-der-speicherprozess)
-        - [6.3.2 Der Ladevorgang](#632-der-ladevorgang)
-        - [6.3.3 Neustart der Novel](#633-neustart-der-novel)
-        - [6.3.4 Zusammenfassung des Ablaufs](#634-zusammenfassung-des-ablaufs)
-    - [6.4 Die `FoundersBubbleScene`: Der Novel-Auswahlraum](#64-die-foundersbubblescene-der-novel-auswahlraum)
-        - [6.4.1 Verantwortlichkeiten des `FounderBubbleSceneController`](#641-verantwortlichkeiten-des-founderbubblescenecontroller)
-        - [6.4.2 Aufbau der UI-Komponenten](#642-aufbau-der-ui-komponenten)
-    - [6.5 Die `MainMenuScene`: Der Einstiegspunkt der Anwendung](#65-die-mainmenuscene-der-einstiegspunkt-der-anwendung)
-        - [6.5.1 Verantwortlichkeiten des `MainMenuSceneController`](#651-verantwortlichkeiten-des-mainmenuscenecontroller)
-        - [6.5.2 Aufbau der Szene](#652-aufbau-der-szene)
-    - [6.6 Die `FeedbackScene`: Darstellung der Analyse](#66-die-feedbackscene-darstellung-der-analyse)
-        - [6.6.1 Verantwortlichkeiten des `FeedbackSceneController`](#661-verantwortlichkeiten-des-feedbackscenecontroller)
-        - [6.6.2 Aufbau der Szene](#662-aufbau-der-szene)
+# **Inhaltsverzeichnis**
+- [**1 Einleitung und Überblick**](#1-einleitung-und-überblick)
+  - [1.1 Zweck der Dokumentation](#11-zweck-der-dokumentation)
+  - [1.2 Zielgruppen](#12-zielgruppen)
+  - [1.3 Stakeholder](#13-stakeholder)
+  - [1.4 Förderkontext „KI für Gemeinwohl“](#14-förderkontext-ki-für-gemeinwohl)
+  - [1.5 Lizenzierung](#15-lizenzierung)
+- [**2 Produktüberblick**](#2-produktüberblick)
+  - [2.1 Grundidee und Mehrwert](#21-grundidee-und-mehrwert)
+  - [2.2 Nutzungsfluss](#22-nutzungsfluss)
+    - [2.2.1 Start der Anwendung](#221-start-der-anwendung)
+    - [2.2.2 Einstiegsnovel](#222-einstiegsnovel)
+    - [2.2.3 Visual Novels zu Gründungsgesprächen](#223-visual-novels-zu-gründungsgesprächen)
+    - [2.2.4 Feedback und Reflexion](#224-feedback-und-reflexion)
+  - [2.3 Anwendungsfelder](#23-anwendungsfelder)
+  - [2.4 Abgrenzung und ethische Hinweise](#24-abgrenzung-und-ethische-hinweise)
+  - [2.5 Systemvoraussetzungen](#25-systemvoraussetzungen)
+  - [2.6 Online-Version und Standalone-Version](#26-online-version-und-standalone-version)
+  - [2.7 Barrierefreiheit](#27-barrierefreiheit)
+- [**3 Nutzer\*innen-Dokumentation**](#3-nutzerinnen-dokumentation)
+  - [3.1 Erste Schritte](#31-erste-schritte)
+    - [3.1.1 Installation und Zugriff](#311-installation-und-zugriff)
+    - [3.1.2 Einstiegsnovel](#312-einstiegsnovel)
+  - [3.2 Navigation in der Anwendung](#32-navigation-in-der-anwendung)
+  - [3.3 Kernfunktionen](#33-kernfunktionen)
+    - [3.3.1 Novel auswählen](#331-novel-auswählen)
+    - [3.3.2 Novel spielen](#332-novel-spielen)
+    - [3.3.3 Feedback erhalten](#333-feedback-erhalten)
+    - [3.3.4 Wissensbasis nutzen](#334-wissensbasis-nutzen)
+    - [3.3.5 Anwendung zurücksetzen und Daten löschen](#335-anwendung-zurücksetzen-und-daten-löschen)
+    - [3.3.6 Rechtliche Informationen](#336-rechtliche-informationen)
+  - [3.4 Barrierefreiheit](#34-barrierefreiheit)
+  - [3.5 Datenspeicherung](#35-datenspeicherung)
+  - [3.6 Häufige Probleme und Lösungen](#36-häufige-probleme-und-lösungen)
+  - [3.7 Einstellungen anpassen](#37-einstellungen-anpassen)
+    - [3.7.1 Audio-Optionen](#371-audio-optionen)
+    - [3.7.2 Schriftgröße anpassen](#372-schriftgröße-anpassen)
+- [**4 Systemdokumentation für Betrieb und Wartung**](#4-systemdokumentation-für-betrieb-und-wartung)
+  - [4.1 Voraussetzungen und Installationen](#41-voraussetzungen-und-installationen)
+    - [4.1.1 Git installieren](#411-git-installieren)
+    - [4.1.2 Unity installieren](#412-unity-installieren)
+    - [4.1.3 Optionale weitere Tools](#413-optionale-weitere-tools)
+  - [4.2 Systemkontext und Architektur](#42-systemkontext-und-architektur)
+    - [4.2.1 Level 1: System Context Diagram](#421-level-1-system-context-diagram)
+    - [4.2.2 Level 2: Container Diagram](#422-level-2-container-diagram)
+    - [4.2.3 Level 3: Component Diagram](#423-level-3-component-diagram)
+  - [4.3 Repositories klonen](#43-repositories-klonen)
+  - [4.4 In Unity öffnen](#44-in-unity-öffnen)
+    - [4.4.1 Unity Hub starten](#441-unity-hub-starten)
+    - [4.4.2 Projekt hinzufügen](#442-projekt-hinzufügen)
+    - [4.4.3 Projekt öffnen](#443-projekt-öffnen)
+    - [4.4.4 Erste Überprüfung](#444-erste-überprüfung)
+  - [4.5 Herunterladen und in Betrieb nehmen des Backends](#45-herunterladen-und-in-betrieb-nehmen-des-backends)
+    - [4.5.1 Überblick](#451-überblick)
+    - [4.5.2 Voraussetzungen](#452-voraussetzungen)
+    - [4.5.3 Repository herunterladen](#453-repository-herunterladen)
+    - [4.5.4 IDE-Empfehlung: IntelliJ IDEA mit Maven](#454-ide-empfehlung-intellij-idea-mit-maven)
+    - [4.5.5 Linux-Server vorbereiten (Spring Boot + PostgreSQL)](#455-linux-server-vorbereiten-spring-boot--postgresql)
+    - [4.5.6 Build (JAR) mittels IntelliJ erstellen](#456-build-jar-mittels-intellij-erstellen)
+    - [4.5.7 Konfigurationsdateien erstellen (Server)](#457-konfigurationsdateien-erstellen-server)
+    - [4.5.8 Artefakte auf den Server übertragen](#458-artefakte-auf-den-server-übertragen)
+    - [4.5.9 SSH-Zugriff \& Dateiverwaltung: PuTTY \& FileZilla](#459-ssh-zugriff--dateiverwaltung-putty--filezilla)
+    - [4.5.10 Deployment \& Inbetriebnahme](#4510-deployment--inbetriebnahme)
+    - [4.5.11 Laufzeitprüfung und Endpunkte](#4511-laufzeitprüfung-und-endpunkte)
+    - [4.5.12 Wartung und Betrieb](#4512-wartung-und-betrieb)
+    - [4.5.13 Kurzanleitung](#4513-kurzanleitung)
+    - [4.5.14 Platzhalter und Hinweise](#4514-platzhalter-und-hinweise)
+  - [4.6 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)](#46-an-eine-llm-api-anbinden-beispiel-openai-chatgpt)
+    - [4.6.1 API-Schlüssel erstellen](#461-api-schlüssel-erstellen)
+    - [4.6.2 API-Schlüssel sicher im Backend einbinden](#462-api-schlüssel-sicher-im-backend-einbinden)
+    - [4.6.3 Backend neu deployen](#463-backend-neu-deployen)
+  - [4.7 Deployment der KITE-Webanwendung](#47-deployment-der-kite-webanwendung)
+    - [4.7.1 Voraussetzungen](#471-voraussetzungen)
+    - [4.7.2 Ziel-Repository und Branch auswählen](#472-ziel-repository-und-branch-auswählen)
+    - [4.7.3 Unity-Projekt vorbereiten und Build erstellen](#473-unity-projekt-vorbereiten-und-build-erstellen)
+    - [4.7.4 Deployment durchführen](#474-deployment-durchführen)
+    - [4.7.5 Deployment-Pipeline prüfen](#475-deployment-pipeline-prüfen)
+    - [4.7.6 Deployment-Pipeline anlegen (falls nicht vorhanden)](#476-deployment-pipeline-anlegen-falls-nicht-vorhanden)
+    - [4.7.7 Fehlerbehebung](#477-fehlerbehebung)
+    - [4.7.8 Ergebnis](#478-ergebnis)
+- [**5 Entwickler\*innen-Dokumentation für Weiterentwicklung und Anpassung**](#5-entwicklerinnen-dokumentation-für-weiterentwicklung-und-anpassung)
+  - [5.1 Novel-Erstellung mit Twine](#51-novel-erstellung-mit-twine)
+    - [5.1.1 Zweck des Kapitels](#511-zweck-des-kapitels)
+    - [5.1.2 Technische Rahmenbedingungen](#512-technische-rahmenbedingungen)
+    - [5.1.3 Didaktisch-inhaltliche Konzeption](#513-didaktisch-inhaltliche-konzeption)
+    - [5.1.4 Integration von Gender Biases in die Storyline](#514-integration-von-gender-biases-in-die-storyline)
+    - [5.1.5 Schreibweise und sprachliche Gestaltung](#515-schreibweise-und-sprachliche-gestaltung)
+    - [5.1.6 Aufbau einer Novel](#516-aufbau-einer-novel)
+    - [5.1.7 Syntax-Dokumentation für Visual-Novel-Twee-Dateien](#517-syntax-dokumentation-für-visual-novel-twee-dateien)
+    - [5.1.8 Qualitätssicherung und Evaluation](#518-qualitätssicherung-und-evaluation)
+  - [5.2 Eine Visual Novel importieren](#52-eine-visual-novel-importieren)
+    - [5.2.1 Benötigte Dateien](#521-benötigte-dateien)
+    - [5.2.2 Import in Unity starten](#522-import-in-unity-starten)
+    - [5.2.3 Ergebnis](#523-ergebnis)
+    - [5.2.4 Löschen einer Novel aus der novels.json](#524-löschen-einer-novel-aus-der-novelsjson)
+  - [5.3 Neuen Character erstellen und hinzufügen](#53-neuen-character-erstellen-und-hinzufügen)
+    - [5.3.1 Überblick: Aufbau des Character-Prefabs](#531-überblick-aufbau-des-character-prefabs)
+    - [5.3.2 Benötigte Komponenten](#532-benötigte-komponenten)
+    - [5.3.3 Checkliste](#533-checkliste)
+    - [5.3.4 Animator (abhängig von FaceImage)](#534-animator-abhängig-von-faceimage)
+    - [5.3.5 Finalisierung und Überprüfung des Prefabs](#535-finalisierung-und-überprüfung-des-prefabs)
+  - [5.4 Erstellen eines neuen Hintergrundes (Novel Image)](#54-erstellen-eines-neuen-hintergrundes-novel-image)
+    - [5.4.1 Aufbau und Hierarchie](#541-aufbau-und-hierarchie)
+    - [5.4.2 Statische Dekorationen](#542-statische-dekorationen)
+    - [5.4.3 Der NovelImageController](#543-der-novelimagecontroller)
+    - [5.4.4 Aktivierbare Dekorationen](#544-aktivierbare-dekorationen)
+    - [5.4.5 Schnittstelle: IDecorationInteraction](#545-schnittstelle-idecorationinteraction)
+    - [5.4.6 Beispielimplementierungen](#546-beispielimplementierungen)
+    - [5.4.7 Verwendung im NovelImageController](#547-verwendung-im-novelimagecontroller)
+  - [5.5 Logische Integration und Verwendung des Characters](#55-logische-integration-und-verwendung-des-characters)
+    - [5.5.1 Definition der Character-ID](#551-definition-der-character-id)
+    - [5.5.2 Deklaration in den Novel-Metadaten](#552-deklaration-in-den-novel-metadaten)
+  - [5.6 Rechtliche Texte bearbeiten](#56-rechtliche-texte-bearbeiten)
+    - [5.6.1 Bearbeitung](#561-bearbeitung)
+    - [5.6.2 Hinweise zur Zeichencodierung und Textdarstellung](#562-hinweise-zur-zeichencodierung-und-textdarstellung)
+  - [5.7 Biases bearbeiten/aktualisieren](#57-biases-bearbeitenaktualisieren)
+    - [5.7.1 Aufbau eines Bias-Eintrags](#571-aufbau-eines-bias-eintrags)
+    - [5.7.2 Erklärung der Felder](#572-erklärung-der-felder)
+    - [5.7.3 Bias hinzufügen oder ändern](#573-bias-hinzufügen-oder-ändern)
+    - [5.7.4 Hinweise zur Verknüpfungen zwischen Novel und Wissensbasis](#574-hinweise-zur-verknüpfungen-zwischen-novel-und-wissensbasis)
+  - [5.8 Sounds hinzufügen](#58-sounds-hinzufügen)
+    - [5.8.1 Ablage der Sound-Dateien](#581-ablage-der-sound-dateien)
+    - [5.8.2 Format in SoundMapping.txt](#582-format-in-soundmappingtxt)
+    - [5.8.3 Sound hinzufügen](#583-sound-hinzufügen)
+  - [5.9 Face Expressions / Animationen hinzufügen](#59-face-expressions--animationen-hinzufügen)
+    - [5.9.1 Verzeichnisstruktur](#591-verzeichnisstruktur)
+    - [5.9.2 Namenskonvention](#592-namenskonvention)
+    - [5.9.3 Typen von Animationen](#593-typen-von-animationen)
+    - [5.9.4 Blinking (unabhängige Augenbewegungen)](#594-blinking-unabhängige-augenbewegungen)
+    - [5.9.5 Neue Animation erstellen](#595-neue-animation-erstellen)
+  - [5.10 Neue Character-Illustrationen in einem Grafikprogramm erstellen](#510-neue-character-illustrationen-in-einem-grafikprogramm-erstellen)
+    - [5.10.1 Welche Tools eignen sich zur Erstellung der Illustrationen?](#5101-welche-tools-eignen-sich-zur-erstellung-der-illustrationen)
+    - [5.10.2 Dateigrößen und Formate für Characters](#5102-dateigrößen-und-formate-für-characters)
+    - [5.10.3 Modularer Aufbau: Varianten und Kombinationsregeln](#5103-modularer-aufbau-varianten-und-kombinationsregeln)
+    - [5.10.4 Module einer Character-Illustration](#5104-module-einer-character-illustration)
+    - [5.10.5 Regeln zur Character-Gestaltung für eine Novel](#5105-regeln-zur-character-gestaltung-für-eine-novel)
+    - [5.10.6 Wie baue ich einen neuen Character auf?](#5106-wie-baue-ich-einen-neuen-character-auf)
+    - [5.10.7 Generelle gestalterische Richtlinien für Illustrationen](#5107-generelle-gestalterische-richtlinien-für-illustrationen)
+    - [5.10.8 Workflow-Beispiele](#5108-workflow-beispiele)
+    - [5.10.9 Bereitgestellte Beispieldateien](#5109-bereitgestellte-beispieldateien)
+  - [5.11 UI-Elemente und Designvorgaben](#511-ui-elemente-und-designvorgaben)
+    - [5.11.1 Typografie](#5111-typografie)
+    - [5.11.2 Farben](#5112-farben)
+    - [5.11.3 Icons und Grafiken](#5113-icons-und-grafiken)
+    - [5.11.4 Panorama erstellen für Novel-Auswahlraum](#5114-panorama-erstellen-für-novel-auswahlraum)
+    - [5.11.5 Hintergründe für Novels erstellen](#5115-hintergründe-für-novels-erstellen)
+    - [5.11.6 Hintergrund der `FoundersBubbleScene` tauschen](#5116-hintergrund-der-foundersbubblescene-tauschen)
+    - [5.11.7 Button-Grafiken und 9-Slicing](#5117-button-grafiken-und-9-slicing)
+- [**6 Architektur und Implementierungsdetails**](#6-architektur-und-implementierungsdetails)
+  - [6.1 Erklärung des Scroll-Mechanismus in dem Novel-Auswahlraum](#61-erklärung-des-scroll-mechanismus-in-dem-novel-auswahlraum)
+    - [6.1.1 Grundlegendes Konzept](#611-grundlegendes-konzept)
+    - [6.1.2 Hauptkomponenten des Scroll-Systems](#612-hauptkomponenten-des-scroll-systems)
+    - [6.1.3 Visuelle Effekte](#613-visuelle-effekte)
+    - [6.1.4 Zusammenfassung](#614-zusammenfassung)
+  - [6.2 Wie funktioniert das Spielen einer Visual Novel?](#62-wie-funktioniert-das-spielen-einer-visual-novel)
+    - [6.2.1 Übersicht](#621-übersicht)
+    - [6.2.2 Hauptkomponenten](#622-hauptkomponenten)
+    - [6.2.3 Der Spielablauf](#623-der-spielablauf)
+    - [6.2.4 Zusammenfassung des Ablaufs](#624-zusammenfassung-des-ablaufs)
+    - [6.2.5 Besondere Features](#625-besondere-features)
+  - [6.3 Wie funktioniert das Speichern und Laden?](#63-wie-funktioniert-das-speichern-und-laden)
+    - [6.3.1 Der Speicherprozess](#631-der-speicherprozess)
+    - [6.3.2 Der Ladevorgang](#632-der-ladevorgang)
+    - [6.3.3 Neustart der Novel](#633-neustart-der-novel)
+    - [6.3.4 Zusammenfassung des Ablaufs](#634-zusammenfassung-des-ablaufs)
+  - [6.4 Die `FoundersBubbleScene`: Der Novel-Auswahlraum](#64-die-foundersbubblescene-der-novel-auswahlraum)
+    - [6.4.1 Verantwortlichkeiten des `FounderBubbleSceneController`](#641-verantwortlichkeiten-des-founderbubblescenecontroller)
+    - [6.4.2 Aufbau der UI-Komponenten](#642-aufbau-der-ui-komponenten)
+  - [6.5 Die `MainMenuScene`: Der Einstiegspunkt der Anwendung](#65-die-mainmenuscene-der-einstiegspunkt-der-anwendung)
+    - [6.5.1 Verantwortlichkeiten des `MainMenuSceneController`](#651-verantwortlichkeiten-des-mainmenuscenecontroller)
+    - [6.5.2 Aufbau der Szene](#652-aufbau-der-szene)
+  - [6.6 Die `FeedbackScene`: Darstellung der Analyse](#66-die-feedbackscene-darstellung-der-analyse)
+    - [6.6.1 Verantwortlichkeiten des `FeedbackSceneController`](#661-verantwortlichkeiten-des-feedbackscenecontroller)
+    - [6.6.2 Aufbau der Szene](#662-aufbau-der-szene)
+
 - [Anlagen](#anlagen)
 
 ---
@@ -203,7 +205,7 @@ Die Dokumentation richtet sich an mehrere Zielgruppen mit unterschiedlichen Inte
 - **Systembetreuer\*innen und Administrator\*innen** – Personen, die die bestehende Anwendung betreiben, warten und an veränderte Rahmenbedingungen (z. B. Serverumgebung, Updates) anpassen.
 - **Entwickler\*innen und Weiterentwickler\*innen** – Personen oder Organisationen, die den Quellcode und die bereitgestellten Assets (unter MIT- bzw. CC BY-SA-Lizenz) herunterladen, die Anwendung eigenständig installieren und für eigene Kontexte oder Themenfelder anpassen oder weiterentwickeln möchten.
 - **Fördergeber und wissenschaftliche Community** – Akteur\*innen, die die Nachvollziehbarkeit, methodische Fundierung und Übertragbarkeit der entwickelten Lösung nachvollziehen möchten.
-- **Forscher\*innen und Wissenschaftler\*innen** - interessierte Personen finden in Anlage 10 die im Rahmen des Vorhabens entstandenen wissenschaftlichen Veröffentlichungen (Reichert, Miftari, Herling & Marsden [NM1], Marsden, Rothe-Wulf, Tang, Herling & Reichert [NM2], Leidel, Reichert & Marsden [NM3], Marsden &Rothe-Wulf [NM4], Marsden, Herling, & Reichert [NM5].
+- **Forscher\*innen und Wissenschaftler\*innen** - interessierte Personen finden in Anlage 10 die im Rahmen des Vorhabens entstandenen wissenschaftlichen Veröffentlichungen (Reichert, Miftari, Herling & Marsden [NM1], Marsden, Rothe-Wulf, Tang, Herling & Reichert [NM2], Leidel, Reichert & Marsden [NM3], Marsden &Rothe-Wulf [NM4], Marsden, Herling, & Reichert [NM5]).
 
 ## 1.3 Stakeholder
 
@@ -249,8 +251,6 @@ Um Nachhaltigkeit, Transparenz und Nachnutzung sicherzustellen, wird KITE nach a
 
 Damit wird sowohl eine technische als auch inhaltliche Weiterentwicklung durch Dritte ermöglicht, während gleichzeitig Urheber\*innenschaft und Verantwortlichkeiten gewahrt bleiben.
 
----
-
 # 2 Produktüberblick
 
 ## 2.1 Grundidee und Mehrwert
@@ -285,7 +285,7 @@ Beim ersten Aufruf erscheinen die **Datenschutzerklärung** (siehe Anlage 12 Dat
 ### 2.2.4 Feedback und Reflexion
 
 - Nach Abschluss einer Visual Novel analysiert ein **Large Language Model** den individuell durchlaufenen Dialogpfad. Die KI fokussiert auf den tatsächlich gewählten Dialogverlauf. Grundlage der Auswertung ist ein strukturierter Prompt, der Rolle, Auftrag, Szenenkontext, eine definierte Bias-Wissensbasis sowie das erwartete Ausgabeformat umfasst.
-- Das LLM vergleicht den Dialog mit einer **kuratierten Sammlung relevanter Biases**.  
+- Das LLM vergleicht den Dialog mit einer **kuratierten Sammlung relevanter Biases**, wie sie für Gründerinnen empirisch belegt sind.
 - Es identifiziert potenziell diskriminierende Aussagen, implizite Stereotype oder strukturelle Muster und ordnet diese inhaltlich ein.  
 - Anschließend generiert es ein **reflexionsorientiertes Feedback**, das den Gesprächsverlauf zusammenfasst, die erkannten Biases erläutert und die gewählten Reaktionen der Nutzer*in einordnet – mit Hinweis auf Stärken wie auch mögliche Grenzen.
 - Die Rückmeldungen sind bewusst **nicht wertend oder moralisierend**, sondern unterstützen die Reflexion. Ziel ist es, einen sicheren Raum zu schaffen, in dem Nutzer*innen eigene Reaktionsmuster erkennen und alternative Handlungsmöglichkeiten nachvollziehen können. Das LLM folgt dabei klaren Instruktionen, um die Wahrscheinlichkeit von Halluzinationen zu minimieren und die emotionale Belastung gering zu halten.
@@ -302,8 +302,6 @@ flowchart TD
 (Analyse & Einordnung)"]
     D --> E["Ende / Neustart möglich"]
 ```
-
-_Abb. 2.2.1: Ablauf des typischen Nutzungsszenarios_
 
 ## 2.3 Anwendungsfelder
 
@@ -327,7 +325,7 @@ KITE bietet neben der Einstiegsnovel Dialoge an, mit denen die Spieler\*innen fo
 
 KITE ist kein psychologisches Beratungstool. Es dient dem **Erkennen, Einordnen und spielerischen Erproben** von Strategien, ersetzt jedoch nicht professionelle Beratung oder rechtliche Unterstützung.
 
-Für die Auswertung der Dialoge wird ein Large Language Model verwendet. Die dafür entwickelten Prompts (siehe Anlage 14 Wissensbasis) sind darauf ausgelegt, Halluzinationen zu minimieren und wertschätzendes, auf das tatsächliche Gespräch bezogenes Feedback zu geben (Reichert, Miftari, Herling & Marsden, 2024 [\[NM1\]](#a10-literatur); Marsden, Rothe-Wulf, Tang, Herling & Reichert, 2025 [\[NM2\]](#a10-literatur)).
+Für die Auswertung der Dialoge wird ein Large Language Model verwendet. Die dafür entwickelten Prompts (siehe Anlage 14 Wissensbasis) sind darauf ausgelegt, Halluzinationen zu minimieren und wertschätzendes, auf das tatsächliche Gespräch bezogenes Feedback zu geben (Reichert, Miftari, Herling & Marsden, 2024 [NM1]; Marsden, Rothe-Wulf, Tang, Herling & Reichert, 2025 [NM2]).
 
 Die Anwendung speichert nur in sehr begrenztem Umfang Daten lokal im Browser (siehe Anlage 12
 Datenschutzerklärung). Eine externe Speicherung von Nutzungsdaten findet nicht statt, um die Privatsphäre der Nutzer\*innen bestmöglich zu schützen.
@@ -361,8 +359,6 @@ KITE wurde so gestaltet, dass die Nutzung auch für Personen mit unterschiedlich
 
 Diese Funktionen tragen dazu bei, die Zugänglichkeit für eine breitere Nutzer\*innengruppe sicherzustellen.
 
----
-
 # 3 Nutzer\*innen-Dokumentation
 
 ## 3.1 Erste Schritte
@@ -390,7 +386,7 @@ Für die Nutzung von **KITE** ist keine Installation notwendig, da die Anwendung
 
 Sie benötigen lediglich ein **Endgerät (PC, Laptop, Tablet)** sowie eine **stabile Internetverbindung** (siehe [2.5 Systemvoraussetzungen](#25-systemvoraussetzungen)).
 
-Zugriff erfolgt direkt über den folgenden Link: **kite-app.de**
+Zugriff erfolgt direkt über den folgenden Link: [**kite-app.de**](kite-app.de)
 
 Beim ersten Aufruf erscheint die **Startseite** mit den Nutzungsbedingungen und der Datenschutzerklärung (siehe Anlage 13 Nutzungsbedingungen und Anlage 12 Datenschutzerklärung). Erst nach Ihrer Zustimmung können Sie die Anwendung verwenden.
 
@@ -432,9 +428,7 @@ Sie können verschiedene Wege nutzen, um eine **Visual Novel** zu finden, zu mer
 
 <img alt="Novel-Auswahlraum" src="https://github.com/user-attachments/assets/a0a9119c-9fd8-4b8c-a85c-93654df14775" width=45% />
 
-Tippen Sie auf eine **Novel**, um eine kurze Inhaltsbeschreibung zu sehen.
-
-Von dort aus können Sie sie **direkt starten** oder **für später merken**.
+Tippen Sie auf eine **Novel**, um eine kurze Inhaltsbeschreibung zu sehen. Von dort aus können Sie sie **direkt starten** oder **für später merken**.
 
 **Gemerkte Novels** erhalten ein Lesezeichen und sind im Menü unter **„Gemerkt“** abrufbar.
 
@@ -496,9 +490,7 @@ Feedback-Varianten
 
 <img alt="Feedback_2" src="https://github.com/user-attachments/assets/2b85f1b0-7d5e-4a0d-80ba-4228e58189d6" width=45% />
 
-Nach der Feedback-Anzeige gelangen Sie zurück zum **Novel-Auswahlraum**, um neue **Novels** auszuwählen.
-
-Alle erhaltenen Rückmeldungen **sind** zusätzlich im **Archiv** gespeichert.
+Nach der Feedback-Anzeige gelangen Sie zurück zum **Novel-Auswahlraum**, um neue **Novels** auszuwählen. Alle erhaltenen Rückmeldungen **sind** zusätzlich im **Archiv** gespeichert.
 
 <img alt="ArchivFeedback" src="https://github.com/user-attachments/assets/c0477870-9f23-48e3-a7ad-c7e7716d4ef7" width=45% />
 
@@ -575,11 +567,10 @@ KITE wurde barrierearm gestaltet und bietet Funktionen zur individuellen Anpassu
 - **Audio-Einstellungen** (In-App-Sounds aktivieren/deaktivieren)
 - **Schriftgrößenanpassung**
 
+Diese Optionen finden Sie im [**Einstellungsmenü**](#37-einstellungen-anpassen).
 |  |  |
 |--|--|
 | <img alt="Einstellungen_1" src="https://github.com/user-attachments/assets/12e1ffa3-5258-4e51-80dd-7f373df18180" > | <img alt="Einstellungen_2" src="https://github.com/user-attachments/assets/6eafc394-de0a-4c28-822b-b5be3d5f159d" /> |
-
-Diese Optionen finden Sie im [**Einstellungsmenü**](#37-einstellungen-anpassen).
 
 ## 3.5 Datenspeicherung
 
@@ -602,7 +593,7 @@ Das Einstellungsmenü kann von fast allen Szenen aus geöffnet werden, indem obe
 
 In den Audio-Optionen können Sie folgende Einstellungen vornehmen:
 
-**Vorlesefunktion (Text-to-Speech)  
+**Vorlesefunktion** (Text-to-Speech)  
 Aktiviert oder deaktiviert die automatische Sprachausgabe der Texte.
 
 <img alt="Einstellungen_1" src="https://github.com/user-attachments/assets/12e1ffa3-5258-4e51-80dd-7f373df18180" width=45%/>
@@ -614,7 +605,7 @@ Für die beste Qualität empfehlen wir **Microsoft Edge**, von **Mozilla Firefox
   > **Hinweis:**\
   > Da die Vorlesefunktion über den Browser läuft, kann ihre Lautstärke **nur über die Systemlautstärke** angepasst werden.
 
-**Sound-Effekte**\
+**Sound-Effekte**  
 Steuern die Lautstärke aller App-eigenen Sounds.\
 Ziehen Sie den Regler auf die gewünschte Position – beim Verstellen wird ein kurzer **Referenzton** abgespielt.
 
@@ -622,7 +613,7 @@ Ziehen Sie den Regler auf die gewünschte Position – beim Verstellen wird ein 
 
 <img alt="Einstellungen_2" src="https://github.com/user-attachments/assets/6eafc394-de0a-4c28-822b-b5be3d5f159d" width=45%/>
 
-Unterhalb der Audio-Optionen befindet sich der Bereich **„Schriftgröße“**.\
+Unterhalb der Audio-Optionen befindet sich der Bereich **„Schriftgröße“**.  
 Hier können Sie die Textgröße aller Texte (außer mancher Buttons oder Menüpunkte) verändern.
 
 1. Ziehen Sie den **Regler** auf die gewünschte Position.
@@ -630,8 +621,6 @@ Hier können Sie die Textgröße aller Texte (außer mancher Buttons oder Menüp
 3. Wenn Sie zufrieden sind, bestätigen Sie mit dem Button **„SCHRIFTGRÖSSE FESTLEGEN“**.
 
 > Diese Einstellung wirkt sich **sofort** auf alle Texte in der App aus.
-
----
 
 # 4 Systemdokumentation für Betrieb und Wartung
 
@@ -648,19 +637,19 @@ git --version
 ```
 
 Falls **Git** nicht installiert ist, [Git herunterladen und installieren](https://git-scm.com/downloads).\
-Eine detaillierte Installationsanleitung für verschiedene Betriebssysteme finden Sie in [**Anhang A.2**](#a2-entwicklungsumgebung-und-verwendete-tools).
+Eine detaillierte Installationsanleitung für verschiedene Betriebssysteme finden Sie in Anlage 2.
 
 ### 4.1.2 Unity installieren
 
-Die Anwendung basiert auf **Unity**. Für den Betrieb und die Weiterentwicklung wird die Version `6000.2.7f2` empfohlen.
+Die Anwendung basiert auf **Unity**. Für den Betrieb und die Weiterentwicklung wird die Version `6000.3.8f1` empfohlen.
 
 **Vorgehen:**
 
-1. **Unity Hub herunterladen und installieren:**\
+1. **Unity Hub herunterladen und installieren:**  
    [Unity Hub Download](https://unity.com/download)
-2. **Unity Editor installieren:**\
-   Fügen Sie im **Unity Hub** die benötigte Version (`6000.2.7f2`) hinzu.
-3. **Module prüfen:**\
+2. **Unity Editor installieren:**  
+   Fügen Sie im **Unity Hub** die benötigte Version (`6000.3.8f1`) hinzu.
+3. **Module prüfen:**  
    **WebGL Build Support** ist für das Deployment über den Browser erforderlich.
 
 ### 4.1.3 Optionale weitere Tools
@@ -730,7 +719,7 @@ Hier finden Sie eine Übersicht der Repositories. Im Rahmen des Projekts werden 
 | **KITE-Web** | Statische Website für Deployment über GitHub Pages | HTML, CSS, `index.html`, Konfigurationsdateien | HTML / JavaScript | Dient zur Veröffentlichung der WebGL-Builds. Siehe [4.6 Deployment der KITE-Webanwendung](#46-deployment-der-kite-webanwendung). |
 
 > **Hinweis:**\
-> Alle Repositories können mit den jeweiligen Zugriffsrechten über HTTPS oder SSH geklont werden. Details zum Klonen siehe [Anlage A.1 Repository klonen](#a1-repository-klonen).
+> Alle Repositories können mit den jeweiligen Zugriffsrechten über HTTPS oder SSH geklont werden. Details zum Klonen siehe Anlage 1 Repository klonen.
 
 ## 4.4 In Unity öffnen
 
@@ -741,7 +730,7 @@ Um das geklonte **Repository** als **Unity**-Projekt starten zu können, gehen S
 ### 4.4.1 Unity Hub starten
 
 1. **Öffnen Sie** den **Unity Hub** auf Ihrem Computer.
-2. **Stellen Sie** sicher, dass die richtige **Unity-Version** installiert ist (für **KITE**: `6000.2.7f2`). _Falls diese Version fehlt, können Sie sie über den Unity Hub unter **„Installs“** nachinstallieren._
+2. **Stellen Sie** sicher, dass die richtige **Unity-Version** installiert ist (für **KITE**: `6000.3.8f1`). Falls diese Version fehlt, können Sie sie über den Unity Hub unter **„Installs“** nachinstallieren.
 
 ### 4.4.2 Projekt hinzufügen
 
@@ -786,28 +775,22 @@ Das Projekt ist nun erfolgreich in **Unity** geöffnet, richtig konfiguriert und
 
 ## 4.5 Herunterladen und in Betrieb nehmen des Backends
 
-Dieses Kapitel beschreibt den **Betrieb des Backends auf einem Linux-Server**, inkl. Download des **Repositories**, **IDE**-Empfehlungen (**IntelliJ** + **Maven**), **Server**-Vorbereitung, **Build** (**JAR**), Konfiguration, **Deployment**, Betrieb (**systemd**) sowie den Einsatz von **PuTTY** und **FileZilla** zur Verwaltung.
+Dieses Kapitel beschreibt den Prozess vom Herunterladen des Quellcodes bis zum stabilen Betrieb des Backends auf einem Linux-Server.
 
 ### 4.5.1 Überblick
 
-- **Technologien**: Java 17, Spring Boot, Maven (Wrapper vorhanden), PostgreSQL
-- **Artefakt**: Kite2Server.jar (unter `target/`)
-- **Konfiguration**: per `application.yml` und/oder Umgebungsvariablen / `.env`
-- **Zielsystem**: Linux-Server mit **systemd**
+Das Backend (Kite2Server) ist eine **Spring-Boot**-Anwendung, die als **Schnittstelle** zwischen der Unity-App, der PostgreSQL-Datenbank und der LLM-API (OpenAI) fungiert.
 
 ### 4.5.2 Voraussetzungen
 
-- Linux-Server mit **Shell**-Zugriff
-- **OpenJDK 17** (oder kompatibel)
-- **PostgreSQL**-Datenbank (lokal oder extern)
-- (Optional) **Maven** lokal – **oder Maven Wrapper** `./mvnw`
-- **OpenAI-API-Schlüssel** (`OPENAI_API_KEY`) und ggf. weitere Parameter (`OPENAI_MODEL`, `OPENAI_TEMPERATURE`, `OPENAI_MAX_TOKENS`)
-- (Optional) **Basic-Auth** via `API_USERNAME` / `API_PASSWORD`
-- **Empfohlen: SSH-Schlüsselbasierte Anmeldung** – erzeugen mit **PuTTYgen** (siehe [4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#459-ssh-zugriff--dateiverwaltung-putty--filezilla))
+- **Java Development Kit (JDK) 17+** auf dem lokalen Rechner und dem Server.
+- **Maven 3.x** zur Verwaltung der Abhängigkeiten und zum Bauen der JAR-Datei.
+- **PostgreSQL-Datenbank** (lokal oder auf dem Server installiert).
+- **SSH-Zugriff** auf den Zielserver (z. B. via PuTTY).
 
-### 4.5.3 Repository herunterladen
+### 4.5.3 Vorbereitung und Build (lokal)
 
-Das benötigte **Repository** wird heruntergeladen (geklont), um lokal mit dem Projekt arbeiten zu können. Die detaillierte Anleitung zum Klonen (URL kopieren, **HTTPS / SSH**, **Terminalbefehle**) finden Sie in der [Anlage A.1 Repository klonen](#a1-repository-klonen).
+Das benötigte **Repository** wird heruntergeladen (geklont), um lokal mit dem Projekt arbeiten zu können. Die detaillierte Anleitung zum Klonen (URL kopieren, **HTTPS / SSH**, **Terminalbefehle**) finden Sie in der [Anlage 1 Repository klonen](#a1-repository-klonen).
 
 Nach dem erfolgreichen Klonen steht das **Repository** lokal zur Verfügung und kann für die folgenden Konfigurations- und **Deployment**-Schritte verwendet werden.
 
@@ -832,7 +815,7 @@ Diese Dokumentation zeigt:
 
 **1. Neues Projekt mit Spring Initializr in IntelliJ erstellen**
 
-> Hinweis: Wir gehen hier von der **kostenlosen Community-Edition** von IntelliJ aus.  
+> **Hinweis:** Wir gehen hier von der **kostenlosen Community-Edition** von IntelliJ aus.  
 > Dort ist der eingebaute Spring-Initializr-Wizard eingeschränkt, daher wird der **Web-Generator** unter https://start.spring.io/ verwendet.
 
 1. Browser öffnen und **https://start.spring.io/** aufrufen.
@@ -1339,8 +1322,7 @@ Die neue Version der Anwendung liegt als JAR auf dem Server im vorgesehenen Inst
 
 ### 4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla
 
-> **Ziel:** Sichere Anmeldung per **SSH-Schlüssel** statt Passwort  
-> – weniger tippen, besser automatisierbar und bietet einen deutlich höheren Schutz vor unbefugtem Zugriff.
+> **Ziel:** Sichere Anmeldung per **SSH-Schlüssel** statt Passwort – weniger tippen, besser automatisierbar und bietet einen deutlich höheren Schutz vor unbefugtem Zugriff.
 
 #### 4.5.9.1 SSH-Schlüsselpaar mit PuTTYgen erzeugen und auf dem Server hinterlegen
 
@@ -1349,8 +1331,7 @@ Hier geht es darum, ein **Schlüsselpaar** zu erzeugen:
 - **Privater Schlüssel** → bleibt **auf Ihrem Windows-Rechner**, wird nicht verteilt
 - **Öffentlicher Schlüssel** → landet **auf dem Server** in `~/.ssh/authorized_keys`
 
-Danach meldet sich Ihr SSH-Client (PuTTY, FileZilla) mit dem **privaten** Schlüssel beim Server an,  
-der Server vergleicht mit dem **öffentlichen** Schlüssel – passt es, ist die Anmeldung erlaubt.
+Danach meldet sich Ihr SSH-Client (PuTTY, FileZilla) mit dem **privaten** Schlüssel beim Server an, der Server vergleicht mit dem **öffentlichen** Schlüssel – passt es, ist die Anmeldung erlaubt.
 
 ##### Schritt 1: PuTTYgen starten
 
@@ -1561,7 +1542,7 @@ Wichtige Felder in der Sitzungskonfiguration:
    Vorteil:
 
     - Sie müssen sich kein langes Server-Passwort merken.
-    - Der Schlüssel kann nicht durch simples „Brute-Forcing“ des Passwortfeldes erraten werden –  
+    - Der Schlüssel kann nicht durch simples „Brute-Forcing“ des Passwortfeldes erraten werden – 
       der Server akzeptiert sowieso nur Anfragen mit bekanntem Schlüssel.
 
 4. **Session speichern**
@@ -1602,10 +1583,7 @@ Wichtig ist hier vor allem die **Einbindung des Schlüssels**, nicht die eigentl
     - Wenn Sie bereits einen Schlüssel mit PuTTYgen erzeugt haben:
         - meist ist die `.ppk`-Datei der richtige Kandidat.
     - Wenn FileZilla Ihr Format nicht akzeptiert:
-        - In **PuTTYgen** → `Conversions` →  
-          entweder **„Import key“** (OpenSSH → PPK)  
-          oder **„Export OpenSSH key“** (PPK → OpenSSH)  
-          nutzen, um das passende Format für FileZilla zu erzeugen.
+        - In **PuTTYgen** → `Conversions` → entweder **„Import key“** (OpenSSH → PPK) oder **„Export OpenSSH key“** (PPK → OpenSSH) nutzen, um das passende Format für FileZilla zu erzeugen.
 
 5. **Verbindung testen**
 
@@ -1623,453 +1601,181 @@ Ergebnis:
 
 ### 4.5.10 Deployment & Inbetriebnahme
 
-> Das bereits gebaute JAR (inkl. eingebundener `application.yml`) soll auf dem Server als **Linux-Dienst** laufen.  
-> systemd startet den Dienst beim Booten, lädt die Variablen aus der `.env` und überwacht den Prozess.
+Das gebaute JAR soll auf dem Server dauerhaft betrieben werden. Hierfür stehen zwei Methoden zur Verfügung:
 
-#### 4.5.10.1 Dateien in Arbeitsverzeichnis kopieren
+| Merkmal | Methode A: systemd-Service (Empfohlen) | Methode B: Manueller Start (nohup) |
+| :--- | :--- | :--- |
+| **Einsatz** | Produktivbetrieb (KITE-Live-System) | Kurze Tests / Debugging |
+| **Autostart** | Ja (bei Server-Reboot) | Nein |
+| **Vorteil** | Überwachung, Restart und Sicherheit | Keine Konfiguration nötig |
+| **Konfiguration** | Benötigt `.service`-Datei & `.env` | Startet direkt in der Konsole |
+
+> **Wichtiger Hinweis: Port-Konflikte vermeiden**   
+>
+> Bevor Sie das Backend starten (egal mit welcher Methode), muss sichergestellt sein, dass der Port **8080** nicht bereits von einer alten Instanz belegt ist.
+>
+> 1. **Prozess suchen:** `pgrep -f Kite2Server`
+> 2. **Prozess beenden:** `kill [PID]` (Ersetzen Sie `[PID]` durch die gefundene Nummer).
+
+#### 4.5.10.1 Vorbereitung: Arbeitsverzeichnis und Konfiguration
+
+1. **Dateien kopieren & Rechte setzen**
 
 ```bash
+# 1. Verzeichnis erstellen (falls nicht vorhanden)
+sudo mkdir -p /opt/kite2server
+
+# 2. JAR kopieren
 sudo cp /pfad/zu/Kite2Server.jar /opt/kite2server/
-# (optional, falls nicht bereits vorhanden)
+
+# 3. (Optional) externe application.yml (überschreibt interne Werte)
 sudo cp /pfad/zu/application.yml /opt/kite2server/
+
+# 4. Besitzrechte an den KITE-User übertragen
 sudo chown -R kite:kite /opt/kite2server
 ```
 
-**Was wird hier gemacht – und warum?**
+2. **Umgebungsvariablen vorbereiten**
 
-1. **JAR nach `/root` kopieren**
-
-   ```bash
-   sudo cp /pfad/zu/Kite2Server.jar /opt/kite2server/
-   ```
-
-    - `cp` = „copy“ – kopiert eine Datei.
-    - Syntax: `cp QUELLE ZIEL`
-        - **Quelle**: `/pfad/zu/Kite2Server.jar`  
-          → Das ist das Build-Artefakt von Ihrem Entwicklungsrechner oder Build-System.
-        - **Ziel**: `/opt/kite2server/`  
-          → Das Verzeichnis, in dem das JAR auf dem Server liegen soll.
-
-   Ergebnis:  
-   Die Datei `Kite2Server.jar` liegt **auf dem Server** unter `/opt/kite2server/Kite2Server.jar`.
-
-2. **(Optional) externe `application.yml` nach `/opt/kite2server` kopieren**
-
-   ```bash
-   sudo cp /pfad/zu/application.yml /opt/kite2server/
-   ```
-
-   **Wichtiges Detail zur Konfiguration:**
-
-    - Die `application.yml` liegt bereits im JAR (aus `src/main/resources`), d. h. Spring Boot hat **immer** eine Konfiguration.
-    - Wenn Sie **zusätzlich** eine `application.yml` **neben dem JAR** (also im selben Verzeichnis) ablegen, hat diese **höhere Priorität** als die im JAR eingebundene.
-    - Sie können damit:
-        - Standardwerte im JAR behalten,
-        - aber produktive Einstellungen in einer **externen** Datei überschreiben.
-
-   In diesem Schritt wird genau die Grundlage dafür gelegt:  
-   Wenn `WorkingDirectory=/root` ist und `ExecStart=... -jar Kite2Server.jar`, dann liest Spring Boot die `application.yml` aus `/root` **zusätzlich** zur im JAR eingebauten – und bevorzugt die externe.
-
-   > **Hinweis zur `.env`:**
-   > - Die `.env` selbst wird **nicht vom JAR gelesen**, sondern vom **systemd-Service** (siehe unten).
-   > - Spring Boot bekommt die Werte, weil systemd die Variablen ins **Umgebungs-Environment** des Java-Prozesses legt.  
-       → In Ihrer (internen oder externen) `application.yml` müssen Sie dafür Platzhalter wie `${VARIABLENNAME:default}` verwenden.  
-       → Spring Boot liest dann ENV-Werte, die systemd gesetzt hat.
-
-3. **Besitzrechte auf `/root` anpassen**
-
-   ```bash
-   sudo chown -R kite:kite /root
-   ```
-
-    - `chown` = „change owner“ – ändert Besitzer\*in und Gruppe.
-    - Syntax: `chown [OPTIONEN] BENUTZER:GRUPPE PFAD`
-    - `-R` = „rekursiv“ – alle Unterordner und Dateien unter `/root` werden mit geändert.
-    - `kite:kite`:
-        - neue\*r **Besitzer\*in**: Benutzer\*in `kite`
-        - neue **Gruppe**: `kite`
-    - `/root` = Zielpfad.
-
-   Hintergrund:
-
-    - Der systemd-Dienst wird als Benutzer\*in `kite` ausgeführt (`User=kite`).
-    - Wenn das JAR unter `/root` liegt, braucht Benutzer\*in `kite` dort **Leserechte**, sonst kann die Datei nicht gestartet werden.
-    - Mit `chown -R kite:kite /root` wird sichergestellt, dass `kite` auf alle Dateien in `/root` zugreifen darf.
-
-> **Hinweis:**  
-> In vielen Umgebungen ist `/root` nur für `root` gedacht.  
-> Sauberer (aber dann mit angepasster Dokumentation) wäre, ein eigenes Verzeichnis (z. B. `/opt/kite2server`) zu verwenden und dort nur die notwendigen Dateien `kite` zu übergeben.  
-> Für die hier gezeigte Variante ist wichtig:
-> - Entweder `WorkingDirectory=/root` und `ExecStart=... -jar Kite2Server.jar`,
-> - oder es wird im `ExecStart` der **absoluten Pfad** `/opt/kite2server/Kite2Server.jar` angegeben (siehe nächster Abschnitt).
-
-#### 4.5.10.2 systemd-Service anlegen: `/etc/systemd/system/kite2server.service`
+Erstellen Sie die Datei `/opt/kite2server/kite2server.env`. Hier werden sensible Daten hinterlegt:
 
 ```bash
-sudo nano /etc/systemd/system/kite2server.service
+sudo nano /opt/kite2server/kite2server.env
 ```
 
-```ini
-[Unit]
-Description=Kite2Server Backend
-After=network-online.target postgresql.service
-Wants=network-online.target
+**Wichtig:** Verwenden Sie nicht das Verzeichnis `/root`, da der Benutzer `kite` dort keinen Zugriff hat.
 
-[Service]
-User=kite
-WorkingDirectory=/opt/kite2server
-EnvironmentFile=/opt/kite2server/kite2server.env
-ExecStart=/usr/bin/java -jar Kite2Server.jar
-SuccessExitStatus=143
-Restart=on-failure
-RestartSec=5s
-# (Optional) Härtung:
-NoNewPrivileges=true
-ProtectSystem=full
-ProtectHome=true
+#### 4.5.10.2 Methode A: Dauerhafter Betrieb als systemd-Service
 
-[Install]
-WantedBy=multi-user.target
-```
+Dies ist der Standardweg. Ein **systemd-Dienst** beschreibt, wie, unter welchem User und mit welchen Variablen der Prozess gestartet wird.
 
-**Allgemeine Idee:**
+1. **Service-Datei erstellen:** `sudo nano /etc/systemd/system/kite2server.service`
 
-- Eine Datei unter `/etc/systemd/system/` beschreibt, **wie** Ihr Dienst gestartet wird:
-    - als welche\*r Benutzer\*in,
-    - in welchem Verzeichnis,
-    - mit welchem Kommando,
-    - mit welchen Umgebungsvariablen.
+2. **Inhalt einfügen:**
 
-- systemd liest:
-    - die `.service`-Datei,
-    - startet später den Java-Prozess mit allen definierten Parametern,
-    - sorgt für automatischen Neustart bei Fehlern.
+    Kopieren Sie den folgenden Block in die Datei. Achten Sie darauf, dass die Pfade exakt mit Ihrem Arbeitsverzeichnis übereinstimmen:
 
-##### [Unit] – Metadaten & Abhängigkeiten
+    ```ini
+    [Unit]
+    Description=Kite2Server Backend
+    After=network-online.target postgresql.service
+    Wants=network-online.target
 
-```ini
-[Unit]
-Description=Kite2Server Backend
-After=network-online.target postgresql.service
-Wants=network-online.target
-```
+    [Service]
+    User=kite
+    WorkingDirectory=/opt/kite2server
+    EnvironmentFile=/opt/kite2server/kite2server.env
+    ExecStart=/usr/bin/java -jar Kite2Server.jar
+    SuccessExitStatus=143
+    Restart=on-failure
+    RestartSec=5s
 
-- `Description`
-    - Freitext-Beschreibung, die z. B. bei `systemctl status` angezeigt wird.
+    # Sicherheits-Härtung (Optional)
+    NoNewPrivileges=true
+    ProtectSystem=full
+    ProtectHome=true
 
-- `After=network-online.target postgresql.service`
-    - Dieser Dienst soll **erst nach** der Netzwerkkonfiguration (`network-online.target`) und dem PostgreSQL-Dienst starten.
-    - Es steuert die **Startreihenfolge**:
-        - Spring Boot versucht nicht schon zu starten, bevor Netzwerk + Datenbank bereit sind.
+    [Install]
+    WantedBy=multi-user.target
+    ```
 
-- `Wants=network-online.target`
-    - systemd soll versuchen, `network-online.target` mit zu starten, wenn `kite2server` gestartet wird.
-    - „Wants“ ist eine „lose“ Abhängigkeit (Fehlschlag ist nicht fatal), im Gegensatz zu „Requires“.
+    **Detaillierte Analyse der Konfiguration**
 
-##### [Service] – Wie der Java-Prozess gestartet wird
+    **[Unit] – Abhängigkeiten**
 
-```ini
-[Service]
-User=kite
-WorkingDirectory=/opt/kite2server
-EnvironmentFile=/opt/kite2server/kite2server.env
-ExecStart=/usr/bin/java -jar Kite2Server.jar
-SuccessExitStatus=143
-Restart=on-failure
-RestartSec=5s
-NoNewPrivileges=true
-ProtectSystem=full
-ProtectHome=true
-```
+    - **After/Wants:** Stellt sicher, dass das Backend erst startet, wenn **Netzwerk** und **Datenbank** (`postgresql.service`) bereit sind. Dies verhindert Start-Abbrüche beim Booten.
 
-**User**
+    **[Service] – Der Java-Prozess**
 
-```ini
-User=kite
-```
+    - **User=kite:** Sicherheitsvorteil; ein Fehler in der App gefährdet nicht das gesamte System.
+    - **WorkingDirectory:** Definiert `/opt/kite2server` als Startpunkt. So wird das JAR (und eine eventuelle `application.yml`) ohne absolute Pfadangaben gefunden.
+    - **EnvironmentFile:** systemd lädt die `kite2server.env`-Variablen in das System-Environment, bevor Java startet.
+        - _Spring Boot Integration:_ Spring Boot nutzt einen Property-Resolver, der Umgebungsvariablen automatisch auf Platzhalter in der `application.yml` mappt (z. B. `${SPRING_DATASOURCE_URL}`).
+    - **ExecStart:** Der absolute Pfad zur Java-Binary (`/usr/bin/java`) ist robuster gegen Systemänderungen.
+    - **Restart-Logik:** `Restart=on-failure` startet die App nach 5 Sekunden neu, falls sie abstürzt. `SuccessExitStatus=143` sorgt dafür, dass ein sauberer Stopp (SIGTERM) nicht als Fehler gewertet wird.
+    - **Härtung:** `ProtectSystem=full` und `ProtectHome=true` schränken den Zugriff des Dienstes auf sensible Systembereiche ein.
 
-- Der Dienst läuft nicht als `root`, sondern als Benutzer\*in `kite`.
-- Sicherheitsvorteil: Ein Fehler in der Anwendung gefährdet nicht das ganze System, weil der Prozess nur die Rechte von `kite` hat.
+    **[Install] – Systemintegration**
 
-**WorkingDirectory**
+    - Verknüpft den Dienst mit dem Boot-Vorgang (`multi-user.target`).
 
-```ini
-WorkingDirectory=/opt/kite2server
-```
+3. **Aktivieren & Starten:**
 
-- Das ist das Verzeichnis, in dem der Java-Prozess gestartet wird.
-- Wichtig: **Alle relativen Pfade** in `ExecStart` beziehen sich auf dieses Verzeichnis.
-- Beispiel:
-    - `ExecStart=/usr/bin/java -jar Kite2Server.jar`
-    - Wenn `WorkingDirectory=/opt/kite2server` gesetzt ist, erwartet systemd das JAR unter `/opt/kite2server/Kite2Server.jar`.
+    ```bash
+    # 1. Systemd über die neue Datei informieren
+    sudo systemctl daemon-reload
 
-**WICHTIG im Zusammenhang mit `/opt/kite2server/`:**
+    # 2. Dienst für Autostart aktivieren und sofort starten
+    sudo systemctl enable --now kite2server.service
+    ```
 
-- Wenn das JAR unter `/opt/kite2server/` liegt (wie in 4.4.10.1 kopiert), muss entweder:
-    - `WorkingDirectory=/opt/kite2server` gesetzt werden  
-      → dann reicht `ExecStart=/usr/bin/java -jar Kite2Server.jar`
-    - **oder** der Pfad in `ExecStart` angepasst werden:
+4. **Logs & Überwachung**
 
-      ```ini
-      ExecStart=/usr/bin/java -jar /opt/kite2server/Kite2Server.jar
-      ```
+- **Status:**
 
-- Entscheidend ist:
-    - Entweder „WorkingDirectory = Ordner des JAR“ **und** „JAR ohne Pfad“,
-    - oder „WorkingDirectory egal“ **und** „JAR mit absolutem Pfad“.
+    ```bash
+    systemctl status kite2server.service
+    ```
 
-**EnvironmentFile – Verbindung zur `.env`**
+- **Live-Logs:** 
 
-```ini
-EnvironmentFile=/opt/kite2server/kite2server.env
-```
+    _Ideal, um DB-Verbindungsfehler oder Key-Probleme in Echtzeit zu sehen._
+    
+    ```bash
+    journalctl -u kite2server.service -f
+    ```
 
-- systemd liest diese Datei ein **bevor** `ExecStart` ausgeführt wird.
-- Die Datei muss simple `KEY=VALUE`-Zeilen enthalten (keine Anführungszeichen, keine Leerzeichen um `=`).
-- Jede Zeile wird zur **Umgebungsvariable** des später gestarteten Prozesses (Java-App).
+#### 4.5.10.3 Methode B: Manueller Start (Nur für Tests)
 
-**Wie kommt das bei Spring Boot an?**
-
-1. Die Variablen aus der `.env` (z. B. `SPRING_DATASOURCE_URL`, `OPENAI_API_KEY`) werden von systemd als Environment gesetzt.
-2. Die Java-Anwendung startet mit genau diesen Environment-Variablen.
-3. Spring Boot hat einen Property-Resolver, der:
-    - zuerst Umgebungsvariablen,
-    - dann `application.yml` / `application.properties`
-      auswertet.
-4. In Ihrer `application.yml` (im JAR oder extern) verwenden Sie Platzhalter wie:
-
-   ```yaml
-   spring:
-     datasource:
-       url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/kite}
-   ```
-
-    - Spring Boot liest Konfigurationswerte im Rahmen der Externalized Configuration unter anderem aus **Umgebungsvariablen** und mappt SPRING_DATASOURCE_URL automatisch auf spring.datasource.url.
-    - Wenn die Variable gesetzt ist (über die `.env`), wird dieser Wert genommen.
-    - Ist sie nicht gesetzt, wird der Default nach dem Doppelpunkt (`jdbc:…`) verwendet.
-
-**Wichtig:**  
-Ob `application.yml` im JAR eingebunden ist oder zusätzlich als Datei daneben liegt, ändert nichts daran, wie die Platzhalter `${VAR:default}` funktionieren – sie beziehen sich immer auf Umgebungsvariablen, die z. B. durch `EnvironmentFile=` bereitgestellt werden.
-
-Sie müssen also **nur** sicherstellen:
-
-- `.env`-Datei existiert,
-- `EnvironmentFile=…` verweist auf den richtigen Pfad,
-- Ihre `application.yml` (im JAR) enthält Platzhalter mit `${ENV_NAME:default}`.
-
-**ExecStart**
-
-```ini
-ExecStart=/usr/bin/java -jar Kite2Server.jar
-```
-
-- systemd startet diesen Befehl, wenn der Dienst aktiviert wird.
-- Bestandteile:
-    - `/usr/bin/java`: Pfad zur Java-Binary.
-        - Wenn `java` im PATH liegt, können Sie theoretisch auch nur `java` schreiben, der absolute Pfad ist aber robuster.
-    - `-jar`: sagt der JVM, dass eine ausführbare JAR-Datei gestartet werden soll.
-    - `Kite2Server.jar`: Name des JARs; wird vom `WorkingDirectory` abhängig aufgelöst.
-
-**Erinnerung:**  
-Wenn Ihr JAR unter `/root` liegt, muss die Kombination passen:
-
-- Variante A:
-
-  ```ini
-  WorkingDirectory=/root
-  ExecStart=/usr/bin/java -jar Kite2Server.jar
-  ```
-
-- oder Variante B:
-
-  ```ini
-  WorkingDirectory=/irgendeinpfad
-  ExecStart=/usr/bin/java -jar /opt/kite2server/Kite2Server.jar
-  ```
-
-**Restart-Logik**
-
-```ini
-SuccessExitStatus=143
-Restart=on-failure
-RestartSec=5s
-```
-
-- `SuccessExitStatus=143`
-    - Normalerweise interpretiert systemd einen Exit-Code ≠ 0 als Fehler.
-    - Viele Spring-Boot-Apps beenden sich beim „sauberen“ Stop per `SIGTERM` mit Code `143`.
-    - Mit dieser Zeile wird `143` als **„erfolgreich beendet“** gewertet.
-
-- `Restart=on-failure`
-    - Wenn der Prozess mit einem Fehlercode endet, wird er automatisch neu gestartet.
-    - Normale, saubere Stops (Exit 0 oder 143) führen **nicht** zu einem Neustart.
-
-- `RestartSec=5s`
-    - systemd wartet 5 Sekunden, bevor es den Dienst nach einem Fehler neu startet.
-    - Verhindert Neustart-Schleifen im Millisekundentakt, falls etwas „dauerhaft kaputt“ ist.
-
-**Optionale Härtung**
-
-```ini
-NoNewPrivileges=true
-ProtectSystem=full
-ProtectHome=true
-```
-
-- `NoNewPrivileges=true`
-    - Der Prozess und alle Kindprozesse können keine zusätzlichen Privilegien mehr erlangen (z. B. via `setuid`).
-    - Erhöht die Sicherheit, falls in der Anwendung eine Schwachstelle existiert.
-
-- `ProtectSystem=full`
-    - Verhindert Schreibzugriffe des Dienstes auf große Teile des Dateisystems.
-    - Schreibzugriff bleibt nur auf explizit beschreibbare Pfade (z. B. `/var/log`, `WorkingDirectory`) möglich.
-
-- `ProtectHome=true`
-    - Verhindert (oder schränkt) Zugriffe auf Home-Verzeichnisse anderer Benutzer\*innen ein.
-    - Schutz, damit ein kompromittierter Dienst nicht einfach in andere Home-Verzeichnisse schaut.
-
-##### [Install] – Wie der Dienst in den Boot-Prozess eingebunden wird
-
-```ini
-[Install]
-WantedBy=multi-user.target
-```
-
-- Sagt systemd:  
-  „Wenn das System in den **multi-user**-Modus hochfährt, soll dieser Dienst mitgestartet werden.“
-- Wird in Kombination mit `systemctl enable` verwendet.
-
-#### Dienst aktivieren & starten
+Falls Sie ohne Service testen wollen (nicht empfohlen für den Live-Betrieb):
 
 ```bash
-sudo systemctl daemon-reload
-sudo systemctl enable --now kite2server.service
+nohup java -jar /opt/kite2server/Kite2Server.jar > /opt/kite2server/logs.txt 2>&1 &
 ```
 
-**Erklärung:**
-
-- `sudo systemctl daemon-reload`
-    - systemd liest seine Konfigurationsdateien standardmäßig nur beim Booten.
-    - Wenn Sie eine neue `.service`-Datei erstellen oder eine bestehende geändert haben, müssen Sie mit `daemon-reload` den Konfigurationscache aktualisieren.
-    - Ohne diesen Schritt erkennt systemd Ihre Änderungen nicht.
-
-- `sudo systemctl enable --now kite2server.service`
-    - `enable`:
-        - legt interne Verknüpfungen an, damit `kite2server.service` beim Booten automatisch gestartet wird (gemäß `WantedBy`).
-    - `--now`:
-        - startet den Dienst **sofort**, ohne auf den nächsten Reboot zu warten.
-    - Zusammengenommen:
-        - Dienst wird jetzt gestartet
-        - und auch beim nächsten Systemstart automatisch mit hochgefahren.
-
-#### Logs prüfen
-
-```bash
-journalctl -u kite2server.service -f
-```
-
-**Was macht dieser Befehl?**
-
-- `journalctl`
-    - Werkzeug, um die systemd-Logs („Journal“) anzusehen.
-
-- `-u kite2server.service`
-    - Filtert alle Logeinträge auf die Einheit (`Unit`) `kite2server.service`.
-    - Sie sehen nur Nachrichten, die von Ihrem Dienst (oder systemd für diesen Dienst) kommen.
-
-- `-f`
-    - „follow“ – ähnelt `tail -f`.
-    - Neue Logzeilen werden fortlaufend angezeigt, solange der Befehl läuft.
-
-**Wofür ist das nützlich?**
-
-- Direkt nach dem Starten des Dienstes können Sie:
-    - prüfen, ob der Dienst erfolgreich hochfährt,
-    - Fehler bei DB-Verbindung, Konfiguration oder fehlenden Umgebungsvariablen sehen.
-- Speziell für `.env`-Themen:
-    - Wenn eine erwartete Umgebungsvariable nicht gesetzt ist, meldet Spring Boot oft beim Start Konfigurationsfehler.
-    - Diese Meldungen tauchen hier im Log auf.
+> Hinweis: Der Prozess muss bei Änderungen manuell via kill beendet werden.
 
 ### 4.5.11 Laufzeitprüfung und Endpunkte
 
-- Standardport (Beispiel): `8080` → `http://SERVER:8080/`
-- API-Endpunkt (aus **Readme**): `POST /ai` mit **JSON**-Feld `prompt`
-- Health-Check (falls vorhanden, alternativ eigener **Endpoint**): z. B. `/actuator/health`
+- **Standardport:** `8080` → Erreichbar unter `http://SERVER_IP:8080/`
+- **Wichtiger Endpunkt:** `POST /ai` (erwartet JSON-Prompt).
+- **Health** Prüfen Sie `/actuator/health` (falls aktiviert), um den Status der Datenbankverbindung zu sehen.
 
 ### 4.5.12 Wartung und Betrieb
 
-- **Konfiguration anpassen**: Variablen in `/opt/kite2server/kite2server.env` oder `application.yml` ändern →
+- **Updates**: Neues JAR nach `/opt/kite2server/` kopieren und `sudo systemctl restart kite2server.service`.
+- **Konfiguration**: Änderungen in der `kite2server.env` erfordern ebenfalls einen `restart`.
+- **Backup**: Sichern Sie regelmäßig die Datenbank (`pg_dump`) und die Konfigurationsdateien (`.env, application.yml`).
 
-  ```bash
-  sudo systemctl restart kite2server.service
-  ```
-- **Update**: neue JAR nach `/opt/kite2server/` kopieren → **Service** neu starten.
-- **Logs**: `journalctl -u kite2server.service -f`
-- **Backup**: **DB**-Backups via `pg_dump` und sichere Ablage von `*.env`/`application.yml`.
+### 4.5.13 Kurzanleitung (Cheat Sheet)
 
-### 4.5.13 Kurzanleitung
+1. **Build:** `./mvnw clean package -DskipTests`
+2. **Upload:** JAR nach `/opt/kite2server/` schieben.
+3. **Config:** API-Keys in `/opt/kite2server/kite2server.env` prüfen.
+4. **Rechte:** `sudo chown -R kite:kite /opt/kite2server`
+5. **Start/Update:** `sudo systemctl restart kite2server.service`
+6. **Check:** `journalctl -u kite2server.service -f`
 
-1. **Build lokal/Server**
+### 4.5.14 Platzhalter und Sicherheitshinweise
 
-   ```bash
-   ./mvnw clean package -DskipTests
-   ```
-
-   → `target/Kite2Server.jar`
-2. **Zielverzeichnis & Konfiguration**
-
-   ```bash
-   sudo mkdir -p /opt/kite2server
-   sudo cp target/Kite2Server.jar /opt/kite2server/
-   sudo cp src/main/resources/application.yml /opt/kite2server/   # optional
-   sudo nano /opt/kite2server/kite2server.env                     # Variablen setzen
-   ```
-3. **SSH-Key einrichten (empfohlen)**
-    - **PuTTYgen** verwenden (siehe [4.5.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#459-ssh-zugriff--dateiverwaltung-putty--filezilla)) und **Public Key** in `~/.ssh/authorized_keys` hinterlegen.
-4. **systemd-Service** anlegen (siehe oben) → aktivieren/starten:
-
-   ```bash
-   sudo systemctl daemon-reload
-   sudo systemctl enable --now kite2server.service
-   ```
-5. **Logs verfolgen**
-
-   ```bash
-   journalctl -u kite2server.service -f
-   ```
-
-### 4.5.14 Platzhalter und Hinweise
-
-- **Ersetzen Sie** alle **Platzhalter** (`GEHEIMES_PASSWORT`, `sk-...`, Hostnamen, Ports) durch die realen Werte.
-- **Hosten Sie** die DB **lokal** oder **extern**; **passen Sie** die `SPRING_DATASOURCE_URL` entsprechend an.
-- Für produktive Umgebungen sind **Reverse Proxy (TLS)**, **Secrets-Management**, **Log**-Rotation, **Monitoring (Prometheus/Grafana)**, **DB**-Backups einzuplanen.
+- Ersetzen Sie alle Platzhalter (`GEHEIMES_PASSWORT`, `sk-...`) durch reale Werte.
+- In produktiven Umgebungen wird dringend ein **Reverse Proxy (wie Nginx)** mit TLS-Verschlüsselung empfohlen, um Port 8080 nicht direkt dem Internet auszusetzen.
 
 ## 4.6 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)
 
 ### 4.6.1 API-Schlüssel erstellen
 
 1. **Legen** Sie einen **Account** bei [OpenAI](https://platform.openai.com/) an.
-2. **Gehen** Sie in Ihrem **Account** auf den Bereich **API Keys**:\
-   https://platform.openai.com/api-keys
-3. **Klicken** Sie auf **„Create new secret key“** und **kopieren** Sie den angezeigten Schlüssel an einen sicheren Ort.
-    - Der Schlüssel wird **nur einmal** angezeigt.
-    - Jede Person, die Zugriff auf diesen Schlüssel hat, kann in Ihrem Namen API-Anfragen senden – diese sind in der Regel kostenpflichtig.
+2. **Erstellen** Sie unter **API Keys** einen neuen Schlüssel.
+3. **Wichtig:** Kopieren Sie den Key sofort. Er wird nur einmal angezeigt und ist wie ein Bargeld-Depot – wer ihn hat, kann auf Ihre Kosten Anfragen stellen.
 
-### 4.6.2 API-Schlüssel sicher im Backend einbinden
+### 4.6.2 API-Schlüssel sicher einbinden
 
-Der **API-Key** darf **niemals direkt im Client** (z. B. **Browser** oder **Unity**-Code) stehen, da er dort leicht ausgelesen und missbraucht werden könnte. Stattdessen sollte er über ein **Backend** auf einem sicheren **Server** genutzt werden.
+Ein API-Key darf **niemals** im Unity-Code oder im Frontend stehen. Er gehört ausschließlich in die geschützte Server-Umgebung.
 
-#### Schritt 1: .env-Datei anlegen
+#### Lokal (Entwicklung)
 
-**Erstellen Sie** im Projektverzeichnis eine `.env`-Datei, um den Schlüssel und weitere Parameter zentral und sicher zu speichern:
-
-```bash
-cd /pfad/zu/Ihrem/projekt
-touch .env
-nano .env
-```
-
-Inhalt der `.env`-Datei:
+Erstellen Sie im Projektverzeichnis Ihres Backends eine Datei names `.env`. Diese wird lokal von Bibliotheken wie dotenv oder Ihrer IDE geladen:
 
 ```bash
 OPENAI_API_KEY=[Ihr API-Key ohne die eckigen Klammern]
@@ -2078,101 +1784,51 @@ OPENAI_TEMPERATURE=0.5
 OPENAI_MAX_TOKENS=2000
 ```
 
-_(Ersetzen Sie `Ihr_api_key` durch den zuvor generierten Schlüssel)_
+**Wichtig:** Stellen Sie sicher, dass `.env` in Ihrer `.gitignore` steht, damit der Key nicht versehentlich auf GitHub landet.
 
-#### Schritt 2: .gitignore anpassen
+#### Server (Produktivbetrieb)
 
-Wenn Sie ein **Versionsverwaltungssystem** wie **Git** (z. B. über **GitHub** oder **GitLab**) nutzen, muss die `.env`-Datei unbedingt in der `.gitignore` stehen. So verhindern Sie, dass Ihr **API-Key** versehentlich im **Repository** veröffentlicht wird:
+Auf dem Server nutzen wir die zentrale Konfigurationsdatei, die vom **systemd-Service** eingelesen wird.
+
+Pfad: `/opt/kite2server/kite2server.env`
+
+Öffnen Sie die Datei, um Ihre Schlüssel zu hinterlegen:
 
 ```bash
-# .gitignore
-.env
+sudo nano /opt/kite2server/kite2server.env
 ```
 
-### 4.6.3 Backend neu deployen
+### 4.6.3 Update & Deployment (Der Workflow)
 
-Für die vollständige Anleitung zur Konfiguration eines Linux-Servers für das Hosting des Backends sowie zur Anpassung der Unity-App und des Spring-Boot-Backends (siehe [4.4.5 Linux-Server vorbereiten](#445-linux-server-vorbereiten-spring-boot--postgresql))
+Wenn Sie Änderungen am Code vorgenommen haben (z. B. eine neue Logik für die KI-Antworten), folgen Sie diesem Prozess, um den Server zu aktualisieren.
 
 #### Schritt 1: Backend neu bauen
 
-> Beispiel-IDE: _IntelliJ IDEA (JetBrains)_ \
-> Alternativ sind auch andere **IDEs** mit **Maven**-Unterstützung möglich.
+Nutzen Sie Ihre IDE (z. B. IntelliJ), um ein frisches JAR-File zu erstellen:
 
-1. **Öffnen Sie** in **IntelliJ** das **Maven-Fenster** (**Symbol „m“** in der rechten **Toolbar**).
-2. **Klappen Sie** folgende Struktur auf:
+1. **Maven-Fenster** öffnen -> `Lifecycle` -> `clean` -> `install`.
+2. Die neue Datei liegt lokal unter `target/Kite2Server.jar`. 
 
-   ```nginx
-   Kite2Server > Lifecycle
-   ```
-3. **Führen Sie** nacheinander folgende Schritte aus:
-    - **clean**
-    - **install**
-4. Nach Abschluss befindet sich im Ordner
+#### Schritt 2: JAR auf den Server übertragen
 
-   ```
-   target/
-   ```
-
-   eine neue Datei:
-
-   ```
-   Kite2Server.jar
-   ```
-
-> Falls der Ordner `target` noch nicht existiert, wird er automatisch erstellt.
-
-#### Schritt 2: Verbindung mit dem Linux-Server herstellen
-
-Für den Zugriff und Dateitransfer werden folgende Programme empfohlen:
+Nutzen Sie Tools wie **FileZilla**, um die Datei hochzuladen.
 
 | Zweck | Tool | Beschreibung |
 |-------|------|--------------|
 | SSH-Verbindung | **PuTTY** | Zugriff auf den Server via Konsole |
-| Dateiübertragung | **FileZilla** | Hoch- und Herunterladen von Dateien |
+| Dateiübertragung | **FileZilla** | Hochlade der JAR nach `/opt/kite2server/` |
 
-Siehe hierzu [4.4.9 SSH-Zugriff & Dateiverwaltung: PuTTY & FileZilla](#449-ssh-zugriff-dateiverwaltung-putty-filezilla).
+#### Schritt 3: Neustart via systemd (Empfohlen)
 
-#### Schritt 3: Bestehendes Backend ersetzen
+Da wir das Backend als Dienst eingerichtet haben (siehe 4.5.10.2), ist kein manuelles Suchen von Prozess-IDs nötig. Der Befehl beendet die alte Instanz sauber und startet die neue mit den aktualisierten Werten aus der `kite2server.env`-Datei:
 
-1. **Navigieren Sie** auf dem **Server** zum Speicherort der aktuellen `Kite2Server.jar` (standardmäßig unter `/opt/kite2server/`).
-2. **Löschen Sie** die bestehende Datei:
+```bash
+# Dienst neu starten
+sudo systemctl restart kite2server.service
 
-   ```bash
-   rm Kite2Server.jar
-   ```
-3. **Laden Sie** über **FileZilla** Ihre neu erstellte `Kite2Server.jar` an denselben Speicherort hoch.
-
-> Der Pfad kann abweichen, solange die **Systemkonfiguration** entsprechend angepasst ist.
-
-#### Schritt 4: Backend neu starten
-
-1. **Finden Sie** den aktuell laufenden Prozess:
-
-   ```bash
-   pgrep -f Kite2Server
-   ```
-
-   Beispielausgabe:
-
-   ```
-   2036154
-   ```
-2. **Beenden Sie** diesen Prozess:
-
-   ```bash
-   kill [Prozessnummer]
-   ```
-3. Sollte das **Backend** nicht automatisch neu starten, **führen Sie** im Ordner der **.jar**-Datei folgenden Befehl aus:
-
-   ```bash
-   nohup java -jar Kite2Server.jar > logs.txt 2>&1 &
-   ```
-
-**Erklärung:**
-
-- `nohup` → führt den Prozess unabhängig von der **SSH-Session** aus
-- `> logs.txt` → schreibt **Log**-Ausgaben in die Datei _logs.txt_
-- `2>&1 &` → leitet **Fehlerausgaben** um und startet im **Hintergrund**
+# Startvorgang prüfen
+journalctl -u kite2server.service -f
+```
 
 ## 4.7 Deployment der KITE-Webanwendung
 
@@ -2222,7 +1878,7 @@ Stellen Sie sicher, dass Ihr Projekt korrekt konfiguriert ist.
 
 #### 4.7.3.1 Projektkonfiguration
 
-- **Unity-Version**: `6000.2.7f2`
+- **Unity-Version**: `6000.3.8f1`
 - **Target Platform**: **WebGL**
 
 1. Öffnen Sie das Projekt in Unity.
@@ -2371,7 +2027,7 @@ Dieses YAML-Skript definiert den **automatisierten Bereitstellungs-Workflow (CI/
 **Funktionsweise:**
 
 1.  **Trigger:** Der Workflow startet automatisch bei jedem `git push` auf den Branches `main`, `develop`, `standalone` und `lab01`.
-2.  **Artefakt-Erstellung (Schritt 1):** Die Befehle unter `# 1. Create Public Artifact Folder` kopieren die notwendigen WebGL-Build-Dateien (`index.html`, `Build/`, `StreamingAssets/`) in einen temporären Ordner namens `public/`.
+2.  **Artefakt-Erstellung (Schritt 1):** Die Befshle unter `# 1. Create Public Artifact Folder` kopieren die notwendigen WebGL-Build-Dateien (`index.html`, `Build/`, `StreamingAssets/`) in einen temporären Ordner namens `public/`.
 3.  **Pfadbestimmung (Schritt 2):** Es wird geprüft, auf welchem Branch der Push stattfand. Für `main` ist der Zielpfad leer (Root-URL). Für alle anderen Branches wird der Branch-Name (`develop`, `standalone` etc.) als **Unterordnerpfad** (`SUB_PATH`) festgelegt.
 4.  **Deployment (Schritt 3):** Die `peaceiris/actions-gh-pages` Action verwendet den vorbereiteten `public/` Ordner und pusht dessen Inhalt:
     * In den speziellen Branch **`gh-pages`** des Repositorys.
@@ -2422,8 +2078,6 @@ Nach erfolgreicher Ausführung der Pipeline ist die aktuelle Version der KITE-We
 * Das Deployment erfolgt damit **vollautomatisch** – ohne manuelles Hochladen oder Serverzugriff.
 
 > **Fazit:** Durch die CI/CD-basierte Bereitstellung ist der Veröffentlichungsprozess reproduzierbar, versionskontrolliert und effizient.
-
----
 
 # 5 Entwickler\*innen-Dokumentation für Weiterentwicklung und Anpassung
 
@@ -4353,8 +4007,6 @@ Das Scroll-System kombiniert:
 
 Das Ergebnis ist ein flüssiges, intuitives Scroll-Erlebnis, bei dem immer ein Button im Fokus steht.
 
----
-
 ## 6.2 Wie funktioniert das Spielen einer Visual Novel?
 
 ### 6.2.1 Übersicht
@@ -4520,8 +4172,6 @@ Die Dialoge werden als **Chat-Nachrichten** dargestellt:
 - Am Ende gibt es Feedback zu Entscheidungen
 - Reflexion über diskriminierende Interaktionen
 
----
-
 ## 6.3 Wie funktioniert das Speichern und Laden?
 
 Das Speichern und Laden in der Visual Novel ist so konzipiert, dass der\*die Spieler\*in jederzeit eine Pause einlegen und nahtlos an derselben Stelle weiterspielen kann. Der Prozess wird durch den `PlayNovelSceneController` gesteuert und nutzt eine dedizierte Datenstruktur namens `NovelSaveData`.
@@ -4597,8 +4247,6 @@ SaveLoadManager speichert das NovelSaveData-Objekt
 
 Dieses System stellt sicher, dass der Spielfortschritt robust gesichert wird und der\*die Spieler\*in ein unterbrechungsfreies Erlebnis hat.
 
----
-
 ## 6.4 Die `FoundersBubbleScene`: Der Novel-Auswahlraum
 
 Der Novel-Auswahlraum heißt im Code `FoundersBubbleScene` und ist die Hauptszene der Anwendung, von der aus die Nutzer\*innen alle zentralen Inhalte erreichen. Sie dient als interaktiver Startbildschirm nach der Einführungs-Novel und ermöglicht den Zugriff auf alle Visual Novels, die Wissensbasis, das Archiv und weitere Funktionen.
@@ -4641,8 +4289,6 @@ Die Szene ist modular aus wiederverwendbaren UI-Prefabs aufgebaut.
         *   **Links:** Führt zu einer Seite mit weiterführenden externen Ressourcen.
     *   **Erweiterung:** Ein neuer Menüpunkt kann durch Duplizieren eines bestehenden Buttons im Footer-Prefab und Anpassung von Icon, Text und der `OnClick()`-Funktion im `FooterController` hinzugefügt werden.
 
----
-
 ## 6.5 Die `MainMenuScene`: Der Einstiegspunkt der Anwendung
 
 Die `MainMenuScene` ist die erste Szene, die ein\*e Nutzer\*in beim ersten Start der Anwendung sieht. Ihre Hauptaufgabe ist die Anzeige der rechtlichen Hinweise und das Einholen der Zustimmung, bevor die eigentliche Anwendung zugänglich gemacht wird.
@@ -4671,8 +4317,6 @@ Die Szene ist einfach gehalten und fokussiert sich auf die rechtlichen Aspekte:
     *   **Start-Button:** Der Button, der den Übergang zur nächsten Szene auslöst.
 
 Dieses Design stellt sicher, dass die rechtlichen Anforderungen erfüllt werden, bevor der\*die Nutzer\*in mit den Inhalten der App interagiert.
-
----
 
 ## 6.6 Die `FeedbackScene`: Darstellung der Analyse
 
@@ -4706,27 +4350,43 @@ Die Szene ist bewusst minimalistisch gestaltet, um den Fokus vollständig auf de
 *   **Navigations-Button:** Ein einzelner Button am unteren Rand des Panels, um zur `FoundersBubbleScene` zurückzukehren.
 
 ---
+---
 
 # Anlagen
 
-## A.1 Repository klonen
+[1 Repository klonen](#1-repository-klonen)   
+[2 Entwicklungsumgebung und verwendete Tools](#2-entwicklungsumgebung-und-verwendete-tools)   
+[3 Servereinrichtung und Konfigurierung von Backend und App](#3-servereinrichtung-und-konfigurierung-von-backend-und-app)   
+[4 Spezifikationen der Visual Novels](#4-spezifikationen-der-visual-novels)   
+[5 Keywords](#5-keywords)   
+[6 Vorgeneriertes Feedback für bestehende Novels](#6-vorgeneriertes-feedback-für-bestehende-novels)   
+[7 Der Feedback-Prompt](#7-der-feedback-prompt)   
+[8 Glossar](#8-glossar)   
+[9 URLs im Überblick](#9-alle-urls-im-überblick)   
+[10 Wissenschaftliche Publikationen im Rahmen von KITE](#10-literatur)   
+[11 Impressum](#11-impressum)   
+[12 Datenschutzerklärung](#12-datenschutzerklärung)   
+[13 Nutzungsbedingungen](#13-nutzungsbedingungen)   
+[14 Wissensbasis](#14-wissensbasis)   
+[15 Visual-Novel-Skripte (Twee-Dateien)](#15-visual-novel-skripte-twee-dateien)
 
-### Voraussetzungen
+---
+---
+
+## 1 Repository klonen
+
+### 1.1 Voraussetzungen
 
 * Git ist installiert und verfügbar (siehe [4.0 Voraussetzungen & Installationen](#40-voraussetzungen--installationen)).
 * Zugriff auf das Git-Repository (öffentlich oder mit Account + Berechtigungen).
 
----
-
-### Repository-URL kopieren
+### 1.2 Repository-URL kopieren
 
 1. Gehen Sie auf GitHub zum gewünschten Repository.
 2. Klicken Sie auf **„Clone“**.
 3. Wählen Sie **HTTPS** oder **SSH**.
 
----
-
-### Repository klonen
+### 1.3 Repository klonen
 
 Öffnen Sie ein Terminal und navigieren Sie in den Zielordner:
 
@@ -4748,7 +4408,7 @@ git clone https://github.com/username/repo.git
 git clone git@github.com:username/repo.git
 ```
 
-### In das Repository wechseln
+### 1.4 In das Repository wechseln
 
 ```bash
 cd repo
@@ -4756,9 +4416,7 @@ cd repo
 
 > `repo` = Name des geklonten Ordners
 
----
-
-### Überprüfen der Remote-URL
+### 1.5 Überprüfen der Remote-URL
 
 ```bash
 git remote -v
@@ -4766,9 +4424,7 @@ git remote -v
 
 * Zeigt die URL für `origin` an (Quelle des Repositorys)
 
----
-
-### Branches ansehen und wechseln
+### 1.6 Branches ansehen und wechseln
 
 Alle Branches anzeigen:
 
@@ -4782,27 +4438,19 @@ Zu einem Branch wechseln:
 git checkout branchname
 ```
 
----
-
-### Branch-Übersicht und Hinweise zum Deployment
+### 1.7 Branch-Übersicht und Hinweise zum Deployment
 
 * **Main** – produktiver Stand für Deployment
 * **Develop** – Integrationsstand für Tests/Staging
 * **Standalone** – dedizierte Variation/Distribution
 
-**Wichtig:**\
+> **Wichtig:**\
 Beim Deployment immer auf den **richtigen Branch** achten!\
 Änderungen an Inhalten müssen an allen referenzierten Stellen (Menüs, Archiv, Favoriten, Mapping) vollständig eingetragen sein.
 
----
-
 Jetzt haben Sie das Repository lokal und können Änderungen vornehmen, commits erstellen und (falls Sie Schreibrechte haben) pushen.
 
----
-
-## A.2 Entwicklungsumgebung und verwendete Tools
-
-### Überblick
+## 2 Entwicklungsumgebung und verwendete Tools
 
 Die Entwicklungsumgebung besteht aus mehreren spezialisierten Tools, die unterschiedliche Teile des Projekts abdecken. Während **Unity und Rider** primär für die App-Entwicklung eingesetzt werden, dienen **IntelliJ IDEA** und **PuTTY/FileZilla** der Arbeit am Backend. **Twinery** wird zur Erstellung und Pflege der Novels (Visual Novels) verwendet.
 
@@ -4815,9 +4463,7 @@ Die Entwicklungsumgebung besteht aus mehreren spezialisierten Tools, die untersc
 | Serverzugriff | **PuTTY, FileZilla** | SSH/SFTP-Verbindungen zum Backend |
 | Webfrontend | **VS Code** | Bearbeitung von `index.html` und GitHub Pages |
 
----
-
-### Installation & Setup
+Folgende Punkte sind zu beachten bei der Installation und beim Setup der Tools.
 
 #### Git
 
@@ -4832,23 +4478,19 @@ git config --global user.name "Vorname Nachname"
 git config --global user.email "name@beispiel.de"
 ```
 
-**Repository klonen:** Siehe [**A.1 Repository klonen**](#a1-repository-klonen).
-
----
+**Repository klonen:** Siehe [**1 Repository klonen**](#1-repository-klonen).
 
 #### Unity
 
 - **Zweck**: Engine für die App-Entwicklung
 - **Download**: https://unity.com/download
-- **Empfohlene Version**: _6000.2.7f2_
+- **Empfohlene Version**: _6000.3.8f1_
 - **Installation**:
     1. Unity Hub installieren
     2. Passende Editor-Version hinzufügen
     3. Projektordner (`/UnityProject/`) öffnen
 
 > **Hinweis**: Für Builds auf Android oder iOS müssen entsprechende Plattformmodule nachinstalliert werden (Unity Hub → \> Installs → Add Modules).
-
----
 
 #### Rider (JetBrains)
 
@@ -4861,8 +4503,6 @@ git config --global user.email "name@beispiel.de"
     3. Projekt in Rider öffnen
     4. Plugin-Empfehlung: _Unity Support, Git Integration_
 
----
-
 #### IntelliJ IDEA
 
 - **Zweck**: Backend-Entwicklung (Java)
@@ -4873,16 +4513,12 @@ git config --global user.email "name@beispiel.de"
     3. SDK auswählen (z. B. Java 17)
     4. Build-Tool prüfen (Maven oder Gradle)
 
----
-
 #### Visual Studio Code
 
 - **Verwendung**: `index.html` öffnen → Änderungen speichern → über GitHub Pages bereitstellen
 - **Download**: https://code.visualstudio.com/
 - **Installation**:
     - **Windows**: Download des Installers von der offiziellen Webseite.
-
----
 
 #### Twinery
 
@@ -4895,9 +4531,7 @@ git config --global user.email "name@beispiel.de"
     4. Über das Menü „Build → Export As Twee“ \
        → Es wird eine Datei im Format .twee erzeugt (z. B. Eltern.twee)
 
-Ablage unter `[Assets/_novels_twee/](https://github.com/HHN/Kite/tree/main/Assets/_novels_twee)[NovelName]/`
-
----
+Ablage unter `Assets/_novels_twee/NovelName/`
 
 #### PuTTY
 
@@ -4910,8 +4544,6 @@ Ablage unter `[Assets/_novels_twee/](https://github.com/HHN/Kite/tree/main/Asset
     - Login-Daten über Admin
     - Nach Login können z. B. Logfiles eingesehen oder Backend-Dienste neu gestartet werden.
 
----
-
 #### FileZilla
 
 - **Zweck**: Dateiübertragung auf den Server (SFTP)
@@ -4922,9 +4554,7 @@ Ablage unter `[Assets/_novels_twee/](https://github.com/HHN/Kite/tree/main/Asset
     - **Port**: `22`
     - Zugangsdaten wie bei PuTTY
 
----
-
-## A.3 Servereinrichtung und Konfigurierung von Backend und App
+## 3 Servereinrichtung und Konfigurierung von Backend und App
 
 ### Systemvorbereitung und Installation
 
@@ -4934,8 +4564,6 @@ Ablage unter `[Assets/_novels_twee/](https://github.com/HHN/Kite/tree/main/Asset
 sudo apt update && sudo apt upgrade -y
 ```
 
----
-
 #### Benötigte Pakete installieren: Java, PostgreSQL
 
 ```bash
@@ -4943,8 +4571,6 @@ sudo apt install -y openjdk-17-jdk postgresql
 ```
 
 > Optional: Eine Firewall kann bei Bedarf eingerichtet werden.
-
----
 
 #### PostgreSQL einrichten
 
@@ -4965,8 +4591,6 @@ GRANT ALL PRIVILEGES ON DATABASE appdb TO appuser;
 \q
 ```
 
----
-
 #### Konfiguration über Umgebungsvariablen
 
 1. Eine `.env`-Datei an:
@@ -4979,17 +4603,13 @@ sudo nano /etc/app/app.env
     - `OPENAI_API_KEY`
     - Datenbank-Zugangsdaten
 
----
-
 #### Backend als systemd-Service einrichten
 
 Ein systemd-Service stellt sicher, dass das Backend automatisch neu startet, falls es beendet oder gecrasht wird.
 
 > Details zur Erstellung des Service-Files folgen im nächsten Schritt.
 
----
-
-## A.4 Spezifikationen der Visual Novels
+## 4 Spezifikationen der Visual Novels
 
 ### Formatvorgaben für Visual Novels (Twee + Meta)
 
@@ -4997,8 +4617,6 @@ Zur Generierung einer Visual Novel werden **zwei Dateien im selben Ordner** ben�
 
 - **Meta-File:** `visual_novel_meta_data.txt`
 - **Twee-File:** `visual_novel_event_list.txt`
-
----
 
 ### Meta-File – Spezifikation (visual_novel_meta_data.txt)
 
@@ -5023,8 +4641,6 @@ Zur Generierung einer Visual Novel werden **zwei Dateien im selben Ordner** ben�
   "novelColor": "#25650E"
 }
 ```
-
----
 
 ### Twee-File – Spezifikation (visual_novel_event_list.txt)
 
@@ -5057,17 +4673,13 @@ Zur Generierung einer Visual Novel werden **zwei Dateien im selben Ordner** ben�
 [[Weiter|Passage_Frage]]
 ```
 
----
-
 ### Export aus Twinery
 
 - Export-Format: **Harlowe 3.3.9**
 - Twinery-Version: **mindestens 2.10.0**
 - Beim Export bleiben alle **Passage-Namen und Übergänge** unverändert erhalten.
 
----
-
-## A.5 Keywords
+## 5 Keywords
 
 ### Basis-Keywords
 
@@ -5076,8 +4688,6 @@ Zur Generierung einer Visual Novel werden **zwei Dateien im selben Ordner** ben�
 | `>>Info<<` | Kontext- oder Einführungstext |
 | `>>Player<<` | Text, den der\*die Spieler\*in spricht |
 | `>>End<<` | Beendet die Novel und löst das Speichern sowie die Feedback-Übermittlung aus. Dieses Keyword **muss zwingend** am Ende jedes Novel-Pfades stehen |
-
----
 
 ### Sounds
 
@@ -5088,8 +4698,6 @@ Verfügbare Optionen:
 - `>>Sound|TelephoneCall<<`
 - `>>Sound|Paper<<`
 - `>>Sound|WaterPouring<<`
-
----
 
 ### Biases
 
@@ -5126,8 +4734,6 @@ Biases werden mit der Syntax `>>Bias|...<<` eingebunden und markieren bestimmte 
 - `>>Bias|PerformanceAttributionBias<<`
 - `>>Bias|UnconsciousBiasInCommunication<<`
 
----
-
 ### Character Actions
 
 **Syntax:**
@@ -5158,16 +4764,12 @@ Beispiel:
 - `Smiling`
 - `SmilingBig`
 
----
-
-## A.6 Vorgeneriertes Feedback für bestehende Novels
+## 6 Vorgeneriertes Feedback für bestehende Novels
 
 ### Ziel
 
 Für eine bestehende Visual Novel kann Feedback vorgeneriert und anschließend in die Unity-App integriert werden.  
 Die Generierung erfolgt im Projekt **StandAloneKITE2**, danach werden die Ergebnisse in das Unity-Projekt (Standalone-Branch) übernommen.
-
----
 
 ### Überblick über den Gesamtprozess
 
@@ -5181,8 +4783,6 @@ Die Generierung erfolgt im Projekt **StandAloneKITE2**, danach werden die Ergebn
 
 - Die Datei **response.txt** wird in das Unity-Repo kopiert.
 - Sie wird in das Format überführt, das die Unity-App erwartet (**generated_feedback.txt**).
-
----
 
 ### Funktionsweise der Feedback-Generierung
 
@@ -5205,8 +4805,6 @@ Die Pfade werden anhand ihrer **Bias-/Antwort-Kombinationen** (Pfad-Signatur) de
     - neuem Eintrag in `pathOutput.txt`,
     - neuem Feedback in `response.txt`.
 
----
-
 ### Ausgabedateien
 
 #### `pathOutput.txt`
@@ -5221,8 +4819,6 @@ Die Pfade werden anhand ihrer **Bias-/Antwort-Kombinationen** (Pfad-Signatur) de
     - `###<ID>`
     - ...Feedback...
     - "#$%"
-
----
 
 ### Resume-Mechanismus (Wiederaufnahme nach Abbruch)
 
@@ -5241,8 +4837,6 @@ Die Pfade werden anhand ihrer **Bias-/Antwort-Kombinationen** (Pfad-Signatur) de
 #### Einschränkung: Endlosschleifen
 
 Der Dialoggraph darf keine Zyklen enthalten. Es existiert keine automatische Erkennung von Endlosschleifen.
-
----
 
 ### Einrichtung im Projekt StandAloneKITE2
 
@@ -5304,7 +4898,7 @@ Unter Windows gibt es zwei gängige Wege, die Umgebungsvariable `API_KEY` zu set
 private static readonly string apiKey = Environment.GetEnvironmentVariable("API_KEY");
 ```
 
-##### 1. Dauerhaft über die Systemeinstellungen (empfohlen)
+##### A Dauerhaft über die Systemeinstellungen (empfohlen)
 
 1. Windows-Taste drücken und nach „Umgebungsvariablen“ suchen.
 2. „Umgebungsvariablen für dieses Konto bearbeiten“ oder  
@@ -5316,7 +4910,7 @@ private static readonly string apiKey = Environment.GetEnvironmentVariable("API_
 4. Mit „OK“ bestätigen.
 5. Terminals/IDEs neu starten.
 
-##### 2. Temporär in einer Shell (nur für aktuelle Sitzung)
+##### B Temporär in einer Shell (nur für aktuelle Sitzung)
 
 - PowerShell:
 
@@ -5329,8 +4923,6 @@ $env:API_KEY = "<Ihr_API_Key>"
 ```cmd
 set API_KEY=<Ihr_API_Key>
 ```
-
----
 
 #### 3. Eingabedateien & Dateipfade konfigurieren
 
@@ -5350,8 +4942,6 @@ private const string ResponseFilePath    = @"..\..\..\{folderName}\response.txt"
 
 `{folderName}` steht für den Ordnernamen der Novel.
 
----
-
 **Zusammenfassung der Dateien:**
 
 - `visual_novel_meta_data.txt`  
@@ -5368,8 +4958,6 @@ private const string ResponseFilePath    = @"..\..\..\{folderName}\response.txt"
   Vom `TweePathCalculator` erzeugt.  
   Enthält Feedback-Blöcke inklusive IDs.  
   Grundlage für das Resume-Verhalten.
-
----
 
 #### 4. Auswahl des `TweePathCalculator` in `Program.cs`
 
@@ -5389,8 +4977,6 @@ private const App Active = App.Twee;
 2. Pfade werden ans LLM geschickt → Feedback wird in `response.txt` gespeichert.
 - Falls `response.txt` bereits Daten enthält → Resume-Modus, es werden nur neue Pfade verarbeitet.
 
----
-
 ### Einbindung der generierten Feedbacks in die Unity-App
 
 Nachdem die Feedbacks in `StandAloneKITE2` generiert wurden, müssen sie in das Repository der eigentlichen Unity-App (Standalone-Branch) übernommen werden.
@@ -5399,7 +4985,9 @@ Nachdem die Feedbacks in `StandAloneKITE2` generiert wurden, müssen sie in das 
 
 Im Unity-Repoditory den Standalone-Branch verwenden und folgendes Verzeichnis öffnen:
 
-    [...\Assets\StreamingAssets\feedbacks](https://github.com/HHN/Kite/tree/standalone_test/Assets/StreamingAssets/feedbacks)
+```
+...\Assets\StreamingAssets\feedbacks
+```
 
 #### 2. Ordner für die Novel anlegen
 
@@ -5413,16 +5001,12 @@ Beispiel: `MyNovelName`
 
 Die Unity-App liest für die jeweilige Novel die Datei `generated_feedback.txt` und verwendet die darin enthaltenen Feedbacks im Spiel.
 
----
-
 ### Zusammenfassung
 
 - Die Pfadgenerierung streamt zunächst alle Pfade, reduziert diese aber auf **eindeutige Bias-/Antwort-Kombinationen** (Pfad-Signaturen).
 - Nur für diese eindeutigen Signaturen werden IDs vergeben und Feedbacks erzeugt.
 - Der Resume-Mechanismus nutzt sowohl den **höchsten Index** als auch alle bereits bekannten **Pfad-Signaturen**, um bei einem Neustart nur tatsächlich neue Pfade zu verarbeiten.
-- Die Einbindung in Unity erfolgt über `generated_feedback.txt` im Ordner der jeweiligen Novel unter [`Assets/StreamingAssets/feedbacks`](https://github.com/HHN/Kite/tree/standalone_test/Assets/StreamingAssets/feedbacks).
-
----
+- Die Einbindung in Unity erfolgt über `generated_feedback.txt` im Ordner der jeweiligen Novel unter [`Assets/StreamingAssets/feedbacks`](https://github.com/HHN/Kite/blob/standalone_test/Assets/StreamingAssets/Prompt.txt).
 
 ### Validierung der generierten Pfade und Feedbacks
 
@@ -5432,8 +5016,6 @@ Neben der eigentlichen Generierung gibt es zwei Hilfsprogramme, mit denen die Vo
 - `FeedbackPathAudit` (über `App.Audit`)
 
 Diese Kapitel können Sie z. B. nach der Beschreibung der Generierung und vor der Einbindung in Unity in Ihrem Wiki einfügen.
-
----
 
 #### DialogListCoverageAudit (Vollständigkeitscheck der Feedback-Listen)
 
@@ -5520,8 +5102,6 @@ In der Konsole erhältst du:
 - wie viele eindeutige Listen-Signaturen gebildet wurden
 - wie viele davon bereits in `response.txt` vorhanden sind
 - und eine Liste mit fehlenden Listen (falls vorhanden)
-
----
 
 #### FeedbackPathAudit (Duplikat-Analyse und Bereinigung)
 
@@ -5653,9 +5233,7 @@ Damit können Sie gezielt sicherstellen, dass Ihre Daten:
 - konsistent aufgebaut sind,
 - und bei Bedarf automatisch aufgeräumt werden können.
 
----
-
-## A.7 Der Feedback-Prompt
+## 7 Der Feedback-Prompt
 
 Der Feedback-Prompt ist die zentrale Anweisung, die an das Large Language Model (LLM) gesendet wird, um aus dem gewählten Dialogpfad ein qualitativ hochwertiges und hilfreiches Feedback zu generieren. Er dient als „Regieanweisung“ für die KI und stellt sicher, dass die Analyse konsistent, strukturiert und im Sinne des Projekts erfolgt.
 
@@ -5754,10 +5332,9 @@ Hier sind die spezifischen Kontexte, wie sie in den Metadaten der jeweiligen Nov
 
 Dieser Prozess stellt sicher, dass der sensible API-Schlüssel und die genaue Logik des Prompts sicher auf dem Server bleiben und nicht im Client-Code offengelegt werden.
 
----
+## 8 Glossar
 
-## A.8 Glossar
-
+### 8.1
 | Begriff | Definition |
 | :--- | :--- |
 | **APT** (Advanced Packaging Tool) | Das primäre Kommandozeilen-Tool zur Verwaltung von Softwarepaketen (Installation, Deinstallation, Aktualisierung) unter Debian-basierten Linux-Systemen wie Ubuntu. |
@@ -5781,27 +5358,25 @@ Dieser Prozess stellt sicher, dass der sensible API-Schlüssel und die genaue Lo
 | **Ubuntu** | Eine populäre Linux-Distribution, die als Betriebssystem für den Server-Host verwendet wird. |
 | **UnityWebRequest** | Das empfohlene Unity-System für die Abwicklung von Netzwerk- und Datei-I/O-Vorgängen, insbesondere für das Laden von Dateien aus `StreamingAssets` oder von externen URLs. |
 
----
-
-## A.9 Alle URLs im Überblick
+## 9 URLs im Überblick
 
 - KITE-Webanwendung: [kite-app.de](kite-app.de)
 - KITE-Code-Repository: https://github.com/HHN/Kite
 - KITE-WebApp-Deployment Repository: https://github.com/HHN/KiteWeb
 - KITE-Server-Repository: https://github.com/HHN/KiteServer
 
----
-
-## A.10 Literatur
+## 10 Wissenschaftliche Publikationen im Rahmen von KITE
 
 - **\[NM1\]** Reichert, Tim, Miftari, Mergim, Herling, Claudia & Marsden, Nicola. (2024). Empowering Female Founders with AI and Play: Integration of a Large Language Model into a Serious Game with Player-Generated Content. HCI International, LNCS 14731, Part II, 69-83. doi:10.1007/978-3-031-60695-3_5
-- **\[NM2\]** Marsden, Nicola, Rothe-Wulf, Annelie, Tang, Yvonne, Herling, Claudia & Reichert, Tim. (2025). Navigating Bias: Using LLMs to Analyze Discrimination in Entrepreneurial Game Dialogues. HCI International, LNCS 15816, 202–219.
+- **\[NM2\]** Marsden, Nicola, Rothe-Wulf, Annelie, Tang, Yvonne, Herling, Claudia & Reichert, Tim. (2025). Navigating Bias: Using LLMs to Analyze Discrimination in Entrepreneurial Game Dialogues. HCI International, LNCS 15816, 202–219, doi:10.1007/978-3-031-92578-8_14.
+- **\[NM3\]** Leidel, Julian, Reichert, Tim & Marsden, Nicola (accepted). Turning Scripts into Scenarios: Validating, Emotion-Tagging, and Importing Visual Novels for Leadership and AI-Adoption Training. HCI International 2026.
+- **\[NM4\]** Marsden, Nicola & Rothe-Wulf, Annelie (submitted). Toward Scenario-Plausible, Non-Stereotypical Personas for AI Communication Training. HCI International 2026.
+- **\[NM5\]** Marsden, Nicola, Herling, Claudia & Reichert, Tim (accepted). Designing Bias-Aware AI Feedback in
+Interactive Dialogues: Insights from a Pilot Study. HCI International 2026.
 
----
+## 11 Impressum
 
-## A.11 Impressum
-
-### Verantwortliche App-Betreiberin
+### 11.1.1 Verantwortliche App-Betreiberin
 
 Hochschule Heilbronn Körperschaft des öffentlichen Rechts Vertreten durch den Rektor Professor Dr.-Ing. Oliver Lenzen  
 Max-Planck-Str. 39  
@@ -5809,13 +5384,13 @@ Max-Planck-Str. 39
 Tel.: 07131 / 504-0  
 E-Mail: info@hs-heilbronn.de
 
-### Zuständige Aufsichtsbehörde
+### 11.1.2 Zuständige Aufsichtsbehörde
 
 Zuständige Aufsichtsbehörde ist das Ministerium für Wissenschaft, Forschung und Kunst Baden-Württemberg  
 Königstraße 46  
 70173 Stuttgart
 
-### Inhaltliche Verantwortung
+### 11.1.3 Inhaltliche Verantwortung
 
 Inhaltlich verantwortlich für redaktionelle Inhalte ist gemäß § 55 Abs. 2 Rundfunkstaatsvertrag (RSTV) Herr Professor Dr.-Ing. Oliver Lenzen  
 Max-Planck-Str. 39  
@@ -5823,17 +5398,15 @@ Max-Planck-Str. 39
 Tel.: 07131 / 504-201  
 E-Mail: rektor@hs-heilbronn.de
 
-### Umsatzsteuer-Identifikationsnummer
+### 11.1.4 Umsatzsteuer-Identifikationsnummer
 
 DE 811 275 936
 
-### EORI-Nummer
+### 11.1.4 EORI-Nummer
 
 DE 4043847
 
----
-
-## A.12 Datenschutzerklärung
+## 12 Datenschutzerklärung
 
 Die nachfolgenden Bestimmungen bilden die verbindliche Datenschutzerklärung für die Nutzung dieser Anwendung. Sie regeln die Erhebung, Verarbeitung und Nutzung personenbezogener Daten und müssen in der Anwendung unverändert angezeigt werden. Änderungen an diesen Texten dürfen nur in Abstimmung mit den rechtlichen Vorgaben und dem Backend vorgenommen werden.
 
@@ -5919,9 +5492,7 @@ Unter bestimmten Voraussetzungen können Sie uns gegenüber Ihre Datenschutzrech
   E-Mail: poststelle@lfdi.bwl.de \
   Internet: https://www.baden-wuerttemberg.datenschutz.de
 
----
-
-## A.13 Nutzungsbedingungen
+## 13 Nutzungsbedingungen
 
 ### 1. Allgemeines
 
@@ -5981,15 +5552,14 @@ Wir erheben, verarbeiten und nutzen personenbezogene Daten nur, soweit wirklich 
 
 Stand: Dezember 2025
 
----
-
-## A.14 Wissensbasis
+## 14 Wissensbasis
 
 Die Wissensbasis enthält detaillierte Erklärungen zu den verschiedenen Gender Biases, die im Gründungsprozess auftreten können. Jeder Eintrag ist nach dem gleichen Schema aufgebaut und bietet eine Definition, eine Vorschau und eine ausführliche Beschreibung mit Beispielen aus den Novels.
 
-### Strukturelle wirtschaftliche Barrieren
+### 14.1 Strukturelle wirtschaftliche Barrieren
 
-#### Zugang zu Finanzierung
+#### 14.1.1 Zugang zu Finanzierung
+
 **Bias:** Schwierigkeiten von Frauen, Kapital für ihre Unternehmen zu beschaffen.
 
 **Vorschau:** Kapital ist der Schlüssel zum Unternehmenswachstum, doch Gründerinnen erhalten deutlich weniger Zugang zu Finanzierung als ihre männlichen Kollegen. Nur 2 % des gesamten Wagniskapitals in Deutschland fließen in rein weibliche Teams – eine markante Diskrepanz.
@@ -5998,7 +5568,8 @@ Die Wissensbasis enthält detaillierte Erklärungen zu den verschiedenen Gender 
 
 In unseren Stories zeigt sich dieser Bias, wenn ein Familienmitglied skeptisch fragt, ob genügend Kapital vorhanden ist, um das Unternehmen langfristig zu finanzieren. Während männlichen Gründern oft automatisch zugetraut wird, die Finanzierung bereits gesichert zu haben, müssen Frauen erst beweisen, dass sie Kapital beschaffen können.
 
-#### Geschlechterlohngefälle
+#### 14.1.2 Geschlechterlohngefälle
+
 **Bias:** Lohnungleichheit zwischen Männern und Frauen.
 
 **Vorschau:** Die geschlechtsspezifische Lohnlücke betrifft nicht nur Angestellte – auch Gründerinnen sind davon betroffen. In Deutschland erhalten Startups mit rein weiblichen Teams pro Finanzierungsrunde durchschnittlich nur ein Drittel der Summe, die männlich geführte Startups erhalten.
@@ -6007,7 +5578,8 @@ In unseren Stories zeigt sich dieser Bias, wenn ein Familienmitglied skeptisch f
 
 In unseren Stories zeigt sich das, wenn eine Verhandlungspartnerin erwartet, dass eine Gründerin flexibler beim Honorar ist. Die Annahme, dass weibliche Unternehmerinnen niedrigere Preise akzeptieren sollten, zeigt, wie tief verwurzelt diese finanzielle Abwertung ist.
 
-#### Unterbewertung weiblich geführter Unternehmen
+#### 14.1.3 Unterbewertung weiblich geführter Unternehmen
+
 **Bias:** Geringere Bewertung von Unternehmen, die von Frauen geführt werden.
 
 **Vorschau:** Gründerinnen werden systematisch niedriger bewertet als männliche Gründer – selbst wenn ihre Unternehmen ähnliche oder bessere Wachstumszahlen haben. Eine Studie zeigt, dass der Wert von deutschen Neugründungen mit Männern an der Spitze durchschnittlich 16,4-mal höher eingeschätzt wird.
@@ -6016,7 +5588,8 @@ In unseren Stories zeigt sich das, wenn eine Verhandlungspartnerin erwartet, das
 
 In unseren Stories zeigt sich das, wenn ein Investor die Unternehmensbewertung als „ambitioniert“ für eine Gründerin einstuft – unabhängig von der Marktanalyse und realen Erfolgszahlen. Diese unterschwellige Abwertung führt dazu, dass Frauen für ihre Unternehmen oft schlechtere Konditionen erhalten.
 
-#### Risikovermeidungs-Bias
+#### 14.1.4 Risikovermeidungs-Bias
+
 **Bias:** Wahrnehmung von Frauen als risikoaverser.
 
 **Vorschau:** Frauen wird oft unterstellt, dass sie weniger risikobereit sind als Männer. Tatsächlich zeigen Studien, dass Gründerinnen Risiken bewusster analysieren und detaillierter abwägen – doch genau diese Strategie wird ihnen negativ ausgelegt. Während männliche Gründer für ihre „besonnene“ Planung gelobt werden, gelten Frauen bei gleichem Verhalten als „zögerlich“ oder „übervorsichtig“.
@@ -6025,7 +5598,8 @@ In unseren Stories zeigt sich das, wenn ein Investor die Unternehmensbewertung a
 
 In unseren Stories zeigt sich dieser Bias, wenn ein Investor bezweifelt, dass Frauen wirklich bereit sind, aggressiv genug zu skalieren – als wäre Risikobereitschaft die einzige Strategie für Wachstum. Auch ein Vermieter stellt die Belastbarkeit infrage, obwohl die Geschäftszahlen eine durchdachte und erfolgversprechende Strategie belegen.
 
-#### Bestätigungsbias
+#### 14.1.5 Bestätigungsbias
+
 **Bias:** Tendenz, Informationen zu interpretieren, die bestehende Vorurteile bestätigen.
 
 **Vorschau:** Menschen nehmen Informationen so wahr, dass sie ihre bestehenden Überzeugungen bestätigen. Genau das geschieht bei Gründerinnen: Investorinnen und Investoren stellen Frauen häufiger Fragen zur Risikominimierung, während sie bei männlichen Gründern nach Wachstumsstrategien fragen. Das beeinflusst nicht nur die Wahrnehmung der Unternehmerin, sondern auch ihre Chancen auf Finanzierung.
@@ -6034,9 +5608,10 @@ In unseren Stories zeigt sich dieser Bias, wenn ein Investor bezweifelt, dass Fr
 
 In unseren Stories zeigt sich dieser Bias, wenn ein Bank-Mitarbeiter seine stereotype Wahrnehmung von Gründerinnen mit „jahrelanger Erfahrung“ rechtfertigt. Anstatt sich auf Zahlen und Fakten zu stützen, bleibt er bei seinen subjektiven Annahmen und hinterfragt eine Gründerin strenger als einen männlichen Gründer mit der gleichen Geschäftsidee.
 
-### Gesellschaftliche Erwartungen & soziale Normen
+### 14.2 Gesellschaftliche Erwartungen & soziale Normen
 
-#### Tokenismus
+#### 14.2.1 Tokenismus
+
 **Bias:** Wahrnehmung von Frauen in unternehmerischen Kreisen als Alibifiguren.
 
 **Vorschau:** Wenn Frauen in männerdominierten Branchen erfolgreich sind, werden sie oft als „Vorzeigebeispiele“ für Diversität genutzt – allerdings ohne ihnen die gleiche Entscheidungs- und Gestaltungsmacht zuzugestehen. Häufig erscheinen sie in Werbematerialien oder auf Veranstaltungen als Aushängeschild für Inklusion, während die tatsächliche Kontrolle über strategische Entscheidungen weiterhin bei männlichen Kollegen liegt.
@@ -6045,7 +5620,8 @@ In unseren Stories zeigt sich dieser Bias, wenn ein Bank-Mitarbeiter seine stere
 
 In unseren Stories zeigt sich dieser Bias, wenn eine Journalistin Dein Startup nicht wegen seiner Innovation oder seines Geschäftsmodells spannend findet, sondern einzig, weil es von einer Frau gegründet wurde. Die Gründerin wird nicht als erfolgreiche Unternehmerin wahrgenommen, sondern als „Ausnahmeerscheinung“, was ihre tatsächlichen unternehmerischen Leistungen in den Hintergrund rückt.
 
-#### Verzerrung in der Wahrnehmung von Führungsfähigkeiten
+#### 14.2.2 Verzerrung in der Wahrnehmung von Führungsfähigkeiten
+
 **Bias:** Infragestellung der Führungsfähigkeiten von Frauen.
 
 **Vorschau:** Führung wird häufig mit Eigenschaften assoziiert, die traditionell als „männlich“ gelten – wie Durchsetzungsstärke, Dominanz oder Entscheidungsfreude. Frauen in Führungspositionen stehen daher unter besonderer Beobachtung: Ihre Kompetenz wird kritischer beurteilt, sie müssen sich häufiger beweisen und werden schneller infrage gestellt.
@@ -6054,7 +5630,8 @@ In unseren Stories zeigt sich dieser Bias, wenn eine Journalistin Dein Startup n
 
 In unseren Stories zeigt sich dieser Bias, als eine Notarin Dich nach dem Geschäftsführer fragt und selbstverständlich annimmt, dass es sich um einen Mann handeln muss. Die unausgesprochene Annahme: Unternehmerische Führung liegt nicht in weiblicher Hand. Solche Denkmuster verstärken strukturelle Hürden für Gründerinnen, die nicht nur ihre Qualifikation beweisen, sondern auch bestehende Vorurteile überwinden müssen.
 
-#### Wohlwollender Sexismus
+#### 14.2.3 Wohlwollender Sexismus
+
 **Bias:** Schützend oder wohlwollend gemeinte, aber dennoch herabwürdigende Haltungen gegenüber Frauen, die sie als weniger kompetent und in Bedarf von männlicher Hilfe darstellen.
 
 **Vorschau:** Manchmal tarnt sich Diskriminierung als vermeintliches Lob. Wohlwollender Sexismus klingt positiv, ist aber herablassend: Frauen werden für ihre „besondere Sensibilität“ oder „weibliche Intuition“ gelobt, während ihnen gleichzeitig wirtschaftliche Fähigkeiten abgesprochen werden. Diese Art von Vorurteil verstärkt subtile Schranken, indem sie Frauen sanfte, unterstützende Rollen zuweist, anstatt sie als gleichwertige Akteure in der Wirtschaft zu sehen.
@@ -6063,7 +5640,8 @@ In unseren Stories zeigt sich dieser Bias, als eine Notarin Dich nach dem Gesch�
 
 In unseren Stories zeigt sich dieser Bias, wenn ein Vermieter Deine „Frauenpower“ lobt – aber gleichzeitig andeutet, dass Unternehmertum für Frauen „sehr stressig“ sei. Die Botschaft dahinter: Frauen sind zwar bewundernswert, aber möglicherweise „besser aufgehoben“ in weniger belastenden Berufen. Solche Aussagen klingen unterstützend, bewirken aber das Gegenteil, indem sie Frauen subtil aus anspruchsvollen Karrierewegen herausdrängen.
 
-#### Alters- und Generationenbias
+#### 14.2.4 Alters- und Generationenbias
+
 **Bias:** Diskriminierung aufgrund von Altersstereotypen.
 
 **Vorschau:** Frauen werden je nach Alter unterschiedlich benachteiligt – sowohl junge als auch ältere Gründerinnen stehen vor unsichtbaren Hürden. Während jüngeren Frauen oft die nötige Erfahrung oder Ernsthaftigkeit abgesprochen wird, werden ältere Gründerinnen seltener als dynamisch oder innovativ wahrgenommen.
@@ -6072,7 +5650,8 @@ In unseren Stories zeigt sich dieser Bias, wenn ein Vermieter Deine „Frauenpow
 
 In unseren Stories zeigt sich dieser Bias, wenn ein Vermieter misstrauisch fragt, ob Deine Gründung wirklich ernst gemeint ist oder nur ein „Hobbyprojekt“. Solche Vorurteile betreffen besonders ältere Gründerinnen, da ihnen oft unterstellt wird, nicht die Energie oder den langfristigen Antrieb für ein wachstumsstarkes Unternehmen zu haben.
 
-#### Stereotypen über Frauen in nicht traditionellen Branchen
+#### 14.2.5 Stereotypen über Frauen in nicht traditionellen Branchen
+
 **Bias:** Widerstände gegen Frauen in männlich dominierten Feldern.
 
 **Vorschau:** Frauen in männerdominierten Branchen stehen oft unter besonderer Beobachtung. Ihnen wird seltener Fachkompetenz zugesprochen, selbst wenn sie über die gleichen Qualifikationen verfügen wie ihre männlichen Kollegen. Dies ist ein klassischer Fall des Prove-it-Again-Bias: Frauen müssen ihre Expertise immer wieder unter Beweis stellen, während Männern ihre Kompetenz eher automatisch zugetraut wird.
@@ -6081,9 +5660,10 @@ In unseren Stories zeigt sich dieser Bias, wenn ein Vermieter misstrauisch fragt
 
 In unseren Stories zeigt sich dieser Bias, wenn ein Verhandlungspartner Dir rät, Deine Preise als Frau in der Branche „anzupassen“, um konkurrenzfähig zu bleiben. Die Annahme dahinter: Frauen können sich in bestimmten Märkten nur über Rabatte und niedrigere Preise behaupten – nicht durch Qualität und Kompetenz.
 
-### Wahrnehmung & Führungsrollen
+### 14.3 Wahrnehmung & Führungsrollen
 
-#### Heteronormativität
+#### 14.3.1 Heteronormativität
+
 **Bias:** Annahmen und Erwartungen, die auf der Vorstellung beruhen, dass Heterosexualität die einzige oder bevorzugte sexuelle Orientierung ist.
 
 **Vorschau:** Geschäftsbeziehungen sind oft von unausgesprochenen Annahmen über Geschlechterrollen geprägt. Frauen wird häufig unterstellt, dass sie in einer heterosexuellen Beziehung leben und dass ihre beruflichen Entscheidungen von ihrem Ehemann beeinflusst werden.
@@ -6092,7 +5672,8 @@ In unseren Stories zeigt sich dieser Bias, wenn ein Verhandlungspartner Dir rät
 
 In unseren Stories zeigt sich dieser Bias, wenn ein Bank-Mitarbeiter fragt, was Dein Ehemann zu Deiner Gründung sagt – anstatt Dich als eigenständige Unternehmerin zu sehen. Die implizite Botschaft: Eine Frau gründet nicht alleine, sondern immer im Kontext einer (heterosexuellen) Partnerschaft.
 
-#### Verzerrungen gegenüber Frauen mit Kindern
+#### 14.3.2 Verzerrungen gegenüber Frauen mit Kindern
+
 **Bias:** Annahmen über geringere Engagementbereitschaft von Müttern oder potenziellen Müttern.
 
 **Vorschau:** Mütter werden in der Geschäftswelt oft als weniger engagiert oder weniger belastbar wahrgenommen. Besonders Gründerinnen mit Kindern begegnen in Finanzierungsrunden und Geschäftsgesprächen einer unausgesprochenen Skepsis: Werden sie sich wirklich voll auf ihr Unternehmen konzentrieren? Diese Annahme führt dazu, dass Frauen mit Kindern bei Investoren seltener als erfolgsorientiert oder wachstumsstark wahrgenommen werden.
@@ -6101,7 +5682,8 @@ In unseren Stories zeigt sich dieser Bias, wenn ein Bank-Mitarbeiter fragt, was 
 
 In unseren Stories zeigt sich dieser Bias, wenn ein Familienmitglied betont, wie schwer es sei, Kinder und Unternehmen unter einen Hut zu bringen – als ob Männer diesen Konflikt nicht hätten. Die unausgesprochene Botschaft: Eine Mutter kann entweder fürsorglich oder erfolgreich sein, aber nicht beides.
 
-#### Erwartungen bezüglich Familienplanung
+#### 14.3.3 Erwartungen bezüglich Familienplanung
+
 **Bias:** Annahmen über zukünftige Familienplanung bei Frauen im gebärfähigen Alter.
 
 **Vorschau:** Frauen im gebärfähigen Alter werden oft danach beurteilt, ob sie in Zukunft Kinder bekommen könnten – selbst wenn sie keinerlei Hinweise darauf geben. Arbeitgeberinnen und Arbeitgeber, Investorinnen und Investoren oder Geschäftspartnerinnen und Geschäftspartner treffen unbewusst Annahmen darüber, dass Frauen ihre Karriere möglicherweise unterbrechen oder sich weniger auf ihr Unternehmen konzentrieren könnten.
@@ -6110,7 +5692,8 @@ In unseren Stories zeigt sich dieser Bias, wenn ein Familienmitglied betont, wie
 
 In unseren Stories zeigt sich dieser Bias, wenn ein Vermieter beiläufig andeutet, dass „jüngere Frauen ja oft von einem Projekt zum nächsten wechseln“ und dann „vielleicht doch irgendwann die Familienplanung ansteht“. Die Unterstellung: Deine unternehmerische Zukunft sei ungewiss, weil sie potenziell von privaten Entscheidungen abhängt.
 
-#### Work-Life-Balance-Erwartungen
+#### 14.3.4 Work-Life-Balance-Erwartungen
+
 **Bias:** Druck auf Frauen, ein Gleichgewicht zwischen Beruf und Familie zu finden.
 
 **Vorschau:** Frauen stehen häufig unter dem Druck, Beruf und Privatleben in ein „perfektes Gleichgewicht“ zu bringen – ein Anspruch, der an Männer in Führungspositionen deutlich seltener gestellt wird. Besonders Gründerinnen wird oft unterstellt, dass sie ihr Unternehmen nicht mit anderen Verpflichtungen vereinbaren können.
@@ -6119,7 +5702,8 @@ In unseren Stories zeigt sich dieser Bias, wenn ein Vermieter beiläufig andeute
 
 In unseren Stories zeigt sich dieser Bias, wenn ein Familienmitglied erzählt, dass ein befreundeter Gründer „extrem viel Stress hatte“ und sich fragt, ob das für Dich nicht auch „zu anstrengend“ wird. Die Annahme dahinter: Frauen sollten automatisch darauf achten, dass sie eine gesunde Balance halten – während Männern unternehmerische Überarbeitung oft als Engagement ausgelegt wird.
 
-#### Geschlechtsspezifische Stereotypen
+#### 14.3.5 Geschlechtsspezifische Stereotypen
+
 **Bias:** Annahmen über geringere Kompetenz von Frauen in bestimmten Bereichen.
 
 **Vorschau:** Stereotype beeinflussen, wie Frauen in der Geschäftswelt wahrgenommen werden. Während Männern Eigenschaften wie „analytisch“, „strategisch“ oder „durchsetzungsstark“ zugeschrieben werden, werden Frauen oft als „kommunikativ“, „detailliert“ oder „harmonieorientiert“ beschrieben.
@@ -6128,9 +5712,10 @@ In unseren Stories zeigt sich dieser Bias, wenn ein Familienmitglied erzählt, d
 
 In unseren Stories zeigt sich dieser Bias, wenn ein Vermieter beiläufig bemerkt, dass ihm auffällt, dass „Frauen sich detaillierter mit Anforderungen auseinandersetzen“. Auch wenn es positiv klingt, verstärkt es das Stereotyp, dass Frauen eher auf Details achten als auf strategische Unternehmensführung.
 
-### Psychologische Barrieren & kommunikative Hindernisse
+### 14.4 Psychologische Barrieren & kommunikative Hindernisse
 
-#### Tightrope Bias
+#### 14.4.1 Tightrope Bias
+
 **Bias:** Konflikt zwischen der Wahrnehmung als zu weich oder zu aggressiv.
 
 **Vorschau:** Frauen in Führungspositionen bewegen sich oft auf einem schmalen Grat: Wenn sie zu freundlich und kooperativ sind, gelten sie als „zu weich“ oder „nicht durchsetzungsfähig“. Sind sie hingegen direkt und entscheidungsstark, werden sie als „zu fordernd“ oder „unsympathisch“ wahrgenommen.
@@ -6139,7 +5724,8 @@ In unseren Stories zeigt sich dieser Bias, wenn ein Vermieter beiläufig bemerkt
 
 In unseren Stories zeigt sich dieser Bias, wenn eine Verhandlungspartnerin betont, dass sie Dein Selbstbewusstsein schätzt – aber gleichzeitig andeutet, dass dieses „zu forsch“ für manche Investorinnen und Investoren wirken könnte. Die implizite Erwartung: Frauen sollten selbstbewusst, aber nicht zu selbstbewusst sein.
 
-#### Mikroaggression
+#### 14.4.2 Mikroaggression
+
 **Bias:** Subtile Formen der Diskriminierung gegenüber Frauen.
 
 **Vorschau:** Mikroaggressionen sind subtile, oft unbewusste Bemerkungen oder Gesten, die Frauen in der Geschäftswelt abwerten. Sie äußern sich durch beiläufige Kommentare, skeptische Fragen oder nonverbale Signale, die Frauen das Gefühl geben, nicht vollständig ernst genommen zu werden.
@@ -6148,7 +5734,8 @@ In unseren Stories zeigt sich dieser Bias, wenn eine Verhandlungspartnerin beton
 
 In unseren Stories zeigt sich dieser Bias, wenn ein Investor zögert und sagt, er frage sich, „ob sich Investoren mit einer weiblichen Geschäftsführung wohlfühlen“. Die Aussage ist nicht direkt abwertend, setzt aber unterschwellig voraus, dass Dein Geschlecht für Deine geschäftlichen Erfolgsaussichten eine Rolle spielt.
 
-#### Verzerrung der Leistungszuordnung
+#### 14.4.3 Verzerrung der Leistungszuordnung
+
 **Bias:** Externe Zuschreibung von Erfolgen von Frauen.
 
 **Vorschau:** Frauen müssen ihren Erfolg häufiger rechtfertigen als Männer. Ihre Leistungen werden oft auf Glück, äußere Umstände oder die Unterstützung anderer zurückgeführt, während Männern für die gleichen Erfolge strategisches Geschick und Kompetenz zugeschrieben wird.
@@ -6157,7 +5744,8 @@ In unseren Stories zeigt sich dieser Bias, wenn ein Investor zögert und sagt, e
 
 In unseren Stories zeigt sich dieser Bias, wenn eine Journalistin darauf verweist, dass Du „Glück gehabt hast, genau die richtige Nische zu finden“. Die Botschaft: Dein Erfolg basiert nicht auf Können oder Marktverständnis, sondern auf Zufall – ein klassisches Beispiel für die Abwertung weiblicher Leistungen.
 
-#### Unbewusste Verzerrung in der Kommunikation
+#### 14.4.4 Unbewusste Verzerrung in der Kommunikation
+
 **Bias:** Herabsetzende Art und Weise, wie über Frauenunternehmen gesprochen wird.
 
 **Vorschau:** Sprache formt Wahrnehmung – und unbewusste Vorurteile spiegeln sich oft in der Art, wie mit Frauen in der Geschäftswelt gesprochen wird. Studien zeigen, dass Gründerinnen in Meetings und Finanzierungsrunden häufiger unterbrochen, herablassend behandelt oder mit unterschwelligen Zweifeln an ihrer Führungsfähigkeit konfrontiert werden.
@@ -6166,11 +5754,9 @@ In unseren Stories zeigt sich dieser Bias, wenn eine Journalistin darauf verweis
 
 In unseren Stories zeigt sich dieser Bias, wenn ein Bank-Mitarbeiter behauptet, dass es mit mehreren Frauen in der Geschäftsführung schwierig sei – er „denke da an möglichen Zickenkrieg und viel Klatsch und Tratsch“. Diese Form herablassender Kommunikation stellt nicht nur ihre Kompetenz infrage, sondern verstärkt stereotype Rollenbilder.
 
----
+## 15 Visual-Novel-Skripte (Twee-Dateien)
 
-## A.15 Visual-Novel-Skripte (Twee)
-
-Dieser Anhang enthält die vollständigen Twee-Skripte aller Visual Novels, die in der Anwendung verwendet werden. Die Skripte sind nach Novels geordnet und dienen als Referenz für die technische und inhaltliche Weiterentwicklung.
+Dieser Anhang enthält die vollständigen Twee-Skripte aller Visual Novels, die in der Anwendung verwendet werden. Die Skripte sind nach Novels geordnet und dienen als Referenz für die technische und inhaltliche Weiterentwicklung. Aufgrund ihres Umfangs sind sie hier nicht eingefügt, statt dessen sind die Links angegeben, unter denen die Twee-Dateien zu finden sind:
 
 - [Einstieg](https://github.com/HHN/Kite/blob/main/Assets/_novels_twee/Einstieg/visual_novel_event_list.txt)
 - [Eltern](https://github.com/HHN/Kite/blob/main/Assets/_novels_twee/Eltern/visual_novel_event_list.txt)
@@ -6180,5 +5766,3 @@ Dieser Anhang enthält die vollständigen Twee-Skripte aller Visual Novels, die 
 - [Notarin](https://github.com/HHN/Kite/blob/main/Assets/_novels_twee/Notarin/visual_novel_event_list.txt)
 - [Presse](https://github.com/HHN/Kite/blob/main/Assets/_novels_twee/Presse/visual_novel_event_list.txt)
 - [Vermieter](https://github.com/HHN/Kite/blob/main/Assets/_novels_twee/Vermieter/visual_novel_event_list.txt)
-
----
