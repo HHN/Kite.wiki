@@ -1775,33 +1775,33 @@ Die Passphrase wird während der Deployment-Pipeline injiziert, um sie nicht im 
 2. **Technische Umsetzung der Browser-Bridge (.jslib):**
 Da Unity-C# keinen direkten Zugriff auf JavaScript-Variablen des Browsers hat, wird eine Bridge-Datei genutzt. Erstellen Sie unter `Assets/Plugins/WebGL/PassphraseBridge.jslib` folgende Datei:
 
-```JavaScript
-mergeInto(LibraryManager.library, {
-    GetPassphraseFromBrowser: function () {
-        var phrase = window.KITE_CONFIG && window.KITE_CONFIG.passphrase 
-                     ? window.KITE_CONFIG.passphrase 
-                     : "";
-        var bufferSize = lengthBytesUTF8(phrase) + 1;
-        var buffer = _malloc(bufferSize);
-        stringToUTF8(phrase, buffer, bufferSize);
-        return buffer;
-    }
-});
-```
+    ```JavaScript
+    mergeInto(LibraryManager.library, {
+        GetPassphraseFromBrowser: function () {
+            var phrase = window.KITE_CONFIG && window.KITE_CONFIG.passphrase 
+                        ? window.KITE_CONFIG.passphrase 
+                        : "";
+            var bufferSize = lengthBytesUTF8(phrase) + 1;
+            var buffer = _malloc(bufferSize);
+            stringToUTF8(phrase, buffer, bufferSize);
+            return buffer;
+        }
+    });
+    ```
 
 3. **Verwendung im C#-Code:**
 In der Unity-Logik (z. B. beim Senden des Feedbacks oder der KI-Anfrage) wird die Passphrase abgerufen und dem Request-Header hinzugefügt:
 
-```csharp
-using System.Runtime.InteropServices;
+    ```csharp
+    using System.Runtime.InteropServices;
 
-[DllImport("__Internal")]
-private static extern string GetPassphraseFromBrowser();
+    [DllImport("__Internal")]
+    private static extern string GetPassphraseFromBrowser();
 
-// Anwendung im UnityWebRequest:
-string secret = GetPassphraseFromBrowser();
-request.SetRequestHeader("X-Kite-Passphrase", secret);
-```
+    // Anwendung im UnityWebRequest:
+    string secret = GetPassphraseFromBrowser();
+    request.SetRequestHeader("X-Kite-Passphrase", secret);
+    ```
 
 ## 4.6 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)
 
