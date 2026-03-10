@@ -1755,11 +1755,53 @@ nohup java -jar /opt/kite2server/Kite2Server.jar > /opt/kite2server/logs.txt 2>&
 4. **Rechte:** `sudo chown -R kite:kite /opt/kite2server`
 5. **Start/Update:** `sudo systemctl restart kite2server.service`
 6. **Check:** `journalctl -u kite2server.service -f`
+7. **Abgleich:** Sicherstellen, dass die Passphrase mit dem GitHub Secret `KITE_API_KEY` übereinstimmt.
 
 ### 4.5.14 Platzhalter und Sicherheitshinweise
 
 - Ersetzen Sie alle Platzhalter (`GEHEIMES_PASSWORT`, `sk-...`) durch reale Werte.
 - In produktiven Umgebungen wird dringend ein **Reverse Proxy (wie Nginx)** mit TLS-Verschlüsselung empfohlen, um Port 8080 nicht direkt dem Internet auszusetzen.
+
+**API-Authentifizierung via Passphrase**
+
+Zusätzlich zur Server-Absicherung wird die Kommunikation zwischen dem WebGL-Frontend und dem Backend durch eine Passphrase geschützt. Dies verhindert, dass unbefugte Dritte die API-Endpunkte direkt ansprechen.
+
+1. **Sicherheits-Workflow & Secret Injection:**
+Die Passphrase wird während der Deployment-Pipeline injiziert, um sie nicht im Quellcode zu exponieren:
+
+   - GitHub Secret: Hinterlegen Sie das Passwort in den Repository-Settings unter `KITE_API_KEY`.
+   - Pipeline: Die Datei `pages.yaml` (siehe 4.7.6) ersetzt den Platzhalter `KITE_PASSPHRASE_PLACEHOLDER` in der `index.html` automatisch beim Build-Vorgang.
+
+2. **Technische Umsetzung der Browser-Bridge (.jslib):**
+Da Unity-C# keinen direkten Zugriff auf JavaScript-Variablen des Browsers hat, wird eine Bridge-Datei genutzt. Erstellen Sie unter `Assets/Plugins/WebGL/PassphraseBridge.jslib` folgende Datei:
+
+```JavaScript
+mergeInto(LibraryManager.library, {
+    GetPassphraseFromBrowser: function () {
+        var phrase = window.KITE_CONFIG && window.KITE_CONFIG.passphrase 
+                     ? window.KITE_CONFIG.passphrase 
+                     : "";
+        var bufferSize = lengthBytesUTF8(phrase) + 1;
+        var buffer = _malloc(bufferSize);
+        stringToUTF8(phrase, buffer, bufferSize);
+        return buffer;
+    }
+});
+```
+
+3. **Verwendung im C#-Code:**
+In der Unity-Logik (z. B. beim Senden des Feedbacks oder der KI-Anfrage) wird die Passphrase abgerufen und dem Request-Header hinzugefügt:
+
+```csharp
+using System.Runtime.InteropServices;
+
+[DllImport("__Internal")]
+private static extern string GetPassphraseFromBrowser();
+
+// Anwendung im UnityWebRequest:
+string secret = GetPassphraseFromBrowser();
+request.SetRequestHeader("X-Kite-Passphrase", secret);
+```
 
 ## 4.6 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)
 
