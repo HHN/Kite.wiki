@@ -386,7 +386,7 @@ Für die Nutzung von **KITE** ist keine Installation notwendig, da die Anwendung
 
 Sie benötigen lediglich ein **Endgerät (PC, Laptop, Tablet)** sowie eine **stabile Internetverbindung** (siehe [2.5 Systemvoraussetzungen](#25-systemvoraussetzungen)).
 
-Zugriff erfolgt direkt über den folgenden Link: [**kite-app.de**](kite-app.de)
+Zugriff erfolgt direkt über den folgenden Link: **kite-app.de**
 
 Beim ersten Aufruf erscheint die **Startseite** mit den Nutzungsbedingungen und der Datenschutzerklärung (siehe Anlage 13 Nutzungsbedingungen und Anlage 12 Datenschutzerklärung). Erst nach Ihrer Zustimmung können Sie die Anwendung verwenden.
 
