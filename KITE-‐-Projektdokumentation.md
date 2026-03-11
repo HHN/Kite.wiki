@@ -1765,7 +1765,7 @@ nohup java -jar /opt/kite2server/Kite2Server.jar > /opt/kite2server/logs.txt 2>&
 - **Platzhalter ersetzen:** Stellen Sie sicher, dass alle Platzhalter in der `kite2server.env` (`GEHEIMES_PASSWORT`, `sk-...`) durch reale, sichere Werte. ersetzt wurden.
 - **Reverse Proxy:** In produktiven Umgebungen wird dringend empfohlen, einen **Nginx** mit TLS-Verschlüsselung vor den Spring Boot Server zu schalten, damit Port 8080 nicht direkt aus dem Internet erreichbar ist.
 
-*Authentifizierung via Passphrase (Frontend-Anbindung)**
+**Authentifizierung via Passphrase (Frontend-Anbindung)**
 
 Um zu verhindern, dass unbefugte Dritte (z. B. via `curl`) die KI-Schnittstelle auf Ihre Kosten nutzen, wird eine Passphrase als "geteilte Geheimnis" zwischen WebGL-Client und Java-Backend verwendet.
 
