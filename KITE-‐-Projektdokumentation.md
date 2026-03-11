@@ -64,7 +64,8 @@
     - [4.5.11 Laufzeitprüfung und Endpunkte](#4511-laufzeitprüfung-und-endpunkte)
     - [4.5.12 Wartung und Betrieb](#4512-wartung-und-betrieb)
     - [4.5.13 Kurzanleitung (Cheat Sheet)](#4513-kurzanleitung-cheat-sheet)
-    - [4.5.14 Platzhalter und Sicherheitshinweise](#4514-platzhalter-und-sicherheitshinweise)
+    - [4.5.14 Sicherheitskonfiguration und API-Authentifizierung](#4514-sicherheitskonfiguration-und-api-authentifizierung)
+    - [4.5.15 Backend-Validierung und Bot](#4515-backend-validierung-und-bot)
   - [4.6 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)](#46-an-eine-llm-api-anbinden-beispiel-openai-chatgpt)
     - [4.6.1 API-Schlüssel erstellen](#461-api-schlüssel-erstellen)
     - [4.6.2 API-Schlüssel sicher einbinden](#462-api-schlüssel-sicher-einbinden)
@@ -1757,23 +1758,35 @@ nohup java -jar /opt/kite2server/Kite2Server.jar > /opt/kite2server/logs.txt 2>&
 6. **Check:** `journalctl -u kite2server.service -f`
 7. **Abgleich:** Sicherstellen, dass die Passphrase mit dem GitHub Secret `KITE_API_KEY` übereinstimmt.
 
-### 4.5.14 Platzhalter und Sicherheitshinweise
+### 4.5.14 Sicherheitskonfiguration und API-Authentifizierung
 
-- Ersetzen Sie alle Platzhalter (`GEHEIMES_PASSWORT`, `sk-...`) durch reale Werte.
-- In produktiven Umgebungen wird dringend ein **Reverse Proxy (wie Nginx)** mit TLS-Verschlüsselung empfohlen, um Port 8080 nicht direkt dem Internet auszusetzen.
+**Wichtige Sicherheitshinweise vorab:**
 
-**API-Authentifizierung via Passphrase**
+- **Platzhalter ersetzen:** Stellen Sie sicher, dass alle Platzhalter in der `kite2server.env` (`GEHEIMES_PASSWORT`, `sk-...`) durch reale, sichere Werte. ersetzt wurden.
+- **Reverse Proxy:** In produktiven Umgebungen wird dringend empfohlen, einen **Nginx** mit TLS-Verschlüsselung vor den Spring Boot Server zu schalten, damit Port 8080 nicht direkt aus dem Internet erreichbar ist.
 
-Zusätzlich zur Server-Absicherung wird die Kommunikation zwischen dem WebGL-Frontend und dem Backend durch eine Passphrase geschützt. Dies verhindert, dass unbefugte Dritte die API-Endpunkte direkt ansprechen.
+*Authentifizierung via Passphrase (Frontend-Anbindung)**
 
-1. **Sicherheits-Workflow & Secret Injection:**
-Die Passphrase wird während der Deployment-Pipeline injiziert, um sie nicht im Quellcode zu exponieren:
+Um zu verhindern, dass unbefugte Dritte (z. B. via `curl`) die KI-Schnittstelle auf Ihre Kosten nutzen, wird eine Passphrase als "geteilte Geheimnis" zwischen WebGL-Client und Java-Backend verwendet.
 
-   - GitHub Secret: Hinterlegen Sie das Passwort in den Repository-Settings unter `KITE_API_KEY`.
-   - Pipeline: Die Datei `pages.yaml` (siehe 4.7.6) ersetzt den Platzhalter `KITE_PASSPHRASE_PLACEHOLDER` in der `index.html` automatisch beim Build-Vorgang.
+1. **Workflow & Secret Injection:**
+Die Passphrase wird erst während des Deployments in das Projekt eingefügt:
 
-2. **Technische Umsetzung der Browser-Bridge (.jslib):**
-Da Unity-C# keinen direkten Zugriff auf JavaScript-Variablen des Browsers hat, wird eine Bridge-Datei genutzt. Erstellen Sie unter `Assets/Plugins/WebGL/PassphraseBridge.jslib` folgende Datei:
+   - **GitHub Secret:** Hinterlegen Sie den Wert unter `KITE_API_KEY`.
+   - **Pipeline:** Die `pages.yaml` (siehe 4.7.6) injiziert diesen Wert automatisch in die `index.html`.
+   - **Vorbereitung in der `index.html`:** Damit die Ersetzung funktioniert, muss im `<head>`-Bereich Ihrer `index.html` folgender Block vorhanden sein:
+
+        ```html
+        <script>
+            /* Der Platzhalter wird durch die Pipeline (sed-Befehl) ersetzt */
+            window.KITE_CONFIG = {
+                passphrase: "KITE_PASSPHRASE_PLACEHOLDER"
+            };
+        </script>
+        ```
+
+1. **Technische Umsetzung (JavaScript-Bridge):**
+Da Unity-C# nicht direkt auf Browser-Variablen zugreifen kann, wird unter `Assets/Plugins/WebGL/PassphraseBridge.jslib` eine Bridge benötigt:
 
     ```JavaScript
     mergeInto(LibraryManager.library, {
@@ -1789,8 +1802,8 @@ Da Unity-C# keinen direkten Zugriff auf JavaScript-Variablen des Browsers hat, w
     });
     ```
 
-3. **Verwendung im C#-Code:**
-In der Unity-Logik (z. B. beim Senden des Feedbacks oder der KI-Anfrage) wird die Passphrase abgerufen und dem Request-Header hinzugefügt:
+1. **C#-Integration:**
+Beim Erstellen des `UnityWebRequest` wird die Passphrase abgerufen und als Header angehängt:
 
     ```csharp
     using System.Runtime.InteropServices;
@@ -1798,10 +1811,32 @@ In der Unity-Logik (z. B. beim Senden des Feedbacks oder der KI-Anfrage) wird di
     [DllImport("__Internal")]
     private static extern string GetPassphraseFromBrowser();
 
-    // Anwendung im UnityWebRequest:
+    // Im Request-Setup:
     string secret = GetPassphraseFromBrowser();
     request.SetRequestHeader("X-Kite-Passphrase", secret);
     ```
+
+### 4.5.15 Backend-Validierung und Bot
+
+Nachdem das Frontend die Passphrase sendet, muss das Backend diese validieren und weitere Schutzmaßnahmen ergreifen.
+
+1. **Header-Validierung:**
+Der GptController prüft bei jedem /ai Request den Header X-Kite-Passphrase. Dieser muss mit der Variable KITE_PASSPHRASE aus der kite2server.env übereinstimmen.
+
+    ```Java
+    @PostMapping
+    public Response getCompletion(@RequestHeader("X-Kite-Passphrase") String clientPassphrase, ...) {
+        if (!expectedPassphrase.equals(clientPassphrase)) {
+            return new Response(ResultCode.FAILURE.toInt(), "Unauthorized.");
+        }
+        // ...
+    }
+    ```
+
+2. **Mehrstufige Abwehr:**
+    - **Honeypot:** Ein verstecktes Feld `verification` im Request erkennt Bots, falls diese es automatisch ausfüllen.
+    - **Tarpit:** Bei Bot-Verdacht verzögert der Server die Antwort künstlich (`Thread.sleep`), um Angriffe zu verlangsamen.
+    - **Rate Limiting:** Über `Bucket4j` ist der Zugriff auf 5 Anfragen pro 10 Minuten pro IP begrenzt.
 
 ## 4.6 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)
 
@@ -2033,6 +2068,12 @@ jobs:
           cp -r Build public/
           # Kopiert optional StreamingAssets (falls vorhanden)
           cp -r StreamingAssets public/StreamingAssets || true
+
+      # 1b. Secret Injection: Passphrase in die index.html schreiben
+      - name: Inject Passphrase into index.html
+        run: |
+          # Nutzt sed, um den Platzhalter in der index.html durch das GitHub Secret zu ersetzen
+          sed -i "s/KITE_PASSPHRASE_PLACEHOLDER/${{ secrets.KITE_API_KEY }}/g" public/index.html
 
       # 2. Bestimmen des Ziel-Unterordners
       - name: Determine Branch Subpath
