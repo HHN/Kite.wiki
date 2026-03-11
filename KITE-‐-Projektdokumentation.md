@@ -2111,8 +2111,9 @@ Dieses YAML-Skript definiert den **automatisierten Bereitstellungs-Workflow (CI/
 
 1.  **Trigger:** Der Workflow startet automatisch bei jedem `git push` auf den Branches `main`, `develop`, `standalone` und `lab01`.
 2.  **Artefakt-Erstellung (Schritt 1):** Die Befshle unter `# 1. Create Public Artifact Folder` kopieren die notwendigen WebGL-Build-Dateien (`index.html`, `Build/`, `StreamingAssets/`) in einen temporären Ordner namens `public/`.
-3.  **Pfadbestimmung (Schritt 2):** Es wird geprüft, auf welchem Branch der Push stattfand. Für `main` ist der Zielpfad leer (Root-URL). Für alle anderen Branches wird der Branch-Name (`develop`, `standalone` etc.) als **Unterordnerpfad** (`SUB_PATH`) festgelegt.
-4.  **Deployment (Schritt 3):** Die `peaceiris/actions-gh-pages` Action verwendet den vorbereiteten `public/` Ordner und pusht dessen Inhalt:
+3. **Passphrase-Injektion (Schritt 1b):** Dies ist der zentrale Sicherheitsschritt. Mittels eines `sed`-Befehls wird der Platzhalter `KITE_PASSPHRASE_PLACEHOLDER` in der `index.html` durch den realen Wert aus den **GitHub Secrets** (`KITE_API_KEY`) ersetzt. Dadurch bleibt das Passwort geheim und steht niemals im Quellcode.
+4.  **Pfadbestimmung (Schritt 2):** Es wird geprüft, auf welchem Branch der Push stattfand. Für `main` ist der Zielpfad leer (Root-URL). Für alle anderen Branches wird der Branch-Name (`develop`, `standalone` etc.) als **Unterordnerpfad** (`SUB_PATH`) festgelegt.
+5.  **Deployment (Schritt 3):** Die `peaceiris/actions-gh-pages` Action verwendet den vorbereiteten `public/` Ordner und pusht dessen Inhalt:
     * In den speziellen Branch **`gh-pages`** des Repositorys.
     * In das **Zielverzeichnis** (`destination_dir`), das entweder das Hauptverzeichnis (für `main`) oder den spezifischen Unterordner (z. B. `/develop`) ist.
 
