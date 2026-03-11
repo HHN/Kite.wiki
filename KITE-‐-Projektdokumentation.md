@@ -1821,7 +1821,7 @@ Beim Erstellen des `UnityWebRequest` wird die Passphrase abgerufen und als Heade
 Nachdem das Frontend die Passphrase sendet, muss das Backend diese validieren und weitere Schutzmaßnahmen ergreifen.
 
 1. **Header-Validierung:**
-Der GptController prüft bei jedem /ai Request den Header X-Kite-Passphrase. Dieser muss mit der Variable KITE_PASSPHRASE aus der kite2server.env übereinstimmen.
+Der GptController prüft bei jedem `/ai` Request den Header `X-Kite-Passphrase`. Dieser muss mit der Variable `KITE_PASSPHRASE` aus der `kite2server.env` übereinstimmen.
 
     ```Java
     @PostMapping
