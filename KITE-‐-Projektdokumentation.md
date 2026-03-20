@@ -65,7 +65,7 @@
     - [4.5.12 Wartung und Betrieb](#4512-wartung-und-betrieb)
     - [4.5.13 Kurzanleitung (Cheat Sheet)](#4513-kurzanleitung-cheat-sheet)
     - [4.5.14 Sicherheitskonfiguration und API-Authentifizierung](#4514-sicherheitskonfiguration-und-api-authentifizierung)
-    - [4.5.15 Backend-Validierung und Bot](#4515-backend-validierung-und-bot)
+    - [4.5.15 Backend-Validierung und Bot-Schutz](#4515-backend-validierung-und-bot-schutz)
   - [4.6 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)](#46-an-eine-llm-api-anbinden-beispiel-openai-chatgpt)
     - [4.6.1 API-Schlüssel erstellen](#461-api-schlüssel-erstellen)
     - [4.6.2 API-Schlüssel sicher einbinden](#462-api-schlüssel-sicher-einbinden)
@@ -1052,38 +1052,132 @@ sudo nano /opt/kite2server/application.yml
 3. Fügen Sie folgenden Inhalt ein:
 
 ```yaml
+app:
+  internal:
+    api:
+      key: ${APP_INTERNAL_API_KEY}
+# Server-Konfiguration
 server:
+  error:
+    # Nützlich für das Debugging, um detaillierte Fehlermeldungen in der Response zu sehen.
+    include-message: always
+    include-binding-errors: always
   port: 8080
+  ssl:
+    enabled: false
 
+  tomcat:
+    accesslog:
+      enabled: true
+      directory: logs
+      prefix: access_log
+      suffix: .log
+      file-date-format: .yyyy-MM-dd
+
+# Spring Boot Konfiguration
 spring:
   datasource:
+    # Diese Werte sollten über Umgebungsvariablen in der .env-Datei gesetzt werden.
+    password: ${SPRING_DATASOURCE_PASSWORD:changeme}
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/kite}
     username: ${SPRING_DATASOURCE_USERNAME:kite}
-    password: ${SPRING_DATASOURCE_PASSWORD:changeme}
   jpa:
+    open-in-view: false
     hibernate:
+      # 'update' passt das DB-Schema automatisch an. Für Produktion ist 'validate' oder 'none' sicherer.
       ddl-auto: update
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        connection:
+          charSet: UTF-8
+    show-sql: true
 
-# OpenAI / App-spezifisch
+# Logging-Konfiguration
+logging:
+  level:
+    root: INFO
+    org.springframework.web: INFO # Auf DEBUG setzen für mehr Details zu Anfragen
+  file:
+    path: ./logs # Log-Dateien in einen 'logs' Ordner schreiben
+
+# Spring Actuator für Monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info"
+
+# OpenAI API Konfiguration
 openai:
+  enabled: true   # Kill-switch, um OpenAI-Anrufe sofort zu blockieren
+  # Diese Werte kommen aus der .env-Datei
+  api:
+    key: ${OPENAI_API_KEY}
   model: ${OPENAI_MODEL:gpt-4o}
   temperature: ${OPENAI_TEMPERATURE:0.5}
   max-tokens: ${OPENAI_MAX_TOKENS:2000}
+
+# Resilience4j Circuit Breaker (Schutz vor Kaskadenfehlern bei OpenAI)
+resilience4j:
+  circuitbreaker:
+    instances:
+      openai:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 2m
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+
+security:
+  api:
+    username: ${ADMIN_USERNAME}
+    password: ${ADMIN_PASSWORD}
+
+# Bucket4j Rate Limiting (Schutz vor Brute-Force und Missbrauch)
+bucket4j:
+  enabled: true
+  filters:
+    - cache-name: buckets
+      filter-method: auto
+      filter-order: 1
+      url: /metrics/(playthroughs/hit|scenes/.*/hit)
+      strategy: first
+      rate-limits:
+        - expression: "getRemoteAddr()"
+          bandwidths:
+            - capacity: 30
+              time: 1
+              unit: minutes
+              refill-strategy: greedy
+    - cache-name: buckets
+      filter-order: 2
+      url: /ai
+      http-methods:
+        - POST
+      rate-limits:
+        - cache-key: "getRemoteAddr() + '-' + getSession().getId()"
+          bandwidths:
+            - capacity: 5
+              time: 10
+              unit: minutes
+              refill-strategy: greedy
 ```
 
 4. Datei speichern und Editor schließen (in `nano`: `Strg+O`, Enter, `Strg+X`).
 
 **Erklärung der Inhalte von `application.yml`**
 
-- `server.port`:
-    - Die Anwendung läuft auf **Port 8080**.
-    - Wenn auf demselben Server etwas anderes Port 8080 nutzt (oder ein Reverse-Proxy eingesetzt wird), kann dieser Wert angepasst werden, z. B. `8081`.
+- `server.*`: Konfiguriert den Webserver, z. B. den Port (`8080`) und die Aktivierung von Access-Logs.
 - `spring.datasource.*`: Definiert die Datenbankverbindung. Die Syntax `${ENV_NAME:default}` bedeutet: Wenn die Umgebungsvariable `ENV_NAME` gesetzt ist, wird dieser Wert verwendet, ansonsten der `default`-Wert.
-- `jpa.hibernate.*`: Konfiguriert Hibernate, das Werkzeug für die Datenbank-Interaktion. `ddl-auto: update` sorgt dafür, dass die Tabellenstruktur automatisch an das Datenmodell angepasst wird.
-- `openai.*`: Einstellungen für den Zugriff auf OpenAI-API. Die eigentlichen Secrets (wie der API-Key) werden nicht hier, sondern in der .env-Datei hinterlegt.
+- `jpa.hibernate.*`: Konfiguriert Hibernate, das Werkzeug für die Datenbank-Interaktion. `ddl-auto: update` sorgt dafür, dass die Tabellenstruktur automatisch an das Datenmodell angepasst wird. Für eine Produktionsumgebung ist `validate` oder `none` eine sicherere Option.
+- `logging.*`: Steuert das Logging-Verhalten, z. B. das Level (`INFO`, `DEBUG`) und den Speicherort der Log-Dateien.
+- `management.endpoints.*`: Konfiguriert die Spring Boot Actuator-Endpunkte für Monitoring. Aus Sicherheitsgründen sollten nur `health` und `info` öffentlich zugänglich sein.
+- `openai.*`: Einstellungen für den Zugriff auf die OpenAI-API. Der API-Key selbst wird sicher in der `.env`-Datei hinterlegt.
+- `resilience4j.circuitbreaker.*`: Konfiguriert den Circuit Breaker, einen Schutzmechanismus, der die Anwendung vor Ausfällen der OpenAI-API schützt, indem er bei zu vielen Fehlern die Verbindung temporär unterbricht.
+- `bucket4j.*`: Richtet Rate-Limiting ein, um die API vor Missbrauch und Brute-Force-Angriffen zu schützen, indem die Anzahl der Anfragen pro IP-Adresse begrenzt wird.
 
 **2. Umgebungsvariablen-Datei: `/opt/kite2server/kite2server.env`**
 
@@ -1100,20 +1194,16 @@ sudo nano /opt/kite2server/kite2server.env
 2. Folgenden Inhalt einfügen und die **Platzhalter anpassen**:
 
 ```bash
-# --- Datenbank ---
-SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/kite
-SPRING_DATASOURCE_USERNAME=kite
-SPRING_DATASOURCE_PASSWORD=GEHEIMES_PASSWORT
+# --- Security Layer ---
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=sehrGeheim
+KITE_PASSPHRASE=geheimePassphrase
 
 # --- OpenAI ---
 OPENAI_API_KEY=Ihr_key_beginnend_mit_sk
 OPENAI_MODEL=gpt-4o
 OPENAI_TEMPERATURE=0.5
 OPENAI_MAX_TOKENS=2000
-
-# --- Security Layer ---
-API_USERNAME=admin
-API_PASSWORD=sehrGeheim
 ```
 
 3. Datei speichern und Editor schließen.
@@ -1816,27 +1906,107 @@ Beim Erstellen des `UnityWebRequest` wird die Passphrase abgerufen und als Heade
     request.SetRequestHeader("X-Kite-Passphrase", secret);
     ```
 
-### 4.5.15 Backend-Validierung und Bot
+#### 4.5.14.1 Temporäre Session-Tokens für KI-Anfragen
 
-Nachdem das Frontend die Passphrase sendet, muss das Backend diese validieren und weitere Schutzmaßnahmen ergreifen.
+Um die Sicherheit der KI-Schnittstelle zu gewährleisten, nutzt KITE ein zweistufiges Authentifizierungsverfahren. Die statische Passphrase wird nur genutzt, um ein temporäres Token zu erhalten.
 
-1. **Header-Validierung:**
-Der GptController prüft bei jedem `/ai` Request den Header `X-Kite-Passphrase`. Dieser muss mit der Variable `KITE_PASSPHRASE` aus der `kite2server.env` übereinstimmen.
+1. Token-Anforderung (Handshake)
 
-    ```Java
-    @PostMapping
-    public Response getCompletion(@RequestHeader("X-Kite-Passphrase") String clientPassphrase, ...) {
-        if (!expectedPassphrase.equals(clientPassphrase)) {
-            return new Response(ResultCode.FAILURE.toInt(), "Unauthorized.");
-        }
-        // ...
+Der Client sendet die Passphrase im Header `X-Kite-Passphrase`. Der `AuthController` validiert diese und gibt bei Erfolg eine UUID zurück.
+
+**Code-Beispiel (AuthController.java):**
+
+```Java
+@PostMapping("/api/auth/session")
+public Response createSession(@RequestHeader(value = "X-Kite-Passphrase") String clientPassphrase) {
+    if (!authService.validatePassphrase(clientPassphrase)) {
+        return Response.error(ResultCode.NOT_AUTHORIZED, "Invalid Passphrase");
     }
-    ```
+    String token = tokenService.createToken();
+    return Response.successWithText(ResultCode.SUCCESS, token, "Session created");
+}
+```
 
-2. **Mehrstufige Abwehr:**
-    - **Honeypot:** Ein verstecktes Feld `verification` im Request erkennt Bots, falls diese es automatisch ausfüllen.
-    - **Tarpit:** Bei Bot-Verdacht verzögert der Server die Antwort künstlich (`Thread.sleep`), um Angriffe zu verlangsamen.
-    - **Rate Limiting:** Über `Bucket4j` ist der Zugriff auf 5 Anfragen pro 10 Minuten pro IP begrenzt.
+2. Token-Gültigkeit (TempTokenService.java)
+
+Tokens werden für **600 Sekunden (10 Minuten)** im Arbeitsspeicher vorgehalten. Danach verfallen sie automatisch.
+
+```Java
+public class TempTokenService {
+    private static final long VALIDITY_SECONDS = 600;
+    private final Map<String, Instant> tokenStore = new ConcurrentHashMap<>();
+
+    public String createToken() {
+        String token = UUID.randomUUID().toString();
+        tokenStore.put(token, Instant.now().plusSeconds(VALIDITY_SECONDS));
+        return token;
+    }
+
+    public boolean isValid(String token) {
+        if (token == null || !tokenStore.containsKey(token)) return false;
+        boolean isExpired = Instant.now().isAfter(tokenStore.get(token));
+        if (isExpired) tokenStore.remove(token);
+        return !isExpired;
+    }
+}
+```
+
+3. Absicherung der Endpunkte (TokenFilter.java)
+
+Jeder Aufruf an `/ai/**` muss das Token im `Authorization`-Header als Bearer-Token enthalten.
+
+**Code-Beispiel (Filter-Logik):**
+
+```Java
+if (request.getRequestURI().startsWith("/ai")) {
+    String authHeader = request.getHeader(HttpHeaders.AUTHORIZATION);
+    if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+        response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Missing Token");
+        return;
+    }
+    String token = authHeader.substring(7);
+    if (!tokenService.isValid(token)) {
+        response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Token expired");
+        return;
+    }
+}
+```
+
+4. Erlaubte Header (CORS)
+
+In der `WebSecurityConfig` sind folgende Header für Cross-Origin-Anfragen explizit freigegeben:
+
+    - `X-Kite-Passphrase`
+    - `Authorization`
+
+### 4.5.15 Backend-Validierung und Bot-Schutz
+
+Die Absicherung der KI-Schnittstelle erfolgt durch eine mehrstufige Validierung, die den autorisierten Zugriff sicherstellt und automatisierte Missbrauchsversuche abwehrt.
+
+#### 1. Session-basierte Autorisierung (Token-Verfahren)
+Anstatt die sensible Passphrase bei jeder Kommunikation zu übertragen, nutzt KITE ein Token-Verfahren:
+- **Handshake:** Der Unity-Client (`AuthServerCall`) sendet initial die Passphrase an das Backend und erhält ein temporäres Session-Token.
+- **Speicherung:** Das Token wird im Client flüchtig im `TokenManager` vorgehalten.
+- **Validierung:** Bei jedem KI-Request an `/ai/**` prüft der serverseitige `TokenFilter` das Token im `Authorization`-Header. Fehlt dieses oder ist es abgelaufen (nach 10 Minuten), wird der Zugriff mit `401 Unauthorized` verweigert.
+
+#### 2. Bot-Erkennung (Honeypot-Verfahren)
+Zum Schutz vor automatisierten Skripten nutzt der `GptController` ein Honeypot-Feld im Datenmodell (`GptRequest`):
+- **Feld:** `verification`
+- **Logik:** Dieses Feld ist für menschliche Nutzer im UI unsichtbar. Da Bots Formularfelder oft blind befüllen, erkennt das Backend eine Anfrage sofort als Bot-Angriff, sobald dieses Feld Daten enthält.
+
+#### 3. Tarpit-Verfahren (Künstliche Verzögerung)
+Wird ein Bot identifiziert, bricht der Server die Verbindung nicht sofort ab, sondern wendet eine "Teergruben"-Taktik an:
+- Der Thread wird für **3 Sekunden** pausiert (`Thread.sleep(3000)`).
+- Dies drosselt die Geschwindigkeit von Brute-Force-Angriffen massiv und schont die Ressourcen des Backends, während der Angreifer in der Leitung gehalten wird.
+
+#### 4. Ausfallsicherheit (Circuit Breaker)
+Die Anbindung an OpenAI ist über einen **Circuit Breaker** (Resilience4j) abgesichert. Bei API-Störungen seitens OpenAI unterbricht das Backend die Versuche automatisch, um die eigene Systemstabilität zu wahren.
+
+#### 5. IP-basiertes Rate-Limiting (Bucket4j)
+Zusätzlich zu den Token-Prüfungen ist ein serverseitiges Rate-Limiting via Bucket4j aktiv, um Ressourcen-Erschöpfung (DoS) vorzubeugen:
+- **KI-Endpunkt (/ai):** Streng limitiert auf **5 Anfragen pro 10 Minuten** pro IP-Adresse.
+- **Metrik-Endpunkte:** Limitiert auf 30 Anfragen pro Minute pro IP.
+Dies stellt sicher, dass selbst bei Besitz eines gültigen Tokens die KI-Schnittstelle nicht für Massenanfragen missbraucht werden kann.
 
 ## 4.6 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)
 
