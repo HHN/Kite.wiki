@@ -64,7 +64,7 @@
     - [4.5.11 Laufzeitprüfung und Endpunkte](#4511-laufzeitprüfung-und-endpunkte)
     - [4.5.12 Wartung und Betrieb](#4512-wartung-und-betrieb)
     - [4.5.13 Kurzanleitung (Cheat Sheet)](#4513-kurzanleitung-cheat-sheet)
-    - [4.5.14 Sicherheitskonfiguration und API-Authentifizierung](#4514-sicherheitskonfiguration-und-api-authentifizierung)
+    - [4.5.14 Sicherheitsarchitektur und Authentifizierung](#4514-sicherheitsarchitektur-und-authentifizierung)
     - [4.5.15 Backend-Validierung und Bot-Schutz](#4515-backend-validierung-und-bot-schutz)
   - [4.6 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)](#46-an-eine-llm-api-anbinden-beispiel-openai-chatgpt)
     - [4.6.1 API-Schlüssel erstellen](#461-api-schlüssel-erstellen)
@@ -139,7 +139,8 @@
     - [5.10.7 Generelle gestalterische Richtlinien für Illustrationen](#5107-generelle-gestalterische-richtlinien-für-illustrationen)
     - [5.10.8 Workflow-Beispiele](#5108-workflow-beispiele)
     - [5.10.9 Bereitgestellte Beispieldateien](#5109-bereitgestellte-beispieldateien)
-  - [5.11 UI-Elemente und Designvorgaben](#511-ui-elemente-und-designvorgaben)
+    - [5.11 UI-Elemente und Designvorgaben](#511-ui-elemente-und-designvorgaben)
+    - [5.12 Code-Vereinfachungen](#512-code-vereinfachungen)
     - [5.11.1 Typografie](#5111-typografie)
     - [5.11.2 Farben](#5112-farben)
     - [5.11.3 Icons und Grafiken](#5113-icons-und-grafiken)
@@ -272,9 +273,9 @@ Beim ersten Aufruf erscheinen die **Datenschutzerklärung** (siehe Anlage 12 Dat
 
 - Nutzer\*innen begegnen einer virtuellen Gesprächspartnerin, die in die Anwendung einführt.
 - Sie erläutert die Zielsetzung und die verschiedenen Nutzungsmöglichkeiten:
-    - als Gründerin mit eigenen Erfahrungen,
-    - als Multiplikator\*in oder Berater\*in von Gründerinnen,
-    - als interessierte Person, die sich über Biases informieren möchte.
+  - als Gründerin mit eigenen Erfahrungen,
+  - als Multiplikator\*in oder Berater\*in von Gründerinnen,
+  - als interessierte Person, die sich über Biases informieren möchte.
 - Die Einstiegsnovel verdeutlicht die spielerische Herangehensweise (Lernen durch interaktive Dialoge, begleitet von Reflexion und Feedback) und führt in das Prinzip der Perspektivenübernahme ein.
 
 ### 2.2.3 Visual Novels zu Gründungsgesprächen
@@ -287,7 +288,7 @@ Beim ersten Aufruf erscheinen die **Datenschutzerklärung** (siehe Anlage 12 Dat
 
 - Nach Abschluss einer Visual Novel analysiert ein **Large Language Model** den individuell durchlaufenen Dialogpfad. Die KI fokussiert auf den tatsächlich gewählten Dialogverlauf. Grundlage der Auswertung ist ein strukturierter Prompt, der Rolle, Auftrag, Szenenkontext, eine definierte Bias-Wissensbasis sowie das erwartete Ausgabeformat umfasst.
 - Das LLM vergleicht den Dialog mit einer **kuratierten Sammlung relevanter Biases**, wie sie für Gründerinnen empirisch belegt sind.
-- Es identifiziert potenziell diskriminierende Aussagen, implizite Stereotype oder strukturelle Muster und ordnet diese inhaltlich ein.  
+- Es identifiziert potenziell diskriminierende Aussagen, implizite Stereotype oder strukturelle Muster und ordnet diese inhaltlich ein.
 - Anschließend generiert es ein **reflexionsorientiertes Feedback**, das den Gesprächsverlauf zusammenfasst, die erkannten Biases erläutert und die gewählten Reaktionen der Nutzer*in einordnet – mit Hinweis auf Stärken wie auch mögliche Grenzen.
 - Die Rückmeldungen sind bewusst **nicht wertend oder moralisierend**, sondern unterstützen die Reflexion. Ziel ist es, einen sicheren Raum zu schaffen, in dem Nutzer*innen eigene Reaktionsmuster erkennen und alternative Handlungsmöglichkeiten nachvollziehen können. Das LLM folgt dabei klaren Instruktionen, um die Wahrscheinlichkeit von Halluzinationen zu minimieren und die emotionale Belastung gering zu halten.
 
@@ -348,7 +349,7 @@ KITE ist in einer Online- und einer Standalone-Variante verfügbar, die sich vor
 
 In der **Online-Version** wird der gewählte Dialogpfad an ein Large Language Model übermittelt, das anhand eines strukturierten Prompts und der Bias-Wissensbasis ein dynamisches, individuell generiertes Feedback erstellt.
 
-Die **Standalone-Version** arbeitet vollständig offline. Sie nutzt vorab über ein LLM erzeugte Feedbacktexte, die ebenfalls dialogpfadbezogen sind, sich jedoch ausschließlich auf die im jeweiligen Verlauf tatsächlich vorkommenden Biases beziehen.
+Die **Standalone-Version** nutzt vorab über ein LLM erzeugte Feedbacktexte, die ebenfalls dialogpfadbezogen sind, sich jedoch ausschließlich auf die im jeweiligen Verlauf tatsächlich vorkommenden Biases beziehen.
 
 ## 2.7 Barrierefreiheit
 
@@ -403,9 +404,9 @@ Die Einstiegsnovel ist die Einführung in die Anwendung. Hier:
 
 - lernen Sie eine virtuelle Gesprächspartnerin kennen, die die Grundidee von KITE erklärt,
 - erfahren Sie, wie die Anwendung genutzt werden kann
-    - als Gründerin mit eigenen Erfahrungen,
-    - als Multiplikator\*in oder Berater\*in,
-    - oder als interessierte Person, die Biases kennenlernen möchte.
+  - als Gründerin mit eigenen Erfahrungen,
+  - als Multiplikator\*in oder Berater\*in,
+  - oder als interessierte Person, die Biases kennenlernen möchte.
 - und bekommen das Spielprinzip erklärt: Lernen durch kuratierte Dialoge mit anschließender Reflexion und Feedback.
 
 Die **Einstiegsnovel** vermittelt damit den inhaltlichen und methodischen Rahmen, bevor Sie zu den thematischen **Visual Novels** gelangen.
@@ -599,12 +600,12 @@ Aktiviert oder deaktiviert die automatische Sprachausgabe der Texte.
 
 <img alt="Einstellungen_1" src="https://github.com/user-attachments/assets/12e1ffa3-5258-4e51-80dd-7f373df18180" width=45%/>
 
-Diese Funktion nutzt die Sprachausgabe Ihres **Browsers** – die Qualität kann daher je nach Browser variieren.  
+Diese Funktion nutzt die Sprachausgabe Ihres **Browsers** – die Qualität kann daher je nach Browser variieren.
 
 Für die beste Qualität empfehlen wir **Microsoft Edge**, von **Mozilla Firefox** wird abgeraten.
 
-  > **Hinweis:**\
-  > Da die Vorlesefunktion über den Browser läuft, kann ihre Lautstärke **nur über die Systemlautstärke** angepasst werden.
+> **Hinweis:**\
+> Da die Vorlesefunktion über den Browser läuft, kann ihre Lautstärke **nur über die Systemlautstärke** angepasst werden.
 
 **Sound-Effekte**  
 Steuern die Lautstärke aller App-eigenen Sounds.\
@@ -752,24 +753,24 @@ Um das geklonte **Repository** als **Unity**-Projekt starten zu können, gehen S
 Nach dem Öffnen sollten Sie einige Grundeinstellungen überprüfen, um sicherzustellen, dass das Projekt korrekt geladen wurde und lauffähig ist:
 
 1. **Szene prüfen:**
-    - Öffnen Sie im **Project-Fenster** den Ordner `Assets/_Scenes/MainMenu/` und doppelklicken Sie auf die **MainMenuScene**.
+  - Öffnen Sie im **Project-Fenster** den Ordner `Assets/_Scenes/MainMenu/` und doppelklicken Sie auf die **MainMenuScene**.
 
-      > Nur in dieser Szene funktioniert der **Play Mode** korrekt. Wird eine andere Szene geöffnet, startet die Anwendung nicht richtig.
+    > Nur in dieser Szene funktioniert der **Play Mode** korrekt. Wird eine andere Szene geöffnet, startet die Anwendung nicht richtig.
 2. **Target Platform kontrollieren:**
-    - Menü: `File > Build Profiles > WebDeployment` auswählen
-    - Falls nötig, auf **„Switch Platform“** klicken, um WebGL zu aktivieren.
+  - Menü: `File > Build Profiles > WebDeployment` auswählen
+  - Falls nötig, auf **„Switch Platform“** klicken, um WebGL zu aktivieren.
 3. **Konsolenmeldungen prüfen:**
-    - Öffnen Sie das **Console-Fenster** (`Window > General > Console`).
-    - Es dürfen **keine roten Fehlermeldungen** angezeigt werden.
+  - Öffnen Sie das **Console-Fenster** (`Window > General > Console`).
+  - Es dürfen **keine roten Fehlermeldungen** angezeigt werden.
 4. **Game View konfigurieren:**
-    - Öffnen Sie das **Game-Fenster** (`Window > General > Game`).
-    - Oben in der Leiste von „Game“ auf **Simulator** umstellen.
-    - Als **Device** z. B. _Samsung Galaxy Note20 Ultra 5G_ auswählen.
+  - Öffnen Sie das **Game-Fenster** (`Window > General > Game`).
+  - Oben in der Leiste von „Game“ auf **Simulator** umstellen.
+  - Als **Device** z. B. _Samsung Galaxy Note20 Ultra 5G_ auswählen.
 
-      > Damit wird die Darstellung an gängige Smartphone-Auflösungen angepasst.
+    > Damit wird die Darstellung an gängige Smartphone-Auflösungen angepasst.
 5. **Testlauf durchführen:**
-    - Starten Sie das Projekt über den **Play-Button** in der oberen Menüleiste.
-    - Prüfen Sie, ob das Hauptmenü korrekt geladen und bedienbar ist.
+  - Starten Sie das Projekt über den **Play-Button** in der oberen Menüleiste.
+  - Prüfen Sie, ob das Hauptmenü korrekt geladen und bedienbar ist.
 
 **Ergebnis:**\
 Das Projekt ist nun erfolgreich in **Unity** geöffnet, richtig konfiguriert und kann im **Play Mode** getestet oder für den **WebGL-Build** vorbereitet werden.
@@ -821,24 +822,24 @@ Diese Dokumentation zeigt:
 
 1. Browser öffnen und **https://start.spring.io/** aufrufen.
 2. Basis-Einstellungen setzen:
-    - **Project**: `Maven`
-    - **Language**: `Java`
-    - **Spring Boot**: eine aktuelle, stabile Version (z. B. `3.x.x`)
-    - **Project Metadata**:
-        - **Group**: z. B. `com.example`
-        - **Artifact**: z. B. `demo`
-        - **Name**: z. B. `demo`
-    - **Packaging**: `Jar`
-    - **Java**: `17`
+  - **Project**: `Maven`
+  - **Language**: `Java`
+  - **Spring Boot**: eine aktuelle, stabile Version (z. B. `3.x.x`)
+  - **Project Metadata**:
+    - **Group**: z. B. `com.example`
+    - **Artifact**: z. B. `demo`
+    - **Name**: z. B. `demo`
+  - **Packaging**: `Jar`
+  - **Java**: `17`
 3. Benötigte Spring-Boot-Dependencies auswählen (Button **ADD DEPENDENCIES**):
-    - `spring-boot-starter-actuator` für Monitoring und Metriken.
-    - `spring-boot-starter-data-jpa` für JPA-/Hibernate-Integration.
-    - `spring-boot-starter-security` für Sicherheits- und Authentifizierungsfunktionen.
-    - `spring-boot-starter-web` für REST-/Web-Anwendungen (Spring MVC und eingebetteter Server).
+  - `spring-boot-starter-actuator` für Monitoring und Metriken.
+  - `spring-boot-starter-data-jpa` für JPA-/Hibernate-Integration.
+  - `spring-boot-starter-security` für Sicherheits- und Authentifizierungsfunktionen.
+  - `spring-boot-starter-web` für REST-/Web-Anwendungen (Spring MVC und eingebetteter Server).
 4. Auf **GENERATE** klicken. Es wird ein ZIP-Archiv heruntergeladen.
 5. Das ZIP-Archiv lokal entpacken:
-    - z. B. nach `C:\dev\demo` (Windows) oder `~/dev/demo` (Linux/macOS).
-    - Im entpackten Ordner liegt u. a. eine `pom.xml`.
+  - z. B. nach `C:\dev\demo` (Windows) oder `~/dev/demo` (Linux/macOS).
+  - Im entpackten Ordner liegt u. a. eine `pom.xml`.
 6. In IntelliJ IDEA **Open** auswählen und den entpackten Projektordner öffnen.
 7. IntelliJ erkennt das Projekt als **Maven-Projekt** und importiert es. Ggf. auf **Import** klicken.
 
@@ -859,12 +860,12 @@ Wichtige Dateien:
 **3. Einmalige Projekteinstellungen vornehmen**
 
 1. **Project SDK setzen**:
-    - Menü: `File → Project Structure → Project`
-    - „Project SDK“ und „Project language level“ auf **17** setzen.
+  - Menü: `File → Project Structure → Project`
+  - „Project SDK“ und „Project language level“ auf **17** setzen.
 2. **Maven-Integration prüfen**:
-    - Im **„Maven“**-Tool-Window (rechts) sollte das Projekt sichtbar sein.
-    - **Maven Wrapper verwenden (empfohlen)**: IntelliJ sollte den im Projekt vorhandenen Wrapper (`mvnw`) automatisch nutzen.
-    - Optional: Maven-Import manuell über das „Refresh“-Symbol anstoßen.
+  - Im **„Maven“**-Tool-Window (rechts) sollte das Projekt sichtbar sein.
+  - **Maven Wrapper verwenden (empfohlen)**: IntelliJ sollte den im Projekt vorhandenen Wrapper (`mvnw`) automatisch nutzen.
+  - Optional: Maven-Import manuell über das „Refresh“-Symbol anstoßen.
 
 **4. Projekt das erste Mal bauen (Maven-Build)**
 
@@ -913,24 +914,24 @@ Wenn die Anwendung fehlerfrei startet, erscheint im Log u. a. eine Zeile, die an
 #### Teil C: Typische Probleme und Lösungen
 
 - **Falsches JDK / kein JDK gesetzt**
-    - **Symptome:**
-        - Rote Fehler in fast allen Klassen
-        - Build schlägt fehl
-        - Meldungen wie „No JDK specified“
-    -   **Lösung**: Unter `File → Project Structure → Project` das SDK und Language Level auf **17** setzen.
+  - **Symptome:**
+    - Rote Fehler in fast allen Klassen
+    - Build schlägt fehl
+    - Meldungen wie „No JDK specified“
+  -   **Lösung**: Unter `File → Project Structure → Project` das SDK und Language Level auf **17** setzen.
 - **Maven-Dependencies werden nicht gefunden**
-    - **Symptome:**
-        - Klassen aus Dependencies (z. B. `org.springframework.*`) sind rot markiert.
-    - **Lösung**: Im Maven-Tool-Window auf **„Reload All Maven Projects“**“ klicken oder `mvn clean package` im Terminal ausführen.
+  - **Symptome:**
+    - Klassen aus Dependencies (z. B. `org.springframework.*`) sind rot markiert.
+  - **Lösung**: Im Maven-Tool-Window auf **„Reload All Maven Projects“**“ klicken oder `mvn clean package` im Terminal ausführen.
 - **Spring-Boot-Run-Konfiguration startet nicht**
-    - **Symptome:**
-        - „No main class specified“
-        - „Main class not found“
-    - **Lösung**: Sicherstellen, dass in der Run-Konfiguration die korrekte Main-Klasse und das korrekte Modul ausgewählt sind.
+  - **Symptome:**
+    - „No main class specified“
+    - „Main class not found“
+  - **Lösung**: Sicherstellen, dass in der Run-Konfiguration die korrekte Main-Klasse und das korrekte Modul ausgewählt sind.
 - **Port bereits belegt**
-    - **Symptom:**
-        - Beim Starten Fehlermeldung, dass der Port (z. B. `8080`) bereits in Verwendung ist.
-    - **Lösung**: Den anderen Service auf diesem Port stoppen oder den Port in `application.yml` ändern (z. B. `server.port=8081`).
+  - **Symptom:**
+    - Beim Starten Fehlermeldung, dass der Port (z. B. `8080`) bereits in Verwendung ist.
+  - **Lösung**: Den anderen Service auf diesem Port stoppen oder den Port in `application.yml` ändern (z. B. `server.port=8081`).
 
 ### 4.5.5 Linux-Server vorbereiten (Spring Boot + PostgreSQL)
 
@@ -1222,15 +1223,15 @@ sudo chmod 640 /opt/kite2server/kite2server.env
 ```
 
 - `sudo chown kite:kite ...`
-    - Setzt den\*die Besitzer\*in der Dateien auf Benutzer\*in `kite` und Gruppe `kite`.
-    - Damit hat der Service-Benutzer volle Kontrolle über seine Konfiguration.
+  - Setzt den\*die Besitzer\*in der Dateien auf Benutzer\*in `kite` und Gruppe `kite`.
+  - Damit hat der Service-Benutzer volle Kontrolle über seine Konfiguration.
 - `sudo chmod 640 /opt/kite2server/kite2server.env`
-    - Rechte `640` bedeuten:
-        - Besitzer\*in (`kite`): lesen + schreiben
-        - Gruppe: lesen
-        - andere Benutzer\*innen: **keine** Rechte
-    - Dadurch ist die Datei nicht für „alle“ sichtbar.  
-      → Sehr wichtig, weil hierin Passwörter und API-Keys stehen.
+  - Rechte `640` bedeuten:
+    - Besitzer\*in (`kite`): lesen + schreiben
+    - Gruppe: lesen
+    - andere Benutzer\*innen: **keine** Rechte
+  - Dadurch ist die Datei nicht für „alle“ sichtbar.  
+    → Sehr wichtig, weil hierin Passwörter und API-Keys stehen.
 
 ### 4.5.8 Artefakte auf den Server übertragen
 
@@ -1242,8 +1243,8 @@ sudo chmod 640 /opt/kite2server/kite2server.env
 
 - `scp` (secure copy) ist ein Kommandozeilen-Tool, um Dateien **verschlüsselt** über das Netzwerk zu kopieren.
 - Es nutzt denselben Kanal wie `ssh` (SSH-Protokoll), d. h.:
-    - gleiche Zugangsdaten (Benutzer\*in/Passwort oder SSH-Key),
-    - gleiche Sicherheit (verschlüsselte Verbindung).
+  - gleiche Zugangsdaten (Benutzer\*in/Passwort oder SSH-Key),
+  - gleiche Sicherheit (verschlüsselte Verbindung).
 - Das ist der einfachste Weg, um ein Build-Artefakt aus `target/` direkt in das Installationsverzeichnis auf dem Server zu befördern (z. B. `/opt/kite2server/`).
 
 **Voraussetzungen:**
@@ -1265,32 +1266,32 @@ scp target/Kite2Server.jar user@server:/opt/kite2server/
   `scp [OPTIONEN] QUELLE ZIEL`
 
 - `target/Kite2Server.jar`
-    - **Quelle (local)**:
-        - Dies ist der Pfad zur Datei, die kopiert werden soll.
-        - `target/` ist der Standard-Build-Ordner von Maven.
-        - `Kite2Server.jar` ist das erzeugte JAR.
-    - Dieser Pfad ist **relativ** zum aktuellen Arbeitsverzeichnis.  
-      → Typischerweise führen Sie den Befehl im Projekt-Root aus, wo auch der `target/`-Ordner liegt.
+  - **Quelle (local)**:
+    - Dies ist der Pfad zur Datei, die kopiert werden soll.
+    - `target/` ist der Standard-Build-Ordner von Maven.
+    - `Kite2Server.jar` ist das erzeugte JAR.
+  - Dieser Pfad ist **relativ** zum aktuellen Arbeitsverzeichnis.  
+    → Typischerweise führen Sie den Befehl im Projekt-Root aus, wo auch der `target/`-Ordner liegt.
 
 - `user@server:/opt/kite2server/`
-    - **Ziel (remote)**:
-        - `user@server`:
-            - `user`: SSH-Benutzer\*innenname auf dem Server (z. B. `kite`, `ubuntu`, `deploy`, … Alternativ root user).
-            - `server`: Hostname oder IP-Adresse des Servers (z. B. `server.example.com` oder `192.168.1.10`).
-        - `:/opt/kite2server/`:
-            - Pfad auf dem Server, **in den die Datei kopiert wird**.
-            - Der abschließende Slash `/` bedeutet: „In dieses Verzeichnis kopieren“.
-    - Zusammen bedeutet das:  
-      → „Kopiere die Datei in das Verzeichnis `/opt/kite2server/` auf dem Server, verbunden als Benutzer\*in `user`.“
+  - **Ziel (remote)**:
+    - `user@server`:
+      - `user`: SSH-Benutzer\*innenname auf dem Server (z. B. `kite`, `ubuntu`, `deploy`, … Alternativ root user).
+      - `server`: Hostname oder IP-Adresse des Servers (z. B. `server.example.com` oder `192.168.1.10`).
+    - `:/opt/kite2server/`:
+      - Pfad auf dem Server, **in den die Datei kopiert wird**.
+      - Der abschließende Slash `/` bedeutet: „In dieses Verzeichnis kopieren“.
+  - Zusammen bedeutet das:  
+    → „Kopiere die Datei in das Verzeichnis `/opt/kite2server/` auf dem Server, verbunden als Benutzer\*in `user`.“
 
 **Was passiert beim Ausführen?**
 
 - Die Shell versucht, eine SSH-Verbindung zu `server` mit dem\*der Benutzer\*in `user` aufzubauen.
 - Wenn ein Passwort notwendig ist, werden Sie nach dem Passwort der nutzenden Person `user` auf dem Server gefragt (oder es wird ein SSH-Key verwendet).
 - Nach erfolgreicher Authentifizierung wird:
-    - die Datei `target/Kite2Server.jar` gelesen,
-    - verschlüsselt übertragen,
-    - im Verzeichnis `/opt/kite2server/` abgelegt.
+  - die Datei `target/Kite2Server.jar` gelesen,
+  - verschlüsselt übertragen,
+  - im Verzeichnis `/opt/kite2server/` abgelegt.
 - Auf dem Server gehört die Datei dann dem\*der Benutzer\*in `user` (sofern nicht nachträglich mit `chown` geändert).
 
 **Varianten:**
@@ -1301,8 +1302,8 @@ scp target/Kite2Server.jar user@server:/opt/kite2server/
   scp -i ~/.ssh/id_ed25519 target/Kite2Server.jar user@server:/opt/kite2server/
   ```
 
-    - `-i ~/.ssh/id_ed25519`  
-      Gibt den Pfad zu einer bestimmten SSH-Schlüsseldatei an, falls nicht der Standard verwendet werden soll.
+  - `-i ~/.ssh/id_ed25519`  
+    Gibt den Pfad zu einer bestimmten SSH-Schlüsseldatei an, falls nicht der Standard verwendet werden soll.
 
 - Mit anderem Port (falls SSH nicht auf Port 22, sondern z. B. 2222 läuft):
 
@@ -1310,8 +1311,8 @@ scp target/Kite2Server.jar user@server:/opt/kite2server/
   scp -P 2222 target/Kite2Server.jar user@server:/opt/kite2server/
   ```
 
-    - `-P 2222`  
-      (Großes P) gibt den SSH-Port an, hier `2222`.
+  - `-P 2222`  
+    (Großes P) gibt den SSH-Port an, hier `2222`.
 
 #### 4.5.8.2 Mit FileZilla (GUI)
 
@@ -1327,86 +1328,86 @@ SFTP läuft über **Port 22** und verwendet dieselben Zugangsdaten wie `ssh`.
 
 1. **Protokoll**: `SFTP – SSH File Transfer Protocol`
 
-    - SFTP (nicht zu verwechseln mit FTPS) ist direkt an SSH gekoppelt.
-    - Das bedeutet:
-        - gleiche Sicherheit wie SSH,
-        - gleiche Benutzer\*innenkonten,
-        - gleiche Schlüsseldateien.
+  - SFTP (nicht zu verwechseln mit FTPS) ist direkt an SSH gekoppelt.
+  - Das bedeutet:
+    - gleiche Sicherheit wie SSH,
+    - gleiche Benutzer\*innenkonten,
+    - gleiche Schlüsseldateien.
 
 2. **Host**: `server.example.com` oder IP
 
-    - Hier wird entweder:
-        - der **Hostname** des Servers eingetragen (z. B. `myserver.company.local` oder `server.example.com`),
-        - oder die **IP-Adresse** (z. B. `203.0.113.42`).
-    - Entspricht dem `server` aus dem `scp`-Beispiel.
+  - Hier wird entweder:
+    - der **Hostname** des Servers eingetragen (z. B. `myserver.company.local` oder `server.example.com`),
+    - oder die **IP-Adresse** (z. B. `203.0.113.42`).
+  - Entspricht dem `server` aus dem `scp`-Beispiel.
 
 3. **Port**: `22`
 
-    - Standardport für SSH/SFTP.
-    - Falls der Server auf einem anderen Port lauscht (z. B. `2222`), diesen hier eintragen.
+  - Standardport für SSH/SFTP.
+  - Falls der Server auf einem anderen Port lauscht (z. B. `2222`), diesen hier eintragen.
 
 4. **Benutzer\*in/Account**: SSH-User
 
-    - Das ist genau derselbe Account, den Sie auch beim SSH-Login verwenden, z. B.:
-        - `kite`
-        - `ubuntu`
-        - `deploy`
-    - Entspricht dem `user` aus dem `scp`-Beispiel (`user@server`).
+  - Das ist genau derselbe Account, den Sie auch beim SSH-Login verwenden, z. B.:
+    - `kite`
+    - `ubuntu`
+    - `deploy`
+  - Entspricht dem `user` aus dem `scp`-Beispiel (`user@server`).
 
 5. **Passwort** oder **Schlüsseldatei**
 
-    - **Passwort**:
-        - Wenn Ihr SSH-Zugang über ein Passwort gesichert ist, tragen Sie dieses hier ein.
-    - **Schlüsseldatei**:
-        - Wenn Sie sich mit SSH-Key authentifizieren, können Sie in FileZilla unter:
-            - `Bearbeiten → Einstellungen → SFTP`
-            - Ihren privaten Schlüssel (z. B. `~/.ssh/id_ed25519`) hinzufügen.
-        - Dann wird der Key bei der Verbindung verwendet, ähnlich wie bei `ssh`/`scp`.
+  - **Passwort**:
+    - Wenn Ihr SSH-Zugang über ein Passwort gesichert ist, tragen Sie dieses hier ein.
+  - **Schlüsseldatei**:
+    - Wenn Sie sich mit SSH-Key authentifizieren, können Sie in FileZilla unter:
+      - `Bearbeiten → Einstellungen → SFTP`
+      - Ihren privaten Schlüssel (z. B. `~/.ssh/id_ed25519`) hinzufügen.
+    - Dann wird der Key bei der Verbindung verwendet, ähnlich wie bei `ssh`/`scp`.
 
 6. **Ziel: `/opt/kite2server/`**
 
-    - Nach dem Verbinden zeigt FileZilla:
-        - links: Ihre **lokalen Dateien**,
-        - rechts: die **Dateien auf dem Server**.
-    - Rechts im Server-Fenster:
-        - Wechseln Sie in das Verzeichnis `/opt/kite2server/`.
-            - Falls es nicht existiert, muss es z. B. über ein Terminal mit `sudo mkdir -p /root` angelegt werden. Alternativ kann dies auch über die FileZilla-GUI gemacht werden.
-    - Links:
-        - Navigieren Sie zum lokalen Projektordner,
-        - öffnen Sie den `target/`-Ordner,
-        - suchen Sie `Kite2Server.jar`.
-    - Kopieren:
-        - Ziehen Sie `Kite2Server.jar` per Drag-&-Drop von links (lokal) nach rechts (`/opt/kite2server/` auf dem Server).
-    - FileZilla zeigt den Fortschritt der Übertragung an; nach Abschluss liegt die Datei auf dem Server.
+  - Nach dem Verbinden zeigt FileZilla:
+    - links: Ihre **lokalen Dateien**,
+    - rechts: die **Dateien auf dem Server**.
+  - Rechts im Server-Fenster:
+    - Wechseln Sie in das Verzeichnis `/opt/kite2server/`.
+      - Falls es nicht existiert, muss es z. B. über ein Terminal mit `sudo mkdir -p /root` angelegt werden. Alternativ kann dies auch über die FileZilla-GUI gemacht werden.
+  - Links:
+    - Navigieren Sie zum lokalen Projektordner,
+    - öffnen Sie den `target/`-Ordner,
+    - suchen Sie `Kite2Server.jar`.
+  - Kopieren:
+    - Ziehen Sie `Kite2Server.jar` per Drag-&-Drop von links (lokal) nach rechts (`/opt/kite2server/` auf dem Server).
+  - FileZilla zeigt den Fortschritt der Übertragung an; nach Abschluss liegt die Datei auf dem Server.
 
 **Was passiert dabei technisch?**
 
 - FileZilla baut im Hintergrund eine **SFTP-Verbindung** zum Server auf:
-    - über SSH,
-    - mit den angegebenen Zugangsdaten.
+  - über SSH,
+  - mit den angegebenen Zugangsdaten.
 - Die Datei wird verschlüsselt übertragen,
 - im Zielverzeichnis `/opt/kite2server/` abgelegt (mit den Rechten des verbundenen Accounts).
 
 #### 4.5.8.3 Zusammenfassung
 
 - **Warum diese Schritte?**
-    - Um das lokal gebaute JAR (`Kite2Server.jar`) sicher auf den Linux-Server zu kopieren, damit es dort **gestartet** werden kann.
-    - Ohne diesen Schritt würde der Server weiterhin alte Versionen verwenden oder gar keine Anwendung haben.
+  - Um das lokal gebaute JAR (`Kite2Server.jar`) sicher auf den Linux-Server zu kopieren, damit es dort **gestartet** werden kann.
+  - Ohne diesen Schritt würde der Server weiterhin alte Versionen verwenden oder gar keine Anwendung haben.
 
 - **`scp` (CLI)**:
-    - Direktes Kommandozeilenwerkzeug.
-    - Befehl:
+  - Direktes Kommandozeilenwerkzeug.
+  - Befehl:
 
-      ```bash
-      scp target/Kite2Server.jar user@server:/opt/kite2server/
-      ```
+    ```bash
+    scp target/Kite2Server.jar user@server:/opt/kite2server/
+    ```
 
-    - Kopiert die JAR-Datei via SSH verschlüsselt in das Verzeichnis `/opt/kite2server/` auf dem Server.
+  - Kopiert die JAR-Datei via SSH verschlüsselt in das Verzeichnis `/opt/kite2server/` auf dem Server.
 
 - **FileZilla (GUI)**:
-    - Grafische Alternative zu `scp`.
-    - Verbindung per **SFTP** (über SSH) mit den gleichen Zugangsdaten wie `ssh`.
-    - JAR per Drag-&-Drop vom lokalen `target/`-Ordner ins Server-Verzeichnis `/opt/kite2server/` kopieren.
+  - Grafische Alternative zu `scp`.
+  - Verbindung per **SFTP** (über SSH) mit den gleichen Zugangsdaten wie `ssh`.
+  - JAR per Drag-&-Drop vom lokalen `target/`-Ordner ins Server-Verzeichnis `/opt/kite2server/` kopieren.
 
 In beiden Fällen ist das Ergebnis identisch:  
 Die neue Version der Anwendung liegt als JAR auf dem Server im vorgesehenen Installationsverzeichnis und kann dort im nächsten Schritt (z. B. per `systemd`-Service) gestartet werden.
@@ -1431,8 +1432,8 @@ Danach meldet sich Ihr SSH-Client (PuTTY, FileZilla) mit dem **privaten** Schlü
 
 - PuTTYgen ist das Tool aus dem PuTTY-Paket, das **SSH-Schlüsselpaare** erzeugt.
 - Das Ergebnis ist:
-    - ein privater Schlüssel im **.ppk-Format** (PuTTY Private Key),
-    - ein öffentlicher Schlüssel im Textformat für den Server.
+  - ein privater Schlüssel im **.ppk-Format** (PuTTY Private Key),
+  - ein öffentlicher Schlüssel im Textformat für den Server.
 
 ##### Schritt 2: Key-Typ wählen
 
@@ -1470,10 +1471,10 @@ Warum?
 
 - **Key comment** hilft Ihnen später zu erkennen, von welchem Rechner der Schlüssel stammt.
 - Die **Passphrase** verschlüsselt den privaten Schlüssel auf der Festplatte:
-    - Wenn jemand Ihre `.ppk`-Datei stiehlt, kann er sie **ohne Passphrase** nicht verwenden.
-    - Damit haben Sie eine **zweite Schutzschicht**:
-        1. Dateizugriff auf Ihren Rechner
-        2. Kenntnis der Passphrase
+  - Wenn jemand Ihre `.ppk`-Datei stiehlt, kann er sie **ohne Passphrase** nicht verwenden.
+  - Damit haben Sie eine **zweite Schutzschicht**:
+    1. Dateizugriff auf Ihren Rechner
+    2. Kenntnis der Passphrase
 
 Ohne Passphrase ist es bequemer, aber deutlich unsicherer – gerade auf Laptops nicht zu empfehlen.
 
@@ -1518,34 +1519,34 @@ chown -R "$USER":"$USER" ~/.ssh
 ```
 
 - `mkdir -p ~/.ssh`
-    - Legt das Verzeichnis `~/.ssh` an (falls es noch nicht existiert).
-    - `~` ist das Home-Verzeichnis des aktuellen Users (z. B. `/home/user`).
-    - `-p` sorgt dafür, dass kein Fehler kommt, wenn das Verzeichnis schon existiert.
+  - Legt das Verzeichnis `~/.ssh` an (falls es noch nicht existiert).
+  - `~` ist das Home-Verzeichnis des aktuellen Users (z. B. `/home/user`).
+  - `-p` sorgt dafür, dass kein Fehler kommt, wenn das Verzeichnis schon existiert.
 
 - `chmod 700 ~/.ssh`
-    - Setzt die Rechte des Verzeichnisses `~/.ssh` auf:
-        - Besitzer\*in: lesen, schreiben, ausführen
-        - Gruppe: keine Rechte
-        - Andere: keine Rechte
-    - Wichtig, weil SSH sehr strikt ist: `~/.ssh` darf **nicht** für andere lesbar sein.
+  - Setzt die Rechte des Verzeichnisses `~/.ssh` auf:
+    - Besitzer\*in: lesen, schreiben, ausführen
+    - Gruppe: keine Rechte
+    - Andere: keine Rechte
+  - Wichtig, weil SSH sehr strikt ist: `~/.ssh` darf **nicht** für andere lesbar sein.
 
 - `nano ~/.ssh/authorized_keys`
-    - Öffnet die Datei `authorized_keys` im Editor **nano**.
-    - Wenn die Datei noch nicht existiert, wird sie neu angelegt.
-    - In diese Datei fügen Sie (per Rechtsklick/Strg+Shift+V) den **öffentlichen Schlüssel** ein, den Sie in PuTTYgen kopiert haben.
-    - **Jeder Schlüssel kommt in eine eigene Zeile.**
+  - Öffnet die Datei `authorized_keys` im Editor **nano**.
+  - Wenn die Datei noch nicht existiert, wird sie neu angelegt.
+  - In diese Datei fügen Sie (per Rechtsklick/Strg+Shift+V) den **öffentlichen Schlüssel** ein, den Sie in PuTTYgen kopiert haben.
+  - **Jeder Schlüssel kommt in eine eigene Zeile.**
 
 - `chmod 600 ~/.ssh/authorized_keys`
-    - Setzt die Rechte der Datei auf:
-        - Besitzer\*in: lesen, schreiben
-        - Gruppe: keine Rechte
-        - Andere: keine Rechte
-    - Ohne diese restriktiven Rechte verweigert der SSH-Daemon oft die Verwendung des Keys.
+  - Setzt die Rechte der Datei auf:
+    - Besitzer\*in: lesen, schreiben
+    - Gruppe: keine Rechte
+    - Andere: keine Rechte
+  - Ohne diese restriktiven Rechte verweigert der SSH-Daemon oft die Verwendung des Keys.
 
 - `chown -R "$USER":"$USER" ~/.ssh`
-    - Setzt Besitzer\*in und Gruppe der kompletten `~/.ssh`-Hierarchie auf den\*der aktuellen Benutzer\*in.
-    - Wichtig, wenn Sie z. B. per `sudo` für einen anderen User die Dateien angelegt haben.
-    - `$USER` ist eine Shell-Variable, die den aktuellen Benutzer\*innennamen enthält.
+  - Setzt Besitzer\*in und Gruppe der kompletten `~/.ssh`-Hierarchie auf den\*der aktuellen Benutzer\*in.
+  - Wichtig, wenn Sie z. B. per `sudo` für einen anderen User die Dateien angelegt haben.
+  - `$USER` ist eine Shell-Variable, die den aktuellen Benutzer\*innennamen enthält.
 
 Nach diesen Schritten:
 
@@ -1565,16 +1566,16 @@ ChallengeResponseAuthentication no
 Was bewirken diese Einstellungen?
 
 - `PubkeyAuthentication yes`
-    - Aktiviert die Anmeldung per **öffentlichem Schlüssel** (Key-Auth).
+  - Aktiviert die Anmeldung per **öffentlichem Schlüssel** (Key-Auth).
 
 - `PasswordAuthentication no` (optional)
-    - Verbietet Anmeldung mit Passwort.
-    - Danach können sich nur noch Benutzer\*innen mit einem gültigen Schlüssel anmelden.
-    - Sehr sicher, aber Sie sollten vorher sicherstellen, dass Ihr Key-Setup funktioniert,  
-      sonst können Sie sich selbst aussperren.
+  - Verbietet Anmeldung mit Passwort.
+  - Danach können sich nur noch Benutzer\*innen mit einem gültigen Schlüssel anmelden.
+  - Sehr sicher, aber Sie sollten vorher sicherstellen, dass Ihr Key-Setup funktioniert,  
+    sonst können Sie sich selbst aussperren.
 
 - `ChallengeResponseAuthentication no`
-    - Deaktiviert alternative (passwortähnliche) Anmeldeverfahren, die nicht benötigt werden.
+  - Deaktiviert alternative (passwortähnliche) Anmeldeverfahren, die nicht benötigt werden.
 
 Änderungen übernehmen:
 
@@ -1588,17 +1589,17 @@ sudo systemctl reload sshd
 ##### Troubleshooting
 
 - **„Server refused our key“**
-    - Rechte/Owner von `~/.ssh` und `authorized_keys` prüfen (`700` und `600`, Besitzer\*in = Benutzer\*in selbst).
-    - Prüfen, ob der Key **vollständig** und in **einer Zeile** in `authorized_keys` steht.
-    - Sicherstellen, dass Sie sich auch wirklich mit **dem\*der Benutzer\*in** verbinden, für den Sie den Key hinterlegt haben.
+  - Rechte/Owner von `~/.ssh` und `authorized_keys` prüfen (`700` und `600`, Besitzer\*in = Benutzer\*in selbst).
+  - Prüfen, ob der Key **vollständig** und in **einer Zeile** in `authorized_keys` steht.
+  - Sicherstellen, dass Sie sich auch wirklich mit **dem\*der Benutzer\*in** verbinden, für den Sie den Key hinterlegt haben.
 
 - **Key-Typ inkompatibel**
-    - Sehr alte Server können evtl. kein Ed25519.
-    - Dann einen neuen Schlüssel mit **RSA 3072/4096** erzeugen.
+  - Sehr alte Server können evtl. kein Ed25519.
+  - Dann einen neuen Schlüssel mit **RSA 3072/4096** erzeugen.
 
 - **FileZilla akzeptiert Key nicht**
-    - Unter Windows wollen viele Programme (inkl. FileZilla) das **PPK-Format** von PuTTY.
-    - Wenn Sie einen OpenSSH-Key haben, können Sie ihn in PuTTYgen importieren und als `.ppk` speichern.
+  - Unter Windows wollen viele Programme (inkl. FileZilla) das **PPK-Format** von PuTTY.
+  - Wenn Sie einen OpenSSH-Key haben, können Sie ihn in PuTTYgen importieren und als `.ppk` speichern.
 
 #### 4.5.9.2 PuTTY (SSH)
 
@@ -1607,42 +1608,42 @@ PuTTY ist der eigentliche **SSH-Client** unter Windows – damit bekommt man ein
 Wichtige Felder in der Sitzungskonfiguration:
 
 1. **Host Name (or IP address)**
-    - Der Name oder die IP des Servers (z. B. `server.example.com` oder `203.0.113.42`).
+  - Der Name oder die IP des Servers (z. B. `server.example.com` oder `203.0.113.42`).
 
 2. **Port** und **Connection type**
-    - `Port`: in der Regel `22` (oder ein anderer, falls der SSH-Dienst umkonfiguriert wurde).
-    - `Connection type`: **SSH**.
+  - `Port`: in der Regel `22` (oder ein anderer, falls der SSH-Dienst umkonfiguriert wurde).
+  - `Connection type`: **SSH**.
 
 3. (Empfohlen) **Key-Auth aktivieren**
 
-    - Unter **Connection → SSH → Auth → Credentials**:
-        - bei **„Private key file for authentication“** Ihre `.ppk`-Datei auswählen  
-          (z. B. `C:\Users\<you>\.ssh\id_ed25519.ppk`).
-    - Optional:
-        - Unter **Connection → Data** den Benutzer\*innennamen vorkonfigurieren (`Auto-login username`).
+  - Unter **Connection → SSH → Auth → Credentials**:
+    - bei **„Private key file for authentication“** Ihre `.ppk`-Datei auswählen  
+      (z. B. `C:\Users\<you>\.ssh\id_ed25519.ppk`).
+  - Optional:
+    - Unter **Connection → Data** den Benutzer\*innennamen vorkonfigurieren (`Auto-login username`).
 
    Was passiert dabei?
 
-    - Wenn Sie **Open** klicken:
-        - PuTTY baut eine SSH-Verbindung zum Server auf,
-        - sendet keine Passwort-Eingabe, sondern nutzt den **privaten Schlüssel**, um sich zu authentifizieren.
-    - Falls Sie in PuTTYgen eine **Passphrase** gesetzt haben:
-        - PuTTY fragt Sie zunächst nach dieser Passphrase (Schutz des privaten Schlüssels),
-        - erst danach findet die eigentliche Anmeldung am Server statt.
+  - Wenn Sie **Open** klicken:
+    - PuTTY baut eine SSH-Verbindung zum Server auf,
+    - sendet keine Passwort-Eingabe, sondern nutzt den **privaten Schlüssel**, um sich zu authentifizieren.
+  - Falls Sie in PuTTYgen eine **Passphrase** gesetzt haben:
+    - PuTTY fragt Sie zunächst nach dieser Passphrase (Schutz des privaten Schlüssels),
+    - erst danach findet die eigentliche Anmeldung am Server statt.
 
    Vorteil:
 
-    - Sie müssen sich kein langes Server-Passwort merken.
-    - Der Schlüssel kann nicht durch simples „Brute-Forcing“ des Passwortfeldes erraten werden – 
-      der Server akzeptiert sowieso nur Anfragen mit bekanntem Schlüssel.
+  - Sie müssen sich kein langes Server-Passwort merken.
+  - Der Schlüssel kann nicht durch simples „Brute-Forcing“ des Passwortfeldes erraten werden –
+    der Server akzeptiert sowieso nur Anfragen mit bekanntem Schlüssel.
 
 4. **Session speichern**
 
-    - Im linken Baum ganz oben auf **Session** klicken:
-        - `Host Name`, `Port`, `Connection type`, ggf. `Saved Sessions`-Name eintragen (z. B. `kite-prod`).
-        - **Save** klicken.
-    - Beim nächsten Mal:
-        - Auf den gespeicherten Eintrag doppelklicken → alle Einstellungen (Host, Benutzer\*in, Key) werden wiederverwendet.
+  - Im linken Baum ganz oben auf **Session** klicken:
+    - `Host Name`, `Port`, `Connection type`, ggf. `Saved Sessions`-Name eintragen (z. B. `kite-prod`).
+    - **Save** klicken.
+  - Beim nächsten Mal:
+    - Auf den gespeicherten Eintrag doppelklicken → alle Einstellungen (Host, Benutzer\*in, Key) werden wiederverwendet.
 
 #### 4.5.9.3 FileZilla (SFTP) mit Schlüssel
 
@@ -1652,42 +1653,42 @@ Wichtig ist hier vor allem die **Einbindung des Schlüssels**, nicht die eigentl
 
 1. **Site Manager öffnen**
 
-    - `File → Site Manager → New Site`
-    - Vorteil: Sie können Verbindungsprofile speichern (ähnlich wie Sessions in PuTTY).
+  - `File → Site Manager → New Site`
+  - Vorteil: Sie können Verbindungsprofile speichern (ähnlich wie Sessions in PuTTY).
 
 2. **Protokoll und Host**
 
-    - **Protocol**: `SFTP` (SSH File Transfer Protocol – also verschlüsselt über SSH)
-    - **Host**: Name oder IP des Servers
-    - **Port**: `22` (oder der konfigurierte SSH-Port)
+  - **Protocol**: `SFTP` (SSH File Transfer Protocol – also verschlüsselt über SSH)
+  - **Host**: Name oder IP des Servers
+  - **Port**: `22` (oder der konfigurierte SSH-Port)
 
 3. **Login Type: „Key file“**
 
-    - `Login Type`: `Key file` (oder in manchen Setups `Normal` + SSH-Agent)
-    - **User**: der\*dieselbe Benutzer\*in wie für SSH (z. B. `user`)
+  - `Login Type`: `Key file` (oder in manchen Setups `Normal` + SSH-Agent)
+  - **User**: der\*dieselbe Benutzer\*in wie für SSH (z. B. `user`)
 
 4. **Key file auswählen**
 
-    - Als **Key file** entweder:
-        - direkt eine **PPK-Datei** (unter Windows häufig unterstützt),
-        - oder (je nach FileZilla-Version/Plattform) eine **OpenSSH-Keydatei** im `PEM`-Format.
-    - Wenn Sie bereits einen Schlüssel mit PuTTYgen erzeugt haben:
-        - meist ist die `.ppk`-Datei der richtige Kandidat.
-    - Wenn FileZilla Ihr Format nicht akzeptiert:
-        - In **PuTTYgen** → `Conversions` → entweder **„Import key“** (OpenSSH → PPK) oder **„Export OpenSSH key“** (PPK → OpenSSH) nutzen, um das passende Format für FileZilla zu erzeugen.
+  - Als **Key file** entweder:
+    - direkt eine **PPK-Datei** (unter Windows häufig unterstützt),
+    - oder (je nach FileZilla-Version/Plattform) eine **OpenSSH-Keydatei** im `PEM`-Format.
+  - Wenn Sie bereits einen Schlüssel mit PuTTYgen erzeugt haben:
+    - meist ist die `.ppk`-Datei der richtige Kandidat.
+  - Wenn FileZilla Ihr Format nicht akzeptiert:
+    - In **PuTTYgen** → `Conversions` → entweder **„Import key“** (OpenSSH → PPK) oder **„Export OpenSSH key“** (PPK → OpenSSH) nutzen, um das passende Format für FileZilla zu erzeugen.
 
 5. **Verbindung testen**
 
-    - Im Site Manager **Connect** klicken.
-    - Beim ersten Kontakt fragt FileZilla wie PuTTY nach dem Server-Fingerprint (Vertrauensfrage).
-    - Wenn Ihr Schlüssel mit Passphrase geschützt ist:
-        - fragt FileZilla Sie nach der **Key-Passphrase**, nicht nach dem Server-Passwort.
+  - Im Site Manager **Connect** klicken.
+  - Beim ersten Kontakt fragt FileZilla wie PuTTY nach dem Server-Fingerprint (Vertrauensfrage).
+  - Wenn Ihr Schlüssel mit Passphrase geschützt ist:
+    - fragt FileZilla Sie nach der **Key-Passphrase**, nicht nach dem Server-Passwort.
 
 Ergebnis:
 
 - Sie haben einen durchgängigen, schlüsselbasierten Zugang:
-    - **PuTTY** für Terminal/SSH,
-    - **FileZilla** für Dateiübertragungen via SFTP,
+  - **PuTTY** für Terminal/SSH,
+  - **FileZilla** für Dateiübertragungen via SFTP,
 - beide nutzen denselben **privaten Schlüssel**, den Sie **PuTTYgen** erzeugt haben.
 
 ### 4.5.10 Deployment & Inbetriebnahme
@@ -1701,7 +1702,7 @@ Das gebaute JAR soll auf dem Server dauerhaft betrieben werden. Hierfür stehen 
 | **Vorteil** | Überwachung, Restart und Sicherheit | Keine Konfiguration nötig |
 | **Konfiguration** | Benötigt `.service`-Datei & `.env` | Startet direkt in der Konsole |
 
-> **Wichtiger Hinweis: Port-Konflikte vermeiden**   
+> **Wichtiger Hinweis: Port-Konflikte vermeiden**
 >
 > Bevor Sie das Backend starten (egal mit welcher Methode), muss sichergestellt sein, dass der Port **8080** nicht bereits von einer alten Instanz belegt ist.
 >
@@ -1744,7 +1745,7 @@ Dies ist der Standardweg. Ein **systemd-Dienst** beschreibt, wie, unter welchem 
 
 2. **Inhalt einfügen:**
 
-    Kopieren Sie den folgenden Block in die Datei. Achten Sie darauf, dass die Pfade exakt mit Ihrem Arbeitsverzeichnis übereinstimmen:
+   Kopieren Sie den folgenden Block in die Datei. Achten Sie darauf, dass die Pfade exakt mit Ihrem Arbeitsverzeichnis übereinstimmen:
 
     ```ini
     [Unit]
@@ -1770,25 +1771,25 @@ Dies ist der Standardweg. Ein **systemd-Dienst** beschreibt, wie, unter welchem 
     WantedBy=multi-user.target
     ```
 
-    **Detaillierte Analyse der Konfiguration**
+   **Detaillierte Analyse der Konfiguration**
 
-    **[Unit] – Abhängigkeiten**
+   **[Unit] – Abhängigkeiten**
 
-    - **After/Wants:** Stellt sicher, dass das Backend erst startet, wenn **Netzwerk** und **Datenbank** (`postgresql.service`) bereit sind. Dies verhindert Start-Abbrüche beim Booten.
+  - **After/Wants:** Stellt sicher, dass das Backend erst startet, wenn **Netzwerk** und **Datenbank** (`postgresql.service`) bereit sind. Dies verhindert Start-Abbrüche beim Booten.
 
-    **[Service] – Der Java-Prozess**
+   **[Service] – Der Java-Prozess**
 
-    - **User=kite:** Sicherheitsvorteil; ein Fehler in der App gefährdet nicht das gesamte System.
-    - **WorkingDirectory:** Definiert `/opt/kite2server` als Startpunkt. So wird das JAR (und eine eventuelle `application.yml`) ohne absolute Pfadangaben gefunden.
-    - **EnvironmentFile:** systemd lädt die `kite2server.env`-Variablen in das System-Environment, bevor Java startet.
-        - _Spring Boot Integration:_ Spring Boot nutzt einen Property-Resolver, der Umgebungsvariablen automatisch auf Platzhalter in der `application.yml` mappt (z. B. `${SPRING_DATASOURCE_URL}`).
-    - **ExecStart:** Der absolute Pfad zur Java-Binary (`/usr/bin/java`) ist robuster gegen Systemänderungen.
-    - **Restart-Logik:** `Restart=on-failure` startet die App nach 5 Sekunden neu, falls sie abstürzt. `SuccessExitStatus=143` sorgt dafür, dass ein sauberer Stopp (SIGTERM) nicht als Fehler gewertet wird.
-    - **Härtung:** `ProtectSystem=full` und `ProtectHome=true` schränken den Zugriff des Dienstes auf sensible Systembereiche ein.
+  - **User=kite:** Sicherheitsvorteil; ein Fehler in der App gefährdet nicht das gesamte System.
+  - **WorkingDirectory:** Definiert `/opt/kite2server` als Startpunkt. So wird das JAR (und eine eventuelle `application.yml`) ohne absolute Pfadangaben gefunden.
+  - **EnvironmentFile:** systemd lädt die `kite2server.env`-Variablen in das System-Environment, bevor Java startet.
+    - _Spring Boot Integration:_ Spring Boot nutzt einen Property-Resolver, der Umgebungsvariablen automatisch auf Platzhalter in der `application.yml` mappt (z. B. `${SPRING_DATASOURCE_URL}`).
+  - **ExecStart:** Der absolute Pfad zur Java-Binary (`/usr/bin/java`) ist robuster gegen Systemänderungen.
+  - **Restart-Logik:** `Restart=on-failure` startet die App nach 5 Sekunden neu, falls sie abstürzt. `SuccessExitStatus=143` sorgt dafür, dass ein sauberer Stopp (SIGTERM) nicht als Fehler gewertet wird.
+  - **Härtung:** `ProtectSystem=full` und `ProtectHome=true` schränken den Zugriff des Dienstes auf sensible Systembereiche ein.
 
-    **[Install] – Systemintegration**
+   **[Install] – Systemintegration**
 
-    - Verknüpft den Dienst mit dem Boot-Vorgang (`multi-user.target`).
+  - Verknüpft den Dienst mit dem Boot-Vorgang (`multi-user.target`).
 
 3. **Aktivieren & Starten:**
 
@@ -1808,10 +1809,10 @@ Dies ist der Standardweg. Ein **systemd-Dienst** beschreibt, wie, unter welchem 
     systemctl status kite2server.service
     ```
 
-- **Live-Logs:** 
+- **Live-Logs:**
 
-    _Ideal, um DB-Verbindungsfehler oder Key-Probleme in Echtzeit zu sehen._
-    
+  _Ideal, um DB-Verbindungsfehler oder Key-Probleme in Echtzeit zu sehen._
+
     ```bash
     journalctl -u kite2server.service -f
     ```
@@ -1848,136 +1849,28 @@ nohup java -jar /opt/kite2server/Kite2Server.jar > /opt/kite2server/logs.txt 2>&
 6. **Check:** `journalctl -u kite2server.service -f`
 7. **Abgleich:** Sicherstellen, dass die Passphrase mit dem GitHub Secret `KITE_API_KEY` übereinstimmt.
 
-### 4.5.14 Sicherheitskonfiguration und API-Authentifizierung
+### 4.5.14 Sicherheitsarchitektur und Authentifizierung
 
-**Wichtige Sicherheitshinweise vorab:**
+Um die KI-Ressourcen vor unbefugtem Zugriff zu schützen, implementiert das KITE-Backend ein zweistufiges Sicherheitskonzept. Dieses stellt sicher, dass nur autorisierte Clients (z. B. die Unity-App) mit dem Server kommunizieren können.
 
-- **Platzhalter ersetzen:** Stellen Sie sicher, dass alle Platzhalter in der `kite2server.env` (`GEHEIMES_PASSWORT`, `sk-...`) durch reale, sichere Werte. ersetzt wurden.
-- **Reverse Proxy:** In produktiven Umgebungen wird dringend empfohlen, einen **Nginx** mit TLS-Verschlüsselung vor den Spring Boot Server zu schalten, damit Port 8080 nicht direkt aus dem Internet erreichbar ist.
+#### 4.5.14.1 Stufe 1: Initial-Authentifizierung via HMAC
+Bevor ein Client Daten an die KI-Schnittstellen senden kann, muss er eine Sitzung beantragen. Dies geschieht am Endpunkt `/api/auth/session`.
 
-**Authentifizierung via Passphrase (Frontend-Anbindung)**
+* **Mechanismus:** Die Anfrage muss kryptografisch signiert sein. Der `HmacRequestValidator` validiert den Zugriff über spezifische Header:
+    *   `X-Kite-Timestamp`: Ein aktueller Unix-Zeitstempel (Sekunden seit 1970).
+    *   `X-Kite-Signature`: Ein HMAC-SHA256-Hash, der aus der Kombination von **Zeitstempel und dem vollständigen Request-Body** generiert wurde ($Signature = HMAC(Timestamp + Body)$)
+* **Replay-Schutz:** Der Server akzeptiert die Anfrage nur, wenn der Zeitstempel maximal **300 Sekunden** (5 Minuten) von der Serverzeit abweicht.
 
-Um zu verhindern, dass unbefugte Dritte (z. B. via `curl`) die KI-Schnittstelle auf Ihre Kosten nutzen, wird eine Passphrase als "geteilte Geheimnis" zwischen WebGL-Client und Java-Backend verwendet.
+#### 4.5.14.2 Stufe 2: Temporäre Bearer-Token
+War die HMAC-Prüfung erfolgreich, generiert der `TempTokenService` einen zufälligen Token (UUID).
 
-1. **Workflow & Secret Injection:**
-Die Passphrase wird erst während des Deployments in das Projekt eingefügt:
+* **Verwendung:** Dieser Token muss bei allen Anfragen an die KI-Schnittstelle (`/ai/**`) im HTTP-Header als `Authorization: Bearer <Token>` mitgeführt werden.
+* **Gültigkeit:** Ein Token ist für **600 Sekunden** (10 Minuten) gültig. Nach Ablauf dieser Zeit löscht der Service den Token automatisch, und der Client muss via HMAC einen neuen anfordern.
 
-   - **GitHub Secret:** Hinterlegen Sie den Wert unter `KITE_API_KEY`.
-   - **Pipeline:** Die `pages.yaml` (siehe 4.7.6) injiziert diesen Wert automatisch in die `index.html`.
-   - **Vorbereitung in der `index.html`:** Damit die Ersetzung funktioniert, muss im `<head>`-Bereich Ihrer `index.html` folgender Block vorhanden sein:
-
-        ```html
-        <script>
-            /* Der Platzhalter wird durch die Pipeline (sed-Befehl) ersetzt */
-            window.KITE_CONFIG = {
-                passphrase: "KITE_PASSPHRASE_PLACEHOLDER"
-            };
-        </script>
-        ```
-
-1. **Technische Umsetzung (JavaScript-Bridge):**
-Da Unity-C# nicht direkt auf Browser-Variablen zugreifen kann, wird unter `Assets/Plugins/WebGL/PassphraseBridge.jslib` eine Bridge benötigt:
-
-    ```JavaScript
-    mergeInto(LibraryManager.library, {
-        GetPassphraseFromBrowser: function () {
-            var phrase = window.KITE_CONFIG && window.KITE_CONFIG.passphrase 
-                        ? window.KITE_CONFIG.passphrase 
-                        : "";
-            var bufferSize = lengthBytesUTF8(phrase) + 1;
-            var buffer = _malloc(bufferSize);
-            stringToUTF8(phrase, buffer, bufferSize);
-            return buffer;
-        }
-    });
-    ```
-
-1. **C#-Integration:**
-Beim Erstellen des `UnityWebRequest` wird die Passphrase abgerufen und als Header angehängt:
-
-    ```csharp
-    using System.Runtime.InteropServices;
-
-    [DllImport("__Internal")]
-    private static extern string GetPassphraseFromBrowser();
-
-    // Im Request-Setup:
-    string secret = GetPassphraseFromBrowser();
-    request.SetRequestHeader("X-Kite-Passphrase", secret);
-    ```
-
-#### 4.5.14.1 Temporäre Session-Tokens für KI-Anfragen
-
-Um die Sicherheit der KI-Schnittstelle zu gewährleisten, nutzt KITE ein zweistufiges Authentifizierungsverfahren. Die statische Passphrase wird nur genutzt, um ein temporäres Token zu erhalten.
-
-1. Token-Anforderung (Handshake)
-
-Der Client sendet die Passphrase im Header `X-Kite-Passphrase`. Der `AuthController` validiert diese und gibt bei Erfolg eine UUID zurück.
-
-**Code-Beispiel (AuthController.java):**
-
-```Java
-@PostMapping("/api/auth/session")
-public Response createSession(@RequestHeader(value = "X-Kite-Passphrase") String clientPassphrase) {
-    if (!authService.validatePassphrase(clientPassphrase)) {
-        return Response.error(ResultCode.NOT_AUTHORIZED, "Invalid Passphrase");
-    }
-    String token = tokenService.createToken();
-    return Response.successWithText(ResultCode.SUCCESS, token, "Session created");
-}
-```
-
-2. Token-Gültigkeit (TempTokenService.java)
-
-Tokens werden für **600 Sekunden (10 Minuten)** im Arbeitsspeicher vorgehalten. Danach verfallen sie automatisch.
-
-```Java
-public class TempTokenService {
-    private static final long VALIDITY_SECONDS = 600;
-    private final Map<String, Instant> tokenStore = new ConcurrentHashMap<>();
-
-    public String createToken() {
-        String token = UUID.randomUUID().toString();
-        tokenStore.put(token, Instant.now().plusSeconds(VALIDITY_SECONDS));
-        return token;
-    }
-
-    public boolean isValid(String token) {
-        if (token == null || !tokenStore.containsKey(token)) return false;
-        boolean isExpired = Instant.now().isAfter(tokenStore.get(token));
-        if (isExpired) tokenStore.remove(token);
-        return !isExpired;
-    }
-}
-```
-
-3. Absicherung der Endpunkte (TokenFilter.java)
-
-Jeder Aufruf an `/ai/**` muss das Token im `Authorization`-Header als Bearer-Token enthalten.
-
-**Code-Beispiel (Filter-Logik):**
-
-```Java
-if (request.getRequestURI().startsWith("/ai")) {
-    String authHeader = request.getHeader(HttpHeaders.AUTHORIZATION);
-    if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-        response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Missing Token");
-        return;
-    }
-    String token = authHeader.substring(7);
-    if (!tokenService.isValid(token)) {
-        response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Token expired");
-        return;
-    }
-}
-```
-
-4. Erlaubte Header (CORS)
-
-In der `WebSecurityConfig` sind folgende Header für Cross-Origin-Anfragen explizit freigegeben:
-
-    - `X-Kite-Passphrase`
-    - `Authorization`
+#### 4.5.14.3 CORS-Sicherheitsrichtlinien
+In der `WebSecurityConfig` ist festgelegt, welche Web-Ursprünge auf das Backend zugreifen dürfen (wichtig für die WebGL-Version).
+* **Erlaubte Domains:** `[https://hhn.github.io](https://hhn.github.io)`, `[https://kite.pages.it.hs-heilbronn.de](https://kite.pages.it.hs-heilbronn.de)` und `[https://kite-app.de](https://kite-app.de)`
+* **Erlaubte Header:** `Content-Type`, `X-Kite-Timestamp`, `X-Kite-Signature`, `Authorization`.
 
 ### 4.5.15 Backend-Validierung und Bot-Schutz
 
@@ -1985,7 +1878,7 @@ Die Absicherung der KI-Schnittstelle erfolgt durch eine mehrstufige Validierung,
 
 #### 1. Session-basierte Autorisierung (Token-Verfahren)
 Anstatt die sensible Passphrase bei jeder Kommunikation zu übertragen, nutzt KITE ein Token-Verfahren:
-- **Handshake:** Der Unity-Client (`AuthServerCall`) sendet initial die Passphrase an das Backend und erhält ein temporäres Session-Token.
+- **Handshake:** Der Unity-Client sendet initial eine signierte Anfrage an das Backend[cite: 12]. In der **WebGL-Version** wird die erforderliche Passphrase hierfür dynamisch über die JavaScript-Schnittstelle `GetPassphraseFromBrowser()` aus der Browser-Umgebung geladen, anstatt sie statisch im Code zu speichern
 - **Speicherung:** Das Token wird im Client flüchtig im `TokenManager` vorgehalten.
 - **Validierung:** Bei jedem KI-Request an `/ai/**` prüft der serverseitige `TokenFilter` das Token im `Authorization`-Header. Fehlt dieses oder ist es abgelaufen (nach 10 Minuten), wird der Zugriff mit `401 Unauthorized` verweigert.
 
@@ -2006,7 +1899,7 @@ Die Anbindung an OpenAI ist über einen **Circuit Breaker** (Resilience4j) abges
 Zusätzlich zu den Token-Prüfungen ist ein serverseitiges Rate-Limiting via Bucket4j aktiv, um Ressourcen-Erschöpfung (DoS) vorzubeugen:
 - **KI-Endpunkt (/ai):** Streng limitiert auf **5 Anfragen pro 10 Minuten** pro IP-Adresse.
 - **Metrik-Endpunkte:** Limitiert auf 30 Anfragen pro Minute pro IP.
-Dies stellt sicher, dass selbst bei Besitz eines gültigen Tokens die KI-Schnittstelle nicht für Massenanfragen missbraucht werden kann.
+  Dies stellt sicher, dass selbst bei Besitz eines gültigen Tokens die KI-Schnittstelle nicht für Massenanfragen missbraucht werden kann.
 
 ## 4.6 An eine LLM-API anbinden (Beispiel: OpenAI ChatGPT)
 
@@ -2054,7 +1947,7 @@ Wenn Sie Änderungen am Code vorgenommen haben (z. B. eine neue Logik für die K
 Nutzen Sie Ihre IDE (z. B. IntelliJ), um ein frisches JAR-File zu erstellen:
 
 1. **Maven-Fenster** öffnen -> `Lifecycle` -> `clean` -> `install`.
-2. Die neue Datei liegt lokal unter `target/Kite2Server.jar`. 
+2. Die neue Datei liegt lokal unter `target/Kite2Server.jar`.
 
 #### Schritt 2: JAR auf den Server übertragen
 
@@ -2217,7 +2110,7 @@ on:
 
 # Erlaubt GitHub Actions, den gh-pages Branch zu erstellen/aktualisieren
 permissions:
-  contents: write 
+  contents: write
   pages: write # Kann für die peaceiris Action optional sein, aber ist sicherer
   id-token: write
 
@@ -2256,7 +2149,7 @@ jobs:
           else
             echo "SUB_PATH=" >> $GITHUB_ENV
           fi
-          
+
       # 3. Deployment in den gh-pages Branch (Peaceiris Action)
       # Diese Action pusht den Inhalt von 'public' in den 'gh-pages' Branch
       - name: Deploy to GitHub Pages (Peaceiris)
@@ -2284,8 +2177,8 @@ Dieses YAML-Skript definiert den **automatisierten Bereitstellungs-Workflow (CI/
 3. **Passphrase-Injektion (Schritt 1b):** Dies ist der zentrale Sicherheitsschritt. Mittels eines `sed`-Befehls wird der Platzhalter `KITE_PASSPHRASE_PLACEHOLDER` in der `index.html` durch den realen Wert aus den **GitHub Secrets** (`KITE_API_KEY`) ersetzt. Dadurch bleibt das Passwort geheim und steht niemals im Quellcode.
 4.  **Pfadbestimmung (Schritt 2):** Es wird geprüft, auf welchem Branch der Push stattfand. Für `main` ist der Zielpfad leer (Root-URL). Für alle anderen Branches wird der Branch-Name (`develop`, `standalone` etc.) als **Unterordnerpfad** (`SUB_PATH`) festgelegt.
 5.  **Deployment (Schritt 3):** Die `peaceiris/actions-gh-pages` Action verwendet den vorbereiteten `public/` Ordner und pusht dessen Inhalt:
-    * In den speziellen Branch **`gh-pages`** des Repositorys.
-    * In das **Zielverzeichnis** (`destination_dir`), das entweder das Hauptverzeichnis (für `main`) oder den spezifischen Unterordner (z. B. `/develop`) ist.
+  * In den speziellen Branch **`gh-pages`** des Repositorys.
+  * In das **Zielverzeichnis** (`destination_dir`), das entweder das Hauptverzeichnis (für `main`) oder den spezifischen Unterordner (z. B. `/develop`) ist.
 
 **Ziel:** Die Anwendung wird nach dem Push unter der jeweiligen URL aktualisiert.
 
@@ -2302,8 +2195,8 @@ Falls Ihr Repository noch keine CI/CD-Konfigurationsdatei (z. B. `.gitlab-ci.yml
 1. Erstellen Sie im Wurzelverzeichnis die passende Konfigurationsdatei (`pages.yml`).
 2. Fügen Sie den für Ihren Hosting-Service benötigten Inhalt (siehe [4.6.5 Deployment-Pipeline prüfen](#465-deployment-pipeline-pr%C3%BCfen)) ein.
 3. **Wichtiger Hinweis zur Branch-Struktur:**
-    * Die Workflow-Datei (`.github/workflows/pages.yml`) **muss** in jedem Branch vorhanden sein, für den ein automatisches Deployment ausgelöst werden soll.
-    * Wenn der Workflow nur auf `main` liegt, wird er bei einem Push auf `develop` nicht erkannt und nicht gestartet. Führen Sie ggf. einen Merge von `main` nach `develop` durch.
+  * Die Workflow-Datei (`.github/workflows/pages.yml`) **muss** in jedem Branch vorhanden sein, für den ein automatisches Deployment ausgelöst werden soll.
+  * Wenn der Workflow nur auf `main` liegt, wird er bei einem Push auf `develop` nicht erkannt und nicht gestartet. Führen Sie ggf. einen Merge von `main` nach `develop` durch.
 4. Committen und pushen Sie die Datei:
 
 > ```bash
@@ -3217,8 +3110,8 @@ CharacterPrefab
 - **Pflichtbestandteil**
 - Abhängig von den verwendeten Augenbrauen-Grafiken (FaceImage)
 - Zwei Varianten:
-    - Dicke Augenbrauen
-    - Dünne Augenbrauen
+  - Dicke Augenbrauen
+  - Dünne Augenbrauen
 - Der passende Animator muss im Prefab im Feld **Animator Controller** eingetragen werden
 
 ### 5.3.5 Finalisierung und Überprüfung des Prefabs
@@ -3351,8 +3244,8 @@ Das eigentliche Prefab wird erst **vom `NovelImageController` in diesen Containe
 **Prefab-Objekt (z. B. `DecoPlantPrefab`)**
 
 - Enthält:
-    - `Image`-Komponente
-    - `PlantInteraction`-Skript (implementiert `IDecorationInteraction`)
+  - `Image`-Komponente
+  - `PlantInteraction`-Skript (implementiert `IDecorationInteraction`)
 - Wird über den Controller mit dem Container verknüpft
 - Steuert Animation, Sound und visuelle Effekte
 
@@ -3364,9 +3257,9 @@ Das eigentliche Prefab wird erst **vom `NovelImageController` in diesen Containe
 
 - Liegt direkt im `NovelImage`
 - Enthält:
-    - `Image`
-    - `AspectRatioFitter` (Ratio: „Width Controls Height“)
-    - `LampInteraction`-Skript (implementiert `IDecorationInteraction`)
+  - `Image`
+  - `AspectRatioFitter` (Ratio: „Width Controls Height“)
+  - `LampInteraction`-Skript (implementiert `IDecorationInteraction`)
 - Wird im `NovelImageController` **bei Prefab und Container auf dasselbe Objekt gesetzt**
 - Verwaltet eigenständig den Zustand (z. B. „an“/„aus“) und spielt passende Sounds ab
 
@@ -3474,11 +3367,11 @@ public class LampInteraction : MonoBehaviour, IDecorationInteraction
 1. Öffnen Sie das `NovelImage` in der Szene.
 2. Wählen Sie den `NovelImageController` aus.
 3. Fügen Sie unter **Decorations** einen neuen Eintrag hinzu:
-    - **prefab**: z. B. `DecoPlantPrefab` oder `DecoLampPrefab`
-    - **container**: z. B. `DecoPlantContainer` oder `DecoLampPrefab`
+  - **prefab**: z. B. `DecoPlantPrefab` oder `DecoLampPrefab`
+  - **container**: z. B. `DecoPlantContainer` oder `DecoLampPrefab`
 4. Im Play-Modus:
-    - Klicks oder Touches auf den Container starten automatisch `PlayInteraction()`
-    - Animation, Sound oder Sprite-Wechsel werden ausgeführt
+  - Klicks oder Touches auf den Container starten automatisch `PlayInteraction()`
+  - Animation, Sound oder Sprite-Wechsel werden ausgeführt
 
 ## 5.5 Logische Integration und Verwendung des Characters
 
@@ -3492,8 +3385,8 @@ Jeder Character benötigt eine eindeutige numerische ID für die interne Story-L
 
 1.  Öffnen Sie die Datei [`Assets/StreamingAssets/CharacterMapping.txt`](https://github.com/HHN/Kite/blob/main/Assets/StreamingAssets/CharacterMapping.txt).
 2.  Fügen Sie eine neue Zeile für den neuen Character hinzu. Wähle eine ID, die noch nicht vergeben ist.
-    *   **Format:** `CharacterName: ID`
-    *   **Beispiel:** `Sozialarbeiter: 13`
+  *   **Format:** `CharacterName: ID`
+  *   **Beispiel:** `Sozialarbeiter: 13`
 
 > **Achtung:** Der hier definierte `CharacterName` ist der „Master-Name“, der in allen folgenden Schritten exakt gleich verwendet werden muss.
 
@@ -3526,8 +3419,8 @@ Dieser Schritt verknüpft den logischen Character mit seiner visuellen Darstellu
 
 1.  Öffnen Sie die `PlayNovelScene` und wählen Sie den `PlayNovelSceneController`.
 2.  Fügen Sie in der Liste **„Novel Visual Mappings“** einen neuen Eintrag hinzu:
-    *   **Character-Name**: Der `CharacterName` aus Schritt 1 (z. B. `Sozialarbeiter`).
-    *   **Prefab**: Das zugehörige `NovelImagePrefab` (z. B. `SozialarbeiterNovelImagesPrefab`).
+  *   **Character-Name**: Der `CharacterName` aus Schritt 1 (z. B. `Sozialarbeiter`).
+  *   **Prefab**: Das zugehörige `NovelImagePrefab` (z. B. `SozialarbeiterNovelImagesPrefab`).
 
 > Nachdem alle Registrierungen abgeschlossen sind, kann der Character im Twee-Skript verwendet werden.
 
@@ -3571,18 +3464,18 @@ Ein Beispiel aus der `KnowledgeBase.json`:
   "headline": "Zugang zu Finanzierung",
   "bias": "Schwierigkeiten von Frauen, Kapital für ihre Unternehmen zu beschaffen.",
   "preview": "Kapital ist der Schlüssel zum Unternehmenswachstum, doch Gründerinnen erhalten deutlich " +
-             "weniger Zugang zu Finanzierung als ihre männlichen Kollegen. Nur 2 % des gesamten " +
-             "Wagniskapitals in Deutschland fließen in rein weibliche Teams – eine markante Diskrepanz.",
+  "weniger Zugang zu Finanzierung als ihre männlichen Kollegen. Nur 2 % des gesamten " +
+  "Wagniskapitals in Deutschland fließen in rein weibliche Teams – eine markante Diskrepanz.",
   "description": "Studien zeigen, dass Investorinnen und Investoren Frauen oft als risikoaverser " +
-                 "wahrnehmen und ihre Geschäftsmodelle kritischer hinterfragen. Während männliche Gründer " +
-                 "häufiger zu Wachstumsstrategien befragt werden, müssen Frauen verstärkt ihre " +
-                 "Risikominimierung erklären. Das führt dazu, dass sie seltener an große " +
-                 "Finanzierungsrunden kommen und langsamer skalieren können " +
-                 "(<color=LINK_COLOR><link=\"https://www.ey.com/de_de/newsroom/2024/02/startup-barometer-gruenderinnen\">Quelle</link></color>).\\n\\n" +
-                 "In unseren Stories zeigt sich dieser Bias, wenn ein Familienmitglied skeptisch fragt, " +
-                 "ob genügend Kapital vorhanden ist, um das Unternehmen langfristig zu finanzieren. " +
-                 "Während männlichen Gründern oft automatisch zugetraut wird, die Finanzierung bereits " +
-                 "gesichert zu haben, müssen Frauen erst beweisen, dass sie Kapital beschaffen können."
+  "wahrnehmen und ihre Geschäftsmodelle kritischer hinterfragen. Während männliche Gründer " +
+  "häufiger zu Wachstumsstrategien befragt werden, müssen Frauen verstärkt ihre " +
+  "Risikominimierung erklären. Das führt dazu, dass sie seltener an große " +
+  "Finanzierungsrunden kommen und langsamer skalieren können " +
+  "(<color=LINK_COLOR><link=\"https://www.ey.com/de_de/newsroom/2024/02/startup-barometer-gruenderinnen\">Quelle</link></color>).\\n\\n" +
+  "In unseren Stories zeigt sich dieser Bias, wenn ein Familienmitglied skeptisch fragt, " +
+  "ob genügend Kapital vorhanden ist, um das Unternehmen langfristig zu finanzieren. " +
+  "Während männlichen Gründern oft automatisch zugetraut wird, die Finanzierung bereits " +
+  "gesichert zu haben, müssen Frauen erst beweisen, dass sie Kapital beschaffen können."
 }
 ```
 
@@ -3603,8 +3496,8 @@ Ein Beispiel aus der `KnowledgeBase.json`:
 
 1. Öffnen Sie die Datei [`Assets\Resources\KnowledgeBase.json`](https://github.com/HHN/Kite/blob/main/Assets/Resources/KnowledgeBase.json).
 2. Fügen Sie einen neuen Eintrag im gleichen Schema wie oben hinzu **oder** passen Sie einen bestehenden an.
-    - Achten Sie darauf, dass `type` genau dem Keyword in der Novel entspricht.
-    - Halten Sie sich an die vorhandene Struktur (geschweifte Klammern, Kommata, keine doppelten Keys).
+  - Achten Sie darauf, dass `type` genau dem Keyword in der Novel entspricht.
+  - Halten Sie sich an die vorhandene Struktur (geschweifte Klammern, Kommata, keine doppelten Keys).
 3. Speichern Sie die Datei.
 4. Deployen Sie die Anwendung neu, damit die Änderung wirksam wird.
 
@@ -3721,20 +3614,20 @@ Assets/_Scripts/Controller/
 ### 5.9.5 Neue Animation erstellen
 
 1. **Passendes GameObject wählen**
-    - Im _Project-Fenster:_ wählen Sie den Character mit dem passenden Animator aus (`FacialExpressions_Fine_Animator`, `FacialExpressions_Strong_Animator`).
+  - Im _Project-Fenster:_ wählen Sie den Character mit dem passenden Animator aus (`FacialExpressions_Fine_Animator`, `FacialExpressions_Strong_Animator`).
 2. **Animation-Fenster öffnen**
-    - Menü: **Window → Animation → Animation**.
-    - Wenn das Fenster geöffnet ist, rückt es in den Fokus.
+  - Menü: **Window → Animation → Animation**.
+  - Wenn das Fenster geöffnet ist, rückt es in den Fokus.
 3. **Neuen Clip erstellen**
-    - Wählen Sie im **Animation-Tab** im Dropdown-Menü **Create New Clip** aus.
-    - Vergeben Sie den Namen nach dem festgelegten Schema:
-        - z. B. `Fine_Angry` oder `Fine_Angry_Speaking`).
+  - Wählen Sie im **Animation-Tab** im Dropdown-Menü **Create New Clip** aus.
+  - Vergeben Sie den Namen nach dem festgelegten Schema:
+    - z. B. `Fine_Angry` oder `Fine_Angry_Speaking`).
 4. **Animation aufnehmen**
-    - Im **Animation-Editor** können Sie Keyframes hinzufügen (z. B. Position, Rotation, Sprite-Wechsel).
-    - Aktivieren Sie die **rote Record-Taste**, um automatisch Keyframes aufzuzeichnen, während Sie Werte ändern.
+  - Im **Animation-Editor** können Sie Keyframes hinzufügen (z. B. Position, Rotation, Sprite-Wechsel).
+  - Aktivieren Sie die **rote Record-Taste**, um automatisch Keyframes aufzuzeichnen, während Sie Werte ändern.
 5. **Animator-Zuordnung prüfen**
-    - Vergewissern Sie sich, dass der Clip mit dem richtigen **Animator** (Fine oder Strong) verbunden ist.
-    - Ziehen Sie den neuen Clip ggf. manuell in das **Animator-Fenster**, um einen neuen State zu erstellen.
+  - Vergewissern Sie sich, dass der Clip mit dem richtigen **Animator** (Fine oder Strong) verbunden ist.
+  - Ziehen Sie den neuen Clip ggf. manuell in das **Animator-Fenster**, um einen neuen State zu erstellen.
 
 > **Tipp:**\
 > - Verwenden Sie das Namensschema konsequent (`Fine_Expression` / `Fine_Expression_Speaking`), damit alle Clips automatisch erkennbar und konsistent bleiben.
@@ -3867,9 +3760,9 @@ Diese Richtlinien dienen der einheitlichen Darstellung über alle Novels hinweg.
 - ausreichende Kontraste
 - Konturen für Personen immer schwarz
 - Objektkonturen:
-    * keine Konturen bei entfernten Objekten
-    * dunklere Variante der Füllfarbe für nähere Objekte
-    * nie schwarz (damit Figuren sich klar vom Hintergrund unterscheiden)
+  * keine Konturen bei entfernten Objekten
+  * dunklere Variante der Füllfarbe für nähere Objekte
+  * nie schwarz (damit Figuren sich klar vom Hintergrund unterscheiden)
 
 ### 5.10.8 Workflow-Beispiele
 
@@ -3929,9 +3822,9 @@ Eine einheitliche Typografie ist entscheidend für die Lesbarkeit und die visuel
 Als primäre Schriftart wird **Lato** in verschiedenen Schnitten verwendet. Die Verwendung von SDF (Signed Distance Field) Assets sorgt für eine scharfe und skalierbare Textdarstellung in der Unity-Umgebung.
 
 - **Verwendete Schriftschnitte:**
-    - `Lato-Regular SDF`
-    - `Lato-Bold SDF`
-    - `Lato-Italic SDF`
+  - `Lato-Regular SDF`
+  - `Lato-Bold SDF`
+  - `Lato-Italic SDF`
 
 Download:\
 https://fonts.google.com/specimen/Lato
@@ -4148,11 +4041,11 @@ Der Hintergrund im Novel-Auswahlraum (der `FoundersBubbleScene`) besteht aus zwe
 
 1. **Szene öffnen:** Navigieren Sie im **Project-Fenster** zu **Assets/_Scenes/** und öffnen Sie die Szene `FounderBubbleScene`.
 2. **Hintergrund-Objekte finden:** Suchen Sie in der **Hierarchy** der Szene die folgenden GameObjects:
-    * Für das Panorama: `Canvas > ParallaxLayer > PanoramaLayerParent > PanoramaLayer`
-    * Für die Gitter-Ebene: `Canvas > ParallaxLayer > MiddleLayerParent > MiddleLayer`
+  * Für das Panorama: `Canvas > ParallaxLayer > PanoramaLayerParent > PanoramaLayer`
+  * Für die Gitter-Ebene: `Canvas > ParallaxLayer > MiddleLayerParent > MiddleLayer`
 3. **Bilder austauschen:**
-    * Wählen Sie das `PanoramaLayer`-Objekt aus. Ziehen Sie im **Inspector**-Fenster Ihr neues Panoramabild (als Sprite) in das Feld `Source Image` der `Image`-Komponente.
-    * Wählen Sie das **MiddleLayer**-Objekt aus. Tauschen Sie hier ebenfalls das Bild im `Source Image`-Feld aus.
+  * Wählen Sie das `PanoramaLayer`-Objekt aus. Ziehen Sie im **Inspector**-Fenster Ihr neues Panoramabild (als Sprite) in das Feld `Source Image` der `Image`-Komponente.
+  * Wählen Sie das **MiddleLayer**-Objekt aus. Tauschen Sie hier ebenfalls das Bild im `Source Image`-Feld aus.
 4. **Speichern:** Speichern Sie die Szene (`File > Save`) und das Projekt (`File > Save Project`).
 
 > **Wichtiger Hinweis:** Achten Sie darauf, dass die neuen Bilder die korrekten Dimensionen haben, um Skalierungs- und Parallax-Probleme zu vermeiden. Die empfohlenen Maße (standardmäßig 5400×1920 px) finden Sie in [5.11.4 Panorama erstellen für Novel-Auswahlraum](#5114-panorama-erstellen-f%C3%BCr-novel-auswahlraum).
@@ -4173,13 +4066,13 @@ Die neun Bereiche verhalten sich dabei wie folgt:
 
 1. **Button mit Rand (`Button(big).png`)** \
    Diese Grafik wird für Buttons verwendet, die nur einen sichtbaren Rand, aber keine eigene Hintergrundfüllung haben.
-    * **Speicherort:** [`Assets/_Images/Buttons/Button(big).png`](https://github.com/HHN/Kite/blob/main/Assets/_Images/Buttons/Button(big).png)
-    * **Technische Umsetzung:** Als **9-Sliced Sprite** sorgt diese Technik dafür, dass beim Skalieren des Buttons nur die geraden Kanten des Rahmens gestreckt werden, während die abgerundeten Ecken ihre Form perfekt beibehalten.
+  * **Speicherort:** [`Assets/_Images/Buttons/Button(big).png`](https://github.com/HHN/Kite/blob/main/Assets/_Images/Buttons/Button(big).png)
+  * **Technische Umsetzung:** Als **9-Sliced Sprite** sorgt diese Technik dafür, dass beim Skalieren des Buttons nur die geraden Kanten des Rahmens gestreckt werden, während die abgerundeten Ecken ihre Form perfekt beibehalten.
 
 2. **Gefüllte Fläche (`roundedarea.png`)** \
    Für Buttons oder Panels, die eine farbige Füllung mit abgerundeten Ecken benötigen, wird diese Grafik verwendet.
-    * **Speicherort:** [`Assets/_Images/Buttons/roundedarea.png`](https://github.com/HHN/Kite/blob/main/Assets/_Images/Buttons/roundedarea.png)
-    * **Technische Umsetzung:** Auch hier stellt das **9-Slicing** sicher, dass die Ecken bei jeder Größe scharf bleiben und nur die Kanten sowie die Mitte der Fläche zur Skalierung gestreckt werden.
+  * **Speicherort:** [`Assets/_Images/Buttons/roundedarea.png`](https://github.com/HHN/Kite/blob/main/Assets/_Images/Buttons/roundedarea.png)
+  * **Technische Umsetzung:** Auch hier stellt das **9-Slicing** sicher, dass die Ecken bei jeder Größe scharf bleiben und nur die Kanten sowie die Mitte der Fläche zur Skalierung gestreckt werden.
 
 # 6 Architektur und Implementierungsdetails
 
@@ -4442,14 +4335,14 @@ Wenn ein `SavePersistentEvent` auftritt, wird die Methode `HandleSavePersistentE
 
 - **Aktueller Spielpunkt**: Die ID des nächsten Events (`currentEventId`), das abgespielt werden würde.
 - **Dialog- und Event-Verlauf**:
-    - `playThroughHistory`: Die komplette bisherige Dialoghistorie (wer was gesagt hat).
-    - `eventHistory`: Eine Liste aller bereits ausgeführten Events.
+  - `playThroughHistory`: Die komplette bisherige Dialoghistorie (wer was gesagt hat).
+  - `eventHistory`: Eine Liste aller bereits ausgeführten Events.
 - **Zustand von Entscheidungen**:
-    - `optionsId`: Die IDs der letzten angezeigten Auswahlmöglichkeiten.
-    - `optionCount`: Die Anzahl der Optionen bei der letzten Auswahl.
+  - `optionsId`: Die IDs der letzten angezeigten Auswahlmöglichkeiten.
+  - `optionCount`: Die Anzahl der Optionen bei der letzten Auswahl.
 - **Visueller Zustand der Characters**:
-    - `CharacterPrefabData`: Der komplette Look der Characters, inklusive gewählter Kleidung, Frisur, Hautfarbe etc.
-    - `CharacterExpressions`: Der aktuelle Gesichtsausdruck jedes Characters (z. B. fröhlich, wütend).
+  - `CharacterPrefabData`: Der komplette Look der Characters, inklusive gewählter Kleidung, Frisur, Hautfarbe etc.
+  - `CharacterExpressions`: Der aktuelle Gesichtsausdruck jedes Characters (z. B. fröhlich, wütend).
 - **Globale Variablen**: Alle Variablen, die während des Spiels gesetzt wurden, um den Novel-Fortschritt und getroffene Entscheidungen zu verfolgen.
 
 Dieses `NovelSaveData`-Objekt wird anschließend über den `SaveLoadManager` serialisiert und auf dem Gerät der spielenden Person gespeichert.
@@ -4468,11 +4361,11 @@ Wenn der\*die Spieler\*in zustimmt, wird die Methode `ResumeFromSavedState` ausg
 
 1. **Laden der Daten**: Der `SaveLoadManager.Load(novelId)` lädt das `NovelSaveData`-Objekt aus dem Speicher.
 2. **Wiederherstellung des Zustands**:
-    - Der `nextEventToPlay` wird auf die gespeicherte `currentEventId` gesetzt.
-    - Die Verläufe (`playThroughHistory`, `eventHistory`) und die Zustände der Entscheidungen werden aus den geladenen Daten wiederhergestellt.
-    - **GUI-Rekonstruktion**: Die Methode `conversationContent.ReconstructGuiContent()` baut die gesamte Chat-Oberfläche aus der `playThroughHistory` neu auf, sodass der bisherige Dialog wieder sichtbar ist.
-    - **Characters wiederherstellen**: Die Characters werden mit ihrem gespeicherten Aussehen (`ApplyCharacterData`) und Gesichtsausdruck (`RestoreCharacterExpressions`) neu in die Szene geladen.
-    - Alle UI-Elemente werden reaktiviert.
+  - Der `nextEventToPlay` wird auf die gespeicherte `currentEventId` gesetzt.
+  - Die Verläufe (`playThroughHistory`, `eventHistory`) und die Zustände der Entscheidungen werden aus den geladenen Daten wiederhergestellt.
+  - **GUI-Rekonstruktion**: Die Methode `conversationContent.ReconstructGuiContent()` baut die gesamte Chat-Oberfläche aus der `playThroughHistory` neu auf, sodass der bisherige Dialog wieder sichtbar ist.
+  - **Characters wiederherstellen**: Die Characters werden mit ihrem gespeicherten Aussehen (`ApplyCharacterData`) und Gesichtsausdruck (`RestoreCharacterExpressions`) neu in die Szene geladen.
+  - Alle UI-Elemente werden reaktiviert.
 3. **Fortsetzen des Spiels**: Schließlich wird `StartCoroutine(PlayNextEvent())` aufgerufen, und die Novel läuft exakt ab dem Punkt weiter, an dem sie gespeichert wurde.
 
 ### 6.3.3 Neustart der Novel
@@ -4510,38 +4403,38 @@ Der Novel-Auswahlraum heißt im Code `FoundersBubbleScene` und ist die Hauptszen
 Der `FounderBubbleSceneController` ist das Herzstück dieser Szene und steuert die gesamte Logik:
 
 1.  **Laden der Novels:**
-    *   Beim Start der Szene liest der Controller die Datei [`Assets/_novels_twee/list_of_novels.txt`](https://github.com/HHN/Kite/blob/main/Assets/_novels_twee/list_of_novels.txt).
-    *   Für jeden Eintrag in dieser Liste lädt er die zugehörigen Metadaten aus der `novels.json` (die beim Importprozess erstellt wurde).
+  *   Beim Start der Szene liest der Controller die Datei [`Assets/_novels_twee/list_of_novels.txt`](https://github.com/HHN/Kite/blob/main/Assets/_novels_twee/list_of_novels.txt).
+  *   Für jeden Eintrag in dieser Liste lädt er die zugehörigen Metadaten aus der `novels.json` (die beim Importprozess erstellt wurde).
 
 2.  **Instanziierung der Novel-Buttons:**
-    *   Für jede geladene Novel wird dynamisch ein Button-Prefab (`NovelButtonPrefab`) im horizontalen Scroll-Container (`novelButtonsContainer`) erstellt.
-    *   Der Controller füllt jeden Button mit den spezifischen Informationen aus den Metadaten:
-        *   **Titel:** Der Name der Novel.
-        *   **Farbschema:** Die Hintergrundfarbe des Buttons (`novelColor`) und des Rahmens (`novelFrameColor`) werden gesetzt, um jeder Novel ein eigenes visuelles Thema zu geben.
-        *   **Klick-Event:** Dem Button wird eine Funktion zugewiesen, die beim Anklicken die entsprechende Novel startet.
+  *   Für jede geladene Novel wird dynamisch ein Button-Prefab (`NovelButtonPrefab`) im horizontalen Scroll-Container (`novelButtonsContainer`) erstellt.
+  *   Der Controller füllt jeden Button mit den spezifischen Informationen aus den Metadaten:
+    *   **Titel:** Der Name der Novel.
+    *   **Farbschema:** Die Hintergrundfarbe des Buttons (`novelColor`) und des Rahmens (`novelFrameColor`) werden gesetzt, um jeder Novel ein eigenes visuelles Thema zu geben.
+    *   **Klick-Event:** Dem Button wird eine Funktion zugewiesen, die beim Anklicken die entsprechende Novel startet.
 
 3.  **Steuerung des Scroll-Verhaltens:**
-    *   Der Controller orchestriert den komplexen Scroll- und „Snap-to-Button“-Mechanismus, der in 6.1 Erklärung des Scroll-Mechanismus in dem Novel-Auswahlraum detailliert beschrieben ist. Er sorgt für die initiale Scroll-Animation und das Zentrieren des ausgewählten Buttons.
+  *   Der Controller orchestriert den komplexen Scroll- und „Snap-to-Button“-Mechanismus, der in 6.1 Erklärung des Scroll-Mechanismus in dem Novel-Auswahlraum detailliert beschrieben ist. Er sorgt für die initiale Scroll-Animation und das Zentrieren des ausgewählten Buttons.
 
 ### 6.4.2 Aufbau der UI-Komponenten
 
 Die Szene ist modular aus wiederverwendbaren UI-Prefabs aufgebaut.
 
 *   **Header-Prefab:**
-    *   **Zweck:** Beinhaltet die globale, übergeordnete Navigation, die von fast jeder Szene aus erreichbar ist.
-    *   **Struktur:** Enthält in der Regel zwei Haupt-Buttons:
-        *   **Einstellungs-Button (Zahnrad):** Öffnet das Einstellungsmenü für Barrierefreiheit (Schriftgröße, Audio).
-        *   **Rechtsinformations-Button (Paragraph):** Führt zur Szene mit Impressum, Datenschutz und Nutzungsbedingungen.
-    *   **Erweiterung:** Um einen neuen Button hinzuzufügen, muss das Header-Prefab bearbeitet und ein neuer UI-Button mit entsprechender Logik im zugehörigen `HeaderController`-Skript verankert werden.
+  *   **Zweck:** Beinhaltet die globale, übergeordnete Navigation, die von fast jeder Szene aus erreichbar ist.
+  *   **Struktur:** Enthält in der Regel zwei Haupt-Buttons:
+    *   **Einstellungs-Button (Zahnrad):** Öffnet das Einstellungsmenü für Barrierefreiheit (Schriftgröße, Audio).
+    *   **Rechtsinformations-Button (Paragraph):** Führt zur Szene mit Impressum, Datenschutz und Nutzungsbedingungen.
+  *   **Erweiterung:** Um einen neuen Button hinzuzufügen, muss das Header-Prefab bearbeitet und ein neuer UI-Button mit entsprechender Logik im zugehörigen `HeaderController`-Skript verankert werden.
 
 *   **Footer-Prefab:**
-    *   **Zweck:** Bietet den Schnellzugriff auf die Kerninhalte der App.
-    *   **Struktur:** Besteht aus einer Button-Leiste mit Icons für:
-        *   **Archiv:** Zeigt abgeschlossene Novels und deren Feedbacks.
-        *   **Wissen:** Öffnet die Wissensbasis mit Erklärungen zu den Biases.
-        *   **Gemerkt:** Zeigt eine Liste der von der spielenden Person favorisierten Novels.
-        *   **Links:** Führt zu einer Seite mit weiterführenden externen Ressourcen.
-    *   **Erweiterung:** Ein neuer Menüpunkt kann durch Duplizieren eines bestehenden Buttons im Footer-Prefab und Anpassung von Icon, Text und der `OnClick()`-Funktion im `FooterController` hinzugefügt werden.
+  *   **Zweck:** Bietet den Schnellzugriff auf die Kerninhalte der App.
+  *   **Struktur:** Besteht aus einer Button-Leiste mit Icons für:
+    *   **Archiv:** Zeigt abgeschlossene Novels und deren Feedbacks.
+    *   **Wissen:** Öffnet die Wissensbasis mit Erklärungen zu den Biases.
+    *   **Gemerkt:** Zeigt eine Liste der von der spielenden Person favorisierten Novels.
+    *   **Links:** Führt zu einer Seite mit weiterführenden externen Ressourcen.
+  *   **Erweiterung:** Ein neuer Menüpunkt kann durch Duplizieren eines bestehenden Buttons im Footer-Prefab und Anpassung von Icon, Text und der `OnClick()`-Funktion im `FooterController` hinzugefügt werden.
 
 ## 6.5 Die `MainMenuScene`: Der Einstiegspunkt der Anwendung
 
@@ -4552,13 +4445,13 @@ Die `MainMenuScene` ist die erste Szene, die ein\*e Nutzer\*in beim ersten Start
 Der `MainMenuSceneController` steuert den gesamten Onboarding-Prozess:
 
 1.  **Laden der Rechtstexte:**
-    *   Der Controller lädt die Inhalte für die Nutzungsbedingungen und die Datenschutzerklärung aus den Textdateien im [`Assets/Resources`](https://github.com/HHN/Kite/tree/main/Assets/Resources)-Ordner (`TermsOfUse.txt`, `PrivacyPolicy.txt`).
-    *   Diese Texte werden in den dafür vorgesehenen UI-Textfeldern der Szene angezeigt.
+  *   Der Controller lädt die Inhalte für die Nutzungsbedingungen und die Datenschutzerklärung aus den Textdateien im [`Assets/Resources`](https://github.com/HHN/Kite/tree/main/Assets/Resources)-Ordner (`TermsOfUse.txt`, `PrivacyPolicy.txt`).
+  *   Diese Texte werden in den dafür vorgesehenen UI-Textfeldern der Szene angezeigt.
 
 2.  **Verwaltung der Zustimmung:**
-    *   Der „Start“-Button ist initial deaktiviert.
-    *   Der Controller überwacht die Checkboxen für die Zustimmung zu den Nutzungsbedingungen und der Datenschutzerklärung.
-    *   Erst wenn beide Checkboxen aktiviert sind, wird der „Start“-Button freigeschaltet.
+  *   Der „Start“-Button ist initial deaktiviert.
+  *   Der Controller überwacht die Checkboxen für die Zustimmung zu den Nutzungsbedingungen und der Datenschutzerklärung.
+  *   Erst wenn beide Checkboxen aktiviert sind, wird der „Start“-Button freigeschaltet.
 
 ### 6.5.2 Aufbau der Szene
 
@@ -4566,9 +4459,9 @@ Die Szene ist einfach gehalten und fokussiert sich auf die rechtlichen Aspekte:
 
 *   **Hintergrundgrafik:** Zeigt das Logo und die visuelle Identität der App.
 *   **UI-Panel:** Ein zentrales Panel enthält:
-    *   **ScrollView für Rechtstexte:** Zwei separate, scrollbare Textfelder für die Anzeige der Nutzungsbedingungen und der Datenschutzerklärung.
-    *   **Checkboxen:** Zwei UI-Checkboxen für die explizite Zustimmung.
-    *   **Start-Button:** Der Button, der den Übergang zur nächsten Szene auslöst.
+  *   **ScrollView für Rechtstexte:** Zwei separate, scrollbare Textfelder für die Anzeige der Nutzungsbedingungen und der Datenschutzerklärung.
+  *   **Checkboxen:** Zwei UI-Checkboxen für die explizite Zustimmung.
+  *   **Start-Button:** Der Button, der den Übergang zur nächsten Szene auslöst.
 
 Dieses Design stellt sicher, dass die rechtlichen Anforderungen erfüllt werden, bevor der\*die Nutzer\*in mit den Inhalten der App interagiert.
 
@@ -4581,18 +4474,18 @@ Die `FeedbackScene` hat die alleinige Aufgabe, das nach Abschluss einer Visual N
 Der `FeedbackSceneController` ist für die Entgegennahme, das Anfordern und die Darstellung der Feedback-Daten zuständig:
 
 1.  **Empfangen und Anfordern der Feedback-Daten:**
-    *   Beim Start der Szene holt sich der Controller das `VisualNovel`-Objekt der gerade beendeten Novel vom `PlayManager`.
-    *   Er prüft, ob in diesem Objekt bereits ein Feedback-Text (`novelToPlay.feedback`) existiert.
-    *   **Falls kein Feedback vorhanden ist:** Der `FeedbackSceneController` übernimmt die Verantwortung, das Feedback selbst anzufordern. Er instanziiert einen `GetCompletionServerCall`, sendet den Spieldialog an das Backend und zeigt währenddessen eine Ladeanimation an.
-    *   **Falls bereits Feedback vorhanden ist** (z. B. wenn die Szene aus dem Archiv aufgerufen wird): Der Controller überspringt die Server-Anfrage und geht direkt zur Anzeige über.
+  *   Beim Start der Szene holt sich der Controller das `VisualNovel`-Objekt der gerade beendeten Novel vom `PlayManager`.
+  *   Er prüft, ob in diesem Objekt bereits ein Feedback-Text (`novelToPlay.feedback`) existiert.
+  *   **Falls kein Feedback vorhanden ist:** Der `FeedbackSceneController` übernimmt die Verantwortung, das Feedback selbst anzufordern. Er instanziiert einen `GetCompletionServerCall`, sendet den Spieldialog an das Backend und zeigt währenddessen eine Ladeanimation an.
+  *   **Falls bereits Feedback vorhanden ist** (z. B. wenn die Szene aus dem Archiv aufgerufen wird): Der Controller überspringt die Server-Anfrage und geht direkt zur Anzeige über.
 
 2.  **Rendern des Feedbacks:**
-    *   Sobald das Feedback verfügbar ist (entweder sofort oder nach erfolgreicher Server-Antwort), nimmt der Controller den Text und weist ihn einer `TextMeshPro`-Textkomponente zu, die sich innerhalb eines `ScrollView`-UI-Elements befindet.
-    *   Nach erfolgreichem Laden des Feedbacks vom Server wird die Ladeanimation ausgeblendet und der finale Text angezeigt.
+  *   Sobald das Feedback verfügbar ist (entweder sofort oder nach erfolgreicher Server-Antwort), nimmt der Controller den Text und weist ihn einer `TextMeshPro`-Textkomponente zu, die sich innerhalb eines `ScrollView`-UI-Elements befindet.
+  *   Nach erfolgreichem Laden des Feedbacks vom Server wird die Ladeanimation ausgeblendet und der finale Text angezeigt.
 
 3.  **Steuerung der Navigation:**
-    *   Die Szene enthält einen „Zurück zur Bubble“-Button.
-    *   Der `FeedbackSceneController` behandelt den Klick auf diesen Button und löst den Ladevorgang der `FoundersBubbleScene` aus, sodass der\*die Nutzer\*in eine neue Novel auswählen kann.
+  *   Die Szene enthält einen „Zurück zur Bubble“-Button.
+  *   Der `FeedbackSceneController` behandelt den Klick auf diesen Button und löst den Ladevorgang der `FoundersBubbleScene` aus, sodass der\*die Nutzer\*in eine neue Novel auswählen kann.
 
 ### 6.6.2 Aufbau der Szene
 
@@ -4600,7 +4493,7 @@ Die Szene ist bewusst minimalistisch gestaltet, um den Fokus vollständig auf de
 
 *   **UI-Panel:** Ein großes Panel, das den größten Teil des Bildschirms einnimmt.
 *   **ScrollView:** Ermöglicht das Scrollen durch den Feedback-Text.
-    *   **TextMeshPro-Textfeld:** Das UI-Element, das den eigentlichen Text anzeigt. Es ist für Rich-Text-Formatierungen (z. B. Fettungen, Farben) konfiguriert, um wichtige Teile des Feedbacks hervorheben zu können.
+  *   **TextMeshPro-Textfeld:** Das UI-Element, das den eigentlichen Text anzeigt. Es ist für Rich-Text-Formatierungen (z. B. Fettungen, Farben) konfiguriert, um wichtige Teile des Feedbacks hervorheben zu können.
 *   **Navigations-Button:** Ein einzelner Button am unteren Rand des Panels, um zur `FoundersBubbleScene` zurückzukehren.
 
 ---
@@ -4723,7 +4616,7 @@ Folgende Punkte sind zu beachten bei der Installation und beim Setup der Tools.
 
 - **Zweck**: Versionsverwaltung, Issue-Tracking, Merge Requests
 - **Installation**: **Git** ist notwendig, um das **Repository** lokal zu klonen und Änderungen zu verwalten
-    - **Windows**: Download des Installers via [https://git-scm.com/downloads](https://git-scm.com/downloads)
+  - **Windows**: Download des Installers via [https://git-scm.com/downloads](https://git-scm.com/downloads)
 
 **Git konfigurieren:**
 
@@ -4740,9 +4633,9 @@ git config --global user.email "name@beispiel.de"
 - **Download**: https://unity.com/download
 - **Empfohlene Version**: _6000.3.8f1_
 - **Installation**:
-    1. Unity Hub installieren
-    2. Passende Editor-Version hinzufügen
-    3. Projektordner (`/UnityProject/`) öffnen
+  1. Unity Hub installieren
+  2. Passende Editor-Version hinzufügen
+  3. Projektordner (`/UnityProject/`) öffnen
 
 > **Hinweis**: Für Builds auf Android oder iOS müssen entsprechende Plattformmodule nachinstalliert werden (Unity Hub → \> Installs → Add Modules).
 
@@ -4752,38 +4645,38 @@ git config --global user.email "name@beispiel.de"
 - **Download**: https://www.jetbrains.com/rider/
 - **Lizenz**: EDU / JetBrains-Account erforderlich
 - **Setup**:
-    1. Unity öffnen → Projekt auswählen
-    2. Unter `Edit > Preferences > External Tools` **Rider** als Editor auswählen
-    3. Projekt in Rider öffnen
-    4. Plugin-Empfehlung: _Unity Support, Git Integration_
+  1. Unity öffnen → Projekt auswählen
+  2. Unter `Edit > Preferences > External Tools` **Rider** als Editor auswählen
+  3. Projekt in Rider öffnen
+  4. Plugin-Empfehlung: _Unity Support, Git Integration_
 
 #### IntelliJ IDEA
 
 - **Zweck**: Backend-Entwicklung (Java)
 - **Download**: https://www.jetbrains.com/idea/
 - **Setup**:
-    1. Repository mit Backend-Code klonen
-    2. Projekt in IntelliJ öffnen
-    3. SDK auswählen (z. B. Java 17)
-    4. Build-Tool prüfen (Maven oder Gradle)
+  1. Repository mit Backend-Code klonen
+  2. Projekt in IntelliJ öffnen
+  3. SDK auswählen (z. B. Java 17)
+  4. Build-Tool prüfen (Maven oder Gradle)
 
 #### Visual Studio Code
 
 - **Verwendung**: `index.html` öffnen → Änderungen speichern → über GitHub Pages bereitstellen
 - **Download**: https://code.visualstudio.com/
 - **Installation**:
-    - **Windows**: Download des Installers von der offiziellen Webseite.
+  - **Windows**: Download des Installers von der offiziellen Webseite.
 
 #### Twinery
 
 - **Zweck**: Erstellung interaktiver Novels (Twee-Dateien)
 - **Download**: https://twinery.org/
 - **Verwendung**:
-    1. Browser-Version oder Desktop-App starten
-    2. Neues Novel-Projekt anlegen
-    3. Novel-Logik und Dialoge als Passagen erstellen
-    4. Über das Menü „Build → Export As Twee“ \
-       → Es wird eine Datei im Format .twee erzeugt (z. B. Eltern.twee)
+  1. Browser-Version oder Desktop-App starten
+  2. Neues Novel-Projekt anlegen
+  3. Novel-Logik und Dialoge als Passagen erstellen
+  4. Über das Menü „Build → Export As Twee“ \
+     → Es wird eine Datei im Format .twee erzeugt (z. B. Eltern.twee)
 
 Ablage unter `Assets/_novels_twee/NovelName/`
 
@@ -4792,21 +4685,21 @@ Ablage unter `Assets/_novels_twee/NovelName/`
 - **Zweck**: SSH-Verbindung zum Backend-Server
 - **Download**: https://www.putty.org/
 - **Verwendung**:
-    - Hostname: `server.[domain].de`
-    - Port: `22`
-    - Verbindungstyp: `SSH`
-    - Login-Daten über Admin
-    - Nach Login können z. B. Logfiles eingesehen oder Backend-Dienste neu gestartet werden.
+  - Hostname: `server.[domain].de`
+  - Port: `22`
+  - Verbindungstyp: `SSH`
+  - Login-Daten über Admin
+  - Nach Login können z. B. Logfiles eingesehen oder Backend-Dienste neu gestartet werden.
 
 #### FileZilla
 
 - **Zweck**: Dateiübertragung auf den Server (SFTP)
 - **Download**: https://filezilla-project.org/
 - **Verbindung**:
-    - **Protokoll**: `SFTP - SSH File Transfer Protocol`
-    - **Host**: `server.[domain].de`
-    - **Port**: `22`
-    - Zugangsdaten wie bei PuTTY
+  - **Protokoll**: `SFTP - SSH File Transfer Protocol`
+  - **Host**: `server.[domain].de`
+  - **Port**: `22`
+  - Zugangsdaten wie bei PuTTY
 
 ## 3 Servereinrichtung und Konfigurierung von Backend und App
 
@@ -4854,8 +4747,8 @@ sudo nano /etc/app/app.env
 ```
 
 2. Sensible Daten eintragen, die nicht im Code hinterlegt werden sollen, z. B.:
-    - `OPENAI_API_KEY`
-    - Datenbank-Zugangsdaten
+  - `OPENAI_API_KEY`
+  - Datenbank-Zugangsdaten
 
 #### Backend als systemd-Service einrichten
 
@@ -4876,8 +4769,8 @@ Zur Generierung einer Visual Novel werden **zwei Dateien im selben Ordner** ben�
 
 - Format: **JSON**
 - Alle Werte müssen als **Strings in Anführungszeichen** angegeben werden, außer:
-    - `idNumberOfNovel` (Zahl)
-    - `isKiteNovel` (Boolean)
+  - `idNumberOfNovel` (Zahl)
+  - `isKiteNovel` (Boolean)
 
 **Beispielstruktur:**
 
@@ -5043,9 +4936,9 @@ Die Generierung erfolgt im Projekt **StandAloneKITE2**, danach werden die Ergebn
 #### Pfadermittlung
 
 - Das Programm streamt alle möglichen Pfade durch die Novel aus dem Dialoggraphen. Für die Analyse zählen jedoch nur Passagen:
-    - direkt vor einer Bias-Passage,
-    - direkt nach einer Bias-Passage,
-    - oder Passagen, die die Bias-Passage selbst enthalten.
+  - direkt vor einer Bias-Passage,
+  - direkt nach einer Bias-Passage,
+  - oder Passagen, die die Bias-Passage selbst enthalten.
 - Dadurch entstehen **Bias-relevante Sub-Pfade**. Passagen ohne Bias dienen nur der Struktur und beeinflussen nicht das Feedback.
 
 #### ID-Vergabe & Deduplizierung
@@ -5055,9 +4948,9 @@ Die Pfade werden anhand ihrer **Bias-/Antwort-Kombinationen** (Pfad-Signatur) de
 - Keine ID pro vollständigem Graph-Pfad.
 - Eine ID pro einzigartiger Signatur aus Bias-Passagen und Spieler\*innen-Entscheidungen.
 - Neue Signaturen führen zu:
-    - neuer ID,
-    - neuem Eintrag in `pathOutput.txt`,
-    - neuem Feedback in `response.txt`.
+  - neuer ID,
+  - neuem Eintrag in `pathOutput.txt`,
+  - neuem Feedback in `response.txt`.
 
 ### Ausgabedateien
 
@@ -5070,9 +4963,9 @@ Die Pfade werden anhand ihrer **Bias-/Antwort-Kombinationen** (Pfad-Signatur) de
 
 - Enthält das generierte LLM-Feedback.
 - Blöcke nach folgendem Schema:
-    - `###<ID>`
-    - ...Feedback...
-    - "#$%"
+  - `###<ID>`
+  - ...Feedback...
+  - "#$%"
 
 ### Resume-Mechanismus (Wiederaufnahme nach Abbruch)
 
@@ -5158,9 +5051,9 @@ private static readonly string apiKey = Environment.GetEnvironmentVariable("API_
 2. „Umgebungsvariablen für dieses Konto bearbeiten“ oder  
    „Systemumgebungsvariablen bearbeiten“ → Button „Umgebungsvariablen…“ auswählen.
 3. Im Bereich „Benutzervariablen“ (oder „Systemvariablen“, falls global):
-    - „Neu…“ klicken.
-    - Name: `API_KEY`
-    - Wert: `<Ihr_API_Key>` (z. B. `sk-1234...`)
+  - „Neu…“ klicken.
+  - Name: `API_KEY`
+  - Wert: `<Ihr_API_Key>` (z. B. `sk-1234...`)
 4. Mit „OK“ bestätigen.
 5. Terminals/IDEs neu starten.
 
@@ -5312,33 +5205,33 @@ Sobald Sie die Pfade geändert haben, zeigt das Audit auf die richtigen Dateien.
 
 2. **Pfad-Blöcke laden**  
    `LoadPromptBlocks` liest `pathOutput.txt` in Blöcken ein:
-    - Blöcke sind durch Zeilen mit `################` getrennt.
-    - Zeilen wie `PATH X FINISHED` werden entfernt.
-    - Ergebnis: eine Liste von „reinen“ Pfad-Textblöcken.
+  - Blöcke sind durch Zeilen mit `################` getrennt.
+  - Zeilen wie `PATH X FINISHED` werden entfernt.
+  - Ergebnis: eine Liste von „reinen“ Pfad-Textblöcken.
 
 3. **Listen-Signaturen aus Pfaden erzeugen**  
    Für jeden Block werden mit `ExtractInOrder` die relevanten Textteile extrahiert:
-    - Inhalte zwischen `>>Tag|...<<` und `>>--<<`
-    - Zeilen der Form `Spielerin: ...`
-      Daraus wird mit `BuildListSignature` eine **stabile Signatur** erzeugt (Whitespace normalisiert, konsistentes Format).  
-      Alle eindeutigen Signaturen werden gesammelt.
+  - Inhalte zwischen `>>Tag|...<<` und `>>--<<`
+  - Zeilen der Form `Spielerin: ...`
+    Daraus wird mit `BuildListSignature` eine **stabile Signatur** erzeugt (Whitespace normalisiert, konsistentes Format).  
+    Alle eindeutigen Signaturen werden gesammelt.
 
 4. **Bestehende Signaturen aus `response.txt` laden**  
    `LoadExistingListSignaturesFromResponse` liest `response.txt` und:
-    - parst Blöcke, die mit `### <Zahl>` beginnen,
-    - findet darin die erste Zeile, die mit `[` beginnt und mit `]` endet,
-    - extrahiert daraus die Listen-Signatur (z. B. `Eintrag 1 ; Eintrag 2 ; …`).
+  - parst Blöcke, die mit `### <Zahl>` beginnen,
+  - findet darin die erste Zeile, die mit `[` beginnt und mit `]` endet,
+  - extrahiert daraus die Listen-Signatur (z. B. `Eintrag 1 ; Eintrag 2 ; …`).
 
 5. **Vergleich & Ausgabe**
-    - Alle Signaturen aus `pathOutput.txt`, die nicht in `response.txt` vorkommen, werden als **fehlend** markiert.
-    - Im Konsolen-Output erscheinen sie unter:
+  - Alle Signaturen aus `pathOutput.txt`, die nicht in `response.txt` vorkommen, werden als **fehlend** markiert.
+  - Im Konsolen-Output erscheinen sie unter:
 
-          ========== FEHLENDE LISTEN ==========
+        ========== FEHLENDE LISTEN ==========
 
-    - Außerdem gibt es eine Zusammenfassung mit:
-        - Gesamtzahl der Pfad-Signaturen
-        - Anzahl der vorhandenen Signaturen
-        - Anzahl der fehlenden Signaturen
+  - Außerdem gibt es eine Zusammenfassung mit:
+    - Gesamtzahl der Pfad-Signaturen
+    - Anzahl der vorhandenen Signaturen
+    - Anzahl der fehlenden Signaturen
 
 ##### Verwendung (Start)
 
@@ -5365,8 +5258,8 @@ Er wird über den `App.Audit`-Modus in `Program.cs` gestartet.
 ##### Zweck
 
 - Analyse von **Duplikaten** in:
-    - `response.txt` (Feedback-Blöcke mit identischer Listen-Signatur)
-    - `pathOutput.txt` (Pfad-Blöcke mit identischem Inhalt)
+  - `response.txt` (Feedback-Blöcke mit identischer Listen-Signatur)
+  - `pathOutput.txt` (Pfad-Blöcke mit identischem Inhalt)
 - Übersicht darüber, wie viele Einträge es gibt, wie viele davon eindeutig sind und wie viele Duplikate vorkommen.
 - Optional: Automatisches Entfernen von Duplikaten und Neuaufbau der Dateien mit bereinigten Inhalten (inkl. Backup).
 
@@ -5401,66 +5294,66 @@ Darunter stehen mehrere Flags:
 Bedeutung:
 
 - `ANALYZE_RESPONSE`
-    - `true`: `response.txt` wird analysiert.
-    - `false`: `response.txt` wird ignoriert.
+  - `true`: `response.txt` wird analysiert.
+  - `false`: `response.txt` wird ignoriert.
 
 - `ANALYZE_PATHOUTPUT`
-    - `true`: `pathOutput.txt` wird analysiert.
-    - `false`: `pathOutput.txt` wird ignoriert.
+  - `true`: `pathOutput.txt` wird analysiert.
+  - `false`: `pathOutput.txt` wird ignoriert.
 
 - `REMOVE_DUPLICATES`
-    - `false`: Es wird nur analysiert, aber nichts an den Dateien verändert.
-    - `true`: Duplikate werden entfernt, die Dateien neu aufgebaut und ein Backup erstellt.
+  - `false`: Es wird nur analysiert, aber nichts an den Dateien verändert.
+  - `true`: Duplikate werden entfernt, die Dateien neu aufgebaut und ein Backup erstellt.
 
 - `LIST_DUPLICATES`
-    - `true`: Duplikate werden inklusive ihrer Indizes ausführlich gelistet.
-    - `false`: Es gibt nur eine Zusammenfassung (Anzahl Duplikate etc.).
+  - `true`: Duplikate werden inklusive ihrer Indizes ausführlich gelistet.
+  - `false`: Es gibt nur eine Zusammenfassung (Anzahl Duplikate etc.).
 
 - `SigComparer`
-    - Steuert, ob Signaturen case-sensitiv oder case-insensitiv verglichen werden.
-    - `StringComparer.Ordinal` bedeutet: exakter Vergleich (inkl. Groß-/Kleinschreibung).
+  - Steuert, ob Signaturen case-sensitiv oder case-insensitiv verglichen werden.
+  - `StringComparer.Ordinal` bedeutet: exakter Vergleich (inkl. Groß-/Kleinschreibung).
 
 ##### Funktionsweise im Überblick
 
 Die zentrale Methode ist `AnalyzeFile`, die je nach Modus entweder `response.txt` oder `pathOutput.txt` bearbeitet.
 
 1. **Einträge extrahieren**
-    - Für `response.txt`:
-        - `ExtractEntriesFromResponse` sucht Blöcke, die mit `### <Zahl>` beginnen und vor `#$%` enden.
-        - Jeder Block wird als `Entry` mit Index (z. B. 1, 2, 3, …) und Text gespeichert.
-    - Für `pathOutput.txt`:
-        - `ExtractEntriesFromPathOutput` liest Blöcke bis zum Trenner `################`.
-        - Danach wird eine Zeile `PATH X FINISHED` erwartet, aus der der Index gelesen wird.
-        - Der Block-Inhalt wird von Markern bereinigt und als `Entry` gespeichert.
+  - Für `response.txt`:
+    - `ExtractEntriesFromResponse` sucht Blöcke, die mit `### <Zahl>` beginnen und vor `#$%` enden.
+    - Jeder Block wird als `Entry` mit Index (z. B. 1, 2, 3, …) und Text gespeichert.
+  - Für `pathOutput.txt`:
+    - `ExtractEntriesFromPathOutput` liest Blöcke bis zum Trenner `################`.
+    - Danach wird eine Zeile `PATH X FINISHED` erwartet, aus der der Index gelesen wird.
+    - Der Block-Inhalt wird von Markern bereinigt und als `Entry` gespeichert.
 
 2. **Signaturen bilden und Duplikate zählen**
-    - Mit `BuildSignature` wird für jeden Block eine Signatur erzeugt:
-        - Für `response.txt`:
-            - Es wird die erste Zeile gesucht, die mit `[` beginnt und mit `]` endet (also die Listen-Zeile).
-            - Daraus wird eine normalisierte Signatur aufgebaut.
-        - Für `pathOutput.txt`:
-            - Alle inhaltlichen Zeilen des Blocks werden normalisiert und zu einer Signatur zusammengefügt.
-    - Es wird gezählt:
-        - wie viele Einträge insgesamt vorliegen,
-        - wie viele unterschiedliche Signaturen existieren,
-        - wie viele Einträge **keine** Signatur haben,
-        - und wie viele Duplikate sich daraus ergeben.
+  - Mit `BuildSignature` wird für jeden Block eine Signatur erzeugt:
+    - Für `response.txt`:
+      - Es wird die erste Zeile gesucht, die mit `[` beginnt und mit `]` endet (also die Listen-Zeile).
+      - Daraus wird eine normalisierte Signatur aufgebaut.
+    - Für `pathOutput.txt`:
+      - Alle inhaltlichen Zeilen des Blocks werden normalisiert und zu einer Signatur zusammengefügt.
+  - Es wird gezählt:
+    - wie viele Einträge insgesamt vorliegen,
+    - wie viele unterschiedliche Signaturen existieren,
+    - wie viele Einträge **keine** Signatur haben,
+    - und wie viele Duplikate sich daraus ergeben.
 
 3. **Duplikate auflisten (optional)**
-    - Wenn `LIST_DUPLICATES = true`, werden alle Signaturen mit mehr als einem Index ausführlich ausgegeben:
-        - Signatur
-        - Liste der zugehörigen Indizes (`#1, #5, #12`, …)
+  - Wenn `LIST_DUPLICATES = true`, werden alle Signaturen mit mehr als einem Index ausführlich ausgegeben:
+    - Signatur
+    - Liste der zugehörigen Indizes (`#1, #5, #12`, …)
 
 4. **Duplikate entfernen (optional)**
-    - Wenn `REMOVE_DUPLICATES = true`:
-        - Es wird pro Signatur nur der erste Eintrag behalten.
-        - Alle weiteren Einträge mit derselben Signatur werden verworfen.
-        - `response.txt` oder `pathOutput.txt` werden aus den verbleibenden Einträgen neu aufgebaut:
-            - `RebuildResponseFile` schreibt neue `###`-Blöcke mit fortlaufenden Indizes (1..N).
-            - `RebuildPathOutputFile` schreibt Blöcke mit `################` und neu durchnummerierten `PATH X FINISHED`-Zeilen.
-        - Vor dem Überschreiben wird ein **Backup** mit Zeitstempel erstellt, z. B.:
+  - Wenn `REMOVE_DUPLICATES = true`:
+    - Es wird pro Signatur nur der erste Eintrag behalten.
+    - Alle weiteren Einträge mit derselben Signatur werden verworfen.
+    - `response.txt` oder `pathOutput.txt` werden aus den verbleibenden Einträgen neu aufgebaut:
+      - `RebuildResponseFile` schreibt neue `###`-Blöcke mit fortlaufenden Indizes (1..N).
+      - `RebuildPathOutputFile` schreibt Blöcke mit `################` und neu durchnummerierten `PATH X FINISHED`-Zeilen.
+    - Vor dem Überschreiben wird ein **Backup** mit Zeitstempel erstellt, z. B.:
 
-              response_2025-11-26_1530-00.bak
+          response_2025-11-26_1530-00.bak
 
 ##### Verwendung (Start)
 
@@ -5475,9 +5368,9 @@ Anschließend das Projekt starten.
 In der Konsole erhalten Sie für jede aktivierte Datei (`ANALYZE_RESPONSE`, `ANALYZE_PATHOUTPUT`):
 
 - eine Übersicht über
-    - Gesamtzahl der Einträge,
-    - Anzahl unterschiedlicher Signaturen,
-    - Anzahl der Duplikate,
+  - Gesamtzahl der Einträge,
+  - Anzahl unterschiedlicher Signaturen,
+  - Anzahl der Duplikate,
 - optional eine Liste der konkreten Duplikate,
 - und, falls `REMOVE_DUPLICATES = true` gesetzt ist, einen Hinweis auf die erzeugte Backup-Datei sowie die Anzahl der verbleibenden Einträge nach der Bereinigung.
 
@@ -5593,8 +5486,10 @@ Dieser Prozess stellt sicher, dass der sensible API-Schlüssel und die genaue Lo
 | :--- | :--- |
 | **APT** (Advanced Packaging Tool) | Das primäre Kommandozeilen-Tool zur Verwaltung von Softwarepaketen (Installation, Deinstallation, Aktualisierung) unter Debian-basierten Linux-Systemen wie Ubuntu. |
 | **Artefakt** | Im Kontext der Softwareentwicklung eine ausführbare Datei (wie das `JAR-File`), die aus dem Build-Prozess resultiert und zur Ausführung bereit ist. |
+| **Bearer Token** | Ein temporärer Sicherheitsschlüssel (UUID), der für 600 Sekunden den Zugriff auf die KI-Schnittstelle autorisiert. |
 | **Bias (kognitiv)** | Im Kontext des Serious Games: Eine kognitive Verzerrung oder Voreingenommenheit, die in den Spielszenarien thematisiert oder in Entscheidungen eingebaut wird, um die Reflexion der Spieler\*innen zu fördern. |
 | **dpkg** | Der Unterbau von APT; das grundlegende Paketverwaltungssystem in Debian-basierten Systemen, das sich um die Installation, Entfernung und Verwaltung individueller Paketdateien kümmert. |
+| **HMAC-SHA256** | Kryptografisches Verfahren (Hash-based Message Authentication Code), das unter Verwendung einer Passphrase die Authentizität und Integrität einer Nachricht garantiert. |
 | **JAR-File** (Java Archive) | Ein gepacktes Dateiformat, das Java-Klassen, Metadaten und Ressourcen zu einem einzigen, ausführbaren Archiv bündelt, typischerweise für Serveranwendungen verwendet (z. B. `Kite2Server.jar`). |
 | **JsonUtility** | Ein in Unity integriertes Werkzeug, das zur schnellen und einfachen Deserialisierung von JSON-Daten in C#-Klassen und -Strukturen verwendet wird. Es erfordert, dass Klassen mit `[Serializable]` markiert sind. |
 | **KITE** | Der Name der Serious-Game-Anwendung (Kurzform für „Knowledge Integration and Training Environment“). |
@@ -5611,6 +5506,7 @@ Dieser Prozess stellt sicher, dass der sensible API-Schlüssel und die genaue Lo
 | **target/** | Das Standard-Ausgabeverzeichnis, das von Build-Tools (wie Maven oder Gradle) verwendet wird, um die kompilierten Klassen und die finalen Artefakte (`.jar`-Dateien) zu speichern. |
 | **Ubuntu** | Eine populäre Linux-Distribution, die als Betriebssystem für den Server-Host verwendet wird. |
 | **UnityWebRequest** | Das empfohlene Unity-System für die Abwicklung von Netzwerk- und Datei-I/O-Vorgängen, insbesondere für das Laden von Dateien aus `StreamingAssets` oder von externen URLs. |
+| **UUID** | Universally Unique Identifier; eine 128-Bit-Nummer, die im KITE-System zur eindeutigen Kennzeichnung einer Nutzersitzung verwendet wird. |
 
 ## 9 URLs im Überblick
 
@@ -5626,7 +5522,7 @@ Dieser Prozess stellt sicher, dass der sensible API-Schlüssel und die genaue Lo
 - **\[NM3\]** Leidel, Julian, Reichert, Tim & Marsden, Nicola (accepted). Turning Scripts into Scenarios: Validating, Emotion-Tagging, and Importing Visual Novels for Leadership and AI-Adoption Training. HCI International 2026.
 - **\[NM4\]** Marsden, Nicola & Rothe-Wulf, Annelie (submitted). Toward Scenario-Plausible, Non-Stereotypical Personas for AI Communication Training. HCI International 2026.
 - **\[NM5\]** Marsden, Nicola, Herling, Claudia & Reichert, Tim (accepted). Designing Bias-Aware AI Feedback in
-Interactive Dialogues: Insights from a Pilot Study. HCI International 2026.
+  Interactive Dialogues: Insights from a Pilot Study. HCI International 2026.
 
 ## 11 Impressum
 
